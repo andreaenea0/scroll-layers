@@ -187,7 +187,7 @@ function* propagate(sample, columns, count) {
 // each side of the front and constrain the motion to at most seven voxels.
 const depth = 56, profileSize = 2*depth+1
 
-function profiles(sample, {T, size, last, rim, count}) {
+function profiles(sample, {T, size, last, rim, count, lengths, starts}) {
   const N = size*last
   const free = new Uint8Array(N), valid = new Uint8Array(N)
   const points = new Array(N), normals = new Array(N)
@@ -198,7 +198,7 @@ function profiles(sample, {T, size, last, rim, count}) {
 
   for (let j = 0; j < N; j++) {
     const i = j%size, r = 1+Math.floor(j/size)
-    if (r < rim[i]-5 || r > rim[i]+count) continue
+    if (r < (starts ? starts[i] : rim[i]-5) || r > rim[i]+(lengths ? lengths[i] : count)) continue
     valid[j] = 1
     free[j] = Number(r > rim[i])
     let dx = [0,0,0], dy = [0,0,0]
@@ -528,10 +528,17 @@ async function refit(store, columns, continuation, calibrate = false) {
     }
     T.push(row)
   }
+  return fitRegion(store,{T,size,last,rim,count},calibrate)
+}
+
+// The native adapter also supplies per-line lengths for partial walks.
+// T contains clamped samples for derivatives beyond the edge. Only the
+// approved band and actual proposed cells take part in the solve.
+async function fitRegion(store,front,calibrate) {
+  const {T,size,last,rim,count,lengths} = front
   for (let r = 1; r <= last; r += 16) {
     await store.prepare(T.slice(r,r+16).flat(),60)
   }
-  const front = {T,size,last,rim,count}
   const field = profiles(store.sample,front)
   const h = new Float64Array(field.N)
   let broad
@@ -546,7 +553,7 @@ async function refit(store, columns, continuation, calibrate = false) {
   const result = []
   for (let i = 0; i < size; i++) {
     const line = []
-    for (let k = 1; k <= count; k++) {
+    for (let k = 1; k <= (lengths ? lengths[i] : count); k++) {
       const row = rim[i]+k, j = (row-1)*size+i
       line.push(add(T[row][i],field.normals[j],heights[j]))
     }
@@ -555,4 +562,4 @@ async function refit(store, columns, continuation, calibrate = false) {
   return result
 }
 
-module.exports = {sampler, grow, growTiled, refit}
+module.exports = {sampler, grow, growTiled, refit, fitRegion}

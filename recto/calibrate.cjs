@@ -60,21 +60,24 @@ function agreement(centroid,shift) {
   return sign*Math.min(1.75,2*Math.abs(centroid),1.6*Math.max(0,sign*shift))
 }
 
-function persistentOffset({size,rim,count},flow,values,base) {
+function persistentOffset({size,rim,count,lengths},flow,values,base) {
   const width = Math.min(24,count)
-  let a = 0, b = 0
+  let a = 0, b = 0, cells = 0
   for (let i = 0; i < size; i++) for (let d = 0; d < width; d++) {
+    if (lengths && d >= lengths[i]) break
+    cells++
     const j = (rim[i]+d)*size+i
     a += values[j]
     b += flow[j]
   }
-  return agreement(a/(size*width)-base,b/(size*width))
+  return cells ? agreement(a/cells-base,b/cells) : 0
 }
 
 async function calibrate(grid,front,flow,carry = false) {
-  const {size,last,T,rim,count} = front
+  const {size,last,T,rim,count,lengths,starts} = front
   const n = size*last, values = new Float64Array(n), valid = new Uint8Array(n)
-  const lo = i => Math.max(1,rim[i]-5), hi = i => rim[i]+count
+  const lo = i => starts ? starts[i] : Math.max(1,rim[i]-5)
+  const hi = i => rim[i]+(lengths ? lengths[i] : count)
   const at = (r,i) => T[Math.max(lo(i),Math.min(hi(i),r))][i]
   let measured = 0, approved = 0, proposed = 0, moved = 0
   for (let start = 1; start <= last; start += 12) {
@@ -102,7 +105,7 @@ async function calibrate(grid,front,flow,carry = false) {
   const local = smooth(values,valid,size)
   const offset = carry ? persistentOffset(front,flow,values,base) : 0
   const out = new Float64Array(n)
-  for (let i = 0; i < size; i++) for (let d = 1; d <= count; d++) {
+  for (let i = 0; i < size; i++) for (let d = 1; d <= (lengths ? lengths[i] : count); d++) {
     const j = (rim[i]+d-1)*size+i
     // Use the pooled offset for stability and a local term for depth
     // changes within the patch. Taper at the seam and far from the anchors.

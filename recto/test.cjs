@@ -8,6 +8,9 @@ const {grow,growTiled,refit} = require("./solver.cjs")
 const {continuation} = require("./refit.cjs")
 const {makeGrid} = require("./grid.cjs")
 const {agreement,persistentOffset} = require("./calibrate.cjs")
+const {registration,axes,revise} = require("./changes.cjs")
+const {snapshot} = require("./revise.cjs")
+const {decodeMask} = require("./tiff.cjs")
 
 // Write the same 8 by 6 band with each of four rotations. The local
 // frame and all proposed native coordinates should remain unchanged.
@@ -29,7 +32,60 @@ function patch(direction) {
   return files
 }
 
+async function nativeChecks() {
+  const shape = (w,h) => ({w,h,state:new Uint8Array(w*h),points:new Float32Array(w*h*3).fill(-1)})
+  const sample = (x,y,z) => 105+47*Math.cos((z-.05*y)/2)
+  const grid = {sample,prepare:async()=>{},stats:()=>({outside:0}),native(){return this}}
+  for (const dir of ["right","left","down","up"]) {
+    const horizontal = ["right","left"].includes(dir)
+    const before = shape(horizontal?6:9,horizontal?9:6)
+    const after = shape(horizontal?10:9,horizontal?9:10)
+    const u = axes(before.w,before.h,dir), v = axes(after.w,after.h,dir)
+    for (let i = 0; i < u.width; i++) {
+      const stop = i%2 ? 9 : 10
+      for (let r = 0; r < stop; r++) {
+        const p = [200+i*20,300+r*20,100+Math.cos(i+.3*r)+(r>5 ? 2 : 0)]
+        const j = v.key(i,r)
+        after.points.set(p,3*j)
+        after.state[j] = 1
+        if (r >= 6) continue
+        const k = u.key(i,r)
+        before.points.set(p,3*k)
+        before.state[k] = 1
+      }
+    }
+    const blocked = v.key(2,8)
+    after.state[blocked] = 2
+    const saved = after.points.slice()
+    const out = await revise(before,after,dir,4,grid)
+    assert.deepEqual(out.offset,[dir === "left" ? 4 : 0,dir === "up" ? 4 : 0])
+    assert.equal(out.approved,54)
+    assert.equal(out.added,31)
+    assert.equal(out.skipped,1)
+    assert.equal(out.shifts.length,30)
+    assert.equal(out.shifts.at(-1).distance > .01,true)
+    assert.equal(saved.every((p,i) => after.points[i] === p),true)
+    const changed = new Set(out.shifts.map(s => s.j))
+    assert.equal(changed.has(blocked),false)
+    assert.equal(changed.has(v.key(2,9)),false)
+    for (let j = 0; j < after.state.length; j++) if (!changed.has(j)) {
+      for (let a = 0; a < 3; a++) assert.equal(out.result[3*j+a],after.points[3*j+a])
+    }
+    after.points[3*v.key(1,1)] += .01
+    assert.throws(() => registration(before,after),/changed/)
+  }
+  const channels = [0,1,2].map(() => ({w:3,h:1,data:Float32Array.of(7,8,-1)}))
+  const mask = {w:6,h:1,data:Uint8Array.of(255,255,255,0,0,0)}
+  const exclusions = {w:3,h:1,data:Uint8Array.of(0,0,255)}
+  assert.deepEqual([...snapshot(channels,mask,exclusions).state],[1,2,2])
+  const raw = emptyChannel(3,1), view = new DataView(raw.buffer)
+  for (const [k,v] of [[2,8],[8,3],[9,1]]) view.setUint32(18+12*k,v,true)
+  raw.set([0,255,0],272)
+  assert.deepEqual([...decodeMask(raw).data],[0,255,0])
+}
+
 async function test() {
+  await nativeChecks()
   const base = band(patch("down"),"down",6)
   assert.equal(base.known,48)
   for (const dir of ["down","up","left","right"]) {
@@ -94,7 +150,7 @@ async function test() {
   assert.equal(proposal[0].length,6)
   new DataView(aligned[0].buffer).setFloat32(272,17,true)
   assert.throws(() => continuation(base,aligned),/measured band/)
-  console.log("Rotations, TIFF validity, tiled growth and pinned refitting passed")
+  console.log("Native changes, masks, rotations, tiled growth and pinned refitting passed")
 }
 
 test().catch(error => {

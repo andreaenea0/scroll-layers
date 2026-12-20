@@ -1,25 +1,25 @@
 # Scroll Layers
 
-**Improve a GrowPatch edge without moving the approved surface.** Scroll Layers uses neighboring layers in the CT to correct the depth of a provisional trace. It writes an editable TIFXYZ. The refit runs on a CPU with Node.js 20+ and the local CT blocks. No npm dependencies or model download are needed for this step.
+**Correct the depth of a newly traced papyrus strip while keeping the approved surface fixed.** Give Scroll Layers a [before and after pair from VC3D](recto/native.md). It uses the local CT to fit the new part and writes a separate editable TIFXYZ. The refit runs on a CPU with Node.js 20+. It needs no npm packages or model download.
 
-On [all 28 one-sided extensions](recto/refit.md) in a public PHerc. 139 test set, the calibrated refit improved **25 of 28** GrowPatch results. The mean score rose from **81.82 to 85.96**. The highest published mean we found on these cases was 82.70 with SurfNet. When weighting by the number of target points, a SurfNet variant leads 80.73 to 79.74.
+On [44 public one-sided tests](recto/carry.md) on PHerc. 139, the persistent refit improved **41 of 44** GrowPatch scores, including all 31 long extensions. It raised the mean from **83.62 to 89.72**. The highest published SurfNet mean on these cases was 84.94. With each target point weighted equally, the refit scores **86.40** against **83.62** for the leading published variant by that measure.
 
-| Registered reference | GrowPatch · 71.02 | After refit · 96.14 |
+| Registered reference | GrowPatch · 90.42 | Scroll Layers after GrowPatch · 97.03 |
 |:---:|:---:|:---:|
-| ![Registered reference on w058-40](evidence/refit-w058-40-surface-0.png) | ![GrowPatch on w058-40](evidence/refit-w058-40-surface-1.png) | ![Scroll Layers after GrowPatch on w058-40](evidence/refit-w058-40-surface-2.png) |
-| ![Registered reference section at Z 5740](evidence/refit-w058-40-xy-0.png) | ![GrowPatch section at Z 5740](evidence/refit-w058-40-xy-1.png) | ![Scroll Layers after GrowPatch section at Z 5740](evidence/refit-w058-40-xy-2.png) |
+| ![Reference detail](evidence/carry-long10-detail-0.png) | ![GrowPatch detail](evidence/carry-long10-detail-1.png) | ![Corrected detail](evidence/carry-long10-detail-2.png) |
+| ![Reference at Z 4442](evidence/carry-long10-xy-0.png) | ![GrowPatch at Z 4442](evidence/carry-long10-xy-1.png) | ![Corrected at Z 4442](evidence/carry-long10-xy-2.png) |
 
-*PHerc. 139, winding 58. In this development example the original trace misses vertical fibers around the center. In the native XY section at Z = 5,740 the corrected line follows the lower side of the bend. These are samples from the same CT. See [a longer patch and a regression](recto/fixtures/README.md).*
+*PHerc. 139, winding 57. Compare the horizontal fibers in the middle of the 4.18 mm detail. The second row shows the same XY slice where the three meshes cross it. Scores cover the full 15.2 mm square. [Inspect three large patches, including the hardest failure](recto/carry.md#three-152-mm-examples).*
 
-[On all 16 tests with varying widths of the approved strip](recto/refit.md#varying-the-width-of-the-approved-strip), the same correction also improved GrowPatch. Across both groups it improved 41 of 44 scores. Some targets repeat. We have selected [20 disjoint windows](recto/windows.md) to test spatial transfer.
+The 44 trials cover 12 locations with some overlapping targets. Eighteen trials informed development. [A separate test uses 20 disjoint windows](recto/windows.md).
 
-**[Run this comparison](recto/fixtures/README.md)** from a checkout. The command reconstructs both inputs from a small CSV, downloads about 64 MiB of public CT and checks the new coordinates against a published digest.
+**[Try a small patch](recto/fixtures/README.md)** from a checkout. This replays the earlier calibration mode on winding 58, downloads about 64 MiB of public CT and checks the output coordinates against a published digest. The example improves from 71.02 to 96.14.
 
 ```sh
 node recto/demo.cjs out/w058 --fetch
 ```
 
-[Refit your own extension](recto/README.md#calibrate-the-depth-on-the-approved-band) · [Results and reproduction instructions](recto/refit.md) · [Data credits](DATA_SOURCES.md)
+[Use your own VC3D snapshots](recto/native.md) · [Results and reproduction instructions](recto/carry.md) · [Data credits](DATA_SOURCES.md)
 
 **[Start from a measured edge alone](recto/README.md)** · Without GrowPatch, the standalone CT solver follows a tight bend on PHerc. 211 with a score of **80.73 vs 48.65** for the best published alternative we found on that case. Its [28-case mean on PHerc. 139](recto/evidence.md) is 68.63. Use GrowPatch first there when available.
 

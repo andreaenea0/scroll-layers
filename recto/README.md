@@ -1,6 +1,6 @@
 # Continue a recto surface from one side
 
-**Already have a GrowPatch proposal?** [Try a small native CT correction](fixtures/README.md) or [use the refit on your own trace](#calibrate-the-depth-on-the-approved-band). The calibrated refit improved 25 of 28 public PHerc. 139 extensions, raising the [mean score from 81.82 to 85.96](refit.md). It starts with the existing trace. The standalone solver below grows a new one directly from the measured edge.
+**Already have a trace?** [Review the new part of a VC3D extension](native.md) or [try a small patch](fixtures/README.md). With persistent correction after GrowPatch, the [mean score across 44 PHerc. 139 trials](carry.md) rose from 83.62 to 89.72. The standalone solver below grows a new surface directly from the measured edge.
 
 The most difficult part of the [PHerc. 211 extension](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/benchmark/finetune_pherc0211/cases/pherc0211__1_extension) is a tight turn about halfway across. The reference method scores 48.65/100 over the whole extension. The method here scores **80.73/100**. It follows the curve of the surrounding layers in the CT, then uses their intensity profiles to correct the surface. Both stages run on a CPU.
 
@@ -94,7 +94,7 @@ node recto/refit.cjs 139 known.tifxyz grow/surface right 160 out/long --fetch ct
 
 [The code](calibrate.cjs) compares the CT centroid on the first 24 new columns with the last six approved ones. It also measures the mean correction from relative alignment on those same 24 columns. Where they agree in sign, it takes the smaller of twice the centroid difference and 1.6 times the relative shift, capped at 1.75 voxels. Opposite signs cancel the persistent term. A local change in centroid contributes 55% of its deviation from the strip mean. Both terms fade in over the first 48 grid steps. The combined depth component is still limited to three voxels. A bad first strip can bias a large area. Check far from the seam as well as right next to it.
 
-This option is experimental. We used sampled CT profiles and error maps from the 13 short extensions and five 7.6 mm extensions in development. The [28-case comparison](refit.md) uses the earlier `--calibrate` mode throughout. Its scores do not describe `--carry`.
+This option improved 41 of the [44 GrowPatch proposals](carry.md), including all 31 of width 7.6 mm or longer. We used sampled CT profiles and error maps from the 13 short extensions and five 7.6 mm extensions during development. The [earlier comparison](refit.md) uses `--calibrate` throughout. For padded snapshots, masks or coarse tracing grids use the [VC3D workflow](native.md).
 
 ## Comparison
 
