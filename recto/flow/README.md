@@ -4,6 +4,19 @@ The edge of a surface may start on the right sheet and end tens of voxels away. 
 
 **Scope.** This version is for complete rectangular growth steps on PHerc. 139, scan 20250728140407, on a fine grid with about 5.07 voxels between vertices. It needs the public M7 surface prediction and sometimes the raw CT. The [browser and Node versions](../native.md) use a different CT correction, support a wider range of input shapes and do not require M7.
 
+## Try the winding 35 recovery
+
+From the repository root, use Python 3.10+ and a new directory. The [saved winding 35 input](w035.npz) contains only the approved coordinates and the original GrowPatch proposal. It reproduces [development region 1](development.md#winding-35-region-1). The assessment mesh, reader and labels are unnecessary for this example.
+
+```sh
+python -m pip install -r recto/flow/requirements.txt
+python recto/flow/demo.py out-w035 --fetch cache
+```
+
+The example reads 40 M7 blocks and 93 native CT blocks, about 200 MiB in a fresh cache. Run `python recto/flow/demo.py out-repeat --offline cache` to repeat without network access. The original run produces the [coordinate digest](development.json) beginning `bb41728c`, with 4,800 approved vertices preserved, 14,400 corrected and 40 shifts beyond 32 voxels. `matches_example_xyz` checks the complete output grid for an exact match. Numerical library differences can change the last bits.
+
+Compare `out-w035/proposal.tifxyz` and `out-w035/flow/review.tifxyz` at XYZ **4205, 3268, 4176**. The first is in a gap in the XY image at that slice. The review copy brings it back toward the reference. The entire result still needs inspection.
+
 ## Run on a proposal
 
 Use Python 3.10+ and the two unmasked TIFXYZ directories on the same canvas. The approved coordinates must be unchanged in the second directory. For the [GrowPatch benchmark](../refit.md), use the supplied `sheet` as the first argument and the output `surface` as the second. The added rectangle must be adjacent to at least four complete columns of approved vertices. Choose the grid edge that grew. Use a new destination.

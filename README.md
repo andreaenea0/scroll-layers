@@ -1,6 +1,17 @@
 # Scroll Layers
 
-**Correct the depth of a newly traced papyrus strip while keeping the approved surface fixed.** Give Scroll Layers a [before and after pair from VC3D](recto/native.md). It uses the local CT to fit the new part and writes a separate editable TIFXYZ. The refit runs on a CPU in a browser or with Node.js 20+.
+**Correct a new papyrus trace while keeping the approved surface fixed.** Scroll Layers uses the local scan to move the new vertices and writes a separate editable TIFXYZ. The algorithms run on a CPU.
+
+| Registered reference | GrowPatch · 26.97 | Profile flow · 75.91 |
+|:---:|:---:|:---:|
+| ![Registered reference surface](evidence/flow1-surface-0.png) | ![GrowPatch surface](evidence/flow1-surface-1.png) | ![Profile flow surface](evidence/flow1-surface-2.png) |
+| ![Registered reference at Z 4176](evidence/flow1-xy-0.png) | ![GrowPatch at Z 4176](evidence/flow1-xy-1.png) | ![Profile flow at Z 4176](evidence/flow1-xy-2.png) |
+
+*PHerc. 139, winding 35. The amber line crosses an air gap in the native XY slice at Z 4176. The green line follows the sheet more closely. Horizontal fibers reappear in the center of the corrected CT render. The upper right is still missing. This is the largest recovery in our [24 development regions](recto/flow/development.md), with geometric scores above the images.*
+
+**[Reproduce this recovery in Python](recto/flow/README.md#try-the-winding-35-recovery)** · Anchored profile flow uses public M7 predictions and, when needed, raw CT. It handles complete rectangular additions on the fine PHerc. 139 grid. It needs no ink labels or reference solution. [Follow-up study on 36 separate areas](recto/flow/windows.md).
+
+**For a VC3D before and after pair**, the browser and [Node.js tools](recto/native.md) provide a separate CT-only correction for a wider range of input shapes and scans. They use calibration or a persistent shift and do not run the Python flow solver.
 
 **[Download the browser tool](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/Scroll-Layers.zip)** · Extract the ZIP and open `Scroll-Layers.html` in Chrome or Edge. Try the real example or select your own two TIFXYZ folders. Inspect XY, XZ and YZ at the largest changes and download a separate review copy. [Walkthrough and privacy details](recto/desk/README.md).
 
@@ -17,7 +28,7 @@ On [44 public one-sided tests](recto/carry.md) on PHerc. 139, the persistent ref
 
 The 44 trials cover 12 locations with some overlapping targets. Eighteen trials informed development. The [20 additional windows](recto/windows.md) exclude all upstream test locations. Both studies use a fine grid on the same scan. On [coarse FoldBridge traces across seven scrolls](recto/field.md#results) only 11 of 25 improved at two voxels. Inspect those proposals individually.
 
-**What about ink?** On [24 labeled regions on five other PHerc. 139 windings](recto/reading.md), the same Reader V4 was effectively tied before and after refitting. Use the score gains above as evidence about surface geometry.
+**What about ink?** On [24 labeled regions on five other PHerc. 139 windings](recto/reading.md), Reader V4 was effectively tied before and after the persistent refit. We used those failures to develop [profile flow](recto/flow/development.md). On that development set, mean ink average precision rose from 87.64 to 89.93, with 13 gains and 11 losses. The example above accounts for most of the increase.
 
 **[Try a small patch](recto/fixtures/README.md)** from a checkout. This replays the earlier calibration mode on winding 58, downloads about 64 MiB of public CT and checks the output coordinates against a published digest. The example improves from 71.02 to 96.14.
 
