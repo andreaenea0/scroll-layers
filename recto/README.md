@@ -10,7 +10,7 @@ The most difficult part of the [PHerc. 211 extension](https://github.com/nestorv
 
 Follow the horizontal fibers down to the branched crack in the first row. The thin plate cuts through several layers. Our trace follows the bend, but the center below the crack is distorted. The middle row shows a visible kink near the break. The lower row follows the same diagonal as the reference for most of the section. These are native XY planes at Z = 4,325 and 4,440. Each line is a mesh intersection. The images use the same CT, gray window and grid bounds. Hatching marks empty cells.
 
-The two worked examples have higher scores than the published alternatives we found for those cases. **This advantage does not hold throughout PHerc. 139.** On the 13 short extensions in the authors' [stratified subset](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/subset80.txt), the mean score is 75.13 for the corrected output and 84.60 for GrowPatch. [See the case scores and figure recipe](evidence.md).
+The two worked examples have higher scores than the published alternatives we found for those cases. **This advantage does not hold throughout PHerc. 139.** On all 28 extensions in the authors' [stratified subset](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/subset80.txt), the mean score is 68.63 for the corrected output and 81.82 for GrowPatch. [See the case scores and figure recipe](evidence.md).
 
 ## Try it
 
@@ -41,6 +41,32 @@ node recto/extend.cjs 139 my-band.tifxyz right 20 out/replay --offline ct-cache
 - `--fetch` reads only the needed level-zero CT blocks from the public S3 dataset. Their addresses disclose the approximate location being traced to the server. Each block takes 2 MiB on disk. Leave out the cache directory to keep only the subsampled intensities in memory. Use `--offline` with an existing cache to disable network access.
 
 For a ready-made input, use the public `sheet.tifxyz` in the [1.9 mm example](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/examples/extension_1.9mm) and run `139` with `right 40`. Both output coordinate digests match the fixed example above. The [tiled sampler](grid.cjs) reads 31 of the 100 blocks in that example's bounding box and 70 of 180 on the 211 input with `down 80`. Run `node recto/test.cjs` for offline checks on the direction transforms and block boundaries.
+
+## Refit a provisional extension
+
+If you already have a surface, start here. [refit.cjs](refit.cjs) adjusts a provisional band on its own normals. It holds every approved vertex fixed. The refit uses the CT and the two surfaces. A separate copy of the M7 volume, prediction model or normal grids is unnecessary for this step.
+
+```sh
+node recto/refit.cjs 139 known.tifxyz grow/surface right 40 out/refit --fetch ct-cache
+```
+
+The example arguments are for a 40-cell extension to the right of a traced band. Use the same input conventions as [edge growth](#start-from-a-traced-edge). The first directory contains the approved band only. The second contains that exact band plus the provisional vertices, with no change to the grid dimensions or other cells. For the [upstream GrowPatch command](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/GUIDE.md), use its `surface` directory on the original fine grid. Its `growpatch` directory uses a coarser native grid and will not align.
+
+The new surface is `refined.tifxyz`. The report lists median, 95th percentile and maximum displacement. These measure movement, not accuracy. Inspect the result in native CT before accepting it. Large shifts can cross into an adjacent sheet.
+
+To try the same operation on a draft from this repository, first run the two fixed examples above. Then use the measured-only `sheet.tifxyz` in each upstream example.
+
+```sh
+RECTO=/absolute/path/to/RectoLocalScrollSolvers
+node recto/refit.cjs 139 "$RECTO/examples/extension_1.9mm/sheet.tifxyz" \
+  out/139/draft.tifxyz right 40 out/139-refit --fetch ct-cache
+node recto/refit.cjs 211 "$RECTO/benchmark/finetune_pherc0211/cases/pherc0211__1_extension/sheet.tifxyz" \
+  out/211/draft.tifxyz down 80 out/211-refit --fetch ct-cache
+```
+
+**Development result.** On the PHerc. 139 worked example, a run of the pinned GrowPatch build scored 79.58. We used local M7 blocks for this example and reproduced the 79.58 score with the complete level-zero prediction volume. After refitting, the score was 96.88 using our implementation of the authors' metric. The fraction uncovered or past half a winding fell from 9.25% to 0%. We used this case to develop the correction. The same operation applied to the two Scroll Layers drafts gave 97.32 on 139 and 82.24 on 211. This is a new postprocessing experiment on the same examples. The earlier, preselected results below are unchanged.
+
+**How it works.** The solver follows shifts in the profile of neighboring layers, including material on both sides of the provisional surface. It integrates the shifts around the two-dimensional grid with the measured vertices as boundary conditions. It uses no preferred absolute brightness. A weak quadratic penalty of 0.0006 limits drift, a second-difference penalty of 0.20 limits bending and the maximum displacement is ten voxels. All three passes use the same settings on every patch. Missing anchors, deep tears and long-range registration error can defeat this approach.
 
 ## Comparison
 

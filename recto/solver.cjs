@@ -353,10 +353,10 @@ function matchProfiles({edges, signal}, h, radius, broad) {
 function integrate(field, h, match, prior) {
   const {N, active, edges, bends} = field
   const {shifts, confidence} = match
-  const rhs = new Float64Array(N), diag = new Float64Array(N).fill(.002)
+  const rhs = new Float64Array(N), diag = new Float64Array(N).fill(prior ? .002 : .0006)
   const denom = new Float64Array(N)
-  const bend = .19
-  attract(field,prior,h,rhs,diag)
+  const bend = prior ? .19 : .20
+  if (prior) attract(field,prior,h,rhs,diag)
   for (let e = 0; e < edges.length; e++) {
     const {a,b} = edges[e], w = confidence[e]
     denom[a] += w
@@ -419,7 +419,7 @@ function integrate(field, h, match, prior) {
     rz = next
     for (const i of active) p[i] = z[i]+beta*p[i]
   }
-  for (const i of active) h[i] = clip(h[i],7)
+  for (const i of active) h[i] = clip(h[i],prior ? 7 : 10)
 }
 
 function* stages(sample, columns, count) {
@@ -500,4 +500,55 @@ async function growTiled(store, columns, count) {
   return step.value
 }
 
-module.exports = {sampler, grow, growTiled}
+// Refit an existing continuation, keeping the approved band pinned.
+// An absolute dark-to-bright term can pull an already traced surface to
+// a neighboring winding. Use relative shifts only. Weak screening keeps
+// the low-frequency error bounded as distance from the anchors grows.
+async function refit(store, columns, continuation) {
+  const size = columns.length, count = continuation[0]?.length
+  if (size < 5 || size > 1024 || continuation.length !== size ||
+      !Number.isInteger(count) || count < 1 || count > 512 ||
+      continuation.some(c => c.length !== count)) {
+    throw new Error("Expected one equal-length continuation per measured column")
+  }
+  const known = Math.min(...columns.map(c => c.length))
+  const depth = Math.min(known,6)
+  const rim = columns.map(c => c.length-known+depth)
+  const last = Math.max(...rim)+count
+  if (depth < 5 || size*last > 150000) throw new Error("Check the measured band or split the patch")
+  const T = [null]
+  for (let r = 1; r <= last; r++) {
+    // At a ragged outer boundary pad the derivative stencil by clamping
+    // to the last available point. Only real cells enter the solve.
+    const row = rim.map((edge,i) => r <= edge
+      ? columns[i][known-depth+r-1]
+      : continuation[i][Math.min(count,r-edge)-1])
+    if (row.some(p => !p || p.length !== 3 || !p.every(x => Number.isFinite(x) && x > 0))) {
+      throw new Error("Missing or invalid XYZ in the approved band or continuation")
+    }
+    T.push(row)
+  }
+  for (let r = 1; r <= last; r += 16) {
+    await store.prepare(T.slice(r,r+16).flat(),60)
+  }
+  const field = profiles(store.sample,{T,size,last,rim,count})
+  const h = new Float64Array(field.N)
+  let broad
+  for (const radius of [19,10,8]) {
+    const match = matchProfiles(field,h,radius,broad)
+    if (!broad) broad = match
+    integrate(field,h,match,null)
+  }
+  const result = []
+  for (let i = 0; i < size; i++) {
+    const line = []
+    for (let k = 1; k <= count; k++) {
+      const row = rim[i]+k, j = (row-1)*size+i
+      line.push(add(T[row][i],field.normals[j],h[j]))
+    }
+    result.push(line)
+  }
+  return result
+}
+
+module.exports = {sampler, grow, growTiled, refit}

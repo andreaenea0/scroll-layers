@@ -4,7 +4,8 @@
 const assert = require("node:assert/strict")
 const {band} = require("./extend.cjs")
 const {decodeChannel,emptyChannel} = require("./tiff.cjs")
-const {grow,growTiled} = require("./solver.cjs")
+const {grow,growTiled,refit} = require("./solver.cjs")
+const {continuation} = require("./refit.cjs")
 const {makeGrid} = require("./grid.cjs")
 
 // Write the same 8 by 6 band with each of four rotations. The local
@@ -50,7 +51,28 @@ async function test() {
   assert.equal(grid.stats().outside,0)
   assert.equal(grid.sample(127,127,126),13.5)
   assert.deepEqual(streamed,grow(grid.sample,base.columns,6))
-  console.log("Coordinate transforms, TIFF validity and tiled growth passed")
+  const revised = await refit(grid,base.columns,streamed.draft)
+  assert.equal(revised.length,8)
+  for (const column of revised) {
+    assert.equal(column.length,6)
+    for (const p of column) assert.equal(p.every(Number.isFinite),true)
+  }
+  const aligned = [0,1,2].map(axis => {
+    const raw = emptyChannel(...base.dimensions)
+    const view = new DataView(raw.buffer)
+    for (let i = 0; i < base.points.length/3; i++) {
+      view.setFloat32(272+4*i,base.points[3*i+axis],true)
+    }
+    base.targets.forEach((column,i) => column.forEach((j,k) => {
+      view.setFloat32(272+4*j,streamed.draft[i][k][axis],true)
+    }))
+    return raw
+  })
+  const proposal = continuation(base,aligned)
+  assert.equal(proposal[0].length,6)
+  new DataView(aligned[0].buffer).setFloat32(272,17,true)
+  assert.throws(() => continuation(base,aligned),/measured band/)
+  console.log("Rotations, TIFF validity, tiled growth and pinned refitting passed")
 }
 
 test().catch(error => {

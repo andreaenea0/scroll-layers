@@ -2,7 +2,7 @@
 
 **Turn a few marks on a papyrus sheet into a surface you can check and revise in VC3D.** Scroll Layers traces one winding in X-ray CT, writes a new TIFXYZ and can mark places where a reviewer should inspect the fit. The core tools run on a CPU with no training or model weights.
 
-**[Grow an approved edge through a sharp bend](recto/README.md)** · On two public one-sided extensions, Scroll Layers scored **80.73 vs 48.65** on PHerc. 211 and **94.57 vs 90.79** on PHerc. 139. Each comparison uses the strongest published result we found for that case. The authors’ own evaluator confirmed the rounded scores. Across [13 short extensions](recto/evidence.md) on PHerc. 139, GrowPatch leads 84.60 to 75.13. [Try your own edge](recto/README.md#start-from-a-traced-edge) with Node.js 20+ and the native CT. Both the draft and the corrected TIFXYZ are editable.
+**[Grow an approved edge through a sharp bend](recto/README.md)** · On two public one-sided extensions, Scroll Layers scored **80.73 vs 48.65** on PHerc. 211 and **94.57 vs 90.79** on PHerc. 139. Each comparison uses the strongest published result we found for that case. The authors’ own evaluator confirmed the rounded scores. Across [28 extensions](recto/evidence.md) on PHerc. 139, GrowPatch leads 81.82 to 68.63. [Try your own edge](recto/README.md#start-from-a-traced-edge) with Node.js 20+ and the native CT. Both the draft and the corrected TIFXYZ are editable.
 
 **[Download the PHerc. 211 review (1.32 MB)](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.zip)** · **[VC3D store](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.vcobj)** · [Instructions and native checks](docs/review.md)  
 Unzip and open `review.html` to compare two fits at five locations. It runs offline without an install. The archive includes the TIFXYZ and inspection points. The optional read-only store puts both into one file for the matching native project.
@@ -17,6 +17,7 @@ Unzip and open `review.html` to compare two fits at five locations. It runs offl
 
 | What you have | What to run | What to inspect |
 |---|---|---|
+| A provisional continuation on the same fine grid | [Refit the existing trace](recto/README.md#refit-a-provisional-extension) | Correct local drift using nearby layers in the CT. |
 | An approved band at 5.07 voxel pitch on PHerc. 139 or 211 | [Extend a TIFXYZ](recto/README.md#start-from-a-traced-edge) | Compare a draft and a CT correction on the same scan. |
 | A short rim or seven points with forward directions | [`trace`](docs/method.md) | A new strip up to 360 voxels wide and 240 deep. Add [`--fiber-check`](docs/fiber.md) to prune weak continuations. |
 | Two or more corresponding curves | [`points` and `span`](docs/spans.md) | A connected sheet where possible, with optional review points. |

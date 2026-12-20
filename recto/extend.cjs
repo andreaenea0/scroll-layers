@@ -105,15 +105,7 @@ async function extend(info, channels, grid, folder) {
   return report
 }
 
-async function main(args) {
-  const [id, source, direction, n, folder, flag, cache] = args, count = Number(n)
-  if (!Object.hasOwn(cases,id) || !["right","left","down","up"].includes(direction) ||
-      !Number.isInteger(count) || count < 1 || count > 512 || !folder || args.length > 7 ||
-      !(flag === "--fetch" || (flag === "--offline" && cache))) {
-    throw new Error("Usage: node recto/extend.cjs 139|211 BAND right|down|left|up COUNT NEW_DIR " +
-                    "(--fetch [CACHE] | --offline CACHE)")
-  }
-  const info = {...cases[id],direction,count}
+async function readBand(source,info) {
   const items = await fs.readdir(source)
   if (items.some(f => /^mask\./i.test(f))) throw new Error("Apply the mask to XYZ before growing")
   const meta = JSON.parse(await fs.readFile(path.join(source,"meta.json"),"utf8"))
@@ -124,7 +116,19 @@ async function main(args) {
   if (meta.volume && meta.volume !== info.volume.split("/")[2].split("-")[0]) {
     throw new Error("Input and CT volume IDs disagree")
   }
-  const channels = await Promise.all(["x","y","z"].map(a => fs.readFile(path.join(source,a+".tif"))))
+  return Promise.all(["x","y","z"].map(a => fs.readFile(path.join(source,a+".tif"))))
+}
+
+async function main(args) {
+  const [id, source, direction, n, folder, flag, cache] = args, count = Number(n)
+  if (!Object.hasOwn(cases,id) || !["right","left","down","up"].includes(direction) ||
+      !Number.isInteger(count) || count < 1 || count > 512 || !folder || args.length > 7 ||
+      !(flag === "--fetch" || (flag === "--offline" && cache))) {
+    throw new Error("Usage: node recto/extend.cjs 139|211 BAND right|down|left|up COUNT NEW_DIR " +
+                    "(--fetch [CACHE] | --offline CACHE)")
+  }
+  const info = {...cases[id],direction,count}
+  const channels = await readBand(source,info)
   await fs.mkdir(path.dirname(folder),{recursive:true})
   await fs.mkdir(folder)
   const grid = await openVolume(info,cache,flag === "--fetch")
@@ -138,4 +142,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = {band,openVolume,extend,main}
+module.exports = {band,openVolume,extend,readBand,main}
