@@ -16,12 +16,12 @@ def grey(x):
     return np.rint(((x - 36.0) * 255.0 / 142.0).clip(0, 255)).astype(np.uint8)
 
 
-def rays(f, r, c, step=16, w=32, h=20):
+def rays(f, r, c, step=16, w=32, h=20, max_span=80):
     y, x = np.indices((h * step, w * step))
     row = r - h // 2 + (y + 0.5) / step
     col = c - w // 2 + (x + 0.5) / step
     j, i = row.astype(int), col.astype(int)
-    ok = f["ok"] & (f["span"] > 4) & (f["span"] < 80)
+    ok = f["ok"] & (f["span"] > 4) & (f["span"] < max_span)
     valid = ok[j, i] & ok[j + 1, i] & ok[j, i + 1] & ok[j + 1, i + 1]
     u, v = (col - i)[valid, None], (row - j)[valid, None]
     j, i = j[valid], i[valid]

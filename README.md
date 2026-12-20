@@ -2,7 +2,9 @@
 
 **Trace a missing papyrus winding between two existing surfaces, or correct a new trace while keeping approved points fixed.** Both tools run on a CPU and write separate editable TIFXYZ meshes.
 
-**[Recover three missing sheets in one run](recto/stack/README.md)** · The tool now handles gaps from a sparse winding inventory. It fits three ordered surfaces between two known meshes on PHerc. 139 or PHerc. 1447. The [test plan](recto/stack/protocol.md) specifies six intervals on the first scroll and the w058 to w062 interval on the second.
+**[Trace three missing sheets in one run](recto/stack/README.md)** · Given only w058 and w062 plus M7 on PHerc. 1447, the middle prediction recovered **37.90% of w060** within two voxels. Local M7 reached 35.45% using both boundaries. Two successive VC3D neighbor steps from one boundary reached 20.42% outward and 18.55% inward. On six PHerc. 139 middle sheets the corresponding means were 38.34%, 32.47%, 17.62% and 22.51%.
+
+[All 19 targets and failures](recto/stack/results.md) · [Compare the CT on each surface](recto/stack/panels.md) · [Check the two unnumbered gaps](recto/stack/checks.md) · [Fixed test plan](recto/stack/protocol.md)
 
 ## A candidate sheet between w045 and w047 of PHerc. 139
 

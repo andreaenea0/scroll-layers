@@ -98,8 +98,8 @@ def save(path, q, scale, volume=VOLUME):
     return digest
 
 
-def sample(volumes, source, xyz, workers=6):
-    n = TILE[source]
+def sample(volumes, source, xyz, workers=6, *, tile=None, decode_block=decode):
+    n = TILE[source] if tile is None else tile
     volumes.validate(source)
     if not xyz.size:
         return np.empty(xyz.shape[:-1], dtype=np.float32)
@@ -140,7 +140,7 @@ def sample(volumes, source, xyz, workers=6):
         a, b, c = k // 1000000, k // 1000 % 1000, k % 1000
         key = "/".join(map(str, (a, b, c)))
         data = volumes.read(source, key)
-        z = np.zeros((n, n, n), np.uint8) if data is None else decode(data, n)
+        z = np.zeros((n, n, n), np.uint8) if data is None else decode_block(data, n)
         origin = np.array([a * n, b * n, c * n])
         if k in regular:
             i = regular[k]

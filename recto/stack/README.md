@@ -1,8 +1,10 @@
 # Recover several missing windings at once
 
-[Fixed test plan](protocol.md) · [PHerc. 139 data](../winding/inputs.json) · [PHerc. 1447 data](1447.json) · [Credits and licenses](../../DATA_SOURCES.md)
+[All results](results.md) · [Paired CT views](panels.md) · [Single-gap diagnostics](checks.md) · [Fixed test plan](protocol.md) · [PHerc. 139 data](../winding/inputs.json) · [PHerc. 1447 data](1447.json) · [Credits and licenses](../../DATA_SOURCES.md)
 
 If only every fourth surface has been traced, can we recover the middle one? This tool fits all three intermediate surfaces together. It takes two registered bounding meshes, a **specified number** of missing sheets and public M7 predictions. It runs on CPU and saves editable TIFXYZ directories. No intermediate mesh enters the prediction.
+
+The middle prediction recovered 37.90% of PHerc. 1447 w060 and a mean of 38.34% on six PHerc. 139 targets within two native voxels. [The test](results.md) includes all runs with low peak counts. Use the outputs for review. The requested count may be wrong.
 
 ## Try it on PHerc. 1447
 
@@ -45,6 +47,7 @@ Order is enforced at sampled vertices. Faces can still intersect away from those
 Use a C++17 compiler on Linux. For the native controls use [this build of VC3D](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db) with an extracted AppRun and a complete local M7 store for the same scan.
 
 ```bash
+c++ -O3 -std=c++17 -fPIC -shared recto/winding/crossing.cpp -o recto/winding/crossing.so
 c++ -O3 -std=c++17 -fPIC -shared recto/winding/distance.cpp -o recto/winding/distance.so
 python3 -m recto.stack.vc 1447 58 out 3 native --apprun /path/to/AppRun --m7 /path/to/surface.zarr --fetch cache
 python3 -m recto.stack.vc 1447 62 in 3 native --apprun /path/to/AppRun --m7 /path/to/surface.zarr --fetch cache
