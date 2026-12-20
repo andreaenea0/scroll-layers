@@ -177,7 +177,7 @@ def draw(path, ct, masks, info):
     ink.text((margin, foot+31), f'Each panel spans {ct.shape[1]} × {ct.shape[1]} voxels at '
              f'7.91 µm per voxel. All panels use a common intensity window of {lo:.0f}–{hi:.0f}.',
              font=text, fill="#d0dce5")
-    ink.text((margin, foot+56), "CT © EduceLab/The University of Kentucky, EduceLab-Scrolls. Labels via Vesuvius Challenge. CC BY-NC 4.0.", font=text, fill="#b3c6d6")
+    ink.text((margin, foot+56), "CT © EduceLab/The University of Kentucky, EduceLab-Scrolls. Vesuvius Challenge labels. Local inspection only.", font=text, fill="#b3c6d6")
     canvas.save(path)
 
 

@@ -69,8 +69,10 @@ station in exactly one category.
 The planned sensitivity check keeps columns 0, 2, …, 36 and scores
 coarse face centers. Requiring all six original vertices as well is
 an additional diagnostic. It separates changes in sample location from
-changes in the validity mask. The five-plane checks and the selected
-[XY comparison](xy.png) are exploratory.
+changes in the validity mask. Both the five-plane checks and the selected
+pair of intersections were exploratory, after scoring. The aggregate
+check uses each segment's own midpoint. The selected pair uses the same
+five axial sections for both segments.
 
 The 7.91 µm scan falls just outside the primary 8–10 µm band. We checked
 registration by comparing 245,760 overlapping native CT voxels with a

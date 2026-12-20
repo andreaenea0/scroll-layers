@@ -1,6 +1,6 @@
 # Data, attribution and reuse
 
-The [MIT license](LICENSE) covers the original software in this repository. No third-party model weights, raw CT volumes, complete ATLAS meshes or upstream evaluation packages are bundled. The CT panels, comparison tables and other derived data in [evidence](evidence/), [validation](validation/), [regions](regions/) and [examples](examples/) are supplied under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), subject to the source terms below. Please keep these credits with any redistribution. Third-party projects retain their own terms.
+The [MIT license](LICENSE) covers the original software in this repository. No third-party model weights, raw CT volumes, complete ATLAS meshes or upstream evaluation packages are bundled. Except for the legacy sources described below, CT panels, comparison tables and other derived data in [evidence](evidence/), [validation](validation/), [regions](regions/) and [examples](examples/) are supplied under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), subject to the source terms below. Please keep these credits with any redistribution. Third-party projects retain their own terms.
 
 ## Native scans
 
@@ -39,6 +39,8 @@ Additional Vesuvius Challenge surfaces and their CT volumes are indexed in the f
 The large [surface and slice figures](docs/spans.md) use the PHerc0211 segment linked above, PHerc0139 region 2 (20250728140407) and PHerc1447 region 1 (20250521151220). The [edit example](docs/edits.md) uses the first set's PHerc0800 crop. The panels reproject measured CT into surface coordinates, use shared grayscale limits within each comparison and overlay mesh intersections, masks and markers. Proposed sites in simulated edits were moved using the public reference. See the rendering code for [guided surfaces](bench/guide_panels.py) and [edit crops](bench/edit_panels.py). No synthetic papyrus texture or predicted text was added.
 
 ### Legacy scans
+
+The [2023 PHercParis4 study](validation/README.md) uses acquisition 20230205180739. Its [specific source terms](https://dl.ash2txt.org/LICENSE.txt) apply to the CT, labels and any crops. This repository makes no CC BY-NC grant for that material. See [the study sources](validation/SOURCES.md). The PHercParis4 spatial study in [regions](regions/fourth-sites.json) uses the separate 2026 acquisition 20260411134726.
 
 Where legacy data are used (including the separate PHercParis4 check), data used in the preparation of this work were obtained from the EduceLab-Scrolls dataset, copyright EduceLab/The University of Kentucky.
 

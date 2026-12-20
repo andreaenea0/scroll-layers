@@ -35,15 +35,11 @@ stations, six outside the labeled cubes and gaps between samples limit
 what this check can establish about sheet changes. The labels identify
 the sheet body and give no measure of recto accuracy.
 
-![Selected PHercParis4 example. Each column shows the same XY section before and after adding the manual contours.](xy.png)
-
-*Selected after scoring.* Both paths intersect bright material. The trace
-intersects target ID 163 and the control intersects ID 244 on each of five
-consecutive XY planes. We selected the first stable pair in start, depth
-and lateral order with the full crop and both segments crossing the same
-five planes. These planes center on the control at Z 1926. The trace's
-nominal scoring point is at Z 1919. The illustration has no effect on
-any score. [EduceLab-Scrolls and Vesuvius Challenge credits](SOURCES.md).
+The five-plane comparisons were selected after scoring. In one selected
+pair, tracing reached target ID 163 and extrusion reached ID 244 on five
+consecutive planes centered on the extrusion point at Z 1926. The trace's
+nominal scoring point was at Z 1919. The selection had no effect on any
+score. The [source-specific terms](SOURCES.md) apply to this acquisition.
 
 As a separate post hoc check, we intersected each segment with the five
 integer Z planes around its own rounded midpoint. We required all five
@@ -96,8 +92,9 @@ not establish which physical sheet a deviation belongs to.
 Use a fresh Python 3.12 environment with a C++17 compiler and Python
 development headers. The [pinned packages](requirements.txt) reproduce the
 prompt hashes, evaluation and tests on Linux x86-64, CPython 3.12.14.
-The panel also uses DejaVu Sans regular and bold. Run from the repository
-root. Set the work path to an empty local directory outside the checkout.
+Run from the repository root with a new work directory outside the checkout.
+Check the [source-specific terms](SOURCES.md) before downloading or using
+the older Paris scan and its labels.
 
 ```bash
 python -m pip install -e . -r validation/requirements.txt
@@ -109,7 +106,6 @@ for study in paris native; do
     python -m validation predict "$study" --work "$work" --fetch
     python -m validation score "$study" --work "$work" --verify
 done
-python -m validation panel paris --work "$work"
 python -m validation registration paris --work "$work" --fetch
 python -m validation registration native --work "$work" --fetch
 ```
@@ -118,8 +114,13 @@ Paris uses 71 compressed CT chunks (about 51 MiB). The native study uses
 897 uncompressed chunks (1,794 MiB). Allow about 2 GiB of local storage.
 Only `--fetch` permits downloads. A complete cache can be used offline.
 Each study writes its own prompts, predictions and `scores.json` below the
-work path. The optional last three commands reproduce the panel and small
-alignment checks. A completed prediction run is protected from overwrite.
+work path. The optional final two commands reproduce the alignment checks.
+A completed prediction run is protected from overwrite.
+
+For authorized local inspection only, `python -m validation panel paris
+--work "$work"` reproduces the selected comparison using the local cache
+and DejaVu Sans regular and bold. Check the original redistribution terms
+before sharing any output. No panel is needed for scoring.
 
 Preparation reconstructs prompts from public sources and checks both
 SHA-256 digests against the plan. Prediction reads the prompt file and CT

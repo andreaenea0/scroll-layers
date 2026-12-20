@@ -12,7 +12,7 @@ def main():
         ("predict", "Trace every prompt using only CT and starter points"),
         ("score", "Check saved predictions against the withheld references"),
         ("registration", "Check alignment of the source coordinates"),
-        ("panel", "Draw the selected five-section Paris comparison"),
+        ("panel", "Draw the Paris comparison for authorized local inspection only"),
     ):
         step = steps.add_parser(name, help=description)
         step.add_argument("study", choices=("paris",) if name == "panel" else ("paris", "native"))

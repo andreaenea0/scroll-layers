@@ -10,7 +10,7 @@ No third-party source code, models, scan blocks, masks or meshes are bundled.
 
 ## Data and derived results
 
-The figure and statistical derivatives here are provided under
+Statistical derivatives for the two newer scans are provided under
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), subject to
 the [Vesuvius Challenge source terms and attribution requirements](https://scrollprize.org/data#licenses).
 Retain these credits and describe any further changes. See also the
@@ -27,11 +27,12 @@ Papyri using X-ray CT*. ArXiv [Cs.CV].
 - [Scroll 1, acquisition 20230205180739](https://dl.ash2txt.org/full-scrolls/Scroll1/PHercParis4.volpkg/volumes/20230205180739/meta.json) · [54 keV, 7.91 µm, level 0](https://dl.ash2txt.org/full-scrolls/Scroll1/PHercParis4.volpkg/volumes_zarr_standardized/54keV_7.91um_Scroll1A.zarr/0/.zarray)
 - Vesuvius Challenge [manual instance labels and harmonization notes](https://dl.ash2txt.org/full-scrolls/Scroll1/PHercParis4.volpkg/volumetric-instance-labels/README.txt) · [First cube](https://dl.ash2txt.org/full-scrolls/Scroll1/PHercParis4.volpkg/volumetric-instance-labels/instance-labels-harmonized/01744_02000_04048/01744_02000_04048_mask.nrrd) · [Second cube](https://dl.ash2txt.org/full-scrolls/Scroll1/PHercParis4.volpkg/volumetric-instance-labels/instance-labels-harmonized/01744_02000_04304/01744_02000_04304_mask.nrrd)
 
-For the scientific comparison in [xy.png](xy.png), five 57 × 57 native
-XY crops at Z 1924–1928 share the first-to-99th percentile intensity
-window. Each voxel was enlarged to four pixels per side. Crosshairs mark
-the rounded intersections. The second row overlays the boundaries of
-the harmonized labels. No intensity values were inferred for missing regions.
+The [2023 acquisition](https://scrollprize.org/data_browser/PHercParis4)
+is part of the legacy EduceLab-Scrolls dataset. Its [source terms](https://dl.ash2txt.org/LICENSE.txt)
+govern access, use and redistribution. We make no CC BY-NC grant for this
+scan, its labels or crops. The optional local panel command is intended
+for authorized inspection only. The reported counts include a post hoc
+comparison of the selected intersections on Z 1924–1928.
 
 **PHerc0841 and PHerc0009B.** Giorgio Angelotti, Stephen Parsons, Sean
 Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro
