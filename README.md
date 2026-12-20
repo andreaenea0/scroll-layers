@@ -15,7 +15,15 @@ Open `review-814/candidate.tifxyz` in acquisition `20250804134230` and load `rev
 
 **What improves?** On [141 earlier VC3D Inpaint tests](docs/profile-results.md#earlier-vc3d-inpaint-cases), matching neighboring profiles reduced pooled normal error from 5.48 to 1.79 voxels. It improved 129 gaps and lost 12. On a new fine-grid test with raw CT, it reduced XYZ error against biharmonic interpolation in **349 of 356 gaps**. A separate irregular-mask test failed its coverage requirement. [All scores, examples and failures](docs/profile-results.md) · [Frozen tests](docs/profile-plan.md)
 
-## Trace a missing winding
+## Trace one missing winding at finer spacing
+
+[Compare the fibers and the XY section](recto/stack/ridge-panels.md) · [Run the CPU reconstruction](recto/stack/ridge-results.md#reconstruct-an-interval) · [All 30 intervals](recto/stack/ridge-results.md)
+
+On PHerc. 139, correcting the trace with raw CT raised agreement within two voxels of an ATLAS-15k crossing from **63.77% to 84.39%** across 891,076 off-grid positions. A local peak detector rose from 65.88% to 84.67% with the same correction. Both refined methods missed all 846 test positions at interval 47.
+
+For [ink ranking](recto/stack/layer-results.md), keep the original proposal. Across 27 annotated regions on four withheld windings, Reader V4 averaged 79.42% AP before correction and 78.19% after. The neighboring surfaces scored 47.07% and 50.32%. The gate declined three other regions. These are tests on known annotations.
+
+## Trace three missing windings
 
 **[Trace three missing sheets in one run](recto/stack/README.md)** · Given only w058 and w062 plus M7 on PHerc. 1447, the middle prediction recovered **37.90% of w060** within two voxels. Local M7 reached 35.45% using both boundaries. Two successive VC3D neighbor steps from one boundary reached 20.42% outward and 18.55% inward. On six PHerc. 139 middle sheets the corresponding means were 38.34%, 32.47%, 17.62% and 22.51%.
 

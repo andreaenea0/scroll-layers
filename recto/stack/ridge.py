@@ -17,6 +17,7 @@ from scipy.ndimage import gaussian_filter, gaussian_filter1d
 from recto.stack.input import SCANS, measure, scan
 from recto.stack.trace import area
 from recto.winding.data import sample, save, sha
+from recto.winding.evaluate import baselines
 from recto.winding.regional import propose
 from recto.winding.restore import inputs
 from recto.winding.solver import (
@@ -154,7 +155,7 @@ def describe_mesh(q, reference, data):
     return r
 
 
-def trace(data, inner, outer, folder, regional=False, controls=False):
+def trace(data, inner, outer, folder, regional=False, controls=False, local=False):
     folder = Path(folder)
     if folder.exists():
         raise FileExistsError(folder)
@@ -165,7 +166,11 @@ def trace(data, inner, outer, folder, regional=False, controls=False):
     start = time.monotonic()
     f, scale, receipt = measure(data, inner, outer, 1)
     q, selection = seed(f, regional)
-    report = dict(inputs=receipt, regional=regional, selection=selection, surfaces={})
+    if local and regional:
+        raise ValueError("Choose local peaks for a full gap or use regional selection")
+    if local and faces(q).any():
+        q = prune(baselines(f)["local"], f["Q"])
+    report = dict(inputs=receipt, regional=regional, local=local, selection=selection, surfaces={})
     if faces(q).any():
         coarse, fine, base, diagnostics = refine(f, q, data)
         report["profile"] = diagnostics
@@ -200,6 +205,7 @@ def main():
     parser.add_argument(
         "--regional", action="store_true", help="Select partial support in PHerc. 139"
     )
+    parser.add_argument("--local", action="store_true", help="Refine a pruned local peak proposal")
     parser.add_argument("--controls", action="store_true", help="Also write two coarse meshes")
     parser.add_argument(
         "--ct", type=Path, help="Complete native CT Zarr root. Missing chunks count as zero."
@@ -213,7 +219,7 @@ def main():
         parser.error("Choose two registered grids in the same scan")
     print(
         json.dumps(
-            trace(data, args.inner, args.outer, args.out, args.regional, args.controls),
+            trace(data, args.inner, args.outer, args.out, args.regional, args.controls, args.local),
             indent=2,
             allow_nan=False,
         )

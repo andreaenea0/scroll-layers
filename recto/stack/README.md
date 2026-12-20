@@ -10,6 +10,8 @@ A separate [check against ATLAS-15k](atlas.md) covers 6,820 positions in the two
 
 ## Resolve the interior of a coarse triangle
 
+[30 intervals and commands](ridge-results.md) · [Paired fibers and sections](ridge-panels.md) · [Known ink on withheld windings](layer-results.md)
+
 [Refine a single sheet with native CT](ridge-plan.md) · [CPU solver](ridge.py) · [Evaluation](ridge_eval.py)
 
 The `ridge` command triples the grid density on both axes. It retained 608,189 quads after the local orientation and distortion check on the w058–w060 example. Each is a proposal for inspection. A finer grid does not address uncertainty about which winding the two inputs enclose.

@@ -1,0 +1,4671 @@
+{
+  "registered": "9781cc90fb1b2ed724a0530cee9c5f76b9282f61",
+  "excluded": [
+    1443,
+    1445,
+    1453,
+    1462,
+    1463,
+    1464,
+    1472,
+    1476,
+    1477,
+    1482,
+    1483,
+    1484,
+    1490,
+    1493,
+    1494,
+    1496,
+    1510,
+    1517,
+    1518,
+    1519,
+    1520,
+    1523,
+    1529,
+    1540,
+    1555,
+    1570,
+    1572,
+    1596,
+    1598,
+    1601,
+    1638,
+    1640,
+    1650,
+    1683,
+    1693,
+    1694,
+    1712,
+    1716,
+    1723,
+    1751,
+    1755,
+    1787,
+    1788,
+    1789,
+    1808,
+    2035,
+    2055,
+    2098,
+    2103,
+    2114,
+    2115,
+    2125,
+    2131,
+    2149,
+    2179,
+    2182,
+    2197,
+    2210,
+    2307,
+    2341,
+    2353,
+    2367,
+    2394,
+    2408,
+    2411,
+    2426,
+    2428,
+    2430,
+    2431,
+    2452,
+    2467,
+    2478,
+    2491,
+    2501,
+    2506,
+    2509,
+    2521,
+    2529,
+    2659,
+    2696,
+    2708
+  ],
+  "followup": [
+    {
+      "scroll": 139,
+      "middle": 24,
+      "regional": false,
+      "geometry": {
+        "vertices": 659801,
+        "quads": 649291,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 9,
+        "largest": 585125,
+        "cm2": 28.29183,
+        "xyz_sha256": "ebf08ef82e5ab92e0d77dbe3b5f0421635aba4993a5fc93b14777c05b311227c"
+      },
+      "selection": {
+        "rays": 76613,
+        "peaks": 66425,
+        "rate": 0.8670199574484748,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 659992,
+        "samples_sha256": "b41a502ddb85c78a246fe2ae690b7986ab982d50c0c6ece46233f1330c90f0b2",
+        "offset_percentiles_5_50_95": [
+          -3.06442,
+          -0.06274,
+          2.84584
+        ],
+        "initial_quads": 649683,
+        "initial_nonpositive": 0,
+        "initial_flagged": 45,
+        "removed_quads": 392
+      },
+      "reference": {
+        "inner": 28482,
+        "conflict": 811,
+        "unique": 27671,
+        "patches": 21,
+        "components": 89,
+        "largest": 4660,
+        "cos_positive": 14924,
+        "cos_negative": 13723,
+        "before_exclusion": 72380,
+        "after_exclusion": 72380,
+        "rays": 669976,
+        "test": 24547
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 24547,
+          "within1": 3055,
+          "within2": 6211,
+          "within4": 11723,
+          "median": 4.2492
+        },
+        "local": {
+          "available": 24445,
+          "within1": 7833,
+          "within2": 14509,
+          "within4": 21330,
+          "median": 1.61848
+        },
+        "review": {
+          "available": 24389,
+          "within1": 7636,
+          "within2": 14137,
+          "within4": 21244,
+          "median": 1.6729
+        },
+        "coarse": {
+          "available": 24371,
+          "within1": 14346,
+          "within2": 20284,
+          "within4": 22450,
+          "median": 0.80625
+        },
+        "ridge": {
+          "available": 24359,
+          "within1": 16180,
+          "within2": 21018,
+          "within4": 22384,
+          "median": 0.68184
+        },
+        "local_ridge": {
+          "available": 24342,
+          "within1": 15792,
+          "within2": 21068,
+          "within4": 22483,
+          "median": 0.71759
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 92317,
+          "within2": 19447,
+          "within4": 35851,
+          "median": 5.623761966391485
+        },
+        "local": {
+          "n": 92317,
+          "within2": 44418,
+          "within4": 59910,
+          "median": 2.1443438018207446
+        },
+        "review": {
+          "n": 92317,
+          "within2": 45292,
+          "within4": 60504,
+          "median": 2.071110467926752
+        },
+        "coarse": {
+          "n": 92317,
+          "within2": 47121,
+          "within4": 61860,
+          "median": 1.9310033255702106
+        },
+        "ridge": {
+          "n": 92317,
+          "within2": 46622,
+          "within4": 61945,
+          "median": 1.963595969877706
+        },
+        "local_ridge": {
+          "n": 92317,
+          "within2": 45973,
+          "within4": 61270,
+          "median": 2.014994156224699
+        }
+      },
+      "digests": {
+        "midpoint": "7cf66b4d39b94c6b810839bf3586abd7ddc65667f9409f7f5145affe2bfdc2e7",
+        "local": "ee763f962bfabdee7df2fb33ef52322c2e3aed1425169e8ef8617b40ddc9d3ec",
+        "review": "309ef32b2e2198166cfd165ce9071d1cbc252e6ee4f9a2ac3773c71cbac2ea17",
+        "coarse": "57e55c0495a363b80777cd596a81215697106ecdc0736502690348c76aeefe31",
+        "ridge": "ebf08ef82e5ab92e0d77dbe3b5f0421635aba4993a5fc93b14777c05b311227c",
+        "local_ridge": "3a724f5f578337696aa0b10397b5fc0ab4e4ab8310d607bef8b14aa46e7bb64c"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 25,
+      "regional": false,
+      "geometry": {
+        "vertices": 746949,
+        "quads": 738486,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 8,
+        "largest": 661929,
+        "cm2": 32.00998,
+        "xyz_sha256": "d893ff67e64d0d537523b50b4b5ab9675f88d616b5ae035b5f22392d33440da3"
+      },
+      "selection": {
+        "rays": 85486,
+        "peaks": 72679,
+        "rate": 0.8501859953676626,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 747209,
+        "samples_sha256": "af06643a74c2e5870f85042507dc904991f2dbb1e5c2817623a1c62c30d6cf65",
+        "offset_percentiles_5_50_95": [
+          -2.9794,
+          0.0393,
+          2.82471
+        ],
+        "initial_quads": 739026,
+        "initial_nonpositive": 0,
+        "initial_flagged": 64,
+        "removed_quads": 540
+      },
+      "reference": {
+        "inner": 45809,
+        "conflict": 332,
+        "unique": 45477,
+        "patches": 27,
+        "components": 87,
+        "largest": 4652,
+        "cos_positive": 23501,
+        "cos_negative": 23283,
+        "before_exclusion": 92081,
+        "after_exclusion": 92081,
+        "rays": 753500,
+        "test": 40362
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 40362,
+          "within1": 6153,
+          "within2": 11920,
+          "within4": 20683,
+          "median": 3.87195
+        },
+        "local": {
+          "available": 40276,
+          "within1": 13625,
+          "within2": 24639,
+          "within4": 35965,
+          "median": 1.55016
+        },
+        "review": {
+          "available": 40277,
+          "within1": 13027,
+          "within2": 23884,
+          "within4": 35663,
+          "median": 1.62776
+        },
+        "coarse": {
+          "available": 40256,
+          "within1": 22588,
+          "within2": 32277,
+          "within4": 36921,
+          "median": 0.85611
+        },
+        "ridge": {
+          "available": 40231,
+          "within1": 25728,
+          "within2": 33532,
+          "within4": 36639,
+          "median": 0.69382
+        },
+        "local_ridge": {
+          "available": 40216,
+          "within1": 25777,
+          "within2": 33788,
+          "within4": 36872,
+          "median": 0.70342
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 97807,
+          "within2": 19107,
+          "within4": 35751,
+          "median": 5.973200576962603
+        },
+        "local": {
+          "n": 97807,
+          "within2": 48255,
+          "within4": 66074,
+          "median": 2.042205703885722
+        },
+        "review": {
+          "n": 97807,
+          "within2": 49964,
+          "within4": 67255,
+          "median": 1.9329100703487365
+        },
+        "coarse": {
+          "n": 97807,
+          "within2": 46624,
+          "within4": 66855,
+          "median": 2.1501362749313344
+        },
+        "ridge": {
+          "n": 97807,
+          "within2": 45470,
+          "within4": 66554,
+          "median": 2.2200086591859756
+        },
+        "local_ridge": {
+          "n": 97807,
+          "within2": 44341,
+          "within4": 65605,
+          "median": 2.294826127730171
+        }
+      },
+      "digests": {
+        "midpoint": "0f19a2c56ec4047f3caca22e28e62043e404ede9cee0b77d1bcb557723c78a09",
+        "local": "ab01328e6cb71e6e5796c965ea08c1032aee4e314ddee6414b73d550729d621f",
+        "review": "c188d924530cac7ce4e04c71e6bb3cfe2cc400bf711dd5529e6e6dc80865cb3f",
+        "coarse": "be2da8fe94f695ec9c1994e44ef41037649462c60dd86630bc7200b2b3490538",
+        "ridge": "d893ff67e64d0d537523b50b4b5ab9675f88d616b5ae035b5f22392d33440da3",
+        "local_ridge": "098f75a4f9ee21a4e8f9a0c8d19b089f1807306ab1f66530aa60dc3467a1245a"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 26,
+      "regional": false,
+      "geometry": {
+        "vertices": 804134,
+        "quads": 795517,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 7,
+        "largest": 798512,
+        "cm2": 34.45001,
+        "xyz_sha256": "ee95f51cbe10433cf9dc05d1516c984c75a09b89866956c4af5444201f526e48"
+      },
+      "selection": {
+        "rays": 92393,
+        "peaks": 73586,
+        "rate": 0.7964456181745371,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 804426,
+        "samples_sha256": "91acdf30b76d2384ece6d7e95d9ff658c333aaacf026a8887e578d4e542a426f",
+        "offset_percentiles_5_50_95": [
+          -3.05125,
+          -0.0388,
+          2.94833
+        ],
+        "initial_quads": 796113,
+        "initial_nonpositive": 0,
+        "initial_flagged": 73,
+        "removed_quads": 596
+      },
+      "reference": {
+        "inner": 31672,
+        "conflict": 182,
+        "unique": 31490,
+        "patches": 22,
+        "components": 88,
+        "largest": 4564,
+        "cos_positive": 17566,
+        "cos_negative": 14595,
+        "before_exclusion": 61699,
+        "after_exclusion": 61699,
+        "rays": 816752,
+        "test": 27951
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 27951,
+          "within1": 4589,
+          "within2": 8861,
+          "within4": 15892,
+          "median": 3.36463
+        },
+        "local": {
+          "available": 27896,
+          "within1": 9928,
+          "within2": 17987,
+          "within4": 25402,
+          "median": 1.45694
+        },
+        "review": {
+          "available": 27825,
+          "within1": 9002,
+          "within2": 16660,
+          "within4": 25026,
+          "median": 1.59938
+        },
+        "coarse": {
+          "available": 27807,
+          "within1": 16502,
+          "within2": 22866,
+          "within4": 25765,
+          "median": 0.78312
+        },
+        "ridge": {
+          "available": 27812,
+          "within1": 19044,
+          "within2": 23725,
+          "within4": 25581,
+          "median": 0.60241
+        },
+        "local_ridge": {
+          "available": 27682,
+          "within1": 19014,
+          "within2": 23840,
+          "within4": 25651,
+          "median": 0.60008
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 111436,
+          "within2": 27505,
+          "within4": 49445,
+          "median": 4.713282750346897
+        },
+        "local": {
+          "n": 111436,
+          "within2": 54639,
+          "within4": 73151,
+          "median": 2.062841549710927
+        },
+        "review": {
+          "n": 111436,
+          "within2": 56069,
+          "within4": 73668,
+          "median": 1.9781961077468466
+        },
+        "coarse": {
+          "n": 111436,
+          "within2": 51304,
+          "within4": 72706,
+          "median": 2.2673370242623254
+        },
+        "ridge": {
+          "n": 111436,
+          "within2": 49764,
+          "within4": 72440,
+          "median": 2.3651523825256584
+        },
+        "local_ridge": {
+          "n": 111436,
+          "within2": 48740,
+          "within4": 71536,
+          "median": 2.4408003129689186
+        }
+      },
+      "digests": {
+        "midpoint": "b9ff37bb97772722e39484821666484e59163361d33784fafa8920e2b391090e",
+        "local": "6c28a2d3994f54f274c6f2e9aa6dda37b9f5ce857be9e2e6f4402d6bfdc126d5",
+        "review": "54b4c86d16c9d41c43cd38dc4383eab9cf74f4da7ee66696a96687384d9fe218",
+        "coarse": "493a26e57161c7856a499ef81739df1b313f796ef40f5563e899c339bf0b636a",
+        "ridge": "ee95f51cbe10433cf9dc05d1516c984c75a09b89866956c4af5444201f526e48",
+        "local_ridge": "60ac6e12be79f20b0f0683c3af8546e253036e5a2683c66d00289512806cf41f"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 27,
+      "regional": false,
+      "geometry": {
+        "vertices": 873613,
+        "quads": 862944,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 14,
+        "largest": 749130,
+        "cm2": 37.43462,
+        "xyz_sha256": "4340b482729a3852eee12979fc5065bd1671eff20e1bd343fdc3278a470c3d94"
+      },
+      "selection": {
+        "rays": 102350,
+        "peaks": 74096,
+        "rate": 0.7239472398632144,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 873972,
+        "samples_sha256": "02dc3d480b9668b5a35a8e6029600ac6b693283b39e1210c16a760c3b8d70159",
+        "offset_percentiles_5_50_95": [
+          -3.10062,
+          -0.0932,
+          2.96293
+        ],
+        "initial_quads": 863730,
+        "initial_nonpositive": 0,
+        "initial_flagged": 91,
+        "removed_quads": 786
+      },
+      "reference": {
+        "inner": 7671,
+        "conflict": 155,
+        "unique": 7516,
+        "patches": 24,
+        "components": 125,
+        "largest": 3688,
+        "cos_positive": 2069,
+        "cos_negative": 5552,
+        "before_exclusion": 50303,
+        "after_exclusion": 50303,
+        "rays": 902772,
+        "test": 6692
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 6692,
+          "within1": 809,
+          "within2": 1489,
+          "within4": 2866,
+          "median": 4.73002
+        },
+        "local": {
+          "available": 6686,
+          "within1": 2093,
+          "within2": 3571,
+          "within4": 5013,
+          "median": 1.81664
+        },
+        "review": {
+          "available": 6678,
+          "within1": 2046,
+          "within2": 3570,
+          "within4": 4978,
+          "median": 1.82255
+        },
+        "coarse": {
+          "available": 6674,
+          "within1": 2969,
+          "within2": 4351,
+          "within4": 5140,
+          "median": 1.17023
+        },
+        "ridge": {
+          "available": 6667,
+          "within1": 3484,
+          "within2": 4610,
+          "within4": 5130,
+          "median": 0.93924
+        },
+        "local_ridge": {
+          "available": 6671,
+          "within1": 3334,
+          "within2": 4568,
+          "within4": 5121,
+          "median": 1.00093
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 107318,
+          "within2": 30565,
+          "within4": 53520,
+          "median": 4.0157006296088
+        },
+        "local": {
+          "n": 107318,
+          "within2": 59104,
+          "within4": 76852,
+          "median": 1.7033141982798745
+        },
+        "review": {
+          "n": 107318,
+          "within2": 59300,
+          "within4": 77272,
+          "median": 1.6947802436255555
+        },
+        "coarse": {
+          "n": 107318,
+          "within2": 55399,
+          "within4": 76348,
+          "median": 1.8987208272558846
+        },
+        "ridge": {
+          "n": 107318,
+          "within2": 53992,
+          "within4": 75930,
+          "median": 1.9806149978240004
+        },
+        "local_ridge": {
+          "n": 107318,
+          "within2": 53327,
+          "within4": 75280,
+          "median": 2.017279846657165
+        }
+      },
+      "digests": {
+        "midpoint": "79cbc7d96766808f2c20525676a4b315f25f29e1cb4b291ecd3abcfe6731e356",
+        "local": "e8154d0ed836ad46d5ffe21fbde14787fd1b25c4d5f2d1bb346290bd00cad6f9",
+        "review": "b86643e97f3f5c9c82eeba0705269f3d87bf111c3d01d3f3571e2f032d73531d",
+        "coarse": "a206a8a65e2d050e9d4fd18e1e5f6de06d53b5db2f237947d453f8c4ae151bba",
+        "ridge": "4340b482729a3852eee12979fc5065bd1671eff20e1bd343fdc3278a470c3d94",
+        "local_ridge": "a9dd649c82a5457a734ac975ada7871c45e748c3f61c1d18fcd36a35eb63de18"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 28,
+      "regional": false,
+      "geometry": {
+        "vertices": 882212,
+        "quads": 875132,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 16,
+        "largest": 775366,
+        "cm2": 38.0315,
+        "xyz_sha256": "62f26bbe7d175697675163a331daf016b7d08b156550284eadf48b8f96321724"
+      },
+      "selection": {
+        "rays": 100652,
+        "peaks": 81013,
+        "rate": 0.8048821682629257,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 882502,
+        "samples_sha256": "aee4db7d79d66df2f5d0501d30b12163b01e0b1c34b5ecdf47469ac075f9e610",
+        "offset_percentiles_5_50_95": [
+          -2.98218,
+          0.03556,
+          2.87475
+        ],
+        "initial_quads": 875745,
+        "initial_nonpositive": 2,
+        "initial_flagged": 74,
+        "removed_quads": 613
+      },
+      "reference": {
+        "inner": 53546,
+        "conflict": 566,
+        "unique": 52980,
+        "patches": 29,
+        "components": 157,
+        "largest": 5384,
+        "cos_positive": 20604,
+        "cos_negative": 33792,
+        "before_exclusion": 98219,
+        "after_exclusion": 98219,
+        "rays": 891716,
+        "test": 46998
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 46998,
+          "within1": 5797,
+          "within2": 11671,
+          "within4": 22491,
+          "median": 4.21227
+        },
+        "local": {
+          "available": 46904,
+          "within1": 16736,
+          "within2": 29798,
+          "within4": 41467,
+          "median": 1.46552
+        },
+        "review": {
+          "available": 46900,
+          "within1": 16581,
+          "within2": 29315,
+          "within4": 41388,
+          "median": 1.49284
+        },
+        "coarse": {
+          "available": 46857,
+          "within1": 28299,
+          "within2": 38247,
+          "within4": 42370,
+          "median": 0.76053
+        },
+        "ridge": {
+          "available": 46845,
+          "within1": 32312,
+          "within2": 39515,
+          "within4": 42227,
+          "median": 0.59003
+        },
+        "local_ridge": {
+          "available": 46650,
+          "within1": 32415,
+          "within2": 39574,
+          "within4": 42118,
+          "median": 0.59124
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 107710,
+          "within2": 27498,
+          "within4": 50002,
+          "median": 4.412251046415988
+        },
+        "local": {
+          "n": 107710,
+          "within2": 61149,
+          "within4": 79106,
+          "median": 1.657648993837614
+        },
+        "review": {
+          "n": 107710,
+          "within2": 62784,
+          "within4": 80115,
+          "median": 1.5725735530693647
+        },
+        "coarse": {
+          "n": 107710,
+          "within2": 58956,
+          "within4": 78964,
+          "median": 1.7407353302028903
+        },
+        "ridge": {
+          "n": 107710,
+          "within2": 57182,
+          "within4": 78700,
+          "median": 1.8239545012187954
+        },
+        "local_ridge": {
+          "n": 107710,
+          "within2": 55957,
+          "within4": 77637,
+          "median": 1.8885909961502576
+        }
+      },
+      "digests": {
+        "midpoint": "8b9c22d98a11420f9696dac9c51988044f58d59b2349cd75d240929f19f4c20f",
+        "local": "a79fe24de9a322c12db78e5dbdd7c7e55bb91039e68a813ef614df880d952774",
+        "review": "b62e8a0c590acdef47b3adbb018236628eeec3ade8bb831899d1198cd0843cd1",
+        "coarse": "a73bb00d06c1b9ccf6ccc2da13ce555097085b95f9f892dd0f9d5e02a262d5fd",
+        "ridge": "62f26bbe7d175697675163a331daf016b7d08b156550284eadf48b8f96321724",
+        "local_ridge": "28952cfc9ff3982548d11d3824512e9ae1821bbbad6be2edc63105562ed43a38"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 29,
+      "regional": false,
+      "geometry": {
+        "vertices": 896636,
+        "quads": 888786,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 10,
+        "largest": 894254,
+        "cm2": 38.4558,
+        "xyz_sha256": "2cb97ad3003ffec65e404a9e2e8b6a71406fe79a0f6b060871076e617ba840c4"
+      },
+      "selection": {
+        "rays": 102338,
+        "peaks": 81044,
+        "rate": 0.7919247982176708,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 896939,
+        "samples_sha256": "cd1d9059fda2e45cc3decc93ae3070b00d9557fc0dcad8aa8c6765ce0c6de962",
+        "offset_percentiles_5_50_95": [
+          -3.18711,
+          0.05289,
+          2.92204
+        ],
+        "initial_quads": 889434,
+        "initial_nonpositive": 0,
+        "initial_flagged": 76,
+        "removed_quads": 648
+      },
+      "reference": {
+        "inner": 44074,
+        "conflict": 78,
+        "unique": 43996,
+        "patches": 30,
+        "components": 127,
+        "largest": 4661,
+        "cos_positive": 28085,
+        "cos_negative": 17331,
+        "before_exclusion": 100389,
+        "after_exclusion": 100389,
+        "rays": 907746,
+        "test": 39059
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 39059,
+          "within1": 7898,
+          "within2": 15086,
+          "within4": 25589,
+          "median": 2.73619
+        },
+        "local": {
+          "available": 38971,
+          "within1": 14335,
+          "within2": 25863,
+          "within4": 35977,
+          "median": 1.40141
+        },
+        "review": {
+          "available": 38977,
+          "within1": 13948,
+          "within2": 25016,
+          "within4": 35556,
+          "median": 1.46077
+        },
+        "coarse": {
+          "available": 38962,
+          "within1": 23252,
+          "within2": 31684,
+          "within4": 36062,
+          "median": 0.78014
+        },
+        "ridge": {
+          "available": 38946,
+          "within1": 26460,
+          "within2": 32917,
+          "within4": 35775,
+          "median": 0.60294
+        },
+        "local_ridge": {
+          "available": 38870,
+          "within1": 26928,
+          "within2": 33298,
+          "within4": 35971,
+          "median": 0.59077
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 107846,
+          "within2": 32695,
+          "within4": 57013,
+          "median": 3.6970638153251962
+        },
+        "local": {
+          "n": 107846,
+          "within2": 62303,
+          "within4": 81077,
+          "median": 1.6088500359401756
+        },
+        "review": {
+          "n": 107846,
+          "within2": 63222,
+          "within4": 81682,
+          "median": 1.5636980560973113
+        },
+        "coarse": {
+          "n": 107846,
+          "within2": 61099,
+          "within4": 81205,
+          "median": 1.6540656682525658
+        },
+        "ridge": {
+          "n": 107846,
+          "within2": 59332,
+          "within4": 80950,
+          "median": 1.734774323343448
+        },
+        "local_ridge": {
+          "n": 107846,
+          "within2": 58265,
+          "within4": 80020,
+          "median": 1.781846693089589
+        }
+      },
+      "digests": {
+        "midpoint": "8cdf267c7d76046b3f7ee1d71b488c6ef0881313af221f989393ea1f07d1fbd4",
+        "local": "e10f81a7de5fd715cb843bf00d8f274398ae952724f5086f69a7f410d86fce3e",
+        "review": "1f7b8060b5973821faebade4ee9f26bf6abf6166b72a9c276ecfd763369b3561",
+        "coarse": "3227f4d7573a4fa20e36023aff8a033f9a45bb3c64a465b68650bc3f9ed00a23",
+        "ridge": "2cb97ad3003ffec65e404a9e2e8b6a71406fe79a0f6b060871076e617ba840c4",
+        "local_ridge": "535a7b839139ad7bd0fa222b6b5df997450a7eb775033c09b6edfa9367ec54d3"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 30,
+      "regional": false,
+      "geometry": {
+        "vertices": 901853,
+        "quads": 894171,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 15,
+        "largest": 898609,
+        "cm2": 38.78103,
+        "xyz_sha256": "a41a5387dfdb2cd40c5548a046a2d7fdec1c8292df62eda4e265d883c61bfc35"
+      },
+      "selection": {
+        "rays": 102901,
+        "peaks": 83884,
+        "rate": 0.8151913003760897,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 902159,
+        "samples_sha256": "e5d5f8e5bf6ae71d42ae76898769178783506a2b2e5c97bc6b079b5bd83de250",
+        "offset_percentiles_5_50_95": [
+          -3.0458,
+          -0.04358,
+          2.74792
+        ],
+        "initial_quads": 894807,
+        "initial_nonpositive": 2,
+        "initial_flagged": 79,
+        "removed_quads": 636
+      },
+      "reference": {
+        "inner": 37448,
+        "conflict": 150,
+        "unique": 37298,
+        "patches": 25,
+        "components": 90,
+        "largest": 4227,
+        "cos_positive": 23190,
+        "cos_negative": 14974,
+        "before_exclusion": 74751,
+        "after_exclusion": 74751,
+        "rays": 912924,
+        "test": 33098
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 33098,
+          "within1": 4636,
+          "within2": 9127,
+          "within4": 16830,
+          "median": 3.91223
+        },
+        "local": {
+          "available": 33077,
+          "within1": 11794,
+          "within2": 20767,
+          "within4": 28621,
+          "median": 1.4712
+        },
+        "review": {
+          "available": 33076,
+          "within1": 11229,
+          "within2": 20395,
+          "within4": 28592,
+          "median": 1.5319
+        },
+        "coarse": {
+          "available": 33049,
+          "within1": 18632,
+          "within2": 25952,
+          "within4": 29123,
+          "median": 0.84127
+        },
+        "ridge": {
+          "available": 33064,
+          "within1": 21737,
+          "within2": 27104,
+          "within4": 28961,
+          "median": 0.65045
+        },
+        "local_ridge": {
+          "available": 33067,
+          "within1": 21840,
+          "within2": 27189,
+          "within4": 29079,
+          "median": 0.64825
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 108164,
+          "within2": 31524,
+          "within4": 55600,
+          "median": 3.8409655382751993
+        },
+        "local": {
+          "n": 108164,
+          "within2": 66299,
+          "within4": 82062,
+          "median": 1.4334463653227678
+        },
+        "review": {
+          "n": 108164,
+          "within2": 66862,
+          "within4": 82737,
+          "median": 1.408543632712027
+        },
+        "coarse": {
+          "n": 108164,
+          "within2": 63434,
+          "within4": 82081,
+          "median": 1.5437922691742434
+        },
+        "ridge": {
+          "n": 108164,
+          "within2": 61577,
+          "within4": 81921,
+          "median": 1.6274072319435984
+        },
+        "local_ridge": {
+          "n": 108164,
+          "within2": 60688,
+          "within4": 81153,
+          "median": 1.67511565651041
+        }
+      },
+      "digests": {
+        "midpoint": "cee3c58f4cc1cbfc51b2127868eb49d8a113df41f270412fcf55a7b15c400f4d",
+        "local": "3e8561ca95c3c2fd79f3a0c5c31d67bb5409fed53f7da5d8f8f461a50ec9cac6",
+        "review": "7bbd143b64cbf481abdf1ed36e0e9757f02a57dcc002cc8fe8d809f755d639b0",
+        "coarse": "05d74caba518533fe319b1433dbfa9ca839217330f24934fd9b55ddc71550146",
+        "ridge": "a41a5387dfdb2cd40c5548a046a2d7fdec1c8292df62eda4e265d883c61bfc35",
+        "local_ridge": "55296499b253b6a3d99e2c86f6092c133f64effbc2255643620c3d2f172ce132"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 31,
+      "regional": false,
+      "geometry": {
+        "vertices": 897817,
+        "quads": 889954,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 4,
+        "largest": 897601,
+        "cm2": 38.83918,
+        "xyz_sha256": "02d5822f56277594d949f45844b8319ff2e43509fcae37c54855cdd7734f8fa4"
+      },
+      "selection": {
+        "rays": 103130,
+        "peaks": 76853,
+        "rate": 0.7452050809657713,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 898179,
+        "samples_sha256": "6ed8d748f9175b5bcd2cd83014515e2068901c94ae8e6e520ff932d768ae172a",
+        "offset_percentiles_5_50_95": [
+          -3.16425,
+          -0.00972,
+          3.11664
+        ],
+        "initial_quads": 890748,
+        "initial_nonpositive": 0,
+        "initial_flagged": 94,
+        "removed_quads": 794
+      },
+      "reference": {
+        "inner": 20698,
+        "conflict": 155,
+        "unique": 20543,
+        "patches": 23,
+        "components": 131,
+        "largest": 4378,
+        "cos_positive": 5496,
+        "cos_negative": 15733,
+        "before_exclusion": 64039,
+        "after_exclusion": 64039,
+        "rays": 914994,
+        "test": 18248
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 18248,
+          "within1": 2651,
+          "within2": 5085,
+          "within4": 9194,
+          "median": 3.95335
+        },
+        "local": {
+          "available": 18225,
+          "within1": 5327,
+          "within2": 9998,
+          "within4": 14821,
+          "median": 1.78689
+        },
+        "review": {
+          "available": 18218,
+          "within1": 4780,
+          "within2": 9498,
+          "within4": 14560,
+          "median": 1.90553
+        },
+        "coarse": {
+          "available": 18216,
+          "within1": 8904,
+          "within2": 12844,
+          "within4": 15006,
+          "median": 1.03398
+        },
+        "ridge": {
+          "available": 18193,
+          "within1": 10199,
+          "within2": 13412,
+          "within4": 14938,
+          "median": 0.83121
+        },
+        "local_ridge": {
+          "available": 18101,
+          "within1": 10239,
+          "within2": 13579,
+          "within4": 15147,
+          "median": 0.81863
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 108504,
+          "within2": 29186,
+          "within4": 53537,
+          "median": 4.069195746972696
+        },
+        "local": {
+          "n": 108504,
+          "within2": 55390,
+          "within4": 76593,
+          "median": 1.9360218407781402
+        },
+        "review": {
+          "n": 108504,
+          "within2": 57051,
+          "within4": 78135,
+          "median": 1.8521204485402802
+        },
+        "coarse": {
+          "n": 108504,
+          "within2": 55901,
+          "within4": 77369,
+          "median": 1.912205880043187
+        },
+        "ridge": {
+          "n": 108504,
+          "within2": 54590,
+          "within4": 77140,
+          "median": 1.9806029202250306
+        },
+        "local_ridge": {
+          "n": 108504,
+          "within2": 52850,
+          "within4": 75574,
+          "median": 2.0767314746929264
+        }
+      },
+      "digests": {
+        "midpoint": "dbc50d4abf5c435fbb1e6ff7eca538ba6eb8b32934a84bcc888fc222a3b38eba",
+        "local": "5ee2ddf8c558c91c87cc8558e1d2ea34e7a19367fcb90edba39b6c1ddd47b590",
+        "review": "57fd5b131e13a7acc50918a91d80f62c1aa482f253b174cd6e51fa97d15150a4",
+        "coarse": "6cc4ce08648a15c3b59693b7a2c587c89c2c30ecdce20d81850346821b831d5d",
+        "ridge": "02d5822f56277594d949f45844b8319ff2e43509fcae37c54855cdd7734f8fa4",
+        "local_ridge": "8c46c9e775abc43553607fd850ed2072eb5dcda9edfc5cafa2e0b55877732c46"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 32,
+      "regional": false,
+      "geometry": {
+        "vertices": 910444,
+        "quads": 902139,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 4,
+        "largest": 910234,
+        "cm2": 39.29844,
+        "xyz_sha256": "f18f8dc2b279f32c9b7f4e48cd49c7cedb57e007daa76b113ba31c553f345c1f"
+      },
+      "selection": {
+        "rays": 105177,
+        "peaks": 77599,
+        "rate": 0.7377943847038801,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 910859,
+        "samples_sha256": "33c13dff40f81592b8b29eba34aecc4255d8b70399ba5c092e3496ca35e575c1",
+        "offset_percentiles_5_50_95": [
+          -3.09221,
+          -0.02595,
+          3.00388
+        ],
+        "initial_quads": 903024,
+        "initial_nonpositive": 2,
+        "initial_flagged": 105,
+        "removed_quads": 885
+      },
+      "reference": {
+        "inner": 31154,
+        "conflict": 96,
+        "unique": 31058,
+        "patches": 22,
+        "components": 73,
+        "largest": 4356,
+        "cos_positive": 12163,
+        "cos_negative": 19891,
+        "before_exclusion": 56021,
+        "after_exclusion": 56021,
+        "rays": 935268,
+        "test": 27574
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 27574,
+          "within1": 4421,
+          "within2": 8761,
+          "within4": 16231,
+          "median": 3.28263
+        },
+        "local": {
+          "available": 27543,
+          "within1": 10320,
+          "within2": 18204,
+          "within4": 24819,
+          "median": 1.38117
+        },
+        "review": {
+          "available": 27546,
+          "within1": 10192,
+          "within2": 18204,
+          "within4": 24919,
+          "median": 1.40323
+        },
+        "coarse": {
+          "available": 27521,
+          "within1": 16283,
+          "within2": 22357,
+          "within4": 25055,
+          "median": 0.79606
+        },
+        "ridge": {
+          "available": 27528,
+          "within1": 18498,
+          "within2": 23260,
+          "within4": 24934,
+          "median": 0.65362
+        },
+        "local_ridge": {
+          "available": 27508,
+          "within1": 18082,
+          "within2": 23051,
+          "within4": 24832,
+          "median": 0.67684
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 110535,
+          "within2": 34283,
+          "within4": 59687,
+          "median": 3.5661930650608675
+        },
+        "local": {
+          "n": 110535,
+          "within2": 57718,
+          "within4": 78118,
+          "median": 1.8672543452917831
+        },
+        "review": {
+          "n": 110535,
+          "within2": 58223,
+          "within4": 78554,
+          "median": 1.838286065734503
+        },
+        "coarse": {
+          "n": 110535,
+          "within2": 56616,
+          "within4": 78071,
+          "median": 1.924225575208561
+        },
+        "ridge": {
+          "n": 110535,
+          "within2": 55571,
+          "within4": 77979,
+          "median": 1.9815605279992836
+        },
+        "local_ridge": {
+          "n": 110535,
+          "within2": 54783,
+          "within4": 77335,
+          "median": 2.0273960867272125
+        }
+      },
+      "digests": {
+        "midpoint": "ba495b10aa033122822c68ffe916982cb1b5d6ef2532f62aefc4891f4e257823",
+        "local": "164e89fe8b63b6d0e7d8061b3ab7aeaa303cbc5f0c1bd911fa6780c847676472",
+        "review": "8a3c7f2800c1b4c7916e2af01d402f9e182692471440248ea332c85dc53b8165",
+        "coarse": "4df834d06d1c2031003abffa86e45f795f9ae6c89fef6a1679ce06da619c0f09",
+        "ridge": "f18f8dc2b279f32c9b7f4e48cd49c7cedb57e007daa76b113ba31c553f345c1f",
+        "local_ridge": "df4a8fad93eb8bcda898eff80d3b67b9c31971ce2a5d5c5fff6bbd913f185902"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 33,
+      "regional": false,
+      "geometry": {
+        "vertices": 930285,
+        "quads": 923043,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 4,
+        "largest": 930201,
+        "cm2": 40.22576,
+        "xyz_sha256": "c75a1bfaf8731033dc3eeb5d59bb8b9eafbad7352c7a70824152511797426d09"
+      },
+      "selection": {
+        "rays": 106551,
+        "peaks": 73567,
+        "rate": 0.6904393201377744,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 930699,
+        "samples_sha256": "a41eadee0e0bc3b67e3edcbf6d339ce9acf0eaf1d1273fbbf40822e95f3ee691",
+        "offset_percentiles_5_50_95": [
+          -3.21004,
+          0.04299,
+          3.25387
+        ],
+        "initial_quads": 923913,
+        "initial_nonpositive": 5,
+        "initial_flagged": 107,
+        "removed_quads": 870
+      },
+      "reference": {
+        "inner": 24042,
+        "conflict": 1,
+        "unique": 24041,
+        "patches": 19,
+        "components": 85,
+        "largest": 4498,
+        "cos_positive": 8336,
+        "cos_negative": 16216,
+        "before_exclusion": 52078,
+        "after_exclusion": 52078,
+        "rays": 947080,
+        "test": 21369
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 21369,
+          "within1": 4311,
+          "within2": 7981,
+          "within4": 13812,
+          "median": 2.83217
+        },
+        "local": {
+          "available": 21365,
+          "within1": 7117,
+          "within2": 12624,
+          "within4": 17678,
+          "median": 1.60994
+        },
+        "review": {
+          "available": 21365,
+          "within1": 6720,
+          "within2": 12108,
+          "within4": 17513,
+          "median": 1.70503
+        },
+        "coarse": {
+          "available": 21365,
+          "within1": 11008,
+          "within2": 15369,
+          "within4": 17814,
+          "median": 0.95528
+        },
+        "ridge": {
+          "available": 21365,
+          "within1": 12719,
+          "within2": 16218,
+          "within4": 17890,
+          "median": 0.75117
+        },
+        "local_ridge": {
+          "available": 21298,
+          "within1": 12721,
+          "within2": 16293,
+          "within4": 17939,
+          "median": 0.7539
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 112113,
+          "within2": 36405,
+          "within4": 63049,
+          "median": 3.39216096875441
+        },
+        "local": {
+          "n": 112113,
+          "within2": 54507,
+          "within4": 76894,
+          "median": 2.0917639536937895
+        },
+        "review": {
+          "n": 112113,
+          "within2": 54166,
+          "within4": 77243,
+          "median": 2.105758407388797
+        },
+        "coarse": {
+          "n": 112113,
+          "within2": 55826,
+          "within4": 76528,
+          "median": 2.0143963672565963
+        },
+        "ridge": {
+          "n": 112113,
+          "within2": 55060,
+          "within4": 76681,
+          "median": 2.062310051191537
+        },
+        "local_ridge": {
+          "n": 112113,
+          "within2": 54688,
+          "within4": 76325,
+          "median": 2.0852335725399214
+        }
+      },
+      "digests": {
+        "midpoint": "a45547ebc45637c4774f44f3ef90f7bed2063004081f3150c6d0abf16bf9623c",
+        "local": "ef4fc2616b3a086e5ac11d71e6ecb0d55e62d7188e074dcd6d746980e3017ddc",
+        "review": "9dd8c6e6fc45c4e6836096e60eccef2822d680aa94a754eb6aa8edb299cb07c3",
+        "coarse": "4473c8ce16f5bb7f687b360567a03be25c70119364f5988edd8cb04976cf818c",
+        "ridge": "c75a1bfaf8731033dc3eeb5d59bb8b9eafbad7352c7a70824152511797426d09",
+        "local_ridge": "d8ac9db9f03d19365752e65986eea4dcd1fb2550fec9f729d6f14932c0871b9e"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 34,
+      "regional": false,
+      "geometry": {
+        "vertices": 476306,
+        "quads": 468377,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 6,
+        "largest": 473565,
+        "cm2": 20.21191,
+        "xyz_sha256": "6433d85071a6a5d814ba10a0493b2e150860202bdda6ec787baef881a5493a4b"
+      },
+      "selection": {
+        "rays": 57482,
+        "peaks": 37089,
+        "rate": 0.6452280713962631,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 476508,
+        "samples_sha256": "9dd874ede8c5057a84480a12a922948e9675d5686d38282abdd402c38e004130",
+        "offset_percentiles_5_50_95": [
+          -3.16631,
+          0.26685,
+          3.28715
+        ],
+        "initial_quads": 468801,
+        "initial_nonpositive": 2,
+        "initial_flagged": 52,
+        "removed_quads": 424
+      },
+      "reference": {
+        "inner": 6025,
+        "conflict": 32,
+        "unique": 5993,
+        "patches": 11,
+        "components": 93,
+        "largest": 1766,
+        "cos_positive": 3746,
+        "cos_negative": 2318,
+        "before_exclusion": 21663,
+        "after_exclusion": 21663,
+        "rays": 507560,
+        "test": 5302
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 5302,
+          "within1": 906,
+          "within2": 1818,
+          "within4": 3244,
+          "median": 3.05926
+        },
+        "local": {
+          "available": 5285,
+          "within1": 1664,
+          "within2": 3111,
+          "within4": 4457,
+          "median": 1.64676
+        },
+        "review": {
+          "available": 5285,
+          "within1": 1558,
+          "within2": 3060,
+          "within4": 4432,
+          "median": 1.72185
+        },
+        "coarse": {
+          "available": 5287,
+          "within1": 2764,
+          "within2": 3907,
+          "within4": 4447,
+          "median": 0.93824
+        },
+        "ridge": {
+          "available": 5273,
+          "within1": 3220,
+          "within2": 4108,
+          "within4": 4467,
+          "median": 0.75787
+        },
+        "local_ridge": {
+          "available": 5275,
+          "within1": 3168,
+          "within2": 4129,
+          "within4": 4512,
+          "median": 0.774
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 111701,
+          "within2": 14416,
+          "within4": 27352,
+          "median": 17.463478384680524
+        },
+        "local": {
+          "n": 111701,
+          "within2": 27194,
+          "within4": 39214,
+          "median": 15.903121167425544
+        },
+        "review": {
+          "n": 111701,
+          "within2": 28629,
+          "within4": 40516,
+          "median": 15.776592134694921
+        },
+        "coarse": {
+          "n": 111701,
+          "within2": 30357,
+          "within4": 41266,
+          "median": 15.724890622737144
+        },
+        "ridge": {
+          "n": 111701,
+          "within2": 30150,
+          "within4": 41336,
+          "median": 15.568939070672744
+        },
+        "local_ridge": {
+          "n": 111701,
+          "within2": 29014,
+          "within4": 40191,
+          "median": 16.012932946669302
+        }
+      },
+      "digests": {
+        "midpoint": "7aa3aedf5664da4fba995b4af0fd6517303fb45a8b75cf4d4bf58438ed43dbc3",
+        "local": "77fc1a6bce227f008e23a6eeb861911dc1c420d4ec89ac8a5b99b08128470634",
+        "review": "d7a6be5462d14faf233baa78c691e9f7497ed9adc4517d8c30fb3f0b6cdb70e9",
+        "coarse": "10fdfca4d6ac0429bb0e600c789cd34296091a5745ad2cde3c84a4a1c628a14c",
+        "ridge": "6433d85071a6a5d814ba10a0493b2e150860202bdda6ec787baef881a5493a4b",
+        "local_ridge": "716ece7039b3fafaabd6193c80c98ee7c6f451f55d3e3f0d7042b7a0f42a02cc"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 35,
+      "regional": false,
+      "geometry": {
+        "vertices": 539436,
+        "quads": 527102,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 20,
+        "largest": 505399,
+        "cm2": 22.90254,
+        "xyz_sha256": "f185bedfd132dec87bd724d7e85a261117e6f31838b0c04d29b7d3a2ee406813"
+      },
+      "selection": {
+        "rays": 68596,
+        "peaks": 37128,
+        "rate": 0.541256049915447,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 539807,
+        "samples_sha256": "99d2f2bc82921ec490d7169c1ff042e10a7210e61b5e6801f57ada318058a4d5",
+        "offset_percentiles_5_50_95": [
+          -3.41851,
+          0.18776,
+          3.44661
+        ],
+        "initial_quads": 527859,
+        "initial_nonpositive": 0,
+        "initial_flagged": 88,
+        "removed_quads": 757
+      },
+      "reference": {
+        "inner": 12331,
+        "conflict": 18,
+        "unique": 12313,
+        "patches": 14,
+        "components": 94,
+        "largest": 4239,
+        "cos_positive": 5037,
+        "cos_negative": 7705,
+        "before_exclusion": 39311,
+        "after_exclusion": 39311,
+        "rays": 597002,
+        "test": 10941
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 10937,
+          "within1": 2307,
+          "within2": 4251,
+          "within4": 7183,
+          "median": 2.69661
+        },
+        "local": {
+          "available": 10919,
+          "within1": 4141,
+          "within2": 6863,
+          "within4": 9057,
+          "median": 1.42132
+        },
+        "review": {
+          "available": 10852,
+          "within1": 3825,
+          "within2": 6515,
+          "within4": 9087,
+          "median": 1.54241
+        },
+        "coarse": {
+          "available": 10854,
+          "within1": 6144,
+          "within2": 8120,
+          "within4": 9185,
+          "median": 0.82188
+        },
+        "ridge": {
+          "available": 10841,
+          "within1": 6903,
+          "within2": 8419,
+          "within4": 9128,
+          "median": 0.67695
+        },
+        "local_ridge": {
+          "available": 10833,
+          "within1": 6889,
+          "within2": 8465,
+          "within4": 9149,
+          "median": 0.67911
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 60865,
+          "within2": 15273,
+          "within4": 28126,
+          "median": 4.420645516962588
+        },
+        "local": {
+          "n": 60865,
+          "within2": 22851,
+          "within4": 36877,
+          "median": 2.922623586918464
+        },
+        "review": {
+          "n": 60865,
+          "within2": 22655,
+          "within4": 35956,
+          "median": 3.013732587738096
+        },
+        "coarse": {
+          "n": 60865,
+          "within2": 23009,
+          "within4": 35379,
+          "median": 3.0223269486760915
+        },
+        "ridge": {
+          "n": 60865,
+          "within2": 22840,
+          "within4": 35397,
+          "median": 3.024120315308534
+        },
+        "local_ridge": {
+          "n": 60865,
+          "within2": 23285,
+          "within4": 36456,
+          "median": 2.9039787211618835
+        }
+      },
+      "digests": {
+        "midpoint": "1692b6e5ee1f6670e115947b32aa1298aec71f27520cfe65f4e281ee31b0143d",
+        "local": "a06282775848811f1f4f8acc5884fd819ae913d0f44e5f67e7f2c5a10d327f83",
+        "review": "b42324c71a7fc77c9b8d95255e00f4ccb9b8f4c3f5bed57d89da6a615acc24bd",
+        "coarse": "0109127eeb50a98fb7b178b78d4df555ece80f59a645280af229161ace34bf20",
+        "ridge": "f185bedfd132dec87bd724d7e85a261117e6f31838b0c04d29b7d3a2ee406813",
+        "local_ridge": "024283362b373fc7b8a36a32b77c369bc85b2e008e29296766c4f0dc0d7da390"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 36,
+      "regional": false,
+      "geometry": {
+        "vertices": 509232,
+        "quads": 504550,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 9,
+        "largest": 506425,
+        "cm2": 21.77416,
+        "xyz_sha256": "ff05953c23069bd4d2d28cc59007c0a4f54b835a4a8a1e6c93faeb4f6d174f91"
+      },
+      "selection": {
+        "rays": 58080,
+        "peaks": 49063,
+        "rate": 0.8447486225895317,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 509397,
+        "samples_sha256": "d9cf1f05ce86a878755ecb1224df01b2bed728b10493737baba1844a7c75b402",
+        "offset_percentiles_5_50_95": [
+          -2.85689,
+          -0.07212,
+          2.60826
+        ],
+        "initial_quads": 504900,
+        "initial_nonpositive": 0,
+        "initial_flagged": 41,
+        "removed_quads": 350
+      },
+      "reference": {
+        "inner": 23096,
+        "conflict": 141,
+        "unique": 22955,
+        "patches": 20,
+        "components": 92,
+        "largest": 4710,
+        "cos_positive": 19842,
+        "cos_negative": 3723,
+        "before_exclusion": 52211,
+        "after_exclusion": 52211,
+        "rays": 514648,
+        "test": 20391
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 20391,
+          "within1": 3158,
+          "within2": 6237,
+          "within4": 11374,
+          "median": 3.42354
+        },
+        "local": {
+          "available": 20335,
+          "within1": 7435,
+          "within2": 12780,
+          "within4": 17951,
+          "median": 1.46477
+        },
+        "review": {
+          "available": 20316,
+          "within1": 7267,
+          "within2": 12629,
+          "within4": 17880,
+          "median": 1.47643
+        },
+        "coarse": {
+          "available": 20313,
+          "within1": 11435,
+          "within2": 16556,
+          "within4": 18530,
+          "median": 0.85793
+        },
+        "ridge": {
+          "available": 20291,
+          "within1": 12962,
+          "within2": 17184,
+          "within4": 18434,
+          "median": 0.72436
+        },
+        "local_ridge": {
+          "available": 20317,
+          "within1": 12908,
+          "within2": 17120,
+          "within4": 18403,
+          "median": 0.72781
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 84160,
+          "within2": 22578,
+          "within4": 37038,
+          "median": 5.160970012693198
+        },
+        "local": {
+          "n": 84160,
+          "within2": 30037,
+          "within4": 47331,
+          "median": 3.2000980141013255
+        },
+        "review": {
+          "n": 84160,
+          "within2": 31875,
+          "within4": 48469,
+          "median": 3.005161702513159
+        },
+        "coarse": {
+          "n": 84160,
+          "within2": 33083,
+          "within4": 47900,
+          "median": 2.991208078793147
+        },
+        "ridge": {
+          "n": 84160,
+          "within2": 32754,
+          "within4": 47713,
+          "median": 3.020551019679189
+        },
+        "local_ridge": {
+          "n": 84160,
+          "within2": 32016,
+          "within4": 47248,
+          "median": 3.103304510112852
+        }
+      },
+      "digests": {
+        "midpoint": "cff96a74890aeb0bb9fa634edbb4e344094e97d3d18d5563c6a8ee8a982b0ef8",
+        "local": "8c1b3ad3cf786a7f219134173d23c9b57883fce96a59f1874c775637ab6f8cdc",
+        "review": "8e57088bcfa1b78016082b913ca19364932dd84026717bbb6f88594387fd7a12",
+        "coarse": "8f6d43772d3c8360099e41c5e455e6a151dc388872571fc287a3de8b763abe4f",
+        "ridge": "ff05953c23069bd4d2d28cc59007c0a4f54b835a4a8a1e6c93faeb4f6d174f91",
+        "local_ridge": "0c682a3c9c9455c760fd635358d20b5e930021d34f1440ee31e733e5e53e4135"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 37,
+      "regional": false,
+      "geometry": {
+        "vertices": 703179,
+        "quads": 696740,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 12,
+        "largest": 690661,
+        "cm2": 30.10297,
+        "xyz_sha256": "aa6094465036e65f8a158e8c831ac5f20ea9151b064547fcf3db014414bd8d06"
+      },
+      "selection": {
+        "rays": 80175,
+        "peaks": 64571,
+        "rate": 0.8053757405675086,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 703441,
+        "samples_sha256": "a47842dd65ffd8197ae4944a92ca8530a3b3fab861f9bebd64285dc9e2c071b2",
+        "offset_percentiles_5_50_95": [
+          -2.82252,
+          0.09493,
+          2.901
+        ],
+        "initial_quads": 697311,
+        "initial_nonpositive": 0,
+        "initial_flagged": 66,
+        "removed_quads": 571
+      },
+      "reference": {
+        "inner": 29695,
+        "conflict": 293,
+        "unique": 29402,
+        "patches": 32,
+        "components": 102,
+        "largest": 4609,
+        "cos_positive": 15196,
+        "cos_negative": 14964,
+        "before_exclusion": 66471,
+        "after_exclusion": 66471,
+        "rays": 710901,
+        "test": 26075
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 26075,
+          "within1": 4766,
+          "within2": 9139,
+          "within4": 15769,
+          "median": 3.03987
+        },
+        "local": {
+          "available": 25912,
+          "within1": 9905,
+          "within2": 17201,
+          "within4": 23678,
+          "median": 1.37214
+        },
+        "review": {
+          "available": 25925,
+          "within1": 9484,
+          "within2": 16792,
+          "within4": 23652,
+          "median": 1.43359
+        },
+        "coarse": {
+          "available": 25828,
+          "within1": 16106,
+          "within2": 21648,
+          "within4": 23921,
+          "median": 0.72567
+        },
+        "ridge": {
+          "available": 25860,
+          "within1": 18569,
+          "within2": 22573,
+          "within4": 23967,
+          "median": 0.54831
+        },
+        "local_ridge": {
+          "available": 25814,
+          "within1": 18392,
+          "within2": 22524,
+          "within4": 23921,
+          "median": 0.56522
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 89514,
+          "within2": 29097,
+          "within4": 49734,
+          "median": 3.427453469054841
+        },
+        "local": {
+          "n": 89514,
+          "within2": 41210,
+          "within4": 64628,
+          "median": 2.2184934707081503
+        },
+        "review": {
+          "n": 89514,
+          "within2": 43387,
+          "within4": 65057,
+          "median": 2.081919268932983
+        },
+        "coarse": {
+          "n": 89514,
+          "within2": 45189,
+          "within4": 64629,
+          "median": 1.9721885142948838
+        },
+        "ridge": {
+          "n": 89514,
+          "within2": 44809,
+          "within4": 64447,
+          "median": 1.9960976726572088
+        },
+        "local_ridge": {
+          "n": 89514,
+          "within2": 44134,
+          "within4": 64305,
+          "median": 2.039961059776094
+        }
+      },
+      "digests": {
+        "midpoint": "2b80f2ec983ecaff79ac29fe72dea0cee45526bffdd405eba00895eea428a2ae",
+        "local": "e1784945b9400690d02c2763dafa910839abf1da3fe8948779bbc49694869254",
+        "review": "3eee514cc4bc9e5d9310e4c270f36230a9085b364d2d9ebfcffc8df4b313a2ae",
+        "coarse": "05bfab3c3b83dacb72e381bc6ab6f1bb5ee480fe718a5dfd1b418cfb9beeaabd",
+        "ridge": "aa6094465036e65f8a158e8c831ac5f20ea9151b064547fcf3db014414bd8d06",
+        "local_ridge": "2513405f52ab6d70ff1a73c63062421a6e3a2eb36ba278b940420c92582c5895"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 38,
+      "regional": false,
+      "geometry": {
+        "vertices": 745677,
+        "quads": 739305,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 8,
+        "largest": 722734,
+        "cm2": 31.81683,
+        "xyz_sha256": "8fbe4659d4e092d6525bbebd9c0087f5f9767b10e96337892ab5b90968fc2f58"
+      },
+      "selection": {
+        "rays": 84629,
+        "peaks": 73346,
+        "rate": 0.866676907443075,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 745860,
+        "samples_sha256": "fe7fd3eec7d08d530ccfa45a35c1249204eeaea12d94f65b5f9bb06fdc3f4b8c",
+        "offset_percentiles_5_50_95": [
+          -2.72035,
+          -0.09265,
+          2.56019
+        ],
+        "initial_quads": 739701,
+        "initial_nonpositive": 0,
+        "initial_flagged": 45,
+        "removed_quads": 396
+      },
+      "reference": {
+        "inner": 36855,
+        "conflict": 136,
+        "unique": 36719,
+        "patches": 32,
+        "components": 93,
+        "largest": 4197,
+        "cos_positive": 18179,
+        "cos_negative": 19619,
+        "before_exclusion": 76849,
+        "after_exclusion": 76849,
+        "rays": 749692,
+        "test": 32591
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 32591,
+          "within1": 4525,
+          "within2": 8733,
+          "within4": 16027,
+          "median": 4.09149
+        },
+        "local": {
+          "available": 32470,
+          "within1": 13094,
+          "within2": 22665,
+          "within4": 30096,
+          "median": 1.27824
+        },
+        "review": {
+          "available": 32483,
+          "within1": 12218,
+          "within2": 21899,
+          "within4": 30050,
+          "median": 1.38107
+        },
+        "coarse": {
+          "available": 32458,
+          "within1": 20885,
+          "within2": 27999,
+          "within4": 30458,
+          "median": 0.70143
+        },
+        "ridge": {
+          "available": 32429,
+          "within1": 23731,
+          "within2": 28704,
+          "within4": 30255,
+          "median": 0.55539
+        },
+        "local_ridge": {
+          "available": 32434,
+          "within1": 23935,
+          "within2": 28777,
+          "within4": 30270,
+          "median": 0.54542
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 94194,
+          "within2": 27226,
+          "within4": 47098,
+          "median": 3.9999176263604115
+        },
+        "local": {
+          "n": 94194,
+          "within2": 43486,
+          "within4": 67858,
+          "median": 2.2044254915979753
+        },
+        "review": {
+          "n": 94194,
+          "within2": 46813,
+          "within4": 69277,
+          "median": 2.016347152173176
+        },
+        "coarse": {
+          "n": 94194,
+          "within2": 46212,
+          "within4": 67895,
+          "median": 2.052710154267319
+        },
+        "ridge": {
+          "n": 94194,
+          "within2": 45669,
+          "within4": 67548,
+          "median": 2.087014972244692
+        },
+        "local_ridge": {
+          "n": 94194,
+          "within2": 44471,
+          "within4": 66870,
+          "median": 2.163148257180496
+        }
+      },
+      "digests": {
+        "midpoint": "06132062e174d1e7ed634dfbf189321a3b0e5cee839ab9b6c6a8f69e64913c2d",
+        "local": "daeeb6b2f900f6f2658bec8b33aa2fb6b065619f437e820c5aab971e53340e8e",
+        "review": "59fc88f4435f1792522ee9b4053b186b1a28d8196a7cd5be9c61e2f9cc2ea0d1",
+        "coarse": "c2ffc04bb98b7c896a625cccaed6214b191e4d3c3050fcc305418a4f0cc1b27d",
+        "ridge": "8fbe4659d4e092d6525bbebd9c0087f5f9767b10e96337892ab5b90968fc2f58",
+        "local_ridge": "6ec3b9fd12fc10ac5e64fc88c99b1ae8e856691079a35400ec233ac7c4770fce"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 39,
+      "regional": false,
+      "geometry": {
+        "vertices": 759494,
+        "quads": 751521,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 5,
+        "largest": 721765,
+        "cm2": 32.38192,
+        "xyz_sha256": "c514939b95595ded72db33f4e30df9535d1975a177df432d655c324519c07536"
+      },
+      "selection": {
+        "rays": 86572,
+        "peaks": 77839,
+        "rate": 0.8991244282215959,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 759760,
+        "samples_sha256": "da46855e570b34e283a2283d9bfed687eaf7e440cada1cde30bebb91b6f85a4c",
+        "offset_percentiles_5_50_95": [
+          -2.63452,
+          -0.00914,
+          2.572
+        ],
+        "initial_quads": 752040,
+        "initial_nonpositive": 0,
+        "initial_flagged": 63,
+        "removed_quads": 519
+      },
+      "reference": {
+        "inner": 43999,
+        "conflict": 77,
+        "unique": 43922,
+        "patches": 35,
+        "components": 106,
+        "largest": 7851,
+        "cos_positive": 21737,
+        "cos_negative": 23468,
+        "before_exclusion": 91244,
+        "after_exclusion": 91244,
+        "rays": 764174,
+        "test": 39008
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 39008,
+          "within1": 6422,
+          "within2": 12504,
+          "within4": 21533,
+          "median": 3.50113
+        },
+        "local": {
+          "available": 38959,
+          "within1": 15775,
+          "within2": 27420,
+          "within4": 35178,
+          "median": 1.27119
+        },
+        "review": {
+          "available": 38967,
+          "within1": 15163,
+          "within2": 26481,
+          "within4": 35000,
+          "median": 1.32974
+        },
+        "coarse": {
+          "available": 38959,
+          "within1": 24541,
+          "within2": 32221,
+          "within4": 35499,
+          "median": 0.70257
+        },
+        "ridge": {
+          "available": 38941,
+          "within1": 27194,
+          "within2": 33125,
+          "within4": 35283,
+          "median": 0.55752
+        },
+        "local_ridge": {
+          "available": 38938,
+          "within1": 27596,
+          "within2": 33271,
+          "within4": 35361,
+          "median": 0.5427
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 99510,
+          "within2": 23766,
+          "within4": 42709,
+          "median": 4.962235966543233
+        },
+        "local": {
+          "n": 99510,
+          "within2": 50202,
+          "within4": 67751,
+          "median": 1.9694526206814587
+        },
+        "review": {
+          "n": 99510,
+          "within2": 51391,
+          "within4": 68525,
+          "median": 1.8970268049690253
+        },
+        "coarse": {
+          "n": 99510,
+          "within2": 51758,
+          "within4": 68811,
+          "median": 1.8644043236246945
+        },
+        "ridge": {
+          "n": 99510,
+          "within2": 51170,
+          "within4": 68700,
+          "median": 1.9072757697661284
+        },
+        "local_ridge": {
+          "n": 99510,
+          "within2": 50356,
+          "within4": 68029,
+          "median": 1.9586149333753062
+        }
+      },
+      "digests": {
+        "midpoint": "679e182d6b1f448efc07f28e3dd4bd5fa70856ed77a2abb28c5ce23d63b99652",
+        "local": "43a6bb72ecc95dfcedc7044ada06fd20c873e4ea7715206ce34a3d2dafc20892",
+        "review": "19f6795eacb0846126971ef6d4c621d819298897f4567d4b7865160194da7233",
+        "coarse": "7fe9c5ca4fb5a411433a36152bbc5bf2097182ae193aa88ccc5bbbc9b294cd0d",
+        "ridge": "c514939b95595ded72db33f4e30df9535d1975a177df432d655c324519c07536",
+        "local_ridge": "395b21499b58cd6263343bf10901f2bc951cafd29ec55822dacbe261dd6e314c"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 40,
+      "regional": false,
+      "geometry": {
+        "vertices": 778232,
+        "quads": 769577,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 6,
+        "largest": 735482,
+        "cm2": 33.23209,
+        "xyz_sha256": "0f2bfa936b5aef419706fd88d8523e9d0af4264c5dd9eb3d83b8289ea38317e4"
+      },
+      "selection": {
+        "rays": 88769,
+        "peaks": 79239,
+        "rate": 0.8926427018441122,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 778561,
+        "samples_sha256": "20443eee14c0e565fcf0663515b249e95fe9fe8a57141a7cc98aa5ea3caad2bc",
+        "offset_percentiles_5_50_95": [
+          -2.77894,
+          -0.03291,
+          2.63256
+        ],
+        "initial_quads": 770265,
+        "initial_nonpositive": 0,
+        "initial_flagged": 85,
+        "removed_quads": 688
+      },
+      "reference": {
+        "inner": 50010,
+        "conflict": 318,
+        "unique": 49692,
+        "patches": 37,
+        "components": 101,
+        "largest": 4773,
+        "cos_positive": 14089,
+        "cos_negative": 36970,
+        "before_exclusion": 112674,
+        "after_exclusion": 112674,
+        "rays": 782878,
+        "test": 44085
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 44085,
+          "within1": 5726,
+          "within2": 10953,
+          "within4": 20173,
+          "median": 4.47359
+        },
+        "local": {
+          "available": 43919,
+          "within1": 14697,
+          "within2": 26574,
+          "within4": 36803,
+          "median": 1.55622
+        },
+        "review": {
+          "available": 43947,
+          "within1": 14108,
+          "within2": 25385,
+          "within4": 36366,
+          "median": 1.66126
+        },
+        "coarse": {
+          "available": 43901,
+          "within1": 23173,
+          "within2": 32133,
+          "within4": 36933,
+          "median": 0.92262
+        },
+        "ridge": {
+          "available": 43895,
+          "within1": 26541,
+          "within2": 33598,
+          "within4": 36832,
+          "median": 0.7314
+        },
+        "local_ridge": {
+          "available": 43817,
+          "within1": 26999,
+          "within2": 34008,
+          "within4": 37086,
+          "median": 0.71396
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 104980,
+          "within2": 22956,
+          "within4": 41873,
+          "median": 5.4463477891565155
+        },
+        "local": {
+          "n": 104980,
+          "within2": 53650,
+          "within4": 69864,
+          "median": 1.9293390015971088
+        },
+        "review": {
+          "n": 104980,
+          "within2": 55181,
+          "within4": 70516,
+          "median": 1.8377710949501684
+        },
+        "coarse": {
+          "n": 104980,
+          "within2": 50571,
+          "within4": 69900,
+          "median": 2.1161173210321165
+        },
+        "ridge": {
+          "n": 104980,
+          "within2": 49397,
+          "within4": 69566,
+          "median": 2.1922323462922044
+        },
+        "local_ridge": {
+          "n": 104980,
+          "within2": 48021,
+          "within4": 68649,
+          "median": 2.2799044439480554
+        }
+      },
+      "digests": {
+        "midpoint": "ae135a15296d7cb0f77e0cbf263f653da847d6d07d6cf32a5f6b3347809ff11c",
+        "local": "35cb34176ac440c8c4fcb504eb48e4f1e55d00ea3c381e440158fdaac13b5c9b",
+        "review": "e83afef050463e2ea4623ae1e26ef14d482ab6f8df8e6d8ea8d0118a8dc80959",
+        "coarse": "c079069b3ec9593c12a67495f19f1fa99e5bcf0c69f3ce23498aaa9812dd535a",
+        "ridge": "0f2bfa936b5aef419706fd88d8523e9d0af4264c5dd9eb3d83b8289ea38317e4",
+        "local_ridge": "c825f5c773ff31188aa0caa1efc95483f9b297ae7111c0d2860608c38709ad45"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 43,
+      "regional": false,
+      "geometry": {
+        "vertices": 811028,
+        "quads": 803764,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 10,
+        "largest": 792602,
+        "cm2": 34.73931,
+        "xyz_sha256": "ae737d64bb81b0f4a875329e250ce091b26aa70c7cffaf0d7461635bb51a35ae"
+      },
+      "selection": {
+        "rays": 92506,
+        "peaks": 78682,
+        "rate": 0.8505610446889932,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 811240,
+        "samples_sha256": "774d7d7aeaf74133d8a58faa8844fe914da15070b934591eba801d87796e6079",
+        "offset_percentiles_5_50_95": [
+          -2.70142,
+          -0.02722,
+          2.66665
+        ],
+        "initial_quads": 804213,
+        "initial_nonpositive": 0,
+        "initial_flagged": 58,
+        "removed_quads": 449
+      },
+      "reference": {
+        "inner": 35746,
+        "conflict": 341,
+        "unique": 35405,
+        "patches": 36,
+        "components": 172,
+        "largest": 4603,
+        "cos_positive": 21626,
+        "cos_negative": 14793,
+        "before_exclusion": 101989,
+        "after_exclusion": 100322,
+        "rays": 818624,
+        "test": 31424
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 31424,
+          "within1": 5168,
+          "within2": 9980,
+          "within4": 17599,
+          "median": 3.44432
+        },
+        "local": {
+          "available": 31381,
+          "within1": 12300,
+          "within2": 21216,
+          "within4": 27916,
+          "median": 1.32133
+        },
+        "review": {
+          "available": 31315,
+          "within1": 11944,
+          "within2": 20788,
+          "within4": 27772,
+          "median": 1.36813
+        },
+        "coarse": {
+          "available": 31295,
+          "within1": 20335,
+          "within2": 26200,
+          "within4": 28192,
+          "median": 0.68532
+        },
+        "ridge": {
+          "available": 31290,
+          "within1": 22570,
+          "within2": 26846,
+          "within4": 28087,
+          "median": 0.55796
+        },
+        "local_ridge": {
+          "available": 31227,
+          "within1": 22154,
+          "within2": 26737,
+          "within4": 28044,
+          "median": 0.57998
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 104559,
+          "within2": 26431,
+          "within4": 47114,
+          "median": 4.612275231432183
+        },
+        "local": {
+          "n": 104559,
+          "within2": 51491,
+          "within4": 71611,
+          "median": 2.04738738488165
+        },
+        "review": {
+          "n": 104559,
+          "within2": 53774,
+          "within4": 72236,
+          "median": 1.9130333332439808
+        },
+        "coarse": {
+          "n": 104559,
+          "within2": 53228,
+          "within4": 72427,
+          "median": 1.9445532779742007
+        },
+        "ridge": {
+          "n": 104559,
+          "within2": 52301,
+          "within4": 72304,
+          "median": 1.9989097784529755
+        },
+        "local_ridge": {
+          "n": 104559,
+          "within2": 50948,
+          "within4": 71623,
+          "median": 2.0765480178485016
+        }
+      },
+      "digests": {
+        "midpoint": "34e5356565d4da4f408e3bd5d41b77098f70d85dccd8838c8f89960d2f64cccc",
+        "local": "f20f969840b71c26883de6c37d88d444401b91ddc67c6d41c3c6b3798769e824",
+        "review": "08a9835d1b89a4151d8530764ef3cc34a64ee5285a362d166deb2313f0eb9bce",
+        "coarse": "3e66a871b533104bd713a5b7e27f9722f717481bdacd3824d74a247548395207",
+        "ridge": "ae737d64bb81b0f4a875329e250ce091b26aa70c7cffaf0d7461635bb51a35ae",
+        "local_ridge": "1586a7f4b5921cf705baf43dae9b838cd3f2918a72fcab1290dccc4da056c872"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 44,
+      "regional": false,
+      "geometry": {
+        "vertices": 819876,
+        "quads": 811713,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 11,
+        "largest": 813909,
+        "cm2": 34.9225,
+        "xyz_sha256": "432b5dbae30ef694817b60f126b2851a8ab0803241ae59f7624bc4e2691605dc"
+      },
+      "selection": {
+        "rays": 93732,
+        "peaks": 83444,
+        "rate": 0.8902402594631502,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 820166,
+        "samples_sha256": "955755952fe4600800e1131af7bcc5c867869f0b436f9e58f9c8c9f0394a74ad",
+        "offset_percentiles_5_50_95": [
+          -2.80184,
+          -0.13869,
+          2.54643
+        ],
+        "initial_quads": 812304,
+        "initial_nonpositive": 1,
+        "initial_flagged": 78,
+        "removed_quads": 591
+      },
+      "reference": {
+        "inner": 43661,
+        "conflict": 535,
+        "unique": 43126,
+        "patches": 22,
+        "components": 49,
+        "largest": 3797,
+        "cos_positive": 21074,
+        "cos_negative": 23154,
+        "before_exclusion": 85954,
+        "after_exclusion": 60929,
+        "rays": 827149,
+        "test": 38235
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 38235,
+          "within1": 4860,
+          "within2": 9625,
+          "within4": 18036,
+          "median": 4.32133
+        },
+        "local": {
+          "available": 38050,
+          "within1": 14211,
+          "within2": 25075,
+          "within4": 34234,
+          "median": 1.4017
+        },
+        "review": {
+          "available": 37894,
+          "within1": 13670,
+          "within2": 24307,
+          "within4": 34115,
+          "median": 1.452
+        },
+        "coarse": {
+          "available": 37892,
+          "within1": 23623,
+          "within2": 31617,
+          "within4": 34562,
+          "median": 0.7328
+        },
+        "ridge": {
+          "available": 37859,
+          "within1": 26240,
+          "within2": 32504,
+          "within4": 34350,
+          "median": 0.60057
+        },
+        "local_ridge": {
+          "available": 37812,
+          "within1": 26104,
+          "within2": 32588,
+          "within4": 34479,
+          "median": 0.60823
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 104730,
+          "within2": 25307,
+          "within4": 45278,
+          "median": 4.909658750928578
+        },
+        "local": {
+          "n": 104730,
+          "within2": 51291,
+          "within4": 71278,
+          "median": 2.05688814050105
+        },
+        "review": {
+          "n": 104730,
+          "within2": 53337,
+          "within4": 71588,
+          "median": 1.9460324849620494
+        },
+        "coarse": {
+          "n": 104730,
+          "within2": 52000,
+          "within4": 71726,
+          "median": 2.022363820793009
+        },
+        "ridge": {
+          "n": 104730,
+          "within2": 51065,
+          "within4": 71637,
+          "median": 2.0758540837477426
+        },
+        "local_ridge": {
+          "n": 104730,
+          "within2": 49822,
+          "within4": 70910,
+          "median": 2.151432558784342
+        }
+      },
+      "digests": {
+        "midpoint": "10af2ac4addda6f01725b8ebe71bcf8eb80b62325868219b28254a0ad9f2c3df",
+        "local": "a86b03a31104b6e06c6e27024e61af7ab564e1fc99837d175dd466ac77a125c2",
+        "review": "5f1c4e7d9cdef576d3cc35411e1e5a18731e1296ffbb463481c4049dac9a7c64",
+        "coarse": "92fa603689e6d84d7bc96f8e44dadf89f78ab81572c1281fdcaa5bcec98963ae",
+        "ridge": "432b5dbae30ef694817b60f126b2851a8ab0803241ae59f7624bc4e2691605dc",
+        "local_ridge": "dc4685476ede09a0ae8b47606b7849b09546fd9aaebe6b54239eb1584d7533f2"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 47,
+      "regional": false,
+      "geometry": {
+        "vertices": 696203,
+        "quads": 684389,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 16,
+        "largest": 685823,
+        "cm2": 30.24877,
+        "xyz_sha256": "fbe417a9bc09544776c11e3b0315de1cbef704f6be470a47587bc840e0212305"
+      },
+      "selection": {
+        "rays": 80438,
+        "peaks": 78727,
+        "rate": 0.9787289589497501,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 696564,
+        "samples_sha256": "f2f87f2662c79bc8a138013e1bde5dd1898b93b2f0815207714ba56700ccc1c3",
+        "offset_percentiles_5_50_95": [
+          -2.6452,
+          0.01581,
+          2.60229
+        ],
+        "initial_quads": 685116,
+        "initial_nonpositive": 0,
+        "initial_flagged": 87,
+        "removed_quads": 727
+      },
+      "reference": {
+        "inner": 957,
+        "conflict": 0,
+        "unique": 957,
+        "patches": 8,
+        "components": 25,
+        "largest": 227,
+        "cos_positive": 107,
+        "cos_negative": 887,
+        "before_exclusion": 108827,
+        "after_exclusion": 11023,
+        "rays": 701449,
+        "test": 846
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 846,
+          "within1": 0,
+          "within2": 0,
+          "within4": 0,
+          "median": 22.1888
+        },
+        "local": {
+          "available": 837,
+          "within1": 0,
+          "within2": 0,
+          "within4": 0,
+          "median": 22.98325
+        },
+        "review": {
+          "available": 837,
+          "within1": 0,
+          "within2": 0,
+          "within4": 0,
+          "median": 24.44566
+        },
+        "coarse": {
+          "available": 839,
+          "within1": 0,
+          "within2": 0,
+          "within4": 0,
+          "median": 24.75124
+        },
+        "ridge": {
+          "available": 837,
+          "within1": 0,
+          "within2": 0,
+          "within4": 0,
+          "median": 24.63525
+        },
+        "local_ridge": {
+          "available": 837,
+          "within1": 0,
+          "within2": 0,
+          "within4": 0,
+          "median": 22.59975
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 103731,
+          "within2": 9163,
+          "within4": 19112,
+          "median": 9.902580326853194
+        },
+        "local": {
+          "n": 103731,
+          "within2": 23226,
+          "within4": 35149,
+          "median": 9.102183315196212
+        },
+        "review": {
+          "n": 103731,
+          "within2": 24206,
+          "within4": 35656,
+          "median": 8.973605006853793
+        },
+        "coarse": {
+          "n": 103731,
+          "within2": 23516,
+          "within4": 35593,
+          "median": 8.87818588104664
+        },
+        "ridge": {
+          "n": 103731,
+          "within2": 23306,
+          "within4": 35607,
+          "median": 8.791151500989198
+        },
+        "local_ridge": {
+          "n": 103731,
+          "within2": 22322,
+          "within4": 34642,
+          "median": 9.02273199337463
+        }
+      },
+      "digests": {
+        "midpoint": "07488f8835db1fd7b7583750927baf40cfda434ebe53384be2032cb2259d0915",
+        "local": "6daf9a828f9bda75f120b3bd98bbf5e6556079f20fe6eaf90cf7861586a3b803",
+        "review": "e8b44eb2625175ddb2330f336d3cb6bd1fc20b1ce386578ee8ae947aa2e23169",
+        "coarse": "aec2121054a817aa2837155125e60452b5a4d20c07eafbf37f298036eecefbbe",
+        "ridge": "fbe417a9bc09544776c11e3b0315de1cbef704f6be470a47587bc840e0212305",
+        "local_ridge": "eaf1f68cdeb741295b7b10b5d8e4cac4e8bce2c87729471aff277ade306b420b"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 48,
+      "regional": false,
+      "geometry": {
+        "vertices": 848293,
+        "quads": 841185,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 6,
+        "largest": 819545,
+        "cm2": 36.34289,
+        "xyz_sha256": "af8393e6f51dad44c6694f62842d3256b44c9b86e3dc9d3be3f4181db6faf920"
+      },
+      "selection": {
+        "rays": 96753,
+        "peaks": 78519,
+        "rate": 0.8115407274193048,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 848467,
+        "samples_sha256": "d75edadd6ab24fafda86127adf8bf848d967d4d9af5a5a1a7acf051680667705",
+        "offset_percentiles_5_50_95": [
+          -2.82195,
+          -0.00282,
+          2.68762
+        ],
+        "initial_quads": 841563,
+        "initial_nonpositive": 0,
+        "initial_flagged": 43,
+        "removed_quads": 378
+      },
+      "reference": {
+        "inner": 33308,
+        "conflict": 2,
+        "unique": 33306,
+        "patches": 9,
+        "components": 10,
+        "largest": 4794,
+        "cos_positive": 5251,
+        "cos_negative": 28918,
+        "before_exclusion": 99624,
+        "after_exclusion": 35157,
+        "rays": 858311,
+        "test": 29575
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 29575,
+          "within1": 3296,
+          "within2": 6556,
+          "within4": 12777,
+          "median": 4.6679
+        },
+        "local": {
+          "available": 29516,
+          "within1": 9980,
+          "within2": 18332,
+          "within4": 26942,
+          "median": 1.53665
+        },
+        "review": {
+          "available": 29419,
+          "within1": 9187,
+          "within2": 17324,
+          "within4": 26752,
+          "median": 1.65715
+        },
+        "coarse": {
+          "available": 29413,
+          "within1": 17823,
+          "within2": 24932,
+          "within4": 27764,
+          "median": 0.77757
+        },
+        "ridge": {
+          "available": 29391,
+          "within1": 20288,
+          "within2": 26026,
+          "within4": 27680,
+          "median": 0.63418
+        },
+        "local_ridge": {
+          "available": 29435,
+          "within1": 20156,
+          "within2": 25992,
+          "within4": 27668,
+          "median": 0.64235
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 103596,
+          "within2": 24725,
+          "within4": 45512,
+          "median": 4.737965870552866
+        },
+        "local": {
+          "n": 103596,
+          "within2": 56076,
+          "within4": 74353,
+          "median": 1.737982929042495
+        },
+        "review": {
+          "n": 103596,
+          "within2": 56594,
+          "within4": 75432,
+          "median": 1.7302545135062894
+        },
+        "coarse": {
+          "n": 103596,
+          "within2": 57777,
+          "within4": 75105,
+          "median": 1.634684075205654
+        },
+        "ridge": {
+          "n": 103596,
+          "within2": 57082,
+          "within4": 75046,
+          "median": 1.6938892051567445
+        },
+        "local_ridge": {
+          "n": 103596,
+          "within2": 55967,
+          "within4": 74048,
+          "median": 1.7482668943470303
+        }
+      },
+      "digests": {
+        "midpoint": "007b1a967bce1c5af13cd76d5d441ee60bc9a268a9f850d4d2872d6786b5c3a9",
+        "local": "8b99c3662e2d0a4058bbecef64ab7afeeed2e106dc852082c2ae544a8200a5f3",
+        "review": "e2cd896b310d020ee7724131484a6722cebc90327b0ad88d158fcb4f18fd38fd",
+        "coarse": "a33401003c3749a3e03d41ab65b45c97ccd70a0556ce509c27c97d6b2c6a472f",
+        "ridge": "af8393e6f51dad44c6694f62842d3256b44c9b86e3dc9d3be3f4181db6faf920",
+        "local_ridge": "58cd6ac6078f078e4b1b1366ef6e7f41678f5099e906994c8bcb92786640079e"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 49,
+      "regional": false,
+      "geometry": {
+        "vertices": 350644,
+        "quads": 346706,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 4,
+        "largest": 321750,
+        "cm2": 14.9783,
+        "xyz_sha256": "fbd571903b95d0734d041d4eebdae6252243436e26e31e2f2867c0ba2b1a29e0"
+      },
+      "selection": {
+        "rays": 40564,
+        "peaks": 29619,
+        "rate": 0.7301794694803274,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 350769,
+        "samples_sha256": "955cd309af61acd6895f3b0bd3282842421dd7545b041feca41ab704ed975368",
+        "offset_percentiles_5_50_95": [
+          -3.16821,
+          -0.07108,
+          3.16816
+        ],
+        "initial_quads": 346977,
+        "initial_nonpositive": 0,
+        "initial_flagged": 31,
+        "removed_quads": 271
+      },
+      "reference": {
+        "inner": 3282,
+        "conflict": 1,
+        "unique": 3281,
+        "patches": 3,
+        "components": 7,
+        "largest": 3222,
+        "cos_positive": 44,
+        "cos_negative": 3318,
+        "before_exclusion": 44164,
+        "after_exclusion": 8135,
+        "rays": 359382,
+        "test": 2908
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 2908,
+          "within1": 124,
+          "within2": 251,
+          "within4": 519,
+          "median": 8.82856
+        },
+        "local": {
+          "available": 2899,
+          "within1": 393,
+          "within2": 769,
+          "within4": 1235,
+          "median": 6.91591
+        },
+        "review": {
+          "available": 2897,
+          "within1": 444,
+          "within2": 852,
+          "within4": 1369,
+          "median": 4.61741
+        },
+        "coarse": {
+          "available": 2895,
+          "within1": 910,
+          "within2": 1227,
+          "within4": 1422,
+          "median": 4.38257
+        },
+        "ridge": {
+          "available": 2894,
+          "within1": 1064,
+          "within2": 1278,
+          "within4": 1410,
+          "median": 4.74122
+        },
+        "local_ridge": {
+          "available": 2674,
+          "within1": 914,
+          "within2": 1103,
+          "within4": 1195,
+          "median": 7.43834
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 112939,
+          "within2": 12081,
+          "within4": 21874,
+          "median": 209.4816350607575
+        },
+        "local": {
+          "n": 112939,
+          "within2": 19876,
+          "within4": 29215,
+          "median": 209.3957830907385
+        },
+        "review": {
+          "n": 112939,
+          "within2": 20198,
+          "within4": 29527,
+          "median": 209.37927765703978
+        },
+        "coarse": {
+          "n": 112939,
+          "within2": 21342,
+          "within4": 30148,
+          "median": 209.40298009308188
+        },
+        "ridge": {
+          "n": 112939,
+          "within2": 21089,
+          "within4": 30179,
+          "median": 209.40298009308188
+        },
+        "local_ridge": {
+          "n": 112939,
+          "within2": 20561,
+          "within4": 29837,
+          "median": 209.45776321144655
+        }
+      },
+      "digests": {
+        "midpoint": "41ebf76bc8b09aaadea39d0111a1e6cd422ebbea6ea696efb395f510abd67c9a",
+        "local": "26be5b6d899136ec43f4aefeae7c90912c71684ea0b898d8de94bdc9f787ae1c",
+        "review": "801e99b5b6463a1407616dcc8053bf3bdeeba301685505db29d7e0568ba3e5bc",
+        "coarse": "f290b6292ff09db7bcbc220433034e5c5f0d0f910139a73adfdd324f8355e440",
+        "ridge": "fbd571903b95d0734d041d4eebdae6252243436e26e31e2f2867c0ba2b1a29e0",
+        "local_ridge": "9bf7bb4cc369e467205f68c0e4934e39e7ce88019cde31b25bb1f6b04bd6d3b0"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 51,
+      "regional": false,
+      "geometry": {
+        "vertices": 371904,
+        "quads": 368726,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 1,
+        "largest": 371904,
+        "cm2": 15.67952,
+        "xyz_sha256": "19c2d1a6dd70cf17c6e15012c57b0736649995f861a872cbd13c37656bf09bfe"
+      },
+      "selection": {
+        "rays": 42550,
+        "peaks": 33569,
+        "rate": 0.788930669800235,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 372009,
+        "samples_sha256": "6693ea78110cbe7e96652d108380888194faa9d2a0882f78204d7e44930c905d",
+        "offset_percentiles_5_50_95": [
+          -2.80452,
+          -0.02287,
+          2.88856
+        ],
+        "initial_quads": 368946,
+        "initial_nonpositive": 0,
+        "initial_flagged": 25,
+        "removed_quads": 220
+      },
+      "reference": {
+        "inner": 619,
+        "conflict": 0,
+        "unique": 619,
+        "patches": 6,
+        "components": 25,
+        "largest": 124,
+        "cos_positive": 1,
+        "cos_negative": 619,
+        "before_exclusion": 63189,
+        "after_exclusion": 19417,
+        "rays": 377202,
+        "test": 543
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 543,
+          "within1": 4,
+          "within2": 14,
+          "within4": 68,
+          "median": 8.5501
+        },
+        "local": {
+          "available": 543,
+          "within1": 25,
+          "within2": 47,
+          "within4": 78,
+          "median": 10.37042
+        },
+        "review": {
+          "available": 543,
+          "within1": 22,
+          "within2": 42,
+          "within4": 74,
+          "median": 10.24046
+        },
+        "coarse": {
+          "available": 542,
+          "within1": 33,
+          "within2": 58,
+          "within4": 76,
+          "median": 10.7758
+        },
+        "ridge": {
+          "available": 542,
+          "within1": 42,
+          "within2": 67,
+          "within4": 83,
+          "median": 10.86922
+        },
+        "local_ridge": {
+          "available": 542,
+          "within1": 44,
+          "within2": 68,
+          "within4": 98,
+          "median": 10.1995
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 156361,
+          "within2": 17265,
+          "within4": 28827,
+          "median": 552.9134732412814
+        },
+        "local": {
+          "n": 156361,
+          "within2": 28803,
+          "within4": 35822,
+          "median": 553.1571639512293
+        },
+        "review": {
+          "n": 156361,
+          "within2": 28034,
+          "within4": 35858,
+          "median": 557.7586700350896
+        },
+        "coarse": {
+          "n": 156361,
+          "within2": 28587,
+          "within4": 35920,
+          "median": 557.6581652051809
+        },
+        "ridge": {
+          "n": 156361,
+          "within2": 28218,
+          "within4": 35808,
+          "median": 557.5853092397285
+        },
+        "local_ridge": {
+          "n": 156361,
+          "within2": 28374,
+          "within4": 35931,
+          "median": 557.6332008209431
+        }
+      },
+      "digests": {
+        "midpoint": "ad3611582acd1b7f14ad25db7ed57e00b0dc8feac4e4d658d32e61e560e23c60",
+        "local": "2f02c41896e0d8ea2ca8dfab6e70dfc27d96e2250b902b7129e2dd662d56a102",
+        "review": "22b9401ceba4a923679c119724cdb23e9246fb93e1043e6af0402fb819425d42",
+        "coarse": "c053d9c96cfb4463ef33384b24c4c80441a6aca8e844f564e0f54bb2c8f9d0b8",
+        "ridge": "19c2d1a6dd70cf17c6e15012c57b0736649995f861a872cbd13c37656bf09bfe",
+        "local_ridge": "b27462a360375cbf342fd8f827de79097f90d7e0ea57b978560261ff9bdae056"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 52,
+      "regional": false,
+      "geometry": {
+        "vertices": 1255009,
+        "quads": 1243833,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 7,
+        "largest": 1250666,
+        "cm2": 52.72668,
+        "xyz_sha256": "a4a94bbf07e7e2cfe38fe93f8a7a126458807fbf4be64f9aa15261a46b3dfd68"
+      },
+      "selection": {
+        "rays": 144621,
+        "peaks": 108448,
+        "rate": 0.7498772654040561,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 1255374,
+        "samples_sha256": "478eb8e67e9c04e68426df46f994ed4655e090170be5352996c14c326bfd9744",
+        "offset_percentiles_5_50_95": [
+          -2.83775,
+          -0.03399,
+          2.79288
+        ],
+        "initial_quads": 1244610,
+        "initial_nonpositive": 1,
+        "initial_flagged": 91,
+        "removed_quads": 777
+      },
+      "reference": {
+        "inner": 49017,
+        "conflict": 296,
+        "unique": 48721,
+        "patches": 25,
+        "components": 64,
+        "largest": 7524,
+        "cos_positive": 2027,
+        "cos_negative": 47941,
+        "before_exclusion": 117825,
+        "after_exclusion": 86367,
+        "rays": 1284720,
+        "test": 43269
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 43268,
+          "within1": 8325,
+          "within2": 16024,
+          "within4": 28056,
+          "median": 2.81823
+        },
+        "local": {
+          "available": 43198,
+          "within1": 17163,
+          "within2": 29869,
+          "within4": 39345,
+          "median": 1.3021
+        },
+        "review": {
+          "available": 43190,
+          "within1": 16498,
+          "within2": 29005,
+          "within4": 39050,
+          "median": 1.35605
+        },
+        "coarse": {
+          "available": 43182,
+          "within1": 25985,
+          "within2": 35453,
+          "within4": 39537,
+          "median": 0.7659
+        },
+        "ridge": {
+          "available": 43147,
+          "within1": 28627,
+          "within2": 36417,
+          "within4": 39349,
+          "median": 0.645
+        },
+        "local_ridge": {
+          "available": 43108,
+          "within1": 29126,
+          "within2": 36663,
+          "within4": 39429,
+          "median": 0.61903
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 159516,
+          "within2": 52403,
+          "within4": 88622,
+          "median": 3.4190252652240867
+        },
+        "local": {
+          "n": 159516,
+          "within2": 88126,
+          "within4": 112932,
+          "median": 1.6516334299013353
+        },
+        "review": {
+          "n": 159516,
+          "within2": 88252,
+          "within4": 114460,
+          "median": 1.6760249347915916
+        },
+        "coarse": {
+          "n": 159516,
+          "within2": 92115,
+          "within4": 116262,
+          "median": 1.5255917804223487
+        },
+        "ridge": {
+          "n": 159516,
+          "within2": 91033,
+          "within4": 116408,
+          "median": 1.5828992419799635
+        },
+        "local_ridge": {
+          "n": 159516,
+          "within2": 89781,
+          "within4": 114990,
+          "median": 1.6199338268879602
+        }
+      },
+      "digests": {
+        "midpoint": "190c5c9f42604586bc95cf96d967796d7613c571fedee9823017664e657ba20c",
+        "local": "16a7ef2522277667a77b98f35ccdc87c667c0cc3d5b65ef3dadd1a66e9e9d059",
+        "review": "db781266a8833a1146a4066495f4ced83d68dc4f253cd241fc4f18fb90ea867e",
+        "coarse": "87e177ada9dfd56e3c412d8acf2d5444a2fc8ac9e7d9fb45175c71db9fb129e6",
+        "ridge": "a4a94bbf07e7e2cfe38fe93f8a7a126458807fbf4be64f9aa15261a46b3dfd68",
+        "local_ridge": "ab52e52a396fdb6099c701dc018acfa6c9c23598b59b2fda1496cc42b718fb07"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 53,
+      "regional": false,
+      "geometry": {
+        "vertices": 1256785,
+        "quads": 1243884,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 15,
+        "largest": 1243230,
+        "cm2": 53.10319,
+        "xyz_sha256": "763d9c612ee4a5f6e67bfcc5b5972452066df126e3e95c92a6fbfe5f791aff5f"
+      },
+      "selection": {
+        "rays": 145535,
+        "peaks": 107580,
+        "rate": 0.7392036279932662,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 1257243,
+        "samples_sha256": "9b0e533df4fe1ea2b8b072d5b50893047569e02be0b9cd9c1345204471940c9a",
+        "offset_percentiles_5_50_95": [
+          -2.77878,
+          0.04805,
+          2.91258
+        ],
+        "initial_quads": 1244844,
+        "initial_nonpositive": 1,
+        "initial_flagged": 118,
+        "removed_quads": 960
+      },
+      "reference": {
+        "inner": 62782,
+        "conflict": 633,
+        "unique": 62149,
+        "patches": 44,
+        "components": 137,
+        "largest": 7785,
+        "cos_positive": 3482,
+        "cos_negative": 60307,
+        "before_exclusion": 130595,
+        "after_exclusion": 126996,
+        "rays": 1289008,
+        "test": 55189
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 55189,
+          "within1": 9670,
+          "within2": 18430,
+          "within4": 31755,
+          "median": 3.27193
+        },
+        "local": {
+          "available": 55033,
+          "within1": 21711,
+          "within2": 37918,
+          "within4": 50114,
+          "median": 1.31026
+        },
+        "review": {
+          "available": 54954,
+          "within1": 20236,
+          "within2": 35761,
+          "within4": 49595,
+          "median": 1.41916
+        },
+        "coarse": {
+          "available": 54947,
+          "within1": 36003,
+          "within2": 46099,
+          "within4": 50556,
+          "median": 0.65032
+        },
+        "ridge": {
+          "available": 54919,
+          "within1": 40068,
+          "within2": 47423,
+          "within4": 50308,
+          "median": 0.50174
+        },
+        "local_ridge": {
+          "available": 54815,
+          "within1": 40827,
+          "within2": 47742,
+          "within4": 50534,
+          "median": 0.48229
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 158195,
+          "within2": 45807,
+          "within4": 80198,
+          "median": 3.9174921846882493
+        },
+        "local": {
+          "n": 158195,
+          "within2": 84430,
+          "within4": 110342,
+          "median": 1.7607981865487066
+        },
+        "review": {
+          "n": 158195,
+          "within2": 84874,
+          "within4": 111428,
+          "median": 1.7585069845650385
+        },
+        "coarse": {
+          "n": 158195,
+          "within2": 89616,
+          "within4": 113750,
+          "median": 1.5667438089383197
+        },
+        "ridge": {
+          "n": 158195,
+          "within2": 89065,
+          "within4": 114204,
+          "median": 1.61799985544332
+        },
+        "local_ridge": {
+          "n": 158195,
+          "within2": 87431,
+          "within4": 112920,
+          "median": 1.6651199693978327
+        }
+      },
+      "digests": {
+        "midpoint": "fc3ce4a709a04285578724fba784eb5130e51f2473d35fee510db2735a6f675a",
+        "local": "3b78c726a8bc7d8a6a23e8aa803f7b26a38c0b27f61b76cacd841dc895a4616e",
+        "review": "a434a680ca428a1d9a498934ddc12799a61d26e6761bbd44b0141ca7de84f5d7",
+        "coarse": "5376ee3caa6a82f40ab419107802cc4ddd51b289042b1edce67909b0e1668661",
+        "ridge": "763d9c612ee4a5f6e67bfcc5b5972452066df126e3e95c92a6fbfe5f791aff5f",
+        "local_ridge": "7f9ab99fec991e9c14fe60b5425f76746cf018f9a2700784f754c1ea165eb861"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 54,
+      "regional": false,
+      "geometry": {
+        "vertices": 1268488,
+        "quads": 1254607,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 18,
+        "largest": 1263457,
+        "cm2": 53.64011,
+        "xyz_sha256": "0f7b817677dc5fc94033eedc6362569c050ce105ae0346c72348339960e602bb"
+      },
+      "selection": {
+        "rays": 146575,
+        "peaks": 108288,
+        "rate": 0.7387890158621866,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 1268925,
+        "samples_sha256": "a0995664ec97d4af91f76681827780f44d2bb0a792b93485b71e123d2c544f10",
+        "offset_percentiles_5_50_95": [
+          -2.82341,
+          0.04338,
+          2.85761
+        ],
+        "initial_quads": 1255527,
+        "initial_nonpositive": 3,
+        "initial_flagged": 108,
+        "removed_quads": 920
+      },
+      "reference": {
+        "inner": 60595,
+        "conflict": 552,
+        "unique": 60043,
+        "patches": 31,
+        "components": 110,
+        "largest": 5091,
+        "cos_positive": 9242,
+        "cos_negative": 52232,
+        "before_exclusion": 120986,
+        "after_exclusion": 120926,
+        "rays": 1295320,
+        "test": 53263
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 53262,
+          "within1": 9417,
+          "within2": 18197,
+          "within4": 30887,
+          "median": 3.22322
+        },
+        "local": {
+          "available": 53033,
+          "within1": 21010,
+          "within2": 36062,
+          "within4": 48385,
+          "median": 1.3096
+        },
+        "review": {
+          "available": 53039,
+          "within1": 19908,
+          "within2": 35043,
+          "within4": 48101,
+          "median": 1.38914
+        },
+        "coarse": {
+          "available": 53010,
+          "within1": 32982,
+          "within2": 44242,
+          "within4": 49099,
+          "median": 0.73055
+        },
+        "ridge": {
+          "available": 52982,
+          "within1": 36574,
+          "within2": 45586,
+          "within4": 48926,
+          "median": 0.60222
+        },
+        "local_ridge": {
+          "available": 52966,
+          "within1": 36451,
+          "within2": 45799,
+          "within4": 49082,
+          "median": 0.61149
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 170876,
+          "within2": 43844,
+          "within4": 77659,
+          "median": 4.571122378712337
+        },
+        "local": {
+          "n": 170876,
+          "within2": 70020,
+          "within4": 105775,
+          "median": 2.679534937989757
+        },
+        "review": {
+          "n": 170876,
+          "within2": 72350,
+          "within4": 107051,
+          "median": 2.583225091663329
+        },
+        "coarse": {
+          "n": 170876,
+          "within2": 73403,
+          "within4": 108233,
+          "median": 2.5200454511935506
+        },
+        "ridge": {
+          "n": 170876,
+          "within2": 72583,
+          "within4": 108146,
+          "median": 2.542503460302205
+        },
+        "local_ridge": {
+          "n": 170876,
+          "within2": 71012,
+          "within4": 106817,
+          "median": 2.6154028449073925
+        }
+      },
+      "digests": {
+        "midpoint": "2c3d31c545bcf3acef564c7d073d1f4e0df3715fd3e4a8dd06193cc328c36e9e",
+        "local": "5721d7d844f8920831340af1ff19be52000d4ac345e41d478d5340169360433f",
+        "review": "779bca8ed2a777ff67aab80f939b98ebab084e9f12050b340aaf0fe20a443b5e",
+        "coarse": "f3e0f998ff4574f890d235fe71cf305b26da746a7836a080beec46facdbe94e6",
+        "ridge": "0f7b817677dc5fc94033eedc6362569c050ce105ae0346c72348339960e602bb",
+        "local_ridge": "646dbbec9b2bb17490755941c72ad35ca389ffe43c4ccabe770845047691ccd0"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 55,
+      "regional": false,
+      "geometry": {
+        "vertices": 1264600,
+        "quads": 1250595,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 19,
+        "largest": 1220102,
+        "cm2": 53.08141,
+        "xyz_sha256": "0d77af465ab85d2e9b8962c2bb39576ed1a520cc2f2ebc2ab87d6a712995ddce"
+      },
+      "selection": {
+        "rays": 146696,
+        "peaks": 107440,
+        "rate": 0.7323989747505044,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 1265023,
+        "samples_sha256": "bab25e6aba77565072d49173cd8fba4f45d48b5748eaee31ca4382854c5f4613",
+        "offset_percentiles_5_50_95": [
+          -2.89399,
+          0.0636,
+          2.98677
+        ],
+        "initial_quads": 1251486,
+        "initial_nonpositive": 0,
+        "initial_flagged": 108,
+        "removed_quads": 891
+      },
+      "reference": {
+        "inner": 34230,
+        "conflict": 367,
+        "unique": 33863,
+        "patches": 33,
+        "components": 126,
+        "largest": 4812,
+        "cos_positive": 8309,
+        "cos_negative": 26425,
+        "before_exclusion": 98976,
+        "after_exclusion": 98976,
+        "rays": 1297401,
+        "test": 30069
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 30069,
+          "within1": 3990,
+          "within2": 7896,
+          "within4": 14775,
+          "median": 4.07969
+        },
+        "local": {
+          "available": 30023,
+          "within1": 9175,
+          "within2": 17288,
+          "within4": 25798,
+          "median": 1.6903
+        },
+        "review": {
+          "available": 29972,
+          "within1": 8666,
+          "within2": 16377,
+          "within4": 25167,
+          "median": 1.80311
+        },
+        "coarse": {
+          "available": 29960,
+          "within1": 15746,
+          "within2": 22747,
+          "within4": 26215,
+          "median": 0.93708
+        },
+        "ridge": {
+          "available": 29942,
+          "within1": 17878,
+          "within2": 23636,
+          "within4": 26076,
+          "median": 0.76287
+        },
+        "local_ridge": {
+          "available": 29912,
+          "within1": 18121,
+          "within2": 23964,
+          "within4": 26328,
+          "median": 0.74734
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 163091,
+          "within2": 42187,
+          "within4": 75518,
+          "median": 4.44930828477629
+        },
+        "local": {
+          "n": 163091,
+          "within2": 68410,
+          "within4": 99847,
+          "median": 2.6312606885310994
+        },
+        "review": {
+          "n": 163091,
+          "within2": 70259,
+          "within4": 100208,
+          "median": 2.562549306318741
+        },
+        "coarse": {
+          "n": 163091,
+          "within2": 67759,
+          "within4": 100250,
+          "median": 2.6427462598439395
+        },
+        "ridge": {
+          "n": 163091,
+          "within2": 66854,
+          "within4": 100131,
+          "median": 2.6842314892373245
+        },
+        "local_ridge": {
+          "n": 163091,
+          "within2": 65855,
+          "within4": 99524,
+          "median": 2.7381642360484886
+        }
+      },
+      "digests": {
+        "midpoint": "0413824f8b4e078c38db5bacd47f8a5cec9e48f70a3dea313229151aa95a68a5",
+        "local": "f9ca7a335de9e83e15d2b51ea292bf32d1cdbae21821e920bd950db73ee14ec5",
+        "review": "04a7f6a57cb5b2f90c848a55e6379f56971aa8200f66317326750a44b76ef26d",
+        "coarse": "195e8107b792147e91aa61f4517d9886d80526fd6a2f58d2c17808bde423dd2f",
+        "ridge": "0d77af465ab85d2e9b8962c2bb39576ed1a520cc2f2ebc2ab87d6a712995ddce",
+        "local_ridge": "9f7b21e23671724c1f86526233e8a7e2a8778a5a07df88bdb7db26baabde7ec7"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 56,
+      "regional": false,
+      "geometry": {
+        "vertices": 1274053,
+        "quads": 1262770,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 16,
+        "largest": 1207769,
+        "cm2": 53.38063,
+        "xyz_sha256": "9d9b8ad425e8aaaa5f04839c2cd08da38e0e3238837e8e88d8b505fd324ae36f"
+      },
+      "selection": {
+        "rays": 146352,
+        "peaks": 115971,
+        "rate": 0.7924114463758609,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 1274545,
+        "samples_sha256": "4584fdca5e9ae2cafbf29d62270f71e676c1c8625350e2678b61c8dae275bea4",
+        "offset_percentiles_5_50_95": [
+          -2.82043,
+          -0.01756,
+          2.75504
+        ],
+        "initial_quads": 1263780,
+        "initial_nonpositive": 4,
+        "initial_flagged": 125,
+        "removed_quads": 1010
+      },
+      "reference": {
+        "inner": 57343,
+        "conflict": 253,
+        "unique": 57090,
+        "patches": 27,
+        "components": 104,
+        "largest": 7557,
+        "cos_positive": 4320,
+        "cos_negative": 53798,
+        "before_exclusion": 109877,
+        "after_exclusion": 109877,
+        "rays": 1297865,
+        "test": 50711
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 50711,
+          "within1": 7933,
+          "within2": 15047,
+          "within4": 26621,
+          "median": 3.7521
+        },
+        "local": {
+          "available": 50660,
+          "within1": 22497,
+          "within2": 37949,
+          "within4": 47781,
+          "median": 1.14867
+        },
+        "review": {
+          "available": 50654,
+          "within1": 21297,
+          "within2": 36556,
+          "within4": 47771,
+          "median": 1.22164
+        },
+        "coarse": {
+          "available": 50652,
+          "within1": 37285,
+          "within2": 45613,
+          "within4": 48252,
+          "median": 0.56076
+        },
+        "ridge": {
+          "available": 50620,
+          "within1": 40862,
+          "within2": 46414,
+          "within4": 48038,
+          "median": 0.4626
+        },
+        "local_ridge": {
+          "available": 50560,
+          "within1": 40540,
+          "within2": 46304,
+          "within4": 47871,
+          "median": 0.47349
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 145447,
+          "within2": 43684,
+          "within4": 76088,
+          "median": 3.7532281205866553
+        },
+        "local": {
+          "n": 145447,
+          "within2": 70037,
+          "within4": 100780,
+          "median": 2.1124662739514593
+        },
+        "review": {
+          "n": 145447,
+          "within2": 71984,
+          "within4": 101543,
+          "median": 2.032026017098936
+        },
+        "coarse": {
+          "n": 145447,
+          "within2": 71888,
+          "within4": 101163,
+          "median": 2.0382651641156735
+        },
+        "ridge": {
+          "n": 145447,
+          "within2": 70500,
+          "within4": 100964,
+          "median": 2.095269518631784
+        },
+        "local_ridge": {
+          "n": 145447,
+          "within2": 69296,
+          "within4": 100443,
+          "median": 2.1463437839567914
+        }
+      },
+      "digests": {
+        "midpoint": "3519b0511af317462f934d7d8e94704c8d7806ed20150f7f60177aca448b1d14",
+        "local": "a7876403a114ecb9e2e7bffd228e207e225c9a6e3bb1c58ab59c352d745460cd",
+        "review": "b55afc66e0517fd5334031375522870868aec82d59361c6748547c8b52a5f73c",
+        "coarse": "0ab5d59fa6b630fc96a259e45035c84a9d265dfbbf01e885488e14e4eb5ade04",
+        "ridge": "9d9b8ad425e8aaaa5f04839c2cd08da38e0e3238837e8e88d8b505fd324ae36f",
+        "local_ridge": "15dca433d236a0ebe93fd9bc18158d8c74df575e926f71f433688db6879ff5f5"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 57,
+      "regional": false,
+      "geometry": {
+        "vertices": 1228142,
+        "quads": 1220337,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 6,
+        "largest": 1196153,
+        "cm2": 51.97802,
+        "xyz_sha256": "6ba09e8ff8b3d03b437874e0e8b8dd8fc4cfe920970e49bfa8f7ad382ba7e66f"
+      },
+      "selection": {
+        "rays": 139044,
+        "peaks": 113574,
+        "rate": 0.8168205747820834,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 1228441,
+        "samples_sha256": "d5afb004736db7af508729484524f97e86b3c505d6ae1b0f23741a3957a77e44",
+        "offset_percentiles_5_50_95": [
+          -2.64134,
+          0.01045,
+          2.59675
+        ],
+        "initial_quads": 1220958,
+        "initial_nonpositive": 5,
+        "initial_flagged": 78,
+        "removed_quads": 621
+      },
+      "reference": {
+        "inner": 56523,
+        "conflict": 598,
+        "unique": 55925,
+        "patches": 26,
+        "components": 62,
+        "largest": 6723,
+        "cos_positive": 7977,
+        "cos_negative": 49933,
+        "before_exclusion": 117694,
+        "after_exclusion": 117694,
+        "rays": 1238907,
+        "test": 49658
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 49658,
+          "within1": 8195,
+          "within2": 16161,
+          "within4": 28196,
+          "median": 3.31857
+        },
+        "local": {
+          "available": 49638,
+          "within1": 24030,
+          "within2": 39899,
+          "within4": 47641,
+          "median": 1.03445
+        },
+        "review": {
+          "available": 49580,
+          "within1": 24004,
+          "within2": 39274,
+          "within4": 47553,
+          "median": 1.03852
+        },
+        "coarse": {
+          "available": 49555,
+          "within1": 38856,
+          "within2": 46167,
+          "within4": 48118,
+          "median": 0.49866
+        },
+        "ridge": {
+          "available": 49567,
+          "within1": 41358,
+          "within2": 46573,
+          "within4": 48034,
+          "median": 0.4081
+        },
+        "local_ridge": {
+          "available": 49492,
+          "within1": 41549,
+          "within2": 46478,
+          "within4": 47895,
+          "median": 0.40984
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 154927,
+          "within2": 49141,
+          "within4": 83758,
+          "median": 3.552696975988335
+        },
+        "local": {
+          "n": 154927,
+          "within2": 76322,
+          "within4": 109341,
+          "median": 2.0450803582632084
+        },
+        "review": {
+          "n": 154927,
+          "within2": 79899,
+          "within4": 111292,
+          "median": 1.904374738439178
+        },
+        "coarse": {
+          "n": 154927,
+          "within2": 81254,
+          "within4": 111374,
+          "median": 1.8529422918288683
+        },
+        "ridge": {
+          "n": 154927,
+          "within2": 80443,
+          "within4": 111386,
+          "median": 1.884418353561774
+        },
+        "local_ridge": {
+          "n": 154927,
+          "within2": 78618,
+          "within4": 110074,
+          "median": 1.953857197941683
+        }
+      },
+      "digests": {
+        "midpoint": "aba381fa521e87882069dff940f5add8629794d93e97acba84c888cb182bae50",
+        "local": "fcdc94cf2ca176282192a57de99cc9310c3a32bb6a3181e30fa9c8d0876401e8",
+        "review": "f3be5dc3fb43dfc492db763b8603fdb7b23d347eea797125d69d702d15028f06",
+        "coarse": "cfc33e1308841d19c7bb392d5678571dc6dd9f22a6123980b6ea4abd32493eaf",
+        "ridge": "6ba09e8ff8b3d03b437874e0e8b8dd8fc4cfe920970e49bfa8f7ad382ba7e66f",
+        "local_ridge": "cbb8bdbd48efd29a8e6bf80e8d33e03c1bdb63d9d4851ac8efc261119c70c523"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 58,
+      "regional": false,
+      "geometry": {
+        "vertices": 1217282,
+        "quads": 1207510,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 9,
+        "largest": 1203766,
+        "cm2": 51.21027,
+        "xyz_sha256": "0d63eef1f18bcd12f27b137aab2ede888378bb6d660cffca285357dd9f43ad0f"
+      },
+      "selection": {
+        "rays": 138989,
+        "peaks": 111805,
+        "rate": 0.8044161768197483,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 1217541,
+        "samples_sha256": "e388677345010d86d6f3bb93ef6d0cccb465ed6e467b4a397cb278709a1b3232",
+        "offset_percentiles_5_50_95": [
+          -2.64322,
+          0.04812,
+          2.69255
+        ],
+        "initial_quads": 1208079,
+        "initial_nonpositive": 0,
+        "initial_flagged": 65,
+        "removed_quads": 569
+      },
+      "reference": {
+        "inner": 46449,
+        "conflict": 150,
+        "unique": 46299,
+        "patches": 24,
+        "components": 44,
+        "largest": 4795,
+        "cos_positive": 6734,
+        "cos_negative": 40698,
+        "before_exclusion": 100964,
+        "after_exclusion": 100964,
+        "rays": 1235603,
+        "test": 41095
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 41095,
+          "within1": 6370,
+          "within2": 12295,
+          "within4": 22343,
+          "median": 3.5796
+        },
+        "local": {
+          "available": 40951,
+          "within1": 16079,
+          "within2": 28077,
+          "within4": 38268,
+          "median": 1.31799
+        },
+        "review": {
+          "available": 40860,
+          "within1": 15345,
+          "within2": 27373,
+          "within4": 38023,
+          "median": 1.3883
+        },
+        "coarse": {
+          "available": 40776,
+          "within1": 26468,
+          "within2": 34934,
+          "within4": 38400,
+          "median": 0.6892
+        },
+        "ridge": {
+          "available": 40826,
+          "within1": 30077,
+          "within2": 36171,
+          "within4": 38118,
+          "median": 0.55346
+        },
+        "local_ridge": {
+          "available": 40863,
+          "within1": 30305,
+          "within2": 36531,
+          "within4": 38389,
+          "median": 0.5508
+        }
+      },
+      "numbered": {
+        "midpoint": {
+          "n": 152261,
+          "within2": 50699,
+          "within4": 85018,
+          "median": 3.35662553850989
+        },
+        "local": {
+          "n": 152261,
+          "within2": 81351,
+          "within4": 111810,
+          "median": 1.8191847249572848
+        },
+        "review": {
+          "n": 152261,
+          "within2": 84279,
+          "within4": 112811,
+          "median": 1.7077913215256388
+        },
+        "coarse": {
+          "n": 152261,
+          "within2": 82681,
+          "within4": 112721,
+          "median": 1.7637388880348597
+        },
+        "ridge": {
+          "n": 152261,
+          "within2": 81333,
+          "within4": 112355,
+          "median": 1.814744748518375
+        },
+        "local_ridge": {
+          "n": 152261,
+          "within2": 80221,
+          "within4": 111798,
+          "median": 1.8558792585410508
+        }
+      },
+      "digests": {
+        "midpoint": "c8e275668c42bec12e7feb11bde00cd99a293fe96bf43cb4cf22d490692c76d5",
+        "local": "8da49c116cc2f8f33e6f5ff896e626d627c2b98c8de663883e840fa6f2af56ae",
+        "review": "18c440bd320354a6a380c271eeb9b90c68dd721afff77e72a6f38c143da8ee69",
+        "coarse": "408c5573588110b74c4d006b1f01aa4b0d3865760d8b2dc2b387f2c4de12bd30",
+        "ridge": "0d63eef1f18bcd12f27b137aab2ede888378bb6d660cffca285357dd9f43ad0f",
+        "local_ridge": "cc634a3cd723f09b82d88597d0a960ea2ce3be7e637eee2e8df1abfb9e2a43f0"
+      },
+      "patch_count": 1178
+    }
+  ],
+  "development": [
+    {
+      "scroll": 139,
+      "middle": 46,
+      "regional": false,
+      "geometry": {
+        "vertices": 828038,
+        "quads": 820763,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 9,
+        "largest": 825621,
+        "cm2": 35.46834,
+        "xyz_sha256": "0c65db7373156812fe255b90d00f49fcd5f5749ed75ce713f913e3cd58ee71d7"
+      },
+      "selection": {
+        "rays": 94128,
+        "peaks": 86677,
+        "rate": 0.9208418323984362,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 828321,
+        "samples_sha256": "4eb53d59e73f516f95c4ef2fb4c6e88d61c2ecd5437b3ade5c228e4bc76189df",
+        "offset_percentiles_5_50_95": [
+          -2.67105,
+          0.03067,
+          2.6993
+        ],
+        "initial_quads": 821331,
+        "initial_nonpositive": 3,
+        "initial_flagged": 75,
+        "removed_quads": 568
+      },
+      "reference": {
+        "inner": 52126,
+        "conflict": 7903,
+        "unique": 44223,
+        "patches": 36,
+        "components": 127,
+        "largest": 6091,
+        "cos_positive": 11605,
+        "cos_negative": 33875,
+        "before_exclusion": 97819,
+        "after_exclusion": 97819,
+        "rays": 833316,
+        "test": 39215
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 39215,
+          "within1": 4223,
+          "within2": 8251,
+          "within4": 15689,
+          "median": 5.21773
+        },
+        "local": {
+          "available": 39046,
+          "within1": 11592,
+          "within2": 20670,
+          "within4": 29340,
+          "median": 1.85063
+        },
+        "review": {
+          "available": 38911,
+          "within1": 11236,
+          "within2": 20094,
+          "within4": 28798,
+          "median": 1.91882
+        },
+        "coarse": {
+          "available": 38876,
+          "within1": 18924,
+          "within2": 25854,
+          "within4": 29370,
+          "median": 1.04309
+        },
+        "ridge": {
+          "available": 38860,
+          "within1": 21500,
+          "within2": 26988,
+          "within4": 29315,
+          "median": 0.83924
+        },
+        "local_ridge": {
+          "available": 38833,
+          "within1": 21596,
+          "within2": 27255,
+          "within4": 29512,
+          "median": 0.84117
+        }
+      },
+      "numbered": null,
+      "digests": {
+        "midpoint": "731fb9857b8bc1a9bc5b8fac1d6e658b0828a2091cb5098e47c70fd1e6975c1a",
+        "local": "8287a9a8401ca818a7069b555648ee0bd3488a8c6463e30aa0595aeccb322091",
+        "review": "afd13e13ce38bbd78cda68b26f85a7035ad04d35ca13f1c2d6bf6a551d3e1584",
+        "coarse": "b80bfdff0a9dc00eca62f9453b39fa29b179f5cd339c0f6ec9df45d7c2413b09",
+        "ridge": "0c65db7373156812fe255b90d00f49fcd5f5749ed75ce713f913e3cd58ee71d7",
+        "local_ridge": "d8d93fa514feac2bb4841a7eed7e534c96555f250ff32d8eab3a07f33646d621"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 139,
+      "middle": 50,
+      "regional": true,
+      "geometry": {
+        "vertices": 420582,
+        "quads": 416421,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 3,
+        "largest": 335276,
+        "cm2": 17.69673,
+        "xyz_sha256": "dec6e7b57523219bc8a1f222c0bcf4b264eee044c21af046c9922a13dacd4b43"
+      },
+      "selection": {
+        "rays": 104260,
+        "peaks": 47828,
+        "components": 3,
+        "area": 17.33077,
+        "maximum": 13.81656,
+        "extra": 0,
+        "extra_area": 0
+      },
+      "profile": {
+        "sample_points": 420622,
+        "samples_sha256": "2209bc6873675e94a3e1e2a02cde6f89c1836be48233a8d1cd85d14ab70b6c39",
+        "offset_percentiles_5_50_95": [
+          -2.68243,
+          -0.03449,
+          2.57924
+        ],
+        "initial_quads": 416511,
+        "initial_nonpositive": 0,
+        "initial_flagged": 10,
+        "removed_quads": 90
+      },
+      "reference": {
+        "inner": 28603,
+        "conflict": 786,
+        "unique": 27817,
+        "patches": 26,
+        "components": 89,
+        "largest": 4753,
+        "cos_positive": 885,
+        "cos_negative": 27858,
+        "before_exclusion": 75405,
+        "after_exclusion": 75405,
+        "rays": 920717,
+        "test": 24742
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 24742,
+          "within1": 5137,
+          "within2": 9909,
+          "within4": 16645,
+          "median": 2.60045
+        },
+        "local": {
+          "available": 24713,
+          "within1": 10629,
+          "within2": 17718,
+          "within4": 22831,
+          "median": 1.20049
+        },
+        "review": {
+          "available": 24156,
+          "within1": 10930,
+          "within2": 17910,
+          "within4": 22651,
+          "median": 1.13589
+        },
+        "coarse": {
+          "available": 24073,
+          "within1": 15241,
+          "within2": 20401,
+          "within4": 22547,
+          "median": 0.71326
+        },
+        "ridge": {
+          "available": 24057,
+          "within1": 16820,
+          "within2": 20813,
+          "within4": 22358,
+          "median": 0.60021
+        },
+        "local_ridge": {
+          "available": 24694,
+          "within1": 16478,
+          "within2": 20907,
+          "within4": 22656,
+          "median": 0.65075
+        }
+      },
+      "numbered": null,
+      "digests": {
+        "midpoint": "7ab7758a5803e317e31f0656e0d95142114f4bac6a5561a47d0b754f42fb15bc",
+        "local": "4b35e6d632b730b6b84754716b4ae94e8849319862f7e5d73ea78ef50aa0d0a8",
+        "review": "1263e90f8cf5470f9b6ae2dcb95a7774a0b335e7f04443a13fc0bb2cb6915416",
+        "coarse": "315da52072e8fc72e62a3275799dcb2b21c72715c2762f3fec9dba6686f9b735",
+        "ridge": "dec6e7b57523219bc8a1f222c0bcf4b264eee044c21af046c9922a13dacd4b43",
+        "local_ridge": "ec500ca0a5040635c6d6075c91862b63de69e27993be03f19ecdae1cf300ac01"
+      },
+      "patch_count": 1178
+    },
+    {
+      "scroll": 1447,
+      "middle": 59,
+      "regional": false,
+      "geometry": {
+        "vertices": 612538,
+        "quads": 608189,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 3,
+        "largest": 612479,
+        "cm2": 21.35838,
+        "xyz_sha256": "690a9a4e28bbf1f96551ef3be451cc513c2797f4ead491b5c887e71c674d630b"
+      },
+      "selection": {
+        "rays": 69548,
+        "peaks": 57730,
+        "rate": 0.8300741933628573,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 612726,
+        "samples_sha256": "209ca67e31c1dde28e5ca27fa2625b4dfc45687bca93ab86dc0800de36347a01",
+        "offset_percentiles_5_50_95": [
+          -2.41356,
+          -0.04161,
+          2.30433
+        ],
+        "initial_quads": 608562,
+        "initial_nonpositive": 0,
+        "initial_flagged": 51,
+        "removed_quads": 373
+      },
+      "reference": {
+        "inner": 32876,
+        "conflict": 217,
+        "unique": 32659,
+        "patches": 18,
+        "components": 69,
+        "largest": 4886,
+        "cos_positive": 11188,
+        "cos_negative": 22536,
+        "before_exclusion": 60135,
+        "after_exclusion": 60135,
+        "rays": 618757,
+        "test": 29029
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 29029,
+          "within1": 6664,
+          "within2": 13446,
+          "within4": 22903,
+          "median": 2.18048
+        },
+        "local": {
+          "available": 28996,
+          "within1": 13641,
+          "within2": 22329,
+          "within4": 27269,
+          "median": 1.07629
+        },
+        "review": {
+          "available": 28995,
+          "within1": 12782,
+          "within2": 21627,
+          "within4": 27218,
+          "median": 1.16541
+        },
+        "coarse": {
+          "available": 29005,
+          "within1": 18008,
+          "within2": 24787,
+          "within4": 27366,
+          "median": 0.73581
+        },
+        "ridge": {
+          "available": 28985,
+          "within1": 19282,
+          "within2": 25111,
+          "within4": 27212,
+          "median": 0.65919
+        },
+        "local_ridge": {
+          "available": 28975,
+          "within1": 19804,
+          "within2": 25354,
+          "within4": 27228,
+          "median": 0.62202
+        }
+      },
+      "numbered": null,
+      "digests": {
+        "midpoint": "670e1d5fd0a252a8650b21addd154514032d9c870a4b1b94fb5fca32f598020e",
+        "local": "08f172dd830e279a5068eb45233edd1a1a5ab4d85a50921c9c0081ab05bb35eb",
+        "review": "f53512e313539a019f4b76d1ab755901535217f5ae7ef4b051fc6d2ae2fdcb60",
+        "coarse": "a6103438244c4212908981d004fb966eaa1e2f9a6071f89d63742cb9a0c151e7",
+        "ridge": "690a9a4e28bbf1f96551ef3be451cc513c2797f4ead491b5c887e71c674d630b",
+        "local_ridge": "86f0238ad7d90cbcce9ca49ec9d516e33fd7f7388777e2ec29b2d33f6c62805f"
+      },
+      "patch_count": 1282
+    },
+    {
+      "scroll": 1447,
+      "middle": 61,
+      "regional": false,
+      "geometry": {
+        "vertices": 638710,
+        "quads": 633630,
+        "nonpositive": 0,
+        "flagged": 0,
+        "components": 2,
+        "largest": 638622,
+        "cm2": 22.19043,
+        "xyz_sha256": "6993a3893ed0d1ac6a437ba0a0408f3c67508f1f327105634b4921b51a2c8dc1"
+      },
+      "selection": {
+        "rays": 73057,
+        "peaks": 55360,
+        "rate": 0.7577644852649301,
+        "accepted": true
+      },
+      "profile": {
+        "sample_points": 639029,
+        "samples_sha256": "cb6af3f47a75391860478df0c487a96d1baea2b67f8fb5f7ff1dc1581349d9b4",
+        "offset_percentiles_5_50_95": [
+          -2.37827,
+          0.0036,
+          2.36852
+        ],
+        "initial_quads": 634257,
+        "initial_nonpositive": 2,
+        "initial_flagged": 88,
+        "removed_quads": 627
+      },
+      "reference": {
+        "inner": 30176,
+        "conflict": 1523,
+        "unique": 28653,
+        "patches": 19,
+        "components": 127,
+        "largest": 4791,
+        "cos_positive": 7433,
+        "cos_negative": 21881,
+        "before_exclusion": 57026,
+        "after_exclusion": 57026,
+        "rays": 650641,
+        "test": 25464
+      },
+      "atlas": {
+        "midpoint": {
+          "available": 25464,
+          "within1": 3163,
+          "within2": 6402,
+          "within4": 12774,
+          "median": 3.98717
+        },
+        "local": {
+          "available": 25436,
+          "within1": 9186,
+          "within2": 15433,
+          "within4": 20462,
+          "median": 1.49132
+        },
+        "review": {
+          "available": 25297,
+          "within1": 9251,
+          "within2": 15515,
+          "within4": 20564,
+          "median": 1.48418
+        },
+        "coarse": {
+          "available": 25113,
+          "within1": 12127,
+          "within2": 17273,
+          "within4": 20457,
+          "median": 1.05308
+        },
+        "ridge": {
+          "available": 25270,
+          "within1": 13060,
+          "within2": 17684,
+          "within4": 20384,
+          "median": 0.94235
+        },
+        "local_ridge": {
+          "available": 25025,
+          "within1": 12798,
+          "within2": 17441,
+          "within4": 20095,
+          "median": 0.96495
+        }
+      },
+      "numbered": null,
+      "digests": {
+        "midpoint": "11c42c04eb00e7fd4072dfc7bc0e265fa89542d26f61fcdea6af2ba627822813",
+        "local": "31827990a17593bf04f81b1ca2aecdb3ddd4b0458a83dc2dae0be8f399dcb5ee",
+        "review": "7eb2bd55852543a66c234b70c9b12c74b634ac5e9a7dcadfe77adca4c4028b62",
+        "coarse": "93098f058db3a5440240653a87321175c58ebb363f68b212520af676fa3ac7b6",
+        "ridge": "6993a3893ed0d1ac6a437ba0a0408f3c67508f1f327105634b4921b51a2c8dc1",
+        "local_ridge": "90d1cd37858aa0056cf924c764f1b240d32ddfe49fbb3ef3b0a88a364e2e8628"
+      },
+      "patch_count": 1282
+    }
+  ]
+}
