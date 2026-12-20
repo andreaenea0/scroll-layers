@@ -8,6 +8,12 @@ The middle prediction recovered 37.90% of PHerc. 1447 w060 and a mean of 38.34% 
 
 A separate [check against ATLAS-15k](atlas.md) covers 6,820 positions in the two unnumbered intervals with w060 supplied. Mean agreement within two voxels reached 69.65% for the fitted single layer and 70.38% for local peaks. Both did better there than the one-sided controls.
 
+## Resolve the interior of a coarse triangle
+
+[Refine a single sheet with native CT](ridge-plan.md) · [CPU solver](ridge.py) · [Evaluation](ridge_eval.py)
+
+The `ridge` command triples the grid density on both axes. It retained 608,189 quads after the local orientation and distortion check on the w058–w060 example. Each is a proposal for inspection. A finer grid does not address uncertainty about which winding the two inputs enclose.
+
 ## Try it on PHerc. 1447
 
 Use Python 3.10+ and run from the repository root. Start in a new output directory. Set one BLAS thread for more predictable memory and CPU use. The downloads can be substantial. A cache populated using `--fetch` can be reused with `--offline`.
