@@ -6,6 +6,8 @@
 
 [All 19 targets and failures](recto/stack/results.md) · [Compare the CT on each surface](recto/stack/panels.md) · [Check the two unnumbered gaps](recto/stack/checks.md) · [Compare 6,820 ATLAS crossings](recto/stack/atlas.md) · [Fixed test plan](recto/stack/protocol.md)
 
+[Repair fine-grid holes with native CT](docs/dense-plan.md) · Fixed evaluation plan for 627 gaps in 28 scrolls.
+
 ## A candidate sheet between w045 and w047 of PHerc. 139
 
 [Download the review mesh](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-review.zip) · [Download the stricter subset](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-supported.zip) · [Reconstruct it](recto/winding/README.md) · [Inspect eight CT comparisons](recto/winding/panels.md)
