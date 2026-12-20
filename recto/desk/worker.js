@@ -180,13 +180,14 @@ function sectionLines(mesh,points,axes,level,x0,y0,width,height) {
   return new Float32Array(out)
 }
 
-async function section(ctx,{index,plane,delta,ticket}) {
+async function section(ctx,{index,plane,offsets,ticket}) {
   const site=ctx.sites[index]
   const axes={XY:[0,1,2],XZ:[0,2,1],YZ:[1,2,0]}[plane]
-  if (!site || !axes || !Number.isInteger(delta) || Math.abs(delta)>32) throw new Error("Invalid section")
+  if (!site || !Array.isArray(axes) || !Array.isArray(offsets) || offsets.length!==3 ||
+      !offsets.every(x=>Number.isInteger(x) && Math.abs(x)<=24)) throw new Error("Invalid section")
   const [a,b,c]=axes
   const width=240,height=144
-  const center=site.xyz.map(Math.round),level=center[c]+delta
+  const center=site.xyz.map((x,i)=>Math.round(x)+offsets[i]),level=center[c]
   const x0=center[a]-width/2,y0=center[b]-height/2
   const p=[0,0,0], probes=[]
   p[c]=level
@@ -208,7 +209,7 @@ async function section(ctx,{index,plane,delta,ticket}) {
   }
   // An inspection slice can run off the edge of a scan. Show this explicitly.
   const lines=points=>sectionLines(ctx.after,points,axes,level,x0,y0,width,height)
-  return {ticket,level,plane,width,height,raw,before:lines(ctx.after.points),after:lines(ctx.points),
+  return {ticket,center,level,plane,width,height,raw,before:lines(ctx.after.points),after:lines(ctx.points),
     x0,y0,edge:native.stats().outside>outside}
 }
 

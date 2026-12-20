@@ -16,6 +16,10 @@ async function check(browser) {
   })
   page.on("console",c=>{if(c.type()==="error") console.log("browser",c.text().slice(0,200))})
   page.setDefaultTimeout(45000)
+  // Use an isolated clipboard sink for this test only.
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,"clipboard",{value:{writeText:async value=>{window.testCopied=value}}})
+  })
   await page.goto(pathToFileURL(path.resolve(folder,"Scroll-Layers.html")).href)
   assert.equal(await page.locator("#scan option").count(),7)
   assert.equal(await page.evaluate(()=>[...document.images].filter(im=>im.naturalWidth>0).length),4)
@@ -39,6 +43,59 @@ async function check(browser) {
   await fit()
   assert.match(await page.textContent("#fitSummary"),/Demo verified/)
   const z=await waitForSlice("Z")
+  const survey=[]
+  async function checkView(plane,where) {
+    const axis={XY:"Z",XZ:"Y",YZ:"X"}[plane]
+    const level=await waitForSlice(axis)
+    const actual=await page.evaluate(()=>{
+      const pos={XY:[0,1,2],XZ:[0,2,1],YZ:[1,2,0]}[current.plane]
+      const target=[]
+      target[pos[0]]=current.x0+current.width/2
+      target[pos[1]]=current.y0+current.height/2
+      target[pos[2]]=current.level
+      return {target,voxel:current.raw[(current.height/2)*current.width+current.width/2]}
+    })
+    await page.click("#copy")
+    const copied=await page.evaluate(()=>window.testCopied.split(", ").map(Number))
+    const result={plane,level,display:actual.target,clipboard:copied,intended:where,raw:actual.voxel}
+    survey.push(result)
+    return result
+  }
+  const base=(await page.textContent("#focus")).split(", ").map(Number)
+  const add=(...d)=>d.map((v,i)=>v+base[i])
+  await checkView("XY",base)
+  await page.click("#next")
+  await checkView("XY",add(0,0,1))
+  await page.selectOption("#plane","XZ")
+  await checkView("XZ",add(0,0,1))
+  await page.click("#back")
+  await checkView("XZ",add(0,-1,1))
+  await page.selectOption("#plane","YZ")
+  await checkView("YZ",add(0,-1,1))
+  await page.click("#next")
+  await checkView("YZ",add(1,-1,1))
+  await page.selectOption("#plane","XY")
+  await checkView("XY",add(1,-1,1))
+  await page.selectOption("#plane","XZ")
+  await checkView("XZ",add(1,-1,1))
+  await page.click("#center")
+  await checkView("XZ",base)
+  await page.selectOption("#plane","XY")
+  await checkView("XY",base)
+  console.log("center checks",survey.length)
+  for(const entry of survey) {
+    assert.deepEqual(entry.display,entry.intended)
+    assert.deepEqual(entry.clipboard,entry.intended)
+  }
+  for(const [a,b] of [[0,8],[0,9],[1,2],[3,4],[5,6],[5,7]]) assert.equal(survey[a].raw,survey[b].raw)
+  const blocked=await page.evaluate(()=>{
+    document.getElementById("next").click()
+    return document.getElementById("copy").disabled
+  })
+  assert.equal(blocked,true)
+  await waitForSlice("Z")
+  await page.click("#center")
+  await waitForSlice("Z")
   const distinct=()=>page.evaluate(()=>{
     const x=id=>document.getElementById(id).getContext("2d").getImageData(0,0,720,432).data
     const a=x("original"),b=x("revised")

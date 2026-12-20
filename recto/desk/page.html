@@ -63,10 +63,10 @@ h1,h2,h3,p,figure{margin:0}a{color:inherit;text-underline-offset:3px}header,.row
 <figure><h3><span class="dot"></span>Original proposal</h3><canvas width="720" height="432" id="original" aria-label="Native section with original proposal"></canvas></figure>
 <figure><h3><span class="dot green"></span>Review copy</h3><canvas width="720" height="432" id="revised" aria-label="Same section with refitted proposal"></canvas></figure>
 </div>
-<div class="strip"><button id="back" aria-label="Previous plane">−</button><input id="depth" type="range" min="-24" max="24" value="0" aria-label="Slice offset in native voxels"><button id="next" aria-label="Next plane">+</button></div>
-<div class="row" style="margin-top:12px"><span id="sliceText" class="hint" aria-live="polite"></span><button id="center">Recenter</button></div>
+<div class="strip"><button id="back" aria-label="Previous plane">−</button><input id="depth" type="range" min="-24" max="24" value="0" aria-label="Slice offset in native voxels" title="Offset along this plane’s normal. Switch planes to keep the same center."><button id="next" aria-label="Next plane">+</button></div>
+<div class="row" style="margin-top:12px"><span id="sliceText" class="hint" aria-live="polite"></span><button id="center" title="Return all three axes to the selected review position">Recenter</button></div>
 <div class="rule" style="margin:18px 0;background:#38584f"></div>
-<div class="row"><span class="hint">VC3D focus · XYZ</span><strong id="focus" class="focus"></strong><button id="copy">Copy XYZ</button></div>
+<div class="row"><span class="hint">Section center · native XYZ</span><strong id="focus" class="focus"></strong><button id="copy">Copy XYZ</button></div>
 <div class="metrics"><div><small>Approved</small><span id="fixed" class="num"></span></div><div><small>Adjusted</small><span id="count" class="num tint"></span></div><div><small>Max shift · vx</small><span id="moved" class="num"></span></div></div>
 <p class="hint" id="interpret" style="margin-top:16px"></p>
 </section>
@@ -83,6 +83,8 @@ const scans=/*SCANS*/
 const show=(id,b=true)=>{$(id).hidden=!b}
 const say=(id,s)=>{$(id).textContent=s}
 const format=x=>x.toLocaleString("en-US")
+const normal={XY:2,XZ:1,YZ:0}
+const offsets=[0,0,0]
 let demo=true, job=null, url=null, current=null, report=null, ticket=0, timer
 const controls=["sample","own","first","second","scan","side","method"]
 for (const [k,v] of Object.entries(scans)) {
@@ -130,8 +132,9 @@ function fail(message) {
 function requestView() {
   if (!report || !job) return
   const index=Number($("site").value), plane=$("plane").value, delta=Number($("depth").value)
-  const pos=report.sites[index]
-  say("focus",pos.focus)
+  offsets[normal[plane]]=delta
+  say("focus","—")
+  $("copy").disabled=true
   say("copy","Copy XYZ")
   say("sliceText","Loading native "+plane+" section…")
   $("back").disabled=delta<=-24
@@ -140,7 +143,7 @@ function requestView() {
   current=null
   for (const id of ["original","revised"]) $(id).getContext("2d").clearRect(0,0,$(id).width,$(id).height)
   clearTimeout(timer)
-  timer=setTimeout(()=>job?.postMessage({type:"section",index,plane,delta,ticket:n}),70)
+  timer=setTimeout(()=>job?.postMessage({type:"section",index,plane,offsets:offsets.slice(),ticket:n}),70)
 }
 
 function paint(canvas,lines,tint) {
@@ -197,10 +200,11 @@ function ready(r,zip) {
   $("site").replaceChildren()
   r.sites.forEach((v,i)=>$("site").add(new Option("#"+(i+1)+" · "+v.distance.toFixed(2)+" vx · row "+v.row+", col "+v.column,i)))
   $("site").value="0"
+  offsets.fill(0)
   $("depth").value="0"
   $("plane").value="XY"
   $("overlay").checked=true
-  say("interpret","Positions are ranked by movement. Check adjacent planes for jumps to a neighboring sheet. A larger shift does not imply greater accuracy."+
+  say("interpret","Switch planes to keep the same center. Recenter resets all three axes. Positions are ranked by movement. Check adjacent planes for jumps to a neighboring sheet. A larger shift does not imply greater accuracy."+
     (r.subdivisions>1?" Coarse grid. Verify the original walk before adopting any changes.":""))
   show("preview",false)
   show("inspection")
@@ -235,7 +239,12 @@ function run() {
         say("counter",format(d.reads)+" blocks · "+format(d.reads*2)+" MiB read")
       }
       if (d.type==="ready") ready(d.report,d.zip)
-      if (d.ticket===ticket && d.type==="section") { current=d;redraw() }
+      if (d.ticket===ticket && d.type==="section") {
+        current=d
+        redraw()
+        say("focus",d.center.join(", "))
+        $("copy").disabled=false
+      }
       if (d.ticket===ticket && d.type==="sectionError") say("sliceText","Could not fetch this section. "+d.message)
     }
     job.postMessage({type:"fit",exampleRun:demo,id:demo?"139":$("scan").value,direction:demo?"right":$("side").value,
@@ -248,16 +257,27 @@ $("own").onclick=()=>mode(false)
 $("start").onclick=run
 $("cancel").onclick=stop
 for (const id of ["first","second","scan","side","method"]) $(id).onchange=()=>mode(false)
-$("site").onchange=$("plane").onchange=$("center").onclick=()=>{$("depth").value=0;requestView()}
+$("site").onchange=$("center").onclick=()=>{
+  offsets.fill(0)
+  $("depth").value=0
+  requestView()
+}
+$("plane").onchange=()=>{
+  $("depth").value=offsets[normal[$("plane").value]]
+  requestView()
+}
 $("depth").oninput=requestView
 $("back").onclick=()=>{$("depth").stepDown();requestView()}
 $("next").onclick=()=>{$("depth").stepUp();requestView()}
 $("overlay").onchange=redraw
 $("copy").onclick=async()=>{
+  const frame=current
+  if (!frame) return
   try {
-    await navigator.clipboard.writeText($("focus").textContent)
-    say("copy","Copied")
+    await navigator.clipboard.writeText(frame.center.join(", "))
+    if (current===frame) say("copy","Copied")
   } catch {
+    if (current!==frame) return
     const range=document.createRange()
     range.selectNodeContents($("focus"))
     const selection=window.getSelection()
