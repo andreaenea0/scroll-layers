@@ -55,6 +55,7 @@ def read_tifxyz(directory):
     """Return absolute float32 XYZ, a boolean validity grid and the original metadata.
 
     Missing, negative, nonfinite or masked vertices become (-1, -1, -1).
+    VC3D QuadSurface also excludes Z = 0. X and Y may be zero.
     A mask can be finer than the stored grid by integer factors along either
     axis. As in vc_reader, any zero in a vertex's pixel block excludes it.
     Legacy surface identifiers are left untouched. No UUID is required to read.
@@ -73,6 +74,7 @@ def read_tifxyz(directory):
         with np.errstate(over="ignore"):
             xyz[..., i] = plane
     ok = np.isfinite(xyz).all(axis=-1) & (xyz >= 0).all(axis=-1)
+    ok &= xyz[..., 2] > 0
     mask_path = folder / "mask.tif"
     if mask_path.exists() or mask_path.is_symlink():
         mask = _plane(mask_path, mask=True)
@@ -133,6 +135,9 @@ def _prepare(xyz, ok, pitch, voxel_um, metadata):
         if not np.isfinite(values).all() or values.min() < 0 or values.max() > float(f32.max):
             raise ValueError("Valid coordinates must be finite, nonnegative and fit float32")
         stored[..., i][ok] = values
+    # Check after the float32 cast, which can underflow a tiny positive Z.
+    if (stored[..., 2][ok] <= 0).any():
+        raise ValueError("VC3D requires positive Z at every valid vertex")
     low = np.min(stored, axis=(0, 1), where=ok[..., None], initial=np.inf)
     high = np.max(stored, axis=(0, 1), where=ok[..., None], initial=-np.inf)
     area = _area(stored, ok)
@@ -167,7 +172,8 @@ def write_tifxyz(directory, xyz, ok, *, pitch=(10., 20.), voxel_um=None, metadat
     Pitch is (voxels per column, voxels per row). Supply voxel_um for isotropic
     physical area in cm². Extra metadata must be JSON serializable and cannot
     override generated fields. Each new mesh gets a fresh UUID, independent of
-    its directory name. Invalid input vertices are ignored. No overwrite mode.
+    its directory name. Z must be positive for every valid vertex.
+    Invalid input vertices are ignored. No overwrite mode.
     """
     path = Path(directory)
     _check_destination(path)

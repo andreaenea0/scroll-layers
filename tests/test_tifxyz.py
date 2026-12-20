@@ -67,17 +67,18 @@ class TestTifxyz(unittest.TestCase):
     def test_diagonal_and_native_float32_bbox(self):
         grid = np.array([[[0., 0., 0.], [3., 0., 0.]],
                          [[0., 4., 0.], [3., 4., 2.]]])
+        grid[..., 2] += 1.
         meta = write_tifxyz(self.target, grid, self.ok[:2, :2], pitch=(3, 4))
         expected = (3 * np.hypot(4., 2.) + 4 * np.hypot(3., 2.)) / 2
         self.assertAlmostEqual(meta["area_vx2"], expected)
         self.assertEqual(meta["scale"], [1 / 3, 1 / 4])
         self.assertNotIn("area_cm2", meta)
         self.assertNotIn("voxel_size_um", meta)
-        grid[0, 0] = [1 / 3, 0., 0.]
+        grid[0, 0] = [1 / 3, 0., 1.]
         grid[1, 1] = -1
         other = write_tifxyz(self.root / "second mesh", grid, grid[..., 0] >= 0)
         self.assertEqual(other["area_vx2"], 0.)
-        self.assertEqual(other["bbox"][1], [3., 4., 0.])
+        self.assertEqual(other["bbox"][1], [3., 4., 1.])
         self.assertNotEqual(meta["uuid"], other["uuid"])
 
     def test_legacy_holes_no_mask_sparse_edge_and_tiled_input(self):
@@ -94,14 +95,24 @@ class TestTifxyz(unittest.TestCase):
         (self.target / "meta.json").write_text(json.dumps(legacy))
         xyz, keep, meta = read_tifxyz(self.target)
         self.assertEqual(meta, legacy)
-        self.assertEqual(keep.sum(), 8)
-        self.assertTrue(keep[0, 0])
+        self.assertEqual(keep.sum(), 7)
+        self.assertFalse(keep[0, 0])
         np.testing.assert_array_equal(xyz[~keep], -1.)
         d = self.root / "edge"
         result = write_tifxyz(d, xyz[:1], keep[:1])
         self.assertEqual(result["area_vx2"], 0.)
         self.assertEqual(result["bbox"][1][0], 110.)
         np.testing.assert_array_equal(read_tifxyz(d)[1], keep[:1])
+
+    def test_vc3d_zero_z(self):
+        for z in (0., 1.e-90):
+            self.xyz[0, 0] = [0., 0., z]
+            with self.assertRaisesRegex(ValueError, "positive Z"):
+                write_tifxyz(self.target, self.xyz, self.ok)
+            self.assertFalse(self.target.exists())
+        self.xyz[0, 0] = [0., 0., .001]
+        write_tifxyz(self.target, self.xyz, self.ok)
+        self.assertTrue(read_tifxyz(self.target)[1].all())
 
     def test_first_mask_page_and_block_veto(self):
         self.ok[0, 0] = False

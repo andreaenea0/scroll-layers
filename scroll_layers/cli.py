@@ -12,7 +12,10 @@ import numpy as np
 from .edge import read_edge
 from .trace import DEFAULT_LIMIT, trace, validate
 from .scan import NativeScan as PublicScan
-from .volume import local_array, window
+from .acquisition import add_copy_option, prompt_url, rim_frame, select
+from .frames import native_frame
+from .points import _unique
+from .volume import window
 
 
 def add_edge(cli):
@@ -31,11 +34,12 @@ def edge_args(args):
 def _prompt(args):
     if args.rim is not None:
         p, v = read_edge(args.rim, **edge_args(args)).prompt(args.offset)
-        return p, v, None
+        context = rim_frame(args.rim, args.volume_id)
+        return p, v, context.pop("volume_url", None), context
     if (args.index is not None or args.offset or args.start or args.stop is not None
             or args.side != "bottom"):
         raise ValueError("Edge controls require --rim")
-    record = json.loads(args.prompt.read_bytes())
+    record = json.loads(args.prompt.read_bytes(), object_pairs_hook=_unique)
     if not isinstance(record, dict):
         raise ValueError("Expected one JSON prompt")
     if "seed" in record and "advance" in record:
@@ -44,7 +48,7 @@ def _prompt(args):
         p, v = validate(record["points"], record["direction"])
     else:
         raise ValueError("Provide seed and advance, each containing seven XYZ triples")
-    return p, v, record.get("volume_url")
+    return p, v, prompt_url(record), native_frame(record, args.volume_id)
 
 
 def _spacing(url, spacing):
@@ -61,28 +65,18 @@ def _spacing(url, spacing):
 
 
 def _window(args, url, p, v):
-    volume = args.volume or url
-    if not isinstance(volume, str) or not volume:
-        raise ValueError("Supply --volume or a prompt with volume_url")
-    if "://" in volume:
-        if not args.cache:
-            raise ValueError("Supply --cache for a public volume")
-        scan = PublicScan(volume, args.cache, fetch=args.fetch, workers=args.workers)
-        if url and scan.base != PublicScan(url, args.cache).base:
-            raise ValueError("Selected CT differs from the prompt acquisition")
-        return scan.window(p, v), scan.base
-    if args.fetch:
-        raise ValueError("--fetch is only for a public volume")
-    return window(local_array(volume), p, v), None
+    scan, source, binding = select(args, url)
+    win = scan.window(p, v) if isinstance(scan, PublicScan) else window(scan, p, v)
+    return win, source, binding
 
 
 def _trace(args):
     dest = args.out
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(f"Choose a new output directory. {dest} already exists")
-    p, v, url = _prompt(args)
+    p, v, url, frame = _prompt(args)
     start = time.perf_counter()
-    win, source = _window(args, url, p, v)
+    win, source, binding = _window(args, url, p, v)
     spacing = _spacing(source or "", args.voxel_um)
     ready = time.perf_counter()
     result = trace(win.image, p, v, origin=win.origin, limit=args.limit)
@@ -96,6 +90,8 @@ def _trace(args):
                   load_seconds=round(ready-start, 3), trace_seconds=round(elapsed, 3))
     if args.fiber_check:
         record.update(filter="fiber-check")
+    if binding:
+        record["local_ct_check"] = binding
     if face_count:
         provenance = dict(method="scroll-layers", limit=result.limit,
                           ct_sha256=win.sha256, seed_xyz=p.tolist(), advance_xyz=v.tolist())
@@ -103,7 +99,9 @@ def _trace(args):
             provenance.update(filter="fiber-check", initial_limit=DEFAULT_LIMIT)
         if source:
             provenance["level0_url"] = source
-        meta = result.save(dest, voxel_um=spacing, metadata={"trace": provenance})
+        if binding:
+            provenance["local_ct_check"] = binding
+        meta = result.save(dest, voxel_um=spacing, metadata={"trace": provenance, **frame})
         record.update(surface=str(dest), area_vx2=meta["area_vx2"])
         if spacing is not None:
             record.update(voxel_size_um=spacing, area_cm2=meta["area_cm2"])
@@ -116,7 +114,7 @@ def _trace(args):
 def _seed(args):
     edge = read_edge(args.rim, **edge_args(args))
     p, v = edge.prompt(args.offset)
-    record = dict(seed=p.tolist(), advance=v.tolist())
+    record = dict(seed=p.tolist(), advance=v.tolist(), **rim_frame(args.rim, args.volume_id))
     with args.out.open("x", encoding="utf-8") as f:
         json.dump(record, f, indent=2, allow_nan=False)
         f.write("\n")
@@ -130,6 +128,7 @@ def main(argv=None):
     seed = subs.add_parser("seed", help="extract a seven-point prompt from a TIFXYZ rim")
     seed.add_argument("--rim", type=Path, required=True, help="existing TIFXYZ directory")
     add_edge(seed)
+    seed.add_argument("--volume-id", help="confirm the level-zero metadata.json id")
     seed.add_argument("--out", type=Path, required=True, help="new prompt JSON file")
     seed.set_defaults(fn=_seed)
 
@@ -138,6 +137,8 @@ def main(argv=None):
     source.add_argument("--prompt", type=Path, help="JSON file with seed and advance")
     source.add_argument("--rim", type=Path, help="existing TIFXYZ directory")
     add_edge(single)
+    single.add_argument("--volume-id", help="confirm the level-zero metadata.json id")
+    add_copy_option(single)
     single.add_argument("--volume", help="local Zarr, ZYX uint8 .npy or public Vesuvius Zarr URL")
     single.add_argument("--cache", type=Path, help="cache directory for public CT")
     single.add_argument("--workers", type=int, default=4, help="HTTP reader threads")

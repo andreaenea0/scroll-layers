@@ -25,7 +25,7 @@ scroll-layers span --anchors curves.json --volume scan.zarr --fit register \
   --out proposed.tifxyz --review-points inspect.json --review-percent 20
 ```
 
-A local `.npy` or level-zero Zarr array must have uint8 intensities in ZYX order. For a public Vesuvius Zarr URL add `--cache cache --fetch` on first use. A second run can omit `--fetch`. Use a new output directory. The output is a separate surface in the source coordinate frame. An empty fit exits with code 3 and writes no surface.
+If the guide file names a public acquisition, follow the [CT matching rules](method.md#match-the-ct-before-tracing) before using a local copy. A local `.npy` or level-zero Zarr array must have uint8 intensities in ZYX order. For a public Vesuvius Zarr URL add `--cache cache --fetch` on first use. A second run can omit `--fetch`. Use a new output directory. The output is a separate surface in the source coordinate frame. An empty fit exits with code 3 and writes no surface.
 
 ## PHerc0211 at a larger scale
 

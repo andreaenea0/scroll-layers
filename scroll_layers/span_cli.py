@@ -7,8 +7,7 @@ import time
 import numpy as np
 
 from .span import Guides, extract_guides, span
-from .scan import NativeScan as PublicScan
-from .volume import local_array
+from .acquisition import add_copy_option, prompt_url, rim_frame, select
 from .frames import native_frame
 from .points import _unique
 
@@ -27,8 +26,7 @@ def _guides(args):
         g = extract_lattice(args.rim, args.rows, cols)
     else:
         g = extract_guides(args.rim, args.rows, cols)
-    info = json.loads((args.rim/"meta.json").read_bytes(), object_pairs_hook=_unique)
-    source = native_frame(info, args.volume_id)
+    source = rim_frame(args.rim, args.volume_id)
     with args.out.open("x", encoding="utf-8") as file:
         json.dump(dict(g.record(), **source), file, allow_nan=False, indent=2)
         file.write("\n")
@@ -58,22 +56,7 @@ def _span(args):
         from .lattice import Lattice, lattice
         kind = Lattice
     g = kind(doc["rows"], doc["cols"], doc["xyz"])
-    original = doc.get("volume_url")
-    volume = args.volume or original
-    if not isinstance(volume, str) or not volume:
-        raise ValueError("Supply --volume or a guide file with volume_url")
-    if "://" in volume:
-        if not args.cache:
-            raise ValueError("Supply --cache for a public volume")
-        scan = PublicScan(volume, args.cache, fetch=args.fetch, workers=args.workers)
-        if original and PublicScan(original, args.cache).base != scan.base:
-            raise ValueError("Selected CT differs from the guide acquisition")
-        url = scan.base
-    else:
-        if args.fetch:
-            raise ValueError("--fetch is only for a public volume")
-        scan = local_array(volume)
-        url = None
+    scan, url, binding = select(args, prompt_url(doc))
     um = _spacing(url or "", args.voxel_um)
     start = time.perf_counter()
     if args.fit == "lattice":
@@ -87,6 +70,8 @@ def _span(args):
                   fit=args.fit, surface=None)
     if count:
         meta = {"risk_limit": args.max_risk, "fit": args.fit, **frame}
+        if binding:
+            meta["local_ct_check"] = record["local_ct_check"] = binding
         if url:
             meta["level0_url"] = url
         saved = result.save(args.out, voxel_um=um, metadata=meta)
@@ -137,6 +122,7 @@ def add_span(subs):
     job = subs.add_parser("span", help="trace between two or more curves on one sheet")
     job.add_argument("--anchors", type=Path, required=True, help="guide JSON with rows, cols, xyz")
     job.add_argument("--volume", help="local Zarr, uint8 ZYX .npy or public Vesuvius Zarr URL")
+    add_copy_option(job)
     job.add_argument("--cache", type=Path, help="public CT cache directory")
     job.add_argument("--workers", type=int, default=4, help="HTTP reader threads")
     job.add_argument("--fetch", action="store_true", help="permit public CT downloads")

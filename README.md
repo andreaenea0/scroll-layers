@@ -64,7 +64,7 @@ scroll-layers trace --rim segment.tifxyz --side bottom --index 58 \
 ```
 
 - Select an unbroken interval on two lines. `--stop` is exclusive. `--offset` skips voxels of arc along the rim before the 360-voxel window. Sides refer to the grid. `top` and `bottom` take a row, `left` and `right` a column.
-- Input is native uint8 CT in ZYX array order. Points and directions are XYZ. Local `.npy` arrays and Zarr level 0 work. For a supported public S3 URL add `--cache cache --fetch`. Without `--fetch` the reader stays offline.
+- Input is native uint8 CT in ZYX array order. Points and directions are XYZ. Local `.npy` arrays and Zarr level 0 work. For a supported public S3 URL add `--cache cache --fetch`. Without `--fetch` the reader stays offline. A named public scan needs a [matching acquisition](docs/method.md#match-the-ct-before-tracing). A local substitute must pass a cached block comparison or carry explicit operator confirmation.
 - Open the new directory as a TIFXYZ surface. It contains `x.tif`, `y.tif`, `z.tif`, `mask.tif` and `meta.json`. Missing coordinates are −1. A local scan needs `--voxel-um` for physical area. Exit code 3 means no complete face survived and no surface was written.
 - To inspect the input first, use `scroll-layers seed --rim segment.tifxyz --side bottom --index 58 --start 0 --stop 299 --out rim.json`. [Python interface, input constraints and method](docs/method.md).
 

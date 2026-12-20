@@ -8,6 +8,23 @@ A prompt contains `seed` and `advance`, each a list of seven XYZ triples. Use ab
 
 The `seed` command interpolates both the rim and the direction derived from the previous line. Both lines must be contiguous over the selected interval. The adjacent samples on each line and the displacement between them must be positive and below 54 voxels. Select a smaller interval if a distant hole intersects either line.
 
+### Match the CT before tracing
+
+A `volume_url` in a prompt or guide file names a native public acquisition. It must be a supported Vesuvius S3 URL. The `seed` and `guides` commands preserve public level-zero URLs from Scroll Layers metadata. For a rim or prompt with VC3D frame metadata, confirm its ID with `--volume-id` and use native units. Unknown scale, conflicting IDs or non-unit coordinate scale stop the job. The mesh grid pitch is a different quantity.
+
+For `trace` and `span`, the simplest way to replay a named scan is to omit `--volume` and use the original `--cache`. Changing to a different public acquisition fails before any fetch. To check a full local copy in another format, pass its path and the populated original cache together.
+
+```bash
+scroll-layers trace --prompt example.json --volume local.zarr --cache cache \
+  --out output/verified.tifxyz
+```
+
+This checks shape, uint8 type and every sampled block against the cached CT in native ZYX order. It reads no network data. Missing or different cached blocks stop the job. The check covers the used blocks and relies on a trusted cache.
+
+When the public cache is unavailable, you can attest a local copy with `--local-copy-of` followed by the exact URL from the input, without `--cache`. This prints a warning and records `operator-declared` in place of `cached-blocks`. Use it only after confirming the volume, level, origin and orientation independently. An unnamed input leaves that check to the operator. Local paths are accepted only from command-line arguments.
+
+For compatibility with VC3D QuadSurface, a valid exported vertex must have positive Z after conversion to float32. X or Y may be zero. On import, Z = 0 excludes the vertex and all incident quads. On export a valid vertex at Z = 0 raises an error. The writer never silently moves it.
+
 ### Python
 
 Run after the example in the [README](../README.md). The API keeps all coordinates absolute, even when the CT block has been cropped.
