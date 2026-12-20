@@ -2,6 +2,9 @@
 
 **Turn a few marks on a papyrus sheet into a surface you can check and revise in VC3D.** Scroll Layers traces one winding in X-ray CT, writes a new TIFXYZ and can mark places where a reviewer should inspect the fit. The core tools run on a CPU with no training or model weights.
 
+**[Download the PHerc. 211 review (1.32 MB)](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.zip)** · [Instructions and native VC3D checks](docs/review.md)  
+Unzip and open `review.html` to compare two fits at five locations. It runs offline without an install. The archive also contains the proposed TIFXYZ and the five VC3D inspection points.
+
 ![PHerc0211, the same native CT sampled on the published mesh, a cubic interpolant and our fit](evidence/211-5s-detail.png)
 
 ![Intersections of all three surfaces with two matched XY planes on PHerc0211](evidence/211-5s-xy.png)
@@ -33,11 +36,17 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e .
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m unittest discover -s tests -p test_edge.py
+```
+
+This first check uses synthetic CT and works offline after installation. For LZW-compressed input install `python -m pip install -e '.[vc3d]'`. For the public scan, run the following command in the same shell.
+
+```bash
 python -m bench.example --fetch --cache cache --out output/first.tifxyz \
     --save-prompt example.json
 ```
 
-This example fetches two small public evaluation files and 31 CT blocks (62 MiB of CT). It needs no reference mesh. On the tested build, PHerc1447 produced **347 quads, 398 vertices, 0.05144 cm²**. The first run includes download time. Use the same cache and a new destination to require additional support from the local fiber texture.
+This example fetches two small public evaluation files and 31 CT blocks (62 MiB of CT). It needs no reference mesh. On the tested build, PHerc1447 produced **347 quads, 398 vertices, 0.05144 cm²**. The first run includes download time. See [how to import a TIFXYZ](docs/review.md#inspect-in-vc3d) and use the exact PHerc1447 level-zero scan identified in `example.json`. Use the same cache and a new destination to require additional support from the local fiber texture.
 
 ```bash
 scroll-layers trace --prompt example.json --cache cache \

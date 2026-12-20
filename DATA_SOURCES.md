@@ -1,6 +1,6 @@
 # Data, attribution and reuse
 
-The [MIT license](LICENSE) covers the original software in this repository. No third-party model weights, raw CT volumes, ATLAS meshes or upstream evaluation packages are bundled. The CT panels, comparison tables and other derived data in [evidence](evidence/), [validation](validation/) and [regions](regions/) are supplied under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), subject to the source terms below. Please keep these credits with any redistribution. Third-party projects retain their own terms.
+The [MIT license](LICENSE) covers the original software in this repository. No third-party model weights, raw CT volumes, ATLAS meshes or upstream evaluation packages are bundled. The CT panels, comparison tables and other derived data in [evidence](evidence/), [validation](validation/), [regions](regions/) and [examples](examples/) are supplied under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), subject to the source terms below. Please keep these credits with any redistribution. Third-party projects retain their own terms.
 
 ## Native scans
 
@@ -22,6 +22,8 @@ Alterations for those four figures include cropping, sampling the CT on interpol
 ### Guided continuation
 
 PHerc0211 uses [acquisition 20250821151803](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0/.zarray) with [public segment 20261028201525](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz/meta.json) at 9.362 µm. [Source digests](edge_trial/sha256.json) identify the original pitch-20 TIFXYZ. The experiments use selected sparse guide positions on this surface as prompts, with the remaining positions retained for evaluation.
+
+The [PHerc0211 review packet](docs/review.md) uses that acquisition and segment. It includes a derived surface, five review coordinates, grayscale CT crops, resampled surface views and the XY intersections of two fits and the published mesh. Display values are windowed to 36–178. The CT, geometry, coordinates and derivative images are under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The original offline viewer code is MIT. Its build uses the same [registered case](evidence/revised/registered-0211.json) as the large guided example.
 
 The [region manifest](regions/sources.json) identifies the native meshes and SHA-256 digests for PHerc0800, PHerc1203, PHerc0841 and PHerc0009B. [Guide coordinates](regions/first/guides.json) are subsampled numeric derivatives of these released surfaces. Their entries name the native volume. [Selection metadata](regions/first/selection.json) record the exact crops. These data are credited to the Vesuvius Challenge scan teams named above under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The original meshes are not bundled.
 

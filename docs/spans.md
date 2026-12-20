@@ -2,6 +2,8 @@
 
 Use this when you can identify the **same side of one winding** at two or more places. Mark each curve across the sheet in the same order. Match lateral positions from curve to curve. Supply absolute XYZ in native voxels. If a guide leaves the sheet, the fit can follow it onto another winding.
 
+[Inspect a complete PHerc. 211 example offline](review.md) or import it into VC3D on the matching native acquisition.
+
 ## Start with a real scan
 
 Run from the [installed checkout](../README.md#try-it-on-real-ct). The short example generates two VC3D point collections from 18 published mesh positions on PHerc0800. It reads them back through the same command used for actual annotations.
