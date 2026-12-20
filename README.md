@@ -2,12 +2,14 @@
 
 **Correct a new papyrus trace while keeping the approved surface fixed.** Scroll Layers uses the local scan to move the new vertices and writes a separate editable TIFXYZ. The algorithms run on a CPU.
 
+**[Trace a missing winding from both sides](recto/winding/README.md)** · A new PHerc. 139 experiment produces a separate 34.72 cm² proposal between w045 and w047. Its winding identity still needs verification. The [test protocol](recto/winding/protocol.md) specifies twelve whole-winding removals, twelve adjacent controls and a second-scan check.
+
 | Registered reference | GrowPatch · 26.97 | Profile flow · 75.91 |
 |:---:|:---:|:---:|
 | ![Registered reference surface](evidence/flow1-surface-0.png) | ![GrowPatch surface](evidence/flow1-surface-1.png) | ![Profile flow surface](evidence/flow1-surface-2.png) |
 | ![Registered reference at Z 4176](evidence/flow1-xy-0.png) | ![GrowPatch at Z 4176](evidence/flow1-xy-1.png) | ![Profile flow at Z 4176](evidence/flow1-xy-2.png) |
 
-*PHerc. 139, winding 35. The amber line crosses an air gap in the native XY slice at Z 4176. The green line follows the sheet more closely. Horizontal fibers reappear in the center of the corrected CT render. The upper right is still missing. This is the largest recovery in our [24 development regions](recto/flow/development.md), with geometric scores above the images.*
+*PHerc. 139, winding 35. The amber line crosses a low-attenuation gap in the native XY slice at Z 4176. The green line follows the sheet more closely. Horizontal fibers reappear in the center of the corrected CT render. The upper right is still missing. This is the largest recovery in our [24 development regions](recto/flow/development.md), with geometric scores above the images.*
 
 **[Reproduce this recovery in Python](recto/flow/README.md#try-the-winding-35-recovery)** · Anchored profile flow uses public M7 predictions and, when needed, raw CT. It handles complete rectangular additions on the fine PHerc. 139 grid. It needs no ink labels or reference solution. [On 30 additional areas](recto/flow/results.md) the mean score went from 71.99 to 73.88 and the missed-or-far rate from 19.43% to 15.28%. Close agreement within two voxels fell from 57.18% to 54.64%. Inspect both versions before accepting a change.
 

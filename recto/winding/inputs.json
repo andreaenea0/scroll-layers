@@ -1,0 +1,381 @@
+{
+  "scan": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr",
+  "surface": "PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+  "bucket": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/",
+  "evaluation": {
+    "study": 46,
+    "development": [
+      29,
+      33,
+      39,
+      44,
+      48,
+      55,
+      58
+    ],
+    "test": [
+      24,
+      26,
+      28,
+      30,
+      32,
+      34,
+      36,
+      38,
+      40,
+      52,
+      54,
+      56
+    ],
+    "negative": [
+      23,
+      25,
+      27,
+      29,
+      31,
+      33,
+      35,
+      37,
+      39,
+      51,
+      53,
+      55
+    ]
+  },
+  "vc3d_revision": "728f25be9a086c530cfaed82836b3da0036dc1db",
+  "meshes": {
+    "23": {
+      "mesh": "PHerc0139/segments/20260311000000-w023_202603112281/mesh/20260311000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        337,
+        310
+      ],
+      "vertices": 87408,
+      "xyz_sha256": "b390c5024c72d49cebac6c325a1206e690310de5f596fca5675b838acc06681b"
+    },
+    "24": {
+      "mesh": "PHerc0139/segments/20260215000000-w024_2026021572/mesh/20260215000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        345,
+        322
+      ],
+      "vertices": 92317,
+      "xyz_sha256": "be4267b399e9fe077094f515d261a6928af035830d111d9433676545117c9d41"
+    },
+    "25": {
+      "mesh": "PHerc0139/segments/20250108000000-w025_2025010863/mesh/20250108000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        354,
+        331
+      ],
+      "vertices": 97807,
+      "xyz_sha256": "091b4a8648658527f7720a65f8813fd71b16fe2d18debad739b5c579b88e5257"
+    },
+    "26": {
+      "mesh": "PHerc0139/segments/20250108000001-w026_2025010854/mesh/20250108000001-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        362,
+        356
+      ],
+      "vertices": 111436,
+      "xyz_sha256": "46e66c3f85a910b8c4a05c863d3031371258a73f69d82b192879a65759f23d9b"
+    },
+    "27": {
+      "mesh": "PHerc0139/segments/20250108000002-w027_2025010845/mesh/20250108000002-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        356,
+        355
+      ],
+      "vertices": 107318,
+      "xyz_sha256": "eca9e7392d5702e124aad2325e72b3b98d1d3a36c84cb80e925ec98571cb671f"
+    },
+    "28": {
+      "mesh": "PHerc0139/segments/20250108000003-w028_2025010836/mesh/20250108000003-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        353,
+        358
+      ],
+      "vertices": 107710,
+      "xyz_sha256": "23bd6f48ebfdcfc9498a3b11e23e33cfe9d63ffec4aab4f9efcf67b7118ba5dc"
+    },
+    "29": {
+      "mesh": "PHerc0139/segments/20250108000004-w029_2025010827/mesh/20250108000004-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        351,
+        361
+      ],
+      "vertices": 107846,
+      "xyz_sha256": "05e918c725f4ebffaff0c6ef111d5625d875867e1c9c2ef68088fd9f0263d49f"
+    },
+    "30": {
+      "mesh": "PHerc0139/segments/20250108000005-w030_2025010818/mesh/20250108000005-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        347,
+        363
+      ],
+      "vertices": 108164,
+      "xyz_sha256": "44c633da07655288cb14fc853c6bc9bcc34ca190983bcd80e88fd8a6ad677c2e"
+    },
+    "31": {
+      "mesh": "PHerc0139/segments/20260130000000-w031_2026013019/mesh/20260130000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        344,
+        365
+      ],
+      "vertices": 108504,
+      "xyz_sha256": "c105baed90f88e4cc4540500b8398dbf01b2f8f7002fde1ba9718f98d26de3c2"
+    },
+    "32": {
+      "mesh": "PHerc0139/segments/20260203000000-w032_2026020303/mesh/20260203000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        345,
+        370
+      ],
+      "vertices": 110535,
+      "xyz_sha256": "91b278d5d7bb298dfe1d3a8a1e871ccebc0ce5ad1920dc93d99a9627a4bd1010"
+    },
+    "33": {
+      "mesh": "PHerc0139/segments/20260219000000-w033_2026021913/mesh/20260219000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        345,
+        373
+      ],
+      "vertices": 112113,
+      "xyz_sha256": "e856499d73c58aa46aa2dfcd6963720ef920a0b6581df5d8d003b44423bba4c9"
+    },
+    "34": {
+      "mesh": "PHerc0139/segments/20260303000000-w034_2026030317/mesh/20260303000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        342,
+        375
+      ],
+      "vertices": 111701,
+      "xyz_sha256": "bafa037b73842123af2ff4e0573b549aa56bca458163f8c043f46c3a9af12113"
+    },
+    "35": {
+      "mesh": "PHerc0139/segments/20260317000000-w035_2026031718/mesh/20260317000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        283,
+        255
+      ],
+      "vertices": 60865,
+      "xyz_sha256": "63371218c10cf105469da6cca0522248f7575f41a9212ba33a56458bae0334ad"
+    },
+    "36": {
+      "mesh": "PHerc0139/segments/20260316000000-w036_2026031607/mesh/20260316000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        291,
+        339
+      ],
+      "vertices": 84160,
+      "xyz_sha256": "119d5ab4ef6bbfc0ba12401cb07c3149aa06ed3a388a0b457f29c7752d9239cb"
+    },
+    "37": {
+      "mesh": "PHerc0139/segments/20260310000000-w037_2026031015/mesh/20260310000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        298,
+        350
+      ],
+      "vertices": 89514,
+      "xyz_sha256": "1df790eda5ef5e3549e1f4df72db9c649fad6071766954d5a671dea28d3865fc"
+    },
+    "38": {
+      "mesh": "PHerc0139/segments/20260306000000-w038_2026030608/mesh/20260306000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        301,
+        362
+      ],
+      "vertices": 94194,
+      "xyz_sha256": "c8834e68c9faa6054275006721d30c87411c5dbda915b08862713e346de0c11a"
+    },
+    "39": {
+      "mesh": "PHerc0139/segments/20260302000000-w039_2026030210/mesh/20260302000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        416,
+        375
+      ],
+      "vertices": 99510,
+      "xyz_sha256": "0edff18463cf1582798c102e6c5b0ef3e23ed7cf89d06c2b236421c2e94c0d05"
+    },
+    "40": {
+      "mesh": "PHerc0139/segments/20250831000000-w040_2025083102/mesh/20250831000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        311,
+        388
+      ],
+      "vertices": 104980,
+      "xyz_sha256": "eb9e2bc57c7b432bfa806d4ece7ff0973801051b5d66e7d99fca8527b8ac6abc"
+    },
+    "41": {
+      "mesh": "PHerc0139/segments/20260108000000-w041_2026010816/mesh/20260108000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        301,
+        390
+      ],
+      "vertices": 103619,
+      "xyz_sha256": "8d95c6a4aa5cf4c4e1d2407e22318fe305015ee8d2720435b0e5405d7e297da5"
+    },
+    "42": {
+      "mesh": "PHerc0139/segments/20260206000000-w042_2026020613/mesh/20260206000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        291,
+        383
+      ],
+      "vertices": 99050,
+      "xyz_sha256": "2550019652ad08968ffb13520a45dfd1120bc62383adacdfcf5e80ad4148ab91"
+    },
+    "43": {
+      "mesh": "PHerc0139/segments/20260112000000-w043_2026011217/mesh/20260112000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        297,
+        395
+      ],
+      "vertices": 104559,
+      "xyz_sha256": "e499e1c217f5a5ff72c5be107ca861addfe84bf83e900046c04763c05bcbfd9e"
+    },
+    "44": {
+      "mesh": "PHerc0139/segments/20260115000000-w044_2026011522/mesh/20260115000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        294,
+        397
+      ],
+      "vertices": 104730,
+      "xyz_sha256": "8d401ad90160c649245234366a4cab9c5bb9031aab403261481f52d5d7df2ff1"
+    },
+    "45": {
+      "mesh": "PHerc0139/segments/20260126000000-w045_2026012619/mesh/20260126000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        291,
+        401
+      ],
+      "vertices": 104044,
+      "xyz_sha256": "571913ca18628e249a5b54eca095e499922c051a128eb306184f51dbdd829366"
+    },
+    "46": {
+      "mesh": "PHerc0139/segments/20260325000000-w046_20260325/mesh/20260325000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        291,
+        402
+      ],
+      "vertices": 104361,
+      "xyz_sha256": "eb76d7687b68a60525e756ade9ec33d30437c030c81e82a5810beee9858f21c4"
+    },
+    "47": {
+      "mesh": "PHerc0139/segments/20260206000001-w047_2026020613/mesh/20260206000001-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        284,
+        410
+      ],
+      "vertices": 103731,
+      "xyz_sha256": "34b967f6b602381d7635e76aa401e0805b22f3a7280427ea9781a5877fb9e650"
+    },
+    "48": {
+      "mesh": "PHerc0139/segments/20260219000001-w048_2026021912/mesh/20260219000001-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        278,
+        414
+      ],
+      "vertices": 103596,
+      "xyz_sha256": "dc1ee0015af30455c4a7d48b1632867f0932c6ad7e4d3a919f14ad995431a78f"
+    },
+    "49": {
+      "mesh": "PHerc0139/segments/20260318000000-w049_20260318/mesh/20260318000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        275,
+        457
+      ],
+      "vertices": 112939,
+      "xyz_sha256": "eadc02d27605590f6d15b7c89e0c19054d14ebe87c280cc23cdc6ac900cff3f8"
+    },
+    "50": {
+      "mesh": "PHerc0139/segments/20260302000001-w050_2026030220/mesh/20260302000001-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        258,
+        189
+      ],
+      "vertices": 43682,
+      "xyz_sha256": "f110633b675d39e95f1606b5ad87cf55322f4ca2b4429bb0420875f736333b53"
+    },
+    "51": {
+      "mesh": "PHerc0139/segments/20260306000001-w051_2026030600/mesh/20260306000001-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        368,
+        467
+      ],
+      "vertices": 156361,
+      "xyz_sha256": "3a46df923c209bbd2a24ee71ba38ecd66b85ee63f4a88527fdac6b9577bb31a9"
+    },
+    "52": {
+      "mesh": "PHerc0139/segments/20260227000000-w052_2026022705/mesh/20260227000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        374,
+        475
+      ],
+      "vertices": 159516,
+      "xyz_sha256": "869cfc221c2eeaebfc6e075aab33e33d477ee8a24a794eee53773bb6481141c5"
+    },
+    "53": {
+      "mesh": "PHerc0139/segments/20260220000000-w053_2026022021/mesh/20260220000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        362,
+        504
+      ],
+      "vertices": 158195,
+      "xyz_sha256": "e99ad70850ef8324f484e075ed930d5a8a415d0b982eee16129dcbd8030da88c"
+    },
+    "54": {
+      "mesh": "PHerc0139/segments/20260206000002-w054_2026020617/mesh/20260206000002-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        372,
+        542
+      ],
+      "vertices": 170876,
+      "xyz_sha256": "7ab9957a49ee68df048a8591a5232a258b20838d977aa6a541f32c427b2de717"
+    },
+    "55": {
+      "mesh": "PHerc0139/segments/20251226000000-w055_2025122611/mesh/20251226000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        375,
+        507
+      ],
+      "vertices": 163091,
+      "xyz_sha256": "a45939a4197d4c7d78b8f14bd26b4e0c2144fa77b3333032d82c830b8ff46e5e"
+    },
+    "56": {
+      "mesh": "PHerc0139/segments/20260115000001-w056_2026011514/mesh/20260115000001-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        349,
+        474
+      ],
+      "vertices": 145447,
+      "xyz_sha256": "8388b754ba692acfbc6d9a3e285d9dfa0362e58b40484fa768f1ef1565d7f7f1"
+    },
+    "57": {
+      "mesh": "PHerc0139/segments/20260127000000-w057_2026012713/mesh/20260127000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        369,
+        476
+      ],
+      "vertices": 154927,
+      "xyz_sha256": "f7572fdeaa7b3fe86ff21eb92e70c3f369e5161e9dba556cb21d4672f7db8c50"
+    },
+    "58": {
+      "mesh": "PHerc0139/segments/20260210000000-w058_2026021020/mesh/20260210000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        365,
+        480
+      ],
+      "vertices": 152261,
+      "xyz_sha256": "4c081da39c81f324b9ec76868518dc8026924804a806e811891f77df92ce871f"
+    },
+    "59": {
+      "mesh": "PHerc0139/segments/20250223000000-w059_2025022312/mesh/20250223000000-on-20250728140407-9.362um-t2.tifxyz",
+      "shape": [
+        351,
+        487
+      ],
+      "vertices": 148432,
+      "xyz_sha256": "a8c0a3dc879c5c251d33f540018163674141d71cb675421f4950493433cab605"
+    }
+  }
+}

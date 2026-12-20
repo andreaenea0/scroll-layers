@@ -13,7 +13,7 @@ In one of our [first 24 reader comparisons](../reading.md), many of the sample l
 | ![Registered reference surface](../../evidence/flow1-surface-0.png) | ![GrowPatch surface](../../evidence/flow1-surface-1.png) | ![Profile flow surface](../../evidence/flow1-surface-2.png) |
 | ![Registered reference at Z 4176](../../evidence/flow1-xy-0.png) | ![GrowPatch at Z 4176](../../evidence/flow1-xy-1.png) | ![Profile flow at Z 4176](../../evidence/flow1-xy-2.png) |
 
-At Z 4176, the amber trace passes through an air gap. The green trace runs close to the cyan reference. Compare the fibers reappearing across the middle of the render. The top right remains dark. The mean M7 value on the proposed extension was 20.29 on a 0–255 scale. This is the only one of the 24 cases that triggered the raw CT branch.
+At Z 4176, the amber trace passes through a low-attenuation gap. The green trace runs close to the cyan reference. Compare the fibers reappearing across the middle of the render. The top right remains dark. The mean M7 value on the proposed extension was 20.29 on a 0–255 scale. This is the only one of the 24 cases that triggered the raw CT branch.
 
 | Measurement | GrowPatch | Persistent refit | Profile flow |
 |:---|---:|---:|---:|
