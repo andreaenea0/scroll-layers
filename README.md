@@ -4,7 +4,7 @@
 
 **[Trace three missing sheets in one run](recto/stack/README.md)** · Given only w058 and w062 plus M7 on PHerc. 1447, the middle prediction recovered **37.90% of w060** within two voxels. Local M7 reached 35.45% using both boundaries. Two successive VC3D neighbor steps from one boundary reached 20.42% outward and 18.55% inward. On six PHerc. 139 middle sheets the corresponding means were 38.34%, 32.47%, 17.62% and 22.51%.
 
-[All 19 targets and failures](recto/stack/results.md) · [Compare the CT on each surface](recto/stack/panels.md) · [Check the two unnumbered gaps](recto/stack/checks.md) · [Fixed test plan](recto/stack/protocol.md)
+[All 19 targets and failures](recto/stack/results.md) · [Compare the CT on each surface](recto/stack/panels.md) · [Check the two unnumbered gaps](recto/stack/checks.md) · [Compare 6,820 ATLAS crossings](recto/stack/atlas.md) · [Fixed test plan](recto/stack/protocol.md)
 
 ## A candidate sheet between w045 and w047 of PHerc. 139
 

@@ -6,6 +6,8 @@ If only every fourth surface has been traced, can we recover the middle one? Thi
 
 The middle prediction recovered 37.90% of PHerc. 1447 w060 and a mean of 38.34% on six PHerc. 139 targets within two native voxels. [The test](results.md) includes all runs with low peak counts. Use the outputs for review. The requested count may be wrong.
 
+A separate [check against ATLAS-15k](atlas.md) covers 6,820 positions in the two unnumbered intervals with w060 supplied. Mean agreement within two voxels reached 69.65% for the fitted single layer and 70.38% for local peaks. Both did better there than the one-sided controls.
+
 ## Try it on PHerc. 1447
 
 Use Python 3.10+ and run from the repository root. Start in a new output directory. Set one BLAS thread for more predictable memory and CPU use. The downloads can be substantial. A cache populated using `--fetch` can be reused with `--offline`.

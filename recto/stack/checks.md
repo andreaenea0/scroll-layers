@@ -6,6 +6,8 @@ This is a different experiment on PHerc. 1447. We **supply w060** and ask for a 
 
 The two candidate surfaces have areas of 20.98 and 21.77 cm². Those numbers describe the size of the predictions. The single-sheet test found at least one separate M7 peak on 83.01% and 75.78% of active profiles, respectively. CT and a second model support part of each surface. A third check favors equal spacing.
 
+A later [comparison with public ATLAS meshes](atlas.md) found 6,820 eligible positions using the flanks alone. The fitted method trails local peaks on 58–60 and edges ahead on 60–62. Coverage is limited to about one in twenty input positions.
+
 ## Intersections with material
 
 For each common ray we count a hit when a mesh intersection lies within three native voxels of an interior peak. We test the raw scan and the cosine channel of the [Lasagna prediction](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/representations/predictions/lasagna/20250521151220-lasagna-20260419180421/PHerc1447.lasagna.json) separately. “Both” requires two hits on the same ray. They may occur at different positions within the tolerance.
