@@ -8,6 +8,8 @@
 
 [Repair fine-grid holes with native CT](docs/dense.md) · In 501 small gaps, the method lowered XYZ error on **23 of 28 scrolls**. Across 126 larger gaps, it reduced CT sampling error on **22 of 22**. Large geometric errors still occurred more often on the small gaps. [Six matched comparisons and all losses](docs/dense.md#what-changes-in-the-ct) · [Plan fixed before scoring](docs/dense-plan.md)
 
+[Match neighboring profiles across an irregular gap](docs/profile-plan.md) · Test plan for 233 placements of real hole shapes, 356 new fine-grid gaps and a comparison with the earlier 141 VC3D Inpaint cases.
+
 ## A candidate sheet between w045 and w047 of PHerc. 139
 
 [Download the review mesh](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-review.zip) · [Download the stricter subset](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-supported.zip) · [Reconstruct it](recto/winding/README.md) · [Inspect eight CT comparisons](recto/winding/panels.md)
