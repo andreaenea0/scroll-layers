@@ -33,7 +33,7 @@ def bounded(scan, q, m):
         return None
 
 
-def matched(cache, fetch):
+def matched(cache, fetch, diagnostic=False):
     scans = {}
     skipped = set()
     for scan, key, ref, m in coarse_tiles(cache, fetch):
@@ -42,7 +42,12 @@ def matched(cache, fetch):
         q = ref.copy()
         q[m] = -1.0
         p0 = interpolate(q, m)
-        candidate = bounded(scans[scan], q, m)
+        try:
+            candidate = bounded(scans[scan], q, m)
+        except ValueError as exc:
+            if not diagnostic or str(exc) != "No intensity signal in requested patch":
+                raise
+            candidate = None
         if candidate is None:
             if scan != "PHerc1447-20250521151220":
                 raise ValueError("Unexpected missing support")
@@ -59,7 +64,8 @@ def matched(cache, fetch):
                 *stats(p, ref, m),
                 hashlib.sha256(p.astype("<f4").tobytes()).hexdigest(),
             ]
-    if skipped != UNSUPPORTED:
+    expected = UNSUPPORTED | ({"00-05", "00-13"} if diagnostic else set())
+    if skipped != expected:
         raise ValueError("Changed native support")
 
 
@@ -68,12 +74,18 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument(
+        "--diagnostic",
+        action="store_true",
+        help="Include the two all-zero profiles as abstentions after both earlier tests stopped",
+    )
     args = parser.parse_args()
     if args.output.exists():
         raise FileExistsError(args.output)
-    rows = list(matched(args.cache, args.fetch))
+    rows = list(matched(args.cache, args.fetch, args.diagnostic))
     export(rows, "irregular", args.output)
-    print("233 intended placements, 227 profile matches, 6 unchanged controls")
+    n = 8 if args.diagnostic else 6
+    print(f"233 intended placements, {233 - n} profile matches, {n} unchanged controls")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,27 @@
 # Scroll Layers
 
-**Trace a missing papyrus winding between two existing surfaces, or correct a new trace while keeping approved points fixed.** Both tools run on a CPU and write separate editable TIFXYZ meshes.
+**Repair a gap in a papyrus surface, trace a missing winding, or check a new trace against the CT.** The tools run on a CPU. They keep the input mesh and write proposals separately.
+
+## Try a real gap in VC3D
+
+The [PHerc. 814 example](docs/mend.md) proposes 145 vertices in three holes and leaves two distorted regions open. All 40,621 known vertices stay fixed. Run from the repository root with Python 3.10+.
+
+```sh
+python -m pip install numpy scipy tifffile imagecodecs numcodecs
+python -m recto.flow.mend example review-814 --fetch ../cache
+```
+
+Open `review-814/candidate.tifxyz` in acquisition `20250804134230` and load `review-814/check.vcobj` for the three inspection points. [Use a different surface](docs/mend.md#use-your-own-chart) · [See the 348 real holes](docs/mend.md#real-missing-regions)
+
+**What improves?** On [141 earlier VC3D Inpaint tests](docs/profile-results.md#earlier-vc3d-inpaint-cases), matching neighboring profiles reduced pooled normal error from 5.48 to 1.79 voxels. It improved 129 gaps and lost 12. On a new fine-grid test with raw CT, it reduced XYZ error against biharmonic interpolation in **349 of 356 gaps**. A separate irregular-mask test failed its coverage requirement. [All scores, examples and failures](docs/profile-results.md) · [Frozen tests](docs/profile-plan.md)
+
+## Trace a missing winding
 
 **[Trace three missing sheets in one run](recto/stack/README.md)** · Given only w058 and w062 plus M7 on PHerc. 1447, the middle prediction recovered **37.90% of w060** within two voxels. Local M7 reached 35.45% using both boundaries. Two successive VC3D neighbor steps from one boundary reached 20.42% outward and 18.55% inward. On six PHerc. 139 middle sheets the corresponding means were 38.34%, 32.47%, 17.62% and 22.51%.
 
 [All 19 targets and failures](recto/stack/results.md) · [Compare the CT on each surface](recto/stack/panels.md) · [Check the two unnumbered gaps](recto/stack/checks.md) · [Compare 6,820 ATLAS crossings](recto/stack/atlas.md) · [Fixed test plan](recto/stack/protocol.md)
 
-[Repair fine-grid holes with native CT](docs/dense.md) · In 501 small gaps, the method lowered XYZ error on **23 of 28 scrolls**. Across 126 larger gaps, it reduced CT sampling error on **22 of 22**. Large geometric errors still occurred more often on the small gaps. [Six matched comparisons and all losses](docs/dense.md#what-changes-in-the-ct) · [Plan fixed before scoring](docs/dense-plan.md)
-
-[Match neighboring profiles across an irregular gap](docs/profile-plan.md) · Test plan for 233 placements of real hole shapes, 356 new fine-grid gaps and a comparison with the earlier 141 VC3D Inpaint cases.
+[Earlier fine-grid results](docs/dense.md) · [Six trials with paired CT views](docs/dense.md#what-changes-in-the-ct)
 
 ## A candidate sheet between w045 and w047 of PHerc. 139
 

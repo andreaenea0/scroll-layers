@@ -1,6 +1,6 @@
 # Follow a layer through an irregular gap
 
-**Coverage update.** Six PHerc. 1447 placements require samples outside the scan. The original irregular command stops there. See the [failure report and secondary accounting](profile-boundary.md) for a replay of every intended placement.
+[Results and replay](profile-results.md) · The primary irregular command and [secondary coverage test](profile-boundary.md) both stopped. The diagnostic command in the results document accounts for all eight abstentions.
 
 A single CT profile may intersect several layers. Choosing the brightest peak can pull a reconstruction across the space between them. Here we estimate the small shift that aligns **neighboring profiles**. We integrate those shifts across the hole with all observed coordinates fixed.
 

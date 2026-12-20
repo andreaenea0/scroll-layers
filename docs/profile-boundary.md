@@ -1,5 +1,7 @@
 # Six gaps outside the available scan
 
+**Outcome.** The six-abstention replay below also stopped. Two additional masks returned no M7 signal. The [complete failure analysis](profile-results.md#irregular-masks-on-six-other-scrolls) keeps all 233 placements and reports the eight unsupported ones as ties. Neither protocol passed.
+
 The [original profile test](https://github.com/andreaenea0/scroll-layers/blob/70f00515ed019b9e35510f86c6c020f061a2e7ec/docs/profile-plan.md) requires full coverage. **The primary irregular test failed that requirement.** Its unchanged command stops at the out-of-bounds request on PHerc. 1447. This addendum defines a separate, complete accounting before evaluating the irregular scores with a fallback. The other protocols are unchanged.
 
 The first PHerc. 1447 source segment, `20250502184201-auto_grown_20250502163549332`, contains points beyond the [native M7 extent](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1447/representations/predictions/surfaces/20250521151220-surface-20260413222639-surface-m7-L0-th0.2.zarr/0/.zarray). The z dimension is 24,297. In the first affected case even the interpolated patch spans z = 24,337.64 to 24,722.28. Six placements request unavailable measurements. At 486 of their 496 hidden vertices the saved reference is itself outside the trilinear sampling domain. This is a limit of the chosen inputs. We cannot infer the cause or the true position of those vertices.
