@@ -26,18 +26,46 @@ def checksums(rows):
     return sha256(s.encode()).hexdigest()
 
 
+# The paired runs preceded the explicit VC3D Z > 0 rule. Keep the two
+# versions distinct and permit only this exact, documented reader update.
+OLD_READER = "28d220b55987be6c4b02e84ecba0378fddaafea6116b411b3d9ece3dc4475ac9"
+READER = "c32f557e877803825d350831f19bf0246445de97ac882b2792146b826b52aa3d"
+
+
+def check_inputs(cache):
+    """Compare every original plane to the old nonnegative-XYZ convention."""
+    import tifffile
+    from .paired_inputs import inputs, manifest
+
+    meshes, _ = inputs(cache)
+    vertices = 0
+    zmin = np.inf
+    for key, spec in manifest()["meshes"].items():
+        folder = cache/spec["path"]
+        raw = np.stack([tifffile.imread(folder/(m+".tif")) for m in "xyz"], axis=-1).astype(np.float32)
+        ok = np.isfinite(raw).all(-1) & (raw >= 0.).all(-1)
+        if not np.array_equal(np.where(ok[..., None], raw, -1.), meshes[key]):
+            raise ValueError(f"TIFXYZ reader changes coordinates in {key}")
+        vertices += int(ok.sum())
+        zmin = min(zmin, float(raw[ok, 2].min()))
+    if len(meshes) != 35 or vertices != 1792914 or zmin != 746.208740234375:
+        raise ValueError("Check number of meshes, vertices and minimum Z")
+    print("Both reader conventions agree on", vertices, "vertices in", len(meshes), "meshes, minimum Z", zmin)
+
+
 def published():
     plan = document("paired-plan.json", PLAN)
     note = document("paired-runtime.json", NOTE)
     report = document("revised/paired-native.json", REPORT)
     script = "bench/paired_trial.py"
+    reader = "scroll_layers/tifxyz.py"
     actual = version()
-    if actual.pop(script) != note["shipped_source"]:
-        raise ValueError("Check current trial script")
+    recorded = plan["sources"]
+    expected = {**recorded, script: note["shipped_source"], reader: READER}
     prior = (ROOT/script).read_bytes().replace(b"timeout=710", b"timeout=180")
-    actual[script] = sha256(prior).hexdigest()
-    if (actual != plan["sources"] or actual != report["sources"] or
-            actual[script] != note["first_source"] or note["initial_plan"] != PLAN or
+    if (actual != expected or recorded != report["sources"] or recorded[reader] != OLD_READER or
+            recorded[script] != sha256(prior).hexdigest() or
+            recorded[script] != note["first_source"] or note["initial_plan"] != PLAN or
             plan["sites"] != SITES or report["sites"] != SITES or
             report["inpaint"] != GROW or plan["release"]["grow"] != GROW):
         raise ValueError("Selection, native tool or numerical sources changed")
@@ -76,9 +104,12 @@ def replay(out, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, help="directory with new blind inputs and predictions")
+    parser.add_argument("--cache", type=Path, help="compare both TIFXYZ validity rules on the pinned input meshes")
     args = parser.parse_args()
     expected, _ = published()
     print(len(expected), "published cases", checksums(expected))
+    if args.cache:
+        check_inputs(args.cache)
     if args.out:
         replay(args.out, expected)
 

@@ -20,7 +20,7 @@ from scroll_layers.volume import PublicScan
 from .panels import Blocks
 from .review_pack import FOLDER, NATIVE, ROOT, VOLUME, VOXEL
 
-PACKET = "43927cf0777858e400c5157561e8a93054ef6f76f282c4a4c0052e2f3936c842"
+PACKET = "a5ea97a5e345da75bac9cbfce6bda3ddf0de47b43e9fd7a59326db95373f8809"
 BINS = {
     "AppRun": "11ca9b627d1f8783e37eed6073c7f63338b4ab95b4bb22c45850091684995c4e",
     "usr/bin/vc_render_tifxyz": "22cb85761539c6a8761e76749e19fffbda6de16f0b035908c607fe861e1a1cb1",

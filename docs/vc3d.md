@@ -2,6 +2,8 @@
 
 The shortest route starts with XY marks. Convert ordered point collections into guides, grow the sheet in CT and give a reviewer the proposed surface together with markers on its uncertain parts. Existing stores are never opened by the packaging command. Keep your work in a separate review workspace until you have checked the sheet.
 
+For a prepared store with no build step, [open the PHerc. 211 example](review.md#open-both-objects-from-one-file) in a separate project on its original level-zero CT.
+
 ## Try a complete interchange on PHerc0800
 
 Start from the repository root with a Python environment set up per the [quick start](../README.md). For optional `.vcobj` exchange, install the TIFF LZW decoder and build the two [upstream tools](https://github.com/ScrollPrize/villa/tree/01e218ad228c9c40e7213dc512317d01f13e5085/vc_object_store) with the adapters enabled. We tested the tools at revision `01e218ad228c9c40e7213dc512317d01f13e5085`. They are separate from the GUI. Follow upstream instructions for the native dependencies. The paths in this example assume a neighboring Villa checkout.

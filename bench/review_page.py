@@ -36,6 +36,8 @@ input[type=range]{accent-color:#d5e7ee;flex:1;min-width:90px;cursor:pointer}
 .slider{gap:7px;padding-top:8px}.slider button{padding:0 9px;font-size:18px}.slider output{min-width:72px}
 .over{margin:6px 0;gap:14px;font-size:14px}.actions{padding-top:13px;margin-top:14px;border-top:1px solid var(--line)}
 #choice{display:flex;flex-wrap:wrap;gap:6px}#choice button{padding:5px 9px;font-size:14px}
+#focusXYZ,#note{font-size:14px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:6px}
+#focusXYZ{width:20ch;cursor:text}#note{width:100%;margin-top:9px}
 #votes{margin-left:auto}#download{background:#bedde5;color:#0a1e26;font-weight:600}
 #summary{padding-top:7px;color:var(--ref)}#summary:empty{display:none}
 footer{padding-top:15px}p{margin:7px 0}.tick{display:block;width:100%;padding-top:6px}
@@ -59,8 +61,9 @@ footer{padding-top:15px}p{margin:7px 0}.tick{display:block;width:100%;padding-to
 <button class="thumb" id="aPanel" aria-pressed="true"><img id="aImage" alt="Surface A detail"><strong class="a" id="aName">A</strong></button>
 <button class="thumb" id="bPanel" aria-pressed="false"><img id="bImage" alt="Surface B detail"><strong class="b" id="bName">B</strong></button>
 </div>
-<p class="small">Select a detail to switch the overview. Each crop is 200 × 140 nominal voxels. Hatching marks gaps. Method order varies by location.</p>
+<p class="small">Select a detail to switch the overview. Each crop is 200 × 140 nominal voxels. Hatching marks gaps. The A/B order is shuffled each time you open this file.</p>
 <div id="choice" role="group" aria-label="Your judgment"></div>
+<input id="note" type="text" autocomplete="off" placeholder="Optional note on this location" maxlength="800" aria-label="Site note">
 <div class="small" id="summary" aria-live="polite"></div>
 </section>
 <section>
@@ -68,7 +71,7 @@ footer{padding-top:15px}p{margin:7px 0}.tick{display:block;width:100%;padding-to
 <div id="xy"><img id="slice" width="256" alt="Measured XY section"><canvas id="overlay" width="1024" height="512"></canvas></div>
 <div class="slider"><button id="prev" aria-label="Previous plane">−</button><input id="plane" aria-label="Slice" type="range" min="0" max="4" value="2" step="1"><button id="next" aria-label="Next plane">+</button><output class="num" id="z"></output></div>
 <div class="row over"><label class="a"><input type="checkbox" id="showA" checked>A</label><label class="b"><input type="checkbox" id="showB" checked>B</label><label class="r"><input type="checkbox" id="showR">Published trace</label><label><input id="raw" type="checkbox">CT only</label></div>
-<div id="xyhelp" class="small num"></div>
+<div class="row"><label class="small">VC3D Focus <input id="focusXYZ" class="num" readonly aria-label="Copy this XYZ to the VC3D Focus field"></label><span id="xyhelp" class="small num"></span></div>
 </section>
 </div>
 <div class="actions">
@@ -76,7 +79,7 @@ footer{padding-top:15px}p{margin:7px 0}.tick{display:block;width:100%;padding-to
 <button id="download" type="button">Save review JSON</button>
 </div>
 <footer>Five locations selected by the reconstruction’s priority score, one per band. These are challenging examples. They cannot estimate overall accuracy. The reference is a prior trace. A line near it can still land on the wrong winding. Check adjacent native slices in VC3D before editing.
-<p>CT and reference from the Vesuvius Challenge · acquisition 20250821151803 · 9.362 µm per voxel · display 36–178 · CC BY-NC 4.0 · Full credits in README.txt. This viewer works offline. It sends nothing and keeps your choices only until you close it.</p></footer>
+<p>CT and reference from the Vesuvius Challenge · acquisition 20250821151803 · 9.362 µm per voxel · display 36–178 · CC BY-NC 4.0 · Full credits in README.txt. This viewer works offline. Click the Focus coordinates to select them. Copy them into VC3D and press Enter to inspect that XY plane. Save your choices before reloading. The viewer sends nothing.</p></footer>
 <script id="data" type="application/json">@@SAMPLE@@</script>
 <script>
 "use strict";
@@ -87,6 +90,19 @@ const colors=["#ffbf69","#67dcff","#cbff99"];
 const choices=["A","B","Both","Neither","Unclear"];
 let site=0, focus=0, revealed=false;
 const votes=data.sites.map(()=>null);
+const notes=data.sites.map(()=>"");
+const seen=data.sites.map(()=>({names:false,trace:false}));
+const atVote=data.sites.map(()=>null);
+const first=[0,1,0,1,Number(Math.random()>.5)];
+for(let i=first.length-1;i>0;i--) {
+  const j=Math.floor(Math.random()*(i+1));
+  [first[i],first[j]]=[first[j],first[i]];
+}
+data.sites.forEach((s,i)=>{
+  if(s.methods[0]===first[i])return;
+  s.methods.reverse(); s.views.reverse();
+  s.cuts.forEach(t=>{[t.lines[0],t.lines[1]]=[t.lines[1],t.lines[0]];});
+});
 const image=bytes=>"data:image/png;base64,"+bytes;
 function position(k, el, attr) {el.style[attr]=(100*k).toFixed(4)+"%";}
 function active(el,flag) {el.setAttribute("aria-pressed",String(flag));}
@@ -98,6 +114,7 @@ function pushButton(target,name,fn) {
 const nav=data.sites.map((_,k)=>pushButton("sites",String(k+1),()=>openSite(k)));
 const replies=choices.map(name=>pushButton("choice",name,()=>{
   votes[site]=(votes[site]===name?null:name);
+  atVote[site]=votes[site]===null?null:{...seen[site]};
   updateVotes();
 }));
 function updateVotes() {
@@ -107,10 +124,13 @@ function updateVotes() {
 }
 function paintSlice() {
   const s=data.sites[site], j=Number($("plane").value), cut=s.cuts[j];
+  if(revealed)seen[site].names=true;
+  if(!$("raw").checked&&$("showR").checked)seen[site].trace=true;
+  $("focusXYZ").value=[s.origin[0]+data.width/2,s.origin[1]+data.height/2,cut.z].join(", ");
   $("slice").src=image(cut.image);
   $("z").textContent="Z "+cut.z;
   $("prev").disabled=j===0; $("next").disabled=j===s.cuts.length-1;
-  $("xyhelp").textContent="Origin "+s.origin.join(", ")+"   ·   "+data.width+" × "+data.height+" voxels";
+  $("xyhelp").textContent="Origin "+s.origin.join(", ");
   const c=$("overlay").getContext("2d");
   c.setTransform(4,0,0,4,0,0);
   c.clearRect(0,0,data.width,data.height);
@@ -141,9 +161,12 @@ function showOverview(k) {
 }
 function openSite(k) {
   site=k; const s=data.sites[site];
-  $("coord").textContent="XYZ   "+s.xyz.map(x=>x.toFixed(1)).join("   ·   ");
+  $("coord").textContent="Review vertex   "+s.xyz.map(x=>x.toFixed(1)).join("   ·   ");
   $("aImage").src=image(s.views[0]); $("bImage").src=image(s.views[1]);
-  $("plane").value="2"; $("raw").checked=false;
+  $("plane").value="2"; $("raw").checked=true;
+  $("showA").checked=true; $("showB").checked=true; $("showR").checked=false;
+  revealed=false; active($("reveal"),false); $("reveal").textContent="Reveal methods";
+  $("note").value=notes[k];
   $("advance").textContent=k===data.sites.length-1?"First site ↺":"Next site →";
   showOverview(0); updateVotes();
 }
@@ -165,11 +188,17 @@ $("advance").onclick=()=>openSite((site+1)%data.sites.length);
 $("plane").oninput=paintSlice;
 $("prev").onclick=()=>{$("plane").stepDown();paintSlice();};
 $("next").onclick=()=>{$("plane").stepUp();paintSlice();};
-for(const id of ["showA","showB","showR","raw"]) $(id).onchange=paintSlice;
+$("focusXYZ").onclick=()=>$("focusXYZ").select();
+$("note").oninput=()=>{notes[site]=$("note").value;};
+$("raw").onchange=paintSlice;
+for(const id of ["showA","showB","showR"]) $(id).onchange=()=>{
+  $("raw").checked=false; paintSlice();
+};
 function decisions() {
-  return {version:1, scan:data.scan, volume:data.volume, geometry:data.geometry,
+  return {version:2, scan:data.scan, volume:data.volume, geometry:data.geometry,
     sites:data.sites.map((s,k)=>({id:k+1, xyz:s.xyz, row:s.row, col:s.col,
-      method_a:names[s.methods[0]],method_b:names[s.methods[1]],vote:votes[k]}))};
+      method_a:names[s.methods[0]],method_b:names[s.methods[1]],vote:votes[k],note:notes[k],
+      visible_before_vote:atVote[k],xy_focus:[s.origin[0]+data.width/2,s.origin[1]+data.height/2,s.cuts[2].z]}))};
 }
 $("download").onclick=()=>{
   const a=document.createElement("a");

@@ -86,17 +86,23 @@ def sample(run, cache, fetch):
     maps = [gray(surface(p, reader, (0, 0, w, h), (970, 180))) for p in grids]
     records = []
     width, height = 256, 128
-    for i, site in enumerate(selected):
+    for site in selected:
         row, col = site["row"], site["col"]
         xyz = solution[row, col]
         if not np.array_equal(xyz, site["xyz"]):
             raise ValueError("Review point drift")
         box = (col-5, row-3.5, col+5, row+3.5)
-        order = [0, 1] if i % 2 else [1, 0]
+        order = [0, 1]
         views = [gray(surface(grids[j], reader, box, (200, 140))) for j in order]
         cuts = []
+        # Equal treatment of the two proposed positions. The exported marker
+        # stays on the actual mesh, while CT sections use this common center.
+        other = smooth[row, col]
+        if (other < 0.).any() or not np.isfinite(other).all():
+            raise ValueError("Missing second proposal at the review site")
+        center = (xyz+other)*.5
         for dz in Z_OFFSETS:
-            raw, origin, z = xy_crop(reader, xyz+[0, 0, dz], width, height)
+            raw, origin, z = xy_crop(reader, center+[0, 0, dz], width, height)
             strokes = [lines(p, origin, z, width, height)
                        for p in (grids[order[0]], grids[order[1]], truth)]
             cuts.append(dict(z=int(z), image=gray(raw), lines=strokes))
@@ -124,15 +130,20 @@ def instructions():
 1. Open review.html after extracting the archive. It works offline in a
    modern web browser. It contains two surface views and the same five
    measured XY sections per site. Step through the planes and toggle the
-   colored lines. The two methods change sides. The green line is an
+   colored lines. A/B order is shuffled on opening. The green line is an
    optional reference. Choose a response or leave any site unreviewed.
-   Save review JSON before closing if you want to keep your notes. All
-   choices stay on this device. The file is for a person to interpret.
+   Save review JSON before closing or reloading. It contains choices,
+   optional notes, method order and whether names or the reference were
+   displayed at each site before that vote. All choices stay on this device.
 
 2. To inspect the proposed mesh in VC3D, open a separate workspace for
    PHerc0211, scan {ACQ}, native level zero at {VOXEL:g} micrometers.
    Use the entire {FOLDER} directory. The five locations are in the
-   VC3D point collection inspect.json. Compare with the same native slices.
+   VC3D point collection inspect.json. To navigate directly, click the
+   integer Focus XYZ in the offline viewer and copy it to the VC3D Focus
+   field. Press Enter. Use axis-aligned slice planes and compare the same
+   native XY section. Its center is midway between the two proposals,
+   so the vertex in the point collection may be slightly off that plane.
    Do not merge the surface before inspecting the path in 3D. A review
    JSON exported from the browser is separate from the point collection.
 

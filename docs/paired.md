@@ -72,7 +72,7 @@ export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 export APP=/path/to/squashfs-root/AppRun
 python -m bench.paired_inputs --cache cache/pairs --fetch --out output/paired
 python -m bench.paired_trial predict --out output/paired --ct cache --fetch --apprun "$APP"
-python -m bench.paired_verify --out output/paired
+python -m bench.paired_verify --out output/paired --cache cache/pairs
 python -m bench.paired_trial score --out output/paired --cache cache/pairs
 python -m bench.paired_panels --study output/paired --cache cache/pairs --ct-cache cache \
   --fetch --out output/first.png
@@ -86,3 +86,9 @@ python -m bench.paired_natural --cache cache/pairs --out output/natural.json
 ```
 
 Preparation downloads about 46 MiB of meshes. Prediction downloads additional CT blocks and M7 data. Keep the two separate. A local M7 root with `PHerc0500P2.zarr` and `PHerc0814.zarr` can be passed via `--m7`. Rerunning the same prediction command checks and skips complete cases. Use a fresh directory for each comparison. The verification step compares every array digest to our saved run. Floating point libraries can affect exact reproduction. Report any mismatch separately before comparing the numerical scores.
+
+### Reader versions
+
+The original run used the [reader at 2844557](https://github.com/andreaenea0/scroll-layers/blob/28445579cf4906aef06126493287b952eacad57d/scroll_layers/tifxyz.py). The [VC3D compatibility change](https://github.com/andreaenea0/scroll-layers/commit/eb2b4d3cbfd95fe9342bbc0f5209f1eb934f7023) made positive Z mandatory on export and excluded zero-Z vertices on import. The verifier checks the original plan and report against each other, pins the revised reader separately and rejects any other change to the recorded sources. The original source and result digests are unchanged.
+
+Run `python -m bench.paired_verify --cache cache/pairs` after input preparation to compare every voxel coordinate against the earlier eligibility rule. Both conventions gave identical positions and masks across all 35 input grids, with 1,792,914 valid vertices and minimum Z of 746.208740234375. The exact blind selection digest was unchanged. For a fresh numerical replay, use a new output directory. The prediction reader checks the version that actually produced each file.

@@ -2,8 +2,8 @@
 
 **Turn a few marks on a papyrus sheet into a surface you can check and revise in VC3D.** Scroll Layers traces one winding in X-ray CT, writes a new TIFXYZ and can mark places where a reviewer should inspect the fit. The core tools run on a CPU with no training or model weights.
 
-**[Download the PHerc. 211 review (1.32 MB)](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.zip)** · [Instructions and native VC3D checks](docs/review.md)  
-Unzip and open `review.html` to compare two fits at five locations. It runs offline without an install. The archive also contains the proposed TIFXYZ and the five VC3D inspection points.
+**[Download the PHerc. 211 review (1.32 MB)](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.zip)** · **[VC3D store](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.vcobj)** · [Instructions and native checks](docs/review.md)  
+Unzip and open `review.html` to compare two fits at five locations. It runs offline without an install. The archive includes the TIFXYZ and inspection points. The optional read-only store puts both into one file for the matching native project.
 
 ![PHerc0211, the same native CT sampled on the published mesh, a cubic interpolant and our fit](evidence/211-5s-detail.png)
 
