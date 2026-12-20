@@ -81,8 +81,12 @@ The [small PHerc. 139 example](recto/fixtures/README.md) contains a 40 × 40 exc
 
 ## VC3D edge extension
 
-[Native grid trials and source links](recto/field.md) · [Fine-grid FoldBridge trials](recto/foldbridge.md). The meshes, raw CT and M7 volume metadata are from the Vesuvius Challenge open dataset. The [FoldBridge walk](https://github.com/ScrollPrize/villa/tree/undefined/volume-cartographer/apps/VC3D) is part of VC3D. We use its public executable and compare the results with corrections from our own solver. Selection and scoring use [Mihajlo Nestorović’s public benchmark](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9). Numerical measurements and derived comparison materials are under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+[Native grid trials and source links](recto/field.md) · [Fine-grid FoldBridge trials](recto/foldbridge.md). The meshes, raw CT and M7 volume metadata are from the Vesuvius Challenge open dataset. The [FoldBridge walk](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db/volume-cartographer/apps/VC3D) is part of VC3D. We use its public executable and compare the results with corrections from our own solver. Selection and scoring use [Mihajlo Nestorović’s public benchmark](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9). Numerical measurements and derived comparison materials are under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 ### Downstream ink comparison
 
 [The 24-region experiment](recto/reading.md) uses [Scroll Prize's public labels and supervision masks](https://huggingface.co/buckets/scrollprize/datasets/resolve/ink_9um/README.md) and five [public meshes and surface volumes](recto/reading-plan.json) on PHerc. 139 under the Vesuvius Challenge data terms. Reader V4 is by [DomRusso2](https://github.com/DomRusso2/reader-v4). Its [released weights](https://huggingface.co/domenicor046/reader-v4) are MIT-licensed. We used the [Villa model and VC3D renderer](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db). Only aggregate and per-region numerical comparisons are included. No model weights, ink maps, labels or readings are distributed.
+
+### Browser package
+
+The [local browser application](recto/desk/README.md) includes the same [winding 58 data](recto/fixtures/README.md) credited above, four derived CT panels and a numerical check of the recalibrated coordinates. The embedded example data and panels retain [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The original application code is [MIT](LICENSE).

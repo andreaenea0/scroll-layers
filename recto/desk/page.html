@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Scroll Layers · Review an edge</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ee;--fg:#152f2b;--calm:#556560;--edge:#d8dcd4;--card:#fefefa;--ink:#155d4b;--pad:clamp(16px,2.1vw,28px)}
+*{box-sizing:border-box}body{margin:0 auto;color:var(--fg);background:var(--bg);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main,header,footer{max-width:1330px;margin:auto;padding:0 clamp(16px,3.8vw,52px)}[hidden]{display:none!important}
+h1,h2,h3,p,figure{margin:0}a{color:inherit;text-underline-offset:3px}header,.row,.pair,nav{display:flex;align-items:center;gap:12px}header{justify-content:space-between;padding-top:24px;padding-bottom:24px}.brand{font:600 24px/1.1 Georgia,serif;letter-spacing:-.7px}.brand svg{width:37px;height:36px;color:var(--ink)}.tag{font-size:12px;font-weight:650;color:var(--calm)}.top{border-top:1px solid #ccd2c9;padding:24px 0 25px;display:flex;align-items:end;justify-content:space-between;gap:20px}.top p{color:var(--calm);max-width:57ch;margin-top:8px}h1{font:400 clamp(30px,3.35vw,47px)/1.07 Georgia,serif;letter-spacing:-1.3px}h2{font-size:18px;font-weight:650;letter-spacing:-.35px}h3{font-size:14px}small,.hint,figcaption,footer{font-size:13px;color:var(--calm)}.label{font-size:11px;letter-spacing:1.35px;font-weight:700;text-transform:uppercase;color:var(--calm)}.layout{display:grid;grid-template-columns:minmax(286px,337px) minmax(0,1fr);align-items:start;gap:20px}.card{background:var(--card);border:1px solid var(--edge);border-radius:16px;box-shadow:0 2px 6px #273a3105;padding:var(--pad)}.pad{display:grid;gap:16px}.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#edefe9;border-radius:11px;gap:4px}.tabs button{border:1px solid transparent;box-shadow:none;background:none;color:var(--calm);padding:9px 5px;font-size:13px}.tabs button[aria-pressed=true]{color:var(--fg);background:white;border-color:var(--edge);box-shadow:0 1px 3px #0114}.muted{color:var(--calm)}button,input,select{font:inherit;color:inherit;min-width:0}button,.action,select,input[type=file]{padding:10px 12px;border:1px solid #c8d2ca;border-radius:8px;background:#fff;cursor:pointer}select,input{display:block;width:100%;margin-top:5px}input[type=file]{font-size:12px;padding:8px;overflow:hidden}input::file-selector-button{padding:7px;background:#eef3ed;border:0;border-radius:5px;margin-right:6px;cursor:pointer}input[type=range],input[type=checkbox]{accent-color:var(--ink)}input[type=checkbox]{display:inline;width:auto;margin:0 5px 0 0}label{font-size:13px;font-weight:600;display:block}.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}button,.action{font-weight:650;text-align:center;text-decoration:none;line-height:1.28;transition:background .1s}button:disabled,select:disabled{opacity:.55;cursor:default}button:hover:enabled,.action:hover{background:#e8f1eb}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bb7826;outline-offset:3px}.primary{background:var(--ink);border-color:var(--ink);color:#fff;padding:13px}.primary:hover:enabled,.primary:hover{color:white;background:#103f36}.download{display:block}.rule{height:1px;background:var(--edge)}.demo{padding:1px 0}.demo h2{margin:4px 0 5px}.demo p+p{margin-top:8px}.info{border:1px solid #d6e5d7;background:#f0f5ec;color:#294936;padding:11px 13px;border-radius:9px;font-size:13px}.warning{border-color:#e3c991;background:#fff7e2;color:#684513}.error{background:#ffefeb;color:#812d26;border:1px solid #e6bdb0;border-radius:8px;padding:12px;font-size:13px;overflow-wrap:anywhere}
+.board{border-radius:16px;padding:var(--pad);background:#102320;color:#f6faf3;min-width:0}.board .label,.board small,.board figcaption,.board .hint,.board .muted{color:#b4c6be}.board .row{justify-content:space-between}.board h2{font-size:20px;line-height:1.25}.board .label+h2{margin-top:6px}.frames,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.frames{margin:20px 0 15px}.frames h3{margin:0 0 9px;display:flex;align-items:center;gap:8px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffca66}.dot.green{background:#68eec4}.pic,canvas{display:block;width:100%;height:auto;background:black;border:1px solid #304743;border-radius:7px}.pic+.pic{margin-top:9px}.board .caption{max-width:76ch}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#36514a;border-radius:10px;overflow:hidden;border:1px solid #36514a;margin-top:20px}.metrics>div{padding:13px;background:#18312d}.num{display:block;font:500 clamp(21px,2vw,29px)/1.25 Georgia,serif;font-variant-numeric:tabular-nums;margin-top:3px}.tint{color:#8be3c2}.board input,.board select{accent-color:#6ce4b8}.board select,.board button{background:#183630;border:1px solid #54746c;color:#effbf5;font-size:13px}.board button:hover:enabled{background:#294b43}.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin:17px 0 0}.strip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:13px}.strip button{padding:6px 13px}.strip input{margin:0}.focus{color:#a1e4ce;font-variant-numeric:tabular-nums;letter-spacing:.3px;overflow-wrap:anywhere}.busy{border-left:3px solid #21755e;padding-left:13px}.bar{height:4px;background:#e8eee8;margin-bottom:12px;border-radius:4px;overflow:hidden}.bar:after{content:"";display:block;width:38%;height:100%;background:#2f806c;animation:travel 1.5s ease-in-out infinite alternate}@keyframes travel{to{transform:translateX(164%)}}.busy h3{margin-bottom:5px}.busy button{margin-top:10px}.pad a,.pad button{overflow-wrap:anywhere}#fitSummary{font-size:14px}details{font-size:13px}summary{cursor:pointer;font-weight:650}details p{margin:8px 0;color:var(--calm)}#output small,#hash{overflow-wrap:anywhere}#output .label{margin-bottom:3px}footer{margin-top:24px;margin-bottom:36px}footer>div{padding-top:17px;border-top:1px solid var(--edge);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}footer p{max-width:88ch}footer nav{flex-wrap:wrap;font-weight:600}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.top{padding-top:15px}.top>a{display:none}.brand{font-size:21px}.card,.board{padding:18px}.metrics>div{padding:10px}.frames{gap:9px}}
+@media(max-width:500px){.tag{display:none}.frames{grid-template-columns:1fr}.metrics>div{padding:8px}.board h2{font-size:18px}.metrics small{font-size:11px}.row{flex-wrap:wrap}.ctrl{gap:7px}.board .row{gap:7px}.hint{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bar:after{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="brand row"><svg viewBox="0 0 42 38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 9Q13 1 24 7T39 6M3 17Q13 9 24 15T39 14M3 25Q13 17 24 23T39 22M3 33Q13 25 24 31T39 30"/></svg>Scroll Layers</div><span class="tag">VC3D · Native TIFXYZ review</span></header>
+<main>
+<section class="top"><div><h1>Review a growing edge</h1><p>Fit the new strip to the CT scan, keep the approved surface fixed and inspect a separate copy before using it.</p></div><a href="https://github.com/andreaenea0/scroll-layers/blob/main/recto/native.md" target="_blank" rel="noopener noreferrer">Workflow guide ↗</a></section>
+<div class="layout">
+<aside class="card pad">
+<div class="tabs" role="group" aria-label="Input type"><button id="sample" aria-pressed="true">Example</button><button id="own" aria-pressed="false">Your snapshots</button></div>
+<section id="demo" class="demo"><div class="label">PHerc. 139 · Winding 58</div><h2>GrowPatch extension</h2><p class="muted">Run a real fit on a 1.9 mm square. The example contains the approved strip and a draft of the new area.</p><p class="hint">The published calibration moves 1,600 proposed points. This replay checks every adjusted coordinate against the published result to within 0.003 voxel per axis.</p></section>
+<section id="inputs" class="pad" hidden>
+<label>Scan<select id="scan"></select></label>
+<div class="grid2"><label>New edge<select id="side"><option value="right">Right</option><option value="left">Left</option><option value="up">Up</option><option value="down">Down</option></select></label>
+<label>Correction<select id="method"><option value="carry">Persistent</option><option value="calibrate">Calibrate</option></select></label></div>
+<label>1 · Before growth<input id="first" type="file" webkitdirectory multiple></label>
+<label>2 · After growth<input id="second" type="file" webkitdirectory multiple></label>
+<p class="hint">Pick two exported folders containing meta.json and x, y, z TIFFs. Choose the grid edge that grew. Any approved coordinates must still match.</p>
+<p class="info warning">Best tested on fine GrowPatch grids. On 20-voxel FoldBridge grids 13 of 25 windows lost accuracy. Check both versions.</p>
+</section>
+<div id="notice" class="info"></div>
+<button class="primary" id="start">Fetch CT &amp; run example</button>
+<section class="busy" hidden id="busy" aria-live="polite"><div class="bar"></div><h3 id="stage">Reading the surface</h3><span class="hint" id="counter"></span><br><button id="cancel">Cancel</button></section>
+<div class="error" role="alert" hidden id="error"></div>
+<div class="pad" id="output" hidden>
+<div class="rule"></div><div><div class="label">Review copy</div><p id="fitSummary"></p></div>
+<a class="action primary download" id="save" download="Scroll-Layers-review.zip">Download review ZIP</a>
+<p class="hint">Extract and inspect review.tifxyz as a separate surface in the matching volume. Coordinates for the selected site are in result.json. Keep your original.</p>
+<details><summary>Coordinate digest</summary><p id="hash"></p></details>
+</div>
+<details><summary>How the files are handled</summary><p>Selected files stay in this tab. The browser requests public CT blocks from the Vesuvius Challenge S3 bucket. The addresses identify the scan and approximate region. No analytics, account or local server is required.</p><p>The output uses a new UUID. Auxiliary TIFFs carry over unchanged. Refresh any coordinate-dependent attributes before use. Inputs must use uncompressed little-endian strip TIFFs. For large areas or offline work use the command line.</p></details>
+</aside>
+<div>
+<section class="board" id="preview">
+<div class="label">Published example · calibrated mode</div><h2>Surface detail and native XY section</h2>
+<div class="frames">
+<figure><h3><span class="dot"></span>GrowPatch</h3><img class="pic" src="@SURFACE1@" alt="GrowPatch surface from native CT"><img class="pic" src="@XY1@" alt="Original trace crossing the XY plane"></figure>
+<figure><h3><span class="dot green"></span>Scroll Layers</h3><img class="pic" src="@SURFACE2@" alt="Calibrated surface from native CT"><img class="pic" src="@XY2@" alt="Corrected trace in the same XY plane"></figure>
+</div>
+<p class="hint">PHerc. 139 at Z 5740. Compare the vertical fibers in the center. The precomputed images use the same CT intensity window. The live review opens at the largest measured displacement.</p>
+<div class="metrics"><div><small>Original score</small><span class="num">71.02</span></div><div><small>Refit score</small><span class="num tint">96.14</span></div><div><small>Fixed points</small><span class="num">1,600</span></div></div>
+<p style="margin-top:13px" class="hint">One development example with a registered reference. Scores measure surface geometry. <a href="https://github.com/andreaenea0/scroll-layers/blob/main/recto/spatial.md" target="_blank" rel="noopener noreferrer">See 20 further tests</a></p>
+</section>
+<section class="board" id="inspection" hidden>
+<div class="row"><div><div class="label" id="reportTitle"></div><h2>Native section</h2></div><label><input id="overlay" type="checkbox" checked>Show traces</label></div>
+<div class="ctrl"><label>Review position<select id="site"></select></label><label>Plane<select id="plane"><option>XY</option><option>XZ</option><option>YZ</option></select></label></div>
+<div class="frames">
+<figure><h3><span class="dot"></span>Original proposal</h3><canvas width="720" height="432" id="original" aria-label="Native section with original proposal"></canvas></figure>
+<figure><h3><span class="dot green"></span>Review copy</h3><canvas width="720" height="432" id="revised" aria-label="Same section with refitted proposal"></canvas></figure>
+</div>
+<div class="strip"><button id="back" aria-label="Previous plane">−</button><input id="depth" type="range" min="-24" max="24" value="0" aria-label="Slice offset in native voxels"><button id="next" aria-label="Next plane">+</button></div>
+<div class="row" style="margin-top:12px"><span id="sliceText" class="hint" aria-live="polite"></span><button id="center">Recenter</button></div>
+<div class="rule" style="margin:18px 0;background:#38584f"></div>
+<div class="row"><span class="hint">VC3D focus · XYZ</span><strong id="focus" class="focus"></strong><button id="copy">Copy XYZ</button></div>
+<div class="metrics"><div><small>Approved</small><span id="fixed" class="num"></span></div><div><small>Adjusted</small><span id="count" class="num tint"></span></div><div><small>Max shift · vx</small><span id="moved" class="num"></span></div></div>
+<p class="hint" id="interpret" style="margin-top:16px"></p>
+</section>
+</div>
+</div>
+<noscript>Open this file with JavaScript enabled to run a correction.</noscript>
+</main>
+<footer><div><p>Scroll Layers · MIT software. CT by Angelotti et al., Vesuvius Challenge. Example from PHerc. 139 and the RectoLocalScrollSolvers benchmark. Derived images and data under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.</p><nav><a href="https://github.com/andreaenea0/scroll-layers" target="_blank" rel="noopener noreferrer">Source</a><a href="https://github.com/andreaenea0/scroll-layers/blob/main/DATA_SOURCES.md" target="_blank" rel="noopener noreferrer">Data credits</a></nav></div></footer>
+<script id="worker" type="text/plain">/*WORKER*/</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const scans=/*SCANS*/
+const show=(id,b=true)=>{$(id).hidden=!b}
+const say=(id,s)=>{$(id).textContent=s}
+const format=x=>x.toLocaleString("en-US")
+let demo=true, job=null, url=null, current=null, report=null, ticket=0, timer
+const controls=["sample","own","first","second","scan","side","method"]
+for (const [k,v] of Object.entries(scans)) {
+  const d=v.volume.split("/")[2].split("-")[0]
+  $("scan").add(new Option(v.name+" · "+d,k))
+}
+
+function stop() {
+  clearTimeout(timer)
+  if (job) job.terminate()
+  job=null
+  current=null
+  report=null
+  if (url) URL.revokeObjectURL(url)
+  url=null
+  $("save").removeAttribute("href")
+  for (const id of controls) $(id).disabled=false
+  show("busy",false)
+  show("output",false)
+  show("inspection",false)
+  show("error",false)
+  show("preview")
+  show("start")
+  ticket++
+}
+
+function mode(flag) {
+  stop()
+  demo=flag
+  $("sample").setAttribute("aria-pressed",String(demo))
+  $("own").setAttribute("aria-pressed",String(!demo))
+  show("demo",demo)
+  show("inputs",!demo)
+  say("notice",demo ? "Allow about 64 MiB from the public CT server for the example. Reviewing other planes may fetch more blocks." :
+    "Only CT block requests leave your browser. They reveal the region to the public data server. Larger fits can fetch hundreds of MiB.")
+  say("start",demo ? "Fetch CT & run example" : "Fetch CT & fit edge")
+}
+
+function fail(message) {
+  stop()
+  say("error",message)
+  show("error")
+}
+
+function requestView() {
+  if (!report || !job) return
+  const index=Number($("site").value), plane=$("plane").value, delta=Number($("depth").value)
+  const pos=report.sites[index]
+  say("focus",pos.focus)
+  say("copy","Copy XYZ")
+  say("sliceText","Loading native "+plane+" section…")
+  $("back").disabled=delta<=-24
+  $("next").disabled=delta>=24
+  const n=++ticket
+  current=null
+  for (const id of ["original","revised"]) $(id).getContext("2d").clearRect(0,0,$(id).width,$(id).height)
+  clearTimeout(timer)
+  timer=setTimeout(()=>job?.postMessage({type:"section",index,plane,delta,ticket:n}),70)
+}
+
+function paint(canvas,lines,tint) {
+  const {width:w,height:h,raw}=current
+  const im=new ImageData(w,h)
+  for (let i=0;i<raw.length;i++) {
+    im.data[4*i]=im.data[4*i+1]=im.data[4*i+2]=Math.max(0,Math.min(255,(raw[i]-36)*255/142))
+    im.data[4*i+3]=255
+  }
+  const tile=document.createElement("canvas")
+  tile.width=w
+  tile.height=h
+  tile.getContext("2d").putImageData(im,0,0)
+  const cx=canvas.getContext("2d")
+  cx.imageSmoothingEnabled=false
+  cx.drawImage(tile,0,0,w*3,h*3)
+  if (!$("overlay").checked) return
+  cx.strokeStyle=tint
+  cx.lineWidth=2.4
+  cx.lineCap="round"
+  cx.beginPath()
+  for (let j=0;j<lines.length;j+=4) {
+    cx.moveTo(lines[j]*3+1.5,lines[j+1]*3+1.5)
+    cx.lineTo(lines[j+2]*3+1.5,lines[j+3]*3+1.5)
+  }
+  cx.stroke()
+}
+
+function redraw() {
+  if (!current) return
+  paint($("original"),current.before,"#ffca66")
+  paint($("revised"),current.after,"#68eec4")
+  const limit=current.edge ? " · Check scan bounds" : ""
+  const axis={XY:"Z",XZ:"Y",YZ:"X"}[current.plane]
+  say("sliceText",axis+" = "+current.level+" · 240 × 144 voxels"+limit)
+}
+
+function ready(r,zip) {
+  report=r
+  url=URL.createObjectURL(zip)
+  $("save").href=url
+  $("save").download="Scroll-Layers-"+r.source+"-review.zip"
+  show("busy",false)
+  show("start")
+  say("start","Run again")
+  for (const id of controls) $(id).disabled=false
+  say("fitSummary",(demo?"Demo verified ("+r.verification+"). ":"")+format(r.adjusted)+" of "+format(r.added)+" new points adjusted. "+
+    format(r.skipped)+" left as supplied. Median shift "+r.shiftVoxels.median.toFixed(2)+" voxels.")
+  say("hash",r.sha256)
+  say("reportTitle",r.source+" · "+r.direction+" edge · "+r.mode)
+  say("fixed",format(r.approved))
+  say("count",format(r.adjusted))
+  say("moved",r.shiftVoxels.max.toFixed(2))
+  $("site").replaceChildren()
+  r.sites.forEach((v,i)=>$("site").add(new Option("#"+(i+1)+" · "+v.distance.toFixed(2)+" vx · row "+v.row+", col "+v.column,i)))
+  $("site").value="0"
+  $("depth").value="0"
+  $("plane").value="XY"
+  $("overlay").checked=true
+  say("interpret","Positions are ranked by movement. Check adjacent planes for jumps to a neighboring sheet. A larger shift does not imply greater accuracy."+
+    (r.subdivisions>1?" Coarse grid. Verify the original walk before adopting any changes.":""))
+  show("preview",false)
+  show("inspection")
+  show("output")
+  requestView()
+}
+
+function run() {
+  stop()
+  const first=Array.from($("first").files), second=Array.from($("second").files)
+  if (!demo && (!first.length || !second.length)) return fail("Select both exported TIFXYZ folders.")
+  if (!window.isSecureContext || !window.crypto?.subtle || !window.crypto?.randomUUID || !window.Worker) {
+    return fail("Download and extract the ZIP, then open the HTML file directly in a recent desktop Chrome or Edge.")
+  }
+  for (const id of controls) $(id).disabled=true
+  show("start",false)
+  show("busy")
+  say("stage","Reading the two grids")
+  say("counter","Checking the approved points and CT layout…")
+  try {
+    const script=new Blob([$("worker").textContent],{type:"text/javascript"})
+    const link=URL.createObjectURL(script)
+    try { job=new Worker(link) } finally { URL.revokeObjectURL(link) }
+    const thisJob=job
+    job.onerror=event=>{if (job===thisJob) fail(event.message || "Unable to start the local worker. Open the extracted HTML directly.")}
+    job.onmessage=e=>{
+      if (job!==thisJob) return
+      const d=e.data
+      if (d.type==="error") return fail(d.message)
+      if (d.type==="progress" && !report) {
+        say("stage",d.stage)
+        say("counter",format(d.reads)+" blocks · "+format(d.reads*2)+" MiB read")
+      }
+      if (d.type==="ready") ready(d.report,d.zip)
+      if (d.ticket===ticket && d.type==="section") { current=d;redraw() }
+      if (d.ticket===ticket && d.type==="sectionError") say("sliceText","Could not fetch this section. "+d.message)
+    }
+    job.postMessage({type:"fit",exampleRun:demo,id:demo?"139":$("scan").value,direction:demo?"right":$("side").value,
+      method:demo?"calibrate":$("method").value,before:demo?[]:first,after:demo?[]:second})
+  } catch (e) { fail(e.message) }
+}
+
+$("sample").onclick=()=>mode(true)
+$("own").onclick=()=>mode(false)
+$("start").onclick=run
+$("cancel").onclick=stop
+for (const id of ["first","second","scan","side","method"]) $(id).onchange=()=>mode(false)
+$("site").onchange=$("plane").onchange=$("center").onclick=()=>{$("depth").value=0;requestView()}
+$("depth").oninput=requestView
+$("back").onclick=()=>{$("depth").stepDown();requestView()}
+$("next").onclick=()=>{$("depth").stepUp();requestView()}
+$("overlay").onchange=redraw
+$("copy").onclick=async()=>{
+  try {
+    await navigator.clipboard.writeText($("focus").textContent)
+    say("copy","Copied")
+  } catch {
+    const range=document.createRange()
+    range.selectNodeContents($("focus"))
+    const selection=window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    say("copy","Press Ctrl/Cmd+C")
+  }
+}
+window.addEventListener("pagehide",stop)
+mode(true)
+</script>
+</body></html>

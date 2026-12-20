@@ -2,7 +2,7 @@
 
 [revise.cjs](revise.cjs) takes two snapshots of the same surface, before and after extending a single edge. It finds the original grid even when the canvas grew. The command adjusts only connected, newly added points in the chosen direction. It writes a new TIFXYZ with its own UUID and leaves both input directories and the object store untouched.
 
-Use Node.js 20+ from the root of this checkout. Only a public CT volume or a local cache is needed for the correction. The example uses PHerc. 139. Choose the matching CT from [seven supported scans](field.md). For fine-grid FoldBridge walks see [the separate 13-case comparison](foldbridge.md). The [44-case results](carry.md) apply specifically to the fine-grid PHerc. 139 GrowPatch experiment.
+**[Use the browser version](desk/README.md)** for a local folder picker, interactive CT sections and a downloadable review copy. For the commands below use Node.js 20+ from the root of this checkout. Only a public CT volume or a local cache is needed for the correction. The example uses PHerc. 139. Choose the matching CT from [seven supported scans](field.md). For fine-grid FoldBridge walks see [the separate 13-case comparison](foldbridge.md). The [44-case results](carry.md) apply specifically to the fine-grid PHerc. 139 GrowPatch experiment.
 
 **Check the grid pitch.** At a pitch near five voxels, persistent correction improved [19 of 20 new GrowPatch extensions](spatial.md) on PHerc. 139. With FoldBridge at a pitch of 20 voxels, [13 of 25 windows lost accuracy](field.md#results) at the two-voxel threshold. On a coarse grid, retain the original walk and treat the revised version as a second proposal for inspection.
 

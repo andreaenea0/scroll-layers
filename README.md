@@ -1,6 +1,8 @@
 # Scroll Layers
 
-**Correct the depth of a newly traced papyrus strip while keeping the approved surface fixed.** Give Scroll Layers a [before and after pair from VC3D](recto/native.md). It uses the local CT to fit the new part and writes a separate editable TIFXYZ. The refit runs on a CPU with Node.js 20+. It needs no npm packages or model download.
+**Correct the depth of a newly traced papyrus strip while keeping the approved surface fixed.** Give Scroll Layers a [before and after pair from VC3D](recto/native.md). It uses the local CT to fit the new part and writes a separate editable TIFXYZ. The refit runs on a CPU in a browser or with Node.js 20+.
+
+**[Download the browser tool](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/Scroll-Layers.zip)** · Extract the ZIP and open `Scroll-Layers.html` in Chrome or Edge. Try the real example or select your own two TIFXYZ folders. Inspect XY, XZ and YZ at the largest changes and download a separate review copy. [Walkthrough and privacy details](recto/desk/README.md).
 
 In [20 new areas on four PHerc. 139 windings](recto/spatial.md), the persistent correction improved **19 of 20** GrowPatch extensions. The mean geometric score rose from **77.59 to 80.75**. A more conservative mode improved all 20 and averaged 79.96. We published the code, coordinates and scoring plan before evaluation.
 
