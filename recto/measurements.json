@@ -1,0 +1,102 @@
+{
+  "revision": "54435f432b755469c4214105037507f667dd18f9",
+  "metric": "Local implementation of the upstream nearest-node and 32-triangle lookup. Double precision for the node search after centering and rounding coordinates to float32. Values are fractions, errors in native voxels.",
+  "results": {
+    "PHerc0211": {
+      "published_case": "benchmark/finetune_pherc0211/cases/pherc0211__1_extension/",
+      "measured": 2920,
+      "proposed": 5840,
+      "primary": "corrected",
+      "coordinate_sha256": {
+        "draft": "ab03686d22e63ec0b8ac5beac68aa7c681b206a89f5a3a247bd94193d9292399",
+        "corrected": "1ece1826f1c7b5290c7d79c7e2172e63057ef64935fef860e8795d03fe8877f3"
+      },
+      "metrics": {
+        "corrected": {
+          "n": 5840,
+          "score": 0.8073,
+          "coverage": 0.9651,
+          "wrong_sheet": 0.1026,
+          "p50": 1.161,
+          "p90": 5.355,
+          "within_1vox": 0.4401,
+          "distance_p50": 1.265,
+          "distance_p95": 8.866,
+          "within10": 0.961
+        },
+        "draft": {
+          "n": 5840,
+          "score": 0.7564,
+          "coverage": 0.9765,
+          "wrong_sheet": 0.1286,
+          "p50": 1.687,
+          "p90": 6.813,
+          "within_1vox": 0.324,
+          "distance_p50": 1.776,
+          "distance_p95": 9.974,
+          "within10": 0.9505
+        },
+        "thin_plate": {
+          "n": 5840,
+          "score": 0.1701,
+          "coverage": 0.2738,
+          "wrong_sheet": 0.787,
+          "p50": 2.646,
+          "p90": 9.151,
+          "within_1vox": 0.0791,
+          "distance_p50": 24.94,
+          "distance_p95": 134.701,
+          "within10": 0.288
+        }
+      }
+    },
+    "PHerc0139": {
+      "published_case": "examples/extension_1.9mm/",
+      "measured": 1600,
+      "proposed": 1600,
+      "primary": "corrected",
+      "coordinate_sha256": {
+        "draft": "0d6d633e06420bcd5d18b320fb5567a0dac266467d732c6fd57606815f42e69f",
+        "corrected": "2c66fca58759e302d4f0bf3e500a6751316466320f55e315ceee2e978557b078"
+      },
+      "metrics": {
+        "corrected": {
+          "n": 1600,
+          "score": 0.9457,
+          "coverage": 1,
+          "wrong_sheet": 0,
+          "p50": 1.314,
+          "p90": 3.02,
+          "within_1vox": 0.3875,
+          "distance_p50": 1.333,
+          "distance_p95": 3.668,
+          "within10": 1
+        },
+        "draft": {
+          "n": 1600,
+          "score": 0.9651,
+          "coverage": 1,
+          "wrong_sheet": 0,
+          "p50": 1.078,
+          "p90": 2.723,
+          "within_1vox": 0.4688,
+          "distance_p50": 1.09,
+          "distance_p95": 3.14,
+          "within10": 1
+        },
+        "thin_plate": {
+          "n": 1600,
+          "score": 0.4815,
+          "coverage": 0.9981,
+          "wrong_sheet": 0.3787,
+          "p50": 4.633,
+          "p90": 11.515,
+          "within_1vox": 0.2494,
+          "distance_p50": 4.665,
+          "distance_p95": 13.433,
+          "within10": 0.8306
+        }
+      }
+    }
+  }
+}

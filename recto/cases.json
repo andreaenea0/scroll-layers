@@ -1,0 +1,81 @@
+{
+  "revision": "54435f432b755469c4214105037507f667dd18f9",
+  "cases": {
+    "139": {
+      "name": "PHerc0139",
+      "source": "examples/extension_1.9mm/",
+      "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr/0/",
+      "dimensions": [
+        144,
+        144
+      ],
+      "direction": "right",
+      "count": 40,
+      "known": 1600,
+      "cells": 1600,
+      "origin": [
+        1504,
+        2944,
+        5056
+      ],
+      "shape": [
+        216,
+        272,
+        88
+      ],
+      "step": [
+        2,
+        2,
+        4
+      ],
+      "pixels": "f33d6cadb02145d0fcd83d85a8f3f54146b4c8fb9eb429c7f9ccff28a3d47170",
+      "channels": [
+        "d5925727e1954eb5f0a460eedeb7cb165393a2acf4d12322f1661e94c73a224e",
+        "c1cad837bcd4700eddbd56fe3d613131d24300c9b4a3d57247cfe67974ae7de5",
+        "ccc78e1ac8095a1c1d232d9cff1132c26d099e059259997cfb0b8911be40a787"
+      ],
+      "outputs": {
+        "draft": "0d6d633e06420bcd5d18b320fb5567a0dac266467d732c6fd57606815f42e69f",
+        "corrected": "2c66fca58759e302d4f0bf3e500a6751316466320f55e315ceee2e978557b078"
+      }
+    },
+    "211": {
+      "name": "PHerc0211",
+      "source": "benchmark/finetune_pherc0211/cases/pherc0211__1_extension/",
+      "volume": "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0/",
+      "dimensions": [
+        97,
+        162
+      ],
+      "direction": "down",
+      "count": 80,
+      "known": 2920,
+      "cells": 5840,
+      "origin": [
+        2432,
+        4740,
+        4016
+      ],
+      "shape": [
+        160,
+        360,
+        328
+      ],
+      "step": [
+        4,
+        2,
+        2
+      ],
+      "pixels": "ef1001628d3560ea0363db510294a342c0b2dc5e0f42f7d985c248cbb2d23ce2",
+      "channels": [
+        "1f5cf1f249b38a1902ccc192dc8ee6a6084add593ac6b872dc1c87e570fbd762",
+        "5cc8417995cea4ab33e0147ab66c8610b1b2c9f8871cc2ddcfe698b8072856be",
+        "7c804508e053856af4e30178971170928411e8b1c1859ef1fd9099c246f9b837"
+      ],
+      "outputs": {
+        "draft": "ab03686d22e63ec0b8ac5beac68aa7c681b206a89f5a3a247bd94193d9292399",
+        "corrected": "1ece1826f1c7b5290c7d79c7e2172e63057ef64935fef860e8795d03fe8877f3"
+      }
+    }
+  }
+}
