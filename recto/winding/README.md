@@ -6,7 +6,22 @@ What could go between w045 and w047 of PHerc. 139? This CPU tool starts from two
 
 **Use this as a separate review layer.** Existing meshes can overlap at their ends. A ray can meet the wrong face or the two sides of one sheet. A continuous fitted surface can still follow the wrong sheet. The software has no mechanism to certify winding identity.
 
-## Try it
+## Inspect the proposal without running the solver
+
+[Full results](results.md) · [CT overlays and surface views](panels.md) · [Complete test records](geometry.json) · [Independent scan checks](physical.json)
+
+1. Download the [review ZIP](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-review.zip) or [stricter ZIP](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-supported.zip) and extract the directory ending in `.tifxyz`. The stricter surface is a subset.
+2. In a separate working copy of the `20250728140407` volume, load the directory as an additional segment. Leave the existing identifiers and approved surfaces intact.
+3. Compare it with the original CT around XYZ (4368, 2881, 4788), (3602, 4460, 5357) and (1692, 3987, 6079). Then follow the sheet into and out of each region. Check ambiguous contacts and the two ends before accepting any stretch.
+
+The VC3D `vc_tifxyz2obj` converter with `--keep=100 --no-inpaint` exported 93,547 vertices and 182,518 triangles from the review mesh, and 84,984 vertices and 158,890 triangles from the stricter mesh. The largest nearest-vertex difference in either direction was below 0.000001 voxel. This checks file compatibility only.
+
+| ZIP | SHA-256 |
+|---|---|
+| Review | `d4fafa3730eab973e2000f5fc8457e210d4ac6eee776d8a1472095e483d8a4e4` |
+| Stricter | `4681b0981584ac3a4bc18d0dd71c00364ee05bef8fd6ef2244b1094ef067d56a` |
+
+## Reconstruct the interval
 
 Run from the repository root with Python 3.10+ and a new output directory.
 

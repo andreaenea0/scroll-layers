@@ -1,8 +1,23 @@
 # Scroll Layers
 
-**Correct a new papyrus trace while keeping the approved surface fixed.** Scroll Layers uses the local scan to move the new vertices and writes a separate editable TIFXYZ. The algorithms run on a CPU.
+**Trace a missing papyrus winding between two existing surfaces, or correct a new trace while keeping approved points fixed.** Both tools run on a CPU and write separate editable TIFXYZ meshes.
 
-**[Trace a missing winding from both sides](recto/winding/README.md)** · A new PHerc. 139 experiment produces a separate 34.72 cm² proposal between w045 and w047. Its winding identity still needs verification. The [test protocol](recto/winding/protocol.md) specifies twelve whole-winding removals, twelve adjacent controls and a second-scan check.
+## A candidate sheet between w045 and w047 of PHerc. 139
+
+[Download the review mesh](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-review.zip) · [Download the stricter subset](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-supported.zip) · [Reconstruct it](recto/winding/README.md) · [Inspect eight CT comparisons](recto/winding/panels.md)
+
+The [published w046 overlaps w045](https://github.com/ScrollPrize/villa/issues/1547). We took the two surrounding grids, tested for a separate peak in the public M7 volume, and traced a **34.72 cm² candidate**. Its identity around the turn remains unresolved. Open it separately in the 9.362 µm scan `20250728140407`. The two downloads overlap.
+
+In a [predeclared test](recto/winding/protocol.md), the tool proposed a surface in **12 of 12** simulated removals and declined **12 of 12** nominally adjacent pairs. Within two voxels it covered 48.76% of the withheld surfaces on average. VC3D reached 29.97% from the inside and 34.24% from the outside. A local method using both sides reached 47.43%. [All cases, misses and independent scan checks](recto/winding/results.md)
+
+| Withheld w030 | VC3D inward | Scroll Layers |
+|:---:|:---:|:---:|
+| ![Reference fibers](evidence/wind4-surface-0.png) | ![VC3D fibers](evidence/wind4-surface-1.png) | ![Predicted fibers](evidence/wind4-surface-2.png) |
+| ![Reference section](evidence/wind4-xy-0.png) | ![VC3D section](evidence/wind4-xy-1.png) | ![Predicted section](evidence/wind4-xy-2.png) |
+
+*An example with a known target. Compare the bright flecks at upper right, then the path through the diagonal layers at Z 4357. This is the best of the twelve removals by two-voxel coverage. See also [the two full-winding losses to VC3D](recto/winding/panels.md#6--removed-winding-34--z-5098).*
+
+## Correct a growing trace
 
 | Registered reference | GrowPatch · 26.97 | Profile flow · 75.91 |
 |:---:|:---:|:---:|
