@@ -1,5 +1,7 @@
 # New window test on PHerc. 139
 
+[See all 20 outcomes and four comparisons in the CT](spatial.md). The [original selection plan](https://github.com/andreaenea0/scroll-layers/blob/290efbd3f9b0a7185975a32d79d6db91dd131772/recto/windows.md) remains available.
+
 **Question.** Does a persistent CT depth correction improve GrowPatch at sites outside the public comparison? We selected 20 disjoint square windows on the four registered meshes already used in [the paired comparison](refit.md). The [fixed coordinates](windows.json) and [solver](https://github.com/andreaenea0/scroll-layers/tree/62999b65937f224ac2800589f47b1be9818d03fa/recto) are released before scoring the new runs.
 
 Each winding contributes one 320 × 320 target and four 160 × 160 targets. Together these make 819,200 target positions. Every target has a measured band of 40 columns on the left. The complete windows are disjoint in the reference grid of each winding. They exclude every window generated from both benchmark configurations, including those outside the authors' reported subset. Nearby windings may cover neighboring tissue in the scan. This tests spatial transfer within a scroll.

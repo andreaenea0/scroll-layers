@@ -2,6 +2,8 @@
 
 **Correct the depth of a newly traced papyrus strip while keeping the approved surface fixed.** Give Scroll Layers a [before and after pair from VC3D](recto/native.md). It uses the local CT to fit the new part and writes a separate editable TIFXYZ. The refit runs on a CPU with Node.js 20+. It needs no npm packages or model download.
 
+In [20 new areas on four PHerc. 139 windings](recto/spatial.md), the persistent correction improved **19 of 20** GrowPatch extensions. The mean geometric score rose from **77.59 to 80.75**. A more conservative mode improved all 20 and averaged 79.96. We published the code, coordinates and scoring plan before evaluation.
+
 On [44 public one-sided tests](recto/carry.md) on PHerc. 139, the persistent refit improved **41 of 44** GrowPatch scores, including all 31 long extensions. It raised the mean from **83.62 to 89.72**. The highest published SurfNet mean on these cases was 84.94. With each target point weighted equally, the refit scores **86.40** against **83.62** for the leading published variant by that measure.
 
 | Registered reference | GrowPatch · 90.42 | Scroll Layers after GrowPatch · 97.03 |
@@ -11,7 +13,7 @@ On [44 public one-sided tests](recto/carry.md) on PHerc. 139, the persistent ref
 
 *PHerc. 139, winding 57. Compare the horizontal fibers in the middle of the 4.18 mm detail. The second row shows the same XY slice where the three meshes cross it. Scores cover the full 15.2 mm square. [Inspect three large patches, including the hardest failure](recto/carry.md#three-152-mm-examples).*
 
-The 44 trials cover 12 locations with some overlapping targets. Eighteen trials informed development. [A separate test uses 20 disjoint windows](recto/windows.md).
+The 44 trials cover 12 locations with some overlapping targets. Eighteen trials informed development. The [20 additional windows](recto/windows.md) exclude all upstream test locations. Both studies use a fine grid on the same scan. On [coarse FoldBridge traces across seven scrolls](recto/field.md#results) only 11 of 25 improved at two voxels. Inspect those proposals individually.
 
 **[Try a small patch](recto/fixtures/README.md)** from a checkout. This replays the earlier calibration mode on winding 58, downloads about 64 MiB of public CT and checks the output coordinates against a published digest. The example improves from 71.02 to 96.14.
 

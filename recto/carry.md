@@ -14,7 +14,7 @@ Across **all 44 one-sided tests** in [Mihajlo Nestorović’s public 80-case sub
 
 The [score](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/surfnet/eval/score.py) is on a 0–100 scale. A covered target gets full credit within two voxels of the reference in the normal direction, then linearly less down to zero at half the winding spacing. The mean gives each run equal weight. Location first averages within each winding and location pair. Pooled weights runs by target count. The final two columns average fractions by run. “Missed or far” means uncovered or displaced by at least half the winding spacing. It cannot establish a physical layer switch by itself.
 
-The benchmark contains repeated and overlapping targets. The 1,217,600 target coordinates represent **26 distinct square masks at 12 locations on four windings**, including repeats across methods of supplying context. None of the 258,720 approved coordinates changed. The 13 short extensions and sampled profiles from five 160-wide extensions informed development. Earlier benchmark results were known for all cases. [A separate test uses 20 disjoint windows](windows.md).
+The benchmark contains repeated and overlapping targets. The 1,217,600 target coordinates represent **26 distinct square masks at 12 locations on four windings**, including repeats across methods of supplying context. None of the 258,720 approved coordinates changed. The 13 short extensions and sampled profiles from five 160-wide extensions informed development. Earlier benchmark results were known for all cases. In a [separate comparison at 20 new locations](spatial.md) the frozen correction improved 19 of the 20 proposals.
 
 ## Measured effects by patch size
 

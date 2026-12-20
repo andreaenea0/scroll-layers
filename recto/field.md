@@ -18,6 +18,29 @@ Select windows independently in each registered mesh with [the upstream selector
 
 The primary outcome is the **fraction of all target positions covered within two voxels of the reference in the normal direction**. Give each window equal weight. Compare FoldBridge with that same FoldBridge proposal followed by `revise.cjs --carry`. A missing position earns no credit. A failed run gets zero for the affected method. Retain all windows. Also report per-scroll outcomes, coverage and the number of cases improved, tied and reduced.
 
+## Results
+
+**The fraction within two voxels rose from 47.74% to 49.23%**, or 7,639 to 7,877 of 16,000 targets. Only **11 of the 25 windows improved**. One tied and 13 lost accuracy. Within one voxel the mean fell by 0.93 percentage points. The coarser grid needs more work. For a 20-voxel walk, keep the original and inspect both fits before adopting any changes.
+
+The [protocol and coordinates](https://github.com/andreaenea0/scroll-layers/blob/7f80593adc6c2b56c7b30a58dcf98f6f5eb7e73e/recto/field.md) preceded scoring. These results use the same fixed correction on all windows. The [fine-grid test](spatial.md) uses a different tracer and a different score. The two tables should be read separately.
+
+| Scroll | Windows | Within 2 (%) | Within 1 (%) | Covered (%) | Within 8 (%) | Better | Tied | Worse |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 139 | 4 | 55.31 / 52.34 | 32.42 / 28.55 | 86.17 / 86.52 | 81.17 / 82.11 | 2 | 0 | 2 |
+| 211 | 4 | 61.17 / 68.55 | 35.35 / 41.72 | 93.28 / 93.28 | 90.55 / 91.60 | 2 | 1 | 1 |
+| 343 | 4 | 44.10 / 40.31 | 33.32 / 25.59 | 54.06 / 54.22 | 53.36 / 53.48 | 0 | 0 | 4 |
+| 800 | 1 | 87.50 / 67.19 | 60.78 / 35.63 | 94.38 / 94.22 | 94.38 / 94.22 | 0 | 0 | 1 |
+| 814 | 4 | 39.22 / 45.43 | 22.30 / 24.61 | 86.76 / 88.48 | 80.04 / 83.44 | 4 | 0 | 0 |
+| 1447 | 4 | 28.63 / 35.86 | 10.51 / 19.65 | 66.84 / 67.34 | 63.44 / 64.26 | 1 | 0 | 3 |
+| 306B | 4 | 48.09 / 48.40 | 43.87 / 38.16 | 65.47 / 65.94 | 58.71 / 60.27 | 2 | 0 | 2 |
+| all | 25 | 47.74 / 49.23 | 30.88 / 29.95 | 76.19 / 76.69 | 72.14 / 73.39 | 11 | 1 | 13 |
+
+Each pair shows **FoldBridge / FoldBridge with persistent correction**. The last three columns use the two-voxel threshold. All 9,600 approved points stayed fixed. The two sets of proposals each contained 14,941 new vertices. Coverage counts target positions that the evaluator can match to the new surface. It differs from the number of proposed vertices.
+
+In window 1447_1 the two-voxel count grew from 197 to 433. This one gain accounts for 236 of the 238 net additional hits. All four windows on PHerc. 814 improved. All four on PHerc. 343 regressed. On PHerc. 800 the sole window dropped from 560 to 430 hits. The positive overall change does not establish a reliable benefit on this grid.
+
+[All 25 paired measurements and XYZ digests](field-results.json)
+
 ## Reproduce a window
 
 Use the [benchmark checkout and environment](refit.md#reproduce-one-trial-or-the-full-set) with the public mesh from the table. The `reference` and `m7` fields in [field.json](field.json) are relative to the Vesuvius Challenge open bucket. Set `REF` to a local copy of the mesh, `M7` to the corresponding prediction Zarr path, `ID` to the scan key and `INDEX` to the zero-based window number. Use a fresh directory per window. Here is the full input selection.
