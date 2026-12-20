@@ -1,5 +1,7 @@
 # Follow a layer through an irregular gap
 
+**Coverage update.** Six PHerc. 1447 placements require samples outside the scan. The original irregular command stops there. See the [failure report and secondary accounting](profile-boundary.md) for a replay of every intended placement.
+
 A single CT profile may intersect several layers. Choosing the brightest peak can pull a reconstruction across the space between them. Here we estimate the small shift that aligns **neighboring profiles**. We integrate those shifts across the hole with all observed coordinates fixed.
 
 This page locks the [method](../scroll_layers/profile_match.py), [sampling](../bench/profile_set.py) and [scorer](../bench/profile_match.py) before evaluating the two new cohorts and applying this method to the earlier Inpaint set. We inspected the source files, sizes, available placements and sampling feasibility beforehand. Some of these scans and surfaces have been used for other experiments. This is a geometric recovery test on public data. It cannot certify which ancient sheet is present in an actual void.
