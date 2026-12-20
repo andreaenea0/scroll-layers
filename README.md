@@ -15,6 +15,8 @@ On [44 public one-sided tests](recto/carry.md) on PHerc. 139, the persistent ref
 
 The 44 trials cover 12 locations with some overlapping targets. Eighteen trials informed development. The [20 additional windows](recto/windows.md) exclude all upstream test locations. Both studies use a fine grid on the same scan. On [coarse FoldBridge traces across seven scrolls](recto/field.md#results) only 11 of 25 improved at two voxels. Inspect those proposals individually.
 
+**What about ink?** On [24 labeled regions on five other PHerc. 139 windings](recto/reading.md), the same Reader V4 was effectively tied before and after refitting. Use the score gains above as evidence about surface geometry.
+
 **[Try a small patch](recto/fixtures/README.md)** from a checkout. This replays the earlier calibration mode on winding 58, downloads about 64 MiB of public CT and checks the output coordinates against a published digest. The example improves from 71.02 to 96.14.
 
 ```sh

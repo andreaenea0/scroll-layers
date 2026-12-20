@@ -1,5 +1,7 @@
 # Does a better trace help an ink reader?
 
+[See all 24 paired outcomes](reading.md) · [Original protocol](https://github.com/andreaenea0/scroll-layers/blob/0616b00b25856c3eab255d00ee2ef1c061f1a25e/recto/reading-plan.md)
+
 We will take a measured left edge, grow a sheet from it with GrowPatch and render that sheet twice, before and after the [frozen persistent correction](https://github.com/andreaenea0/scroll-layers/tree/62999b65937f224ac2800589f47b1be9818d03fa/recto). On each render the same [Reader V4](https://github.com/DomRusso2/reader-v4) will score the same part of the scroll. The comparison asks whether it ranks previously annotated ink ahead of annotated background more reliably after correction.
 
 We fixed these [24 input strips, regions and hashes](reading-plan.json) before growing the proposals. They come from five PHerc. 139 windings outside our [geometric comparisons](spatial.md). We chose areas with enough labeled ink and background. The experiment measures agreement with existing annotations on a public training corpus. **The ink model may already have seen these labels.** The annotations are imperfect and there is no infrared truth for an intact scroll. This experiment cannot demonstrate a new reading or estimate performance on unannotated areas.
