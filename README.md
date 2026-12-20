@@ -6,7 +6,7 @@
 
 [All 19 targets and failures](recto/stack/results.md) · [Compare the CT on each surface](recto/stack/panels.md) · [Check the two unnumbered gaps](recto/stack/checks.md) · [Compare 6,820 ATLAS crossings](recto/stack/atlas.md) · [Fixed test plan](recto/stack/protocol.md)
 
-[Repair fine-grid holes with native CT](docs/dense-plan.md) · Fixed evaluation plan for 627 gaps in 28 scrolls.
+[Repair fine-grid holes with native CT](docs/dense.md) · In 501 small gaps, the method lowered XYZ error on **23 of 28 scrolls**. Across 126 larger gaps, it reduced CT sampling error on **22 of 22**. Large geometric errors still occurred more often on the small gaps. [Six matched comparisons and all losses](docs/dense.md#what-changes-in-the-ct) · [Plan fixed before scoring](docs/dense-plan.md)
 
 ## A candidate sheet between w045 and w047 of PHerc. 139
 
