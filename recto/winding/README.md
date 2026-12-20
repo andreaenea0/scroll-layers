@@ -6,6 +6,8 @@ What could go between w045 and w047 of PHerc. 139? This CPU tool starts from two
 
 **Use this as a separate review layer.** Existing meshes can overlap at their ends. A ray can meet the wrong face or the two sides of one sheet. A continuous fitted surface can still follow the wrong sheet. The software has no mechanism to certify winding identity.
 
+The [inventory survey](catalog.md) compares all 36 consecutive pairs and the neighboring problem around w041 and w042. The [fine scan check](fine.md) tests the proposal in a different acquisition, including a deliberate shift and a separate check inside the triangles.
+
 ## Inspect the proposal without running the solver
 
 [Full results](results.md) · [CT overlays and surface views](panels.md) · [Complete test records](geometry.json) · [Independent scan checks](physical.json)

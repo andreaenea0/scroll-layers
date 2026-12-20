@@ -12,6 +12,8 @@
 
 The [published w046 overlaps w045](https://github.com/ScrollPrize/villa/issues/1547). We took the two surrounding grids, tested for a separate peak in the public M7 volume, and traced a **34.72 cm² candidate**. Its identity around the turn remains unresolved. Open it separately in the 9.362 µm scan `20250728140407`. The two downloads overlap.
 
+[Survey of all 36 consecutive pairs](recto/winding/catalog.md) · [Check the candidate in a second CT acquisition](recto/winding/fine.md). On 41,732 comparable profiles, 21,386 proposed crossings had support from separated material. A 128-voxel shift still gave 15,108 matches. The strongest supported patches are fragmented.
+
 In a [predeclared test](recto/winding/protocol.md), the tool proposed a surface in **12 of 12** simulated removals and declined **12 of 12** nominally adjacent pairs. Within two voxels it covered 48.76% of the withheld surfaces on average. VC3D reached 29.97% from the inside and 34.24% from the outside. A local method using both sides reached 47.43%. [All cases, misses and independent scan checks](recto/winding/results.md)
 
 | Withheld w030 | VC3D inward | Scroll Layers |

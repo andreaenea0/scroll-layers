@@ -1,6 +1,6 @@
 # Finding an intervening sheet on PHerc. 139
 
-[Protocol fixed before the test runs](https://github.com/andreaenea0/scroll-layers/blob/73fa5cb1db432fec2aa8320b238d74d8b8f062e5/recto/winding/protocol.md) · [Code and commands](README.md) · [Geometry counts](geometry.json) · [Second-scan counts](physical.json) · [Paired CT views](panels.md)
+[Protocol fixed before the test runs](https://github.com/andreaenea0/scroll-layers/blob/73fa5cb1db432fec2aa8320b238d74d8b8f062e5/recto/winding/protocol.md) · [Code and commands](README.md) · [Geometry counts](geometry.json) · [Second-scan counts](physical.json) · [Paired CT views](panels.md) · [Later raw CT checks](fine.md) · [All 36 nominal steps](catalog.md)
 
 **All 12 simulated removals triggered a proposal. None of the 12 nominally adjacent pairs did.** Across the 12 missing windings, 48.76% of reference vertices were within two voxels of the generated surface, averaged equally by winding. VC3D reached 29.97% from the inner surface and 34.24% from the outer one. A simple method using the same two flanks reached 47.43%.
 
