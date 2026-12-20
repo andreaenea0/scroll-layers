@@ -38,7 +38,7 @@ async function adjust(info, measured, proposed, grid, folder) {
   const {points,columns,targets,known,dimensions} = approved
   const draft = continuation(approved,proposed)
   const start = performance.now()
-  const solution = await refit(grid,columns,draft)
+  const solution = await refit(grid,columns,draft,info.calibrate)
   const secondsWithCT = (performance.now()-start)/1000
   const stats = grid.stats()
   if (stats.outside) throw new Error("Sampled outside the scan. Verify registration and extent.")
@@ -53,7 +53,7 @@ async function adjust(info, measured, proposed, grid, folder) {
   }
   moves.sort((a,b) => a-b)
   const cells = moves.length
-  const report = {source:info.name, direction, count, measured:known, proposed:cells,
+  const report = {source:info.name, calibrated:!!info.calibrate, direction, count, measured:known, proposed:cells,
                   dimensions, secondsWithCT, ...stats,
                   shiftVoxels:{median:moves[Math.floor(cells/2)],
                                p95:moves[Math.floor(.95*cells)], max:moves.at(-1)},
@@ -65,14 +65,16 @@ async function adjust(info, measured, proposed, grid, folder) {
 }
 
 async function main(args) {
+  const calibrate = args.at(-1) === "--calibrate"
+  if (calibrate) args = args.slice(0,-1)
   const [id, source, proposal, direction, n, folder, flag, cache] = args, count = Number(n)
   if (!Object.hasOwn(cases,id) || !["right","left","down","up"].includes(direction) ||
       !Number.isInteger(count) || count < 1 || count > 512 || !folder || args.length > 8 ||
       !(flag === "--fetch" || (flag === "--offline" && cache))) {
     throw new Error("Usage: node recto/refit.cjs 139|211 BAND PROPOSAL right|down|left|up COUNT " +
-                    "NEW_DIR (--fetch [CACHE] | --offline CACHE)")
+                    "NEW_DIR (--fetch [CACHE] | --offline CACHE) [--calibrate]")
   }
-  const info = {...cases[id],direction,count}
+  const info = {...cases[id],direction,count,calibrate}
   const measured = await readBand(source,info), proposed = await readBand(proposal,info)
   await fs.mkdir(path.dirname(folder),{recursive:true})
   await fs.mkdir(folder)

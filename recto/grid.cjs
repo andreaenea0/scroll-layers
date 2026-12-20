@@ -7,7 +7,7 @@ function makeGrid(shapeZYX, stride, getBlock) {
   if (!Array.isArray(shapeZYX) || shapeZYX.length !== 3 ||
       !shapeZYX.every(v => Number.isSafeInteger(v) && v > 1 && v <= 100000) ||
       !Array.isArray(stride) || stride.length !== 3 ||
-      !stride.every(v => v === 2 || v === 4)) throw new Error("Check CT layout")
+      !stride.every(v => v === 1 || v === 2 || v === 4)) throw new Error("Check CT layout")
   const [dz,dy,dx] = shapeZYX
   const [sx,sy,sz] = stride
   const nx = Math.ceil(dx/sx), ny = Math.ceil(dy/sy), nz = Math.ceil(dz/sz)
@@ -15,6 +15,7 @@ function makeGrid(shapeZYX, stride, getBlock) {
   const mx = Math.ceil(dx/128), my = Math.ceil(dy/128), mz = Math.ceil(dz/128)
   const key = (x,y,z) => (z*my+y)*mx+x
   const blocks = new Map()
+  const full = sx === 1 && sy === 1 && sz === 1
   let previous = -1, data
   let requests = 0, outside = 0
 
@@ -46,7 +47,7 @@ function makeGrid(shapeZYX, stride, getBlock) {
   }
 
   async function prepare(points, radius) {
-    const needed = new Map()
+    const needed = new Map(), keep = full ? new Set() : null
     for (const [x,y,z] of points) {
       const first = t => Math.max(0, Math.floor((t-radius)/128))
       const last = (t,n) => Math.min(n-1, Math.floor((t+radius)/128))
@@ -54,10 +55,18 @@ function makeGrid(shapeZYX, stride, getBlock) {
         for (let j = first(y); j <= last(y,my); j++) {
           for (let i = first(x); i <= last(x,mx); i++) {
             const id = key(i,j,k)
+            if (keep) keep.add(id)
             if (!blocks.has(id)) needed.set(id,[i,j,k])
           }
         }
       }
+    }
+    // The full-resolution calibration consumes a short strip at a time.
+    // Drop old native blocks before loading the next strip.
+    if (keep) {
+      previous = -1
+      data = undefined
+      for (const id of blocks.keys()) if (!keep.has(id)) blocks.delete(id)
     }
     const queue = Array.from(needed)
     async function read() {
@@ -66,6 +75,10 @@ function makeGrid(shapeZYX, stride, getBlock) {
         const raw = await getBlock(tile)
         if (!(raw instanceof Uint8Array) || raw.length !== 128**3) {
           throw new Error("Expected an uncompressed 128 x 128 x 128 public CT block")
+        }
+        if (full) {
+          blocks.set(id,raw)
+          continue
         }
         const out = new Uint8Array(bx*by*bz)
         let p = 0

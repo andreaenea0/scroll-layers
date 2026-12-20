@@ -68,6 +68,20 @@ node recto/refit.cjs 211 "$RECTO/benchmark/finetune_pherc0211/cases/pherc0211__1
 
 **How it works.** The solver follows shifts in the profile of neighboring layers, including material on both sides of the provisional surface. It integrates the shifts around the two-dimensional grid with the measured vertices as boundary conditions. It uses no preferred absolute brightness. A weak quadratic penalty of 0.0006 limits drift, a second-difference penalty of 0.20 limits bending and the maximum displacement is ten voxels. All three passes use the same settings on every patch. Missing anchors, deep tears and long-range registration error can defeat this approach.
 
+**When to keep the draft.** The 96.88 result is unusually strong. Across all 13 short extensions on PHerc. 139 the same refit reduced the share missed or at least half a winding away from 3.72% to 2.64%, but reduced the mean score from 84.60 to 81.77. In the 1.9 mm example above the [upstream evaluator](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/benchmark/score_surface.py) reported 96.9 for refitted GrowPatch. It also reported 97.3 and 82.2 for the refitted Scroll Layers drafts.
+
+### Calibrate the depth on the approved band
+
+A provisional strip can look smooth yet sit systematically too high or too low in the papyrus. To estimate that offset, append `--calibrate`. For example, with the directory layout from the previous section, use the following command and review the new `refined.tifxyz`.
+
+```sh
+node recto/refit.cjs 139 known.tifxyz grow/surface right 40 out/calibrated --fetch ct-cache --calibrate
+```
+
+[Calibration](calibrate.cjs) samples the full-resolution scan at 33 positions along each normal. It measures the intensity centroid above 100 with a 2.6-voxel Gaussian window. The last six measured rows (five on a narrow band) set the local depth reference. We combine the deviation of the strip mean (70%) and the deviation of a smoothed neighborhood (30%). This correction fades near the seam and far from known points. We keep 30% of the relative shift from the original refit. Each component is bounded by three voxels. Cache the blocks to reuse the same data in both passes. The report's block count refers to the first pass.
+
+This mode was developed using the 13 short PHerc. 139 extension cases. It is a single fixed rule, including on the longer 7.6 and 15.2 mm extensions. It can sacrifice accuracy on individual examples. On the first GrowPatch trial the calibrated shift recovered less of the large error than the original refit. If the measured band has atypical contrast or contains a tear, check the alignment on both sides before using the proposal.
+
 ## Comparison
 
 These are two public cases from [Mihajlo Nestorović's benchmark](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/docs) at `54435f432b755469c4214105037507f667dd18f9`. The [data credits and terms](../DATA_SOURCES.md) apply. The inputs have a grid pitch of about 5.07 voxels at 9.362 µm per voxel. The extension of 211 uses 2,920 approved positions up to a ragged edge. The extension of 139 uses 1,600 approved positions up to a straight edge.

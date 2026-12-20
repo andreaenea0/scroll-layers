@@ -57,6 +57,13 @@ async function test() {
     assert.equal(column.length,6)
     for (const p of column) assert.equal(p.every(Number.isFinite),true)
   }
+  const store = {...grid,native:() => makeGrid([256,256,256],[1,1,1],
+    ([x,y,z]) => new Uint8Array(128**3).fill(115+x+y+8*z))}
+  const adjusted = await refit(store,base.columns,streamed.draft,true)
+  for (const [i,line] of adjusted.entries()) for (let k = 0; k < line.length; k++) {
+    const shift = Math.hypot(...line[k].map((v,a) => v-streamed.draft[i][k][a]))
+    assert.equal(shift <= 6.00001,true)
+  }
   const aligned = [0,1,2].map(axis => {
     const raw = emptyChannel(...base.dimensions)
     const view = new DataView(raw.buffer)

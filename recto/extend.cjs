@@ -41,7 +41,10 @@ async function openVolume(info, cache, online) {
   }
   const header = JSON.parse(new TextDecoder().decode(await get(".zarray",65536)))
   checkLayout(header)
-  return makeGrid(header.shape,info.step,([x,y,z]) => get([z,y,x].join("/"),128**3,true))
+  const getBlock = ([x,y,z]) => get([z,y,x].join("/"),128**3,true)
+  const grid = makeGrid(header.shape,info.step,getBlock)
+  grid.native = () => makeGrid(header.shape,[1,1,1],getBlock)
+  return grid
 }
 
 function band(channels,direction,count) {

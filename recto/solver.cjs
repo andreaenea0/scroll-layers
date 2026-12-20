@@ -504,7 +504,7 @@ async function growTiled(store, columns, count) {
 // An absolute dark-to-bright term can pull an already traced surface to
 // a neighboring winding. Use relative shifts only. Weak screening keeps
 // the low-frequency error bounded as distance from the anchors grows.
-async function refit(store, columns, continuation) {
+async function refit(store, columns, continuation, calibrate = false) {
   const size = columns.length, count = continuation[0]?.length
   if (size < 5 || size > 1024 || continuation.length !== size ||
       !Number.isInteger(count) || count < 1 || count > 512 ||
@@ -531,7 +531,8 @@ async function refit(store, columns, continuation) {
   for (let r = 1; r <= last; r += 16) {
     await store.prepare(T.slice(r,r+16).flat(),60)
   }
-  const field = profiles(store.sample,{T,size,last,rim,count})
+  const front = {T,size,last,rim,count}
+  const field = profiles(store.sample,front)
   const h = new Float64Array(field.N)
   let broad
   for (const radius of [19,10,8]) {
@@ -539,12 +540,15 @@ async function refit(store, columns, continuation) {
     if (!broad) broad = match
     integrate(field,h,match,null)
   }
+  const heights = calibrate
+    ? await require("./calibrate.cjs").calibrate(store.native(),front,h)
+    : h
   const result = []
   for (let i = 0; i < size; i++) {
     const line = []
     for (let k = 1; k <= count; k++) {
       const row = rim[i]+k, j = (row-1)*size+i
-      line.push(add(T[row][i],field.normals[j],h[j]))
+      line.push(add(T[row][i],field.normals[j],heights[j]))
     }
     result.push(line)
   }
