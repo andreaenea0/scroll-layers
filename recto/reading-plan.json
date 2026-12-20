@@ -1,0 +1,449 @@
+{
+  "solver": "62999b65937f224ac2800589f47b1be9818d03fa",
+  "protocol_base": "e1399b693bfeeb1564c02db73af85b14c4acdc99",
+  "benchmark": "54435f432b755469c4214105037507f667dd18f9",
+  "renderer_and_network": "728f25be9a086c530cfaed82836b3da0036dc1db",
+  "model": "domenicor046/reader-v4",
+  "weights_sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+  "voxel_um": 9.362,
+  "scans": {
+    "w035": {
+      "mesh": "PHerc0139/segments/20260317000000-w035_2026031718/mesh/20260317000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        291,
+        262
+      ],
+      "model_grid": [
+        1142,
+        1032
+      ],
+      "model_stride": [
+        0.2540307599032101,
+        0.2530664393521524
+      ],
+      "surface_volume": "PHerc0139/segments/20260317000000-w035_2026031718/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w035",
+      "convention_check_r": 0.9929360125201726
+    },
+    "w039": {
+      "mesh": "PHerc0139/segments/20260302000000-w039_2026030210/mesh/20260302000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        428,
+        386
+      ],
+      "model_grid": [
+        1682,
+        1515
+      ],
+      "model_stride": [
+        0.25399977509601496,
+        0.25412723448166014
+      ],
+      "surface_volume": "PHerc0139/segments/20260302000000-w039_2026030210/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w039",
+      "convention_check_r": 0.9905468322286944
+    },
+    "w040": {
+      "mesh": "PHerc0139/segments/20250831000000-w040_2025083102/mesh/20250831000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        320,
+        399
+      ],
+      "model_grid": [
+        1259,
+        1571
+      ],
+      "model_stride": [
+        0.25340285647167765,
+        0.25336290121969773
+      ],
+      "surface_volume": "PHerc0139/segments/20250831000000-w040_2025083102/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w040",
+      "convention_check_r": 0.9950269924557322
+    },
+    "w041": {
+      "mesh": "PHerc0139/segments/20260108000000-w041_2026010816/mesh/20260108000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        310,
+        401
+      ],
+      "model_grid": [
+        1216,
+        1579
+      ],
+      "model_stride": [
+        0.25429458813102807,
+        0.25332839887630665
+      ],
+      "surface_volume": "PHerc0139/segments/20260108000000-w041_2026010816/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w041",
+      "convention_check_r": 0.9915413221058648
+    },
+    "w044": {
+      "mesh": "PHerc0139/segments/20260115000000-w044_2026011522/mesh/20260115000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        302,
+        408
+      ],
+      "model_grid": [
+        1189,
+        1605
+      ],
+      "model_stride": [
+        0.25335076329438944,
+        0.2537120326185318
+      ],
+      "surface_volume": "PHerc0139/segments/20260115000000-w044_2026011522/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w044",
+      "convention_check_r": 0.9943021550564342
+    }
+  },
+  "primary": "Equal-region mean paired change in ink average precision over the 24 supervised evaluation regions. Compare frozen GrowPatch + persistent refit with the same GrowPatch input, no region-specific selection.",
+  "window": 224,
+  "approved": 40,
+  "extension": 120,
+  "view": 384,
+  "evaluation": 320,
+  "reader_layers": [
+    6,
+    22
+  ],
+  "cases": [
+    {
+      "id": 0,
+      "name": "0139_w035__32_extend_side_k40_s120__L0",
+      "winding": "w035",
+      "origin": [
+        64,
+        147
+      ],
+      "center": [
+        896,
+        1312
+      ],
+      "seed_xyz_sha256": "289d28cb9e48d8bcc88e0bd9818f58ec72d4dc6cf90a30958a465a1de5881022"
+    },
+    {
+      "id": 1,
+      "name": "0139_w035__32_extend_side_k40_s120__L1",
+      "winding": "w035",
+      "origin": [
+        184,
+        302
+      ],
+      "center": [
+        1504,
+        2096
+      ],
+      "seed_xyz_sha256": "a4cc3f992ae5ddc345073760cd45564b1943f21764e214d91a8595c97e8c7030"
+    },
+    {
+      "id": 2,
+      "name": "0139_w035__32_extend_side_k40_s120__L2",
+      "winding": "w035",
+      "origin": [
+        379,
+        372
+      ],
+      "center": [
+        2496,
+        2448
+      ],
+      "seed_xyz_sha256": "8083dc91d5583e7b1f3e1ada7743ae9476e6f83f00f30f2d2835c3d5ac831999"
+    },
+    {
+      "id": 3,
+      "name": "0139_w035__32_extend_side_k40_s120__L3",
+      "winding": "w035",
+      "origin": [
+        382,
+        37
+      ],
+      "center": [
+        2512,
+        752
+      ],
+      "seed_xyz_sha256": "1a201dbfd4e9b460153c7e7101b5889b769759991b516afa0cb4dc64daf0f50c"
+    },
+    {
+      "id": 4,
+      "name": "0139_w035__32_extend_side_k40_s120__L4",
+      "winding": "w035",
+      "origin": [
+        256,
+        463
+      ],
+      "center": [
+        1872,
+        2912
+      ],
+      "seed_xyz_sha256": "4adba59c259a1cded293e0c1a4d419228e0f728f6f0914b3ca501b9528a37242"
+    },
+    {
+      "id": 5,
+      "name": "0139_w035__32_extend_side_k40_s120__L5",
+      "winding": "w035",
+      "origin": [
+        304,
+        204
+      ],
+      "center": [
+        2112,
+        1600
+      ],
+      "seed_xyz_sha256": "bcfab5ff02d5eebf6ed8add687dea8381539ab3bc906839a1041836be8a841ec"
+    },
+    {
+      "id": 6,
+      "name": "0139_w039__32_extend_side_k40_s120__L0",
+      "winding": "w039",
+      "origin": [
+        798,
+        411
+      ],
+      "center": [
+        4624,
+        2656
+      ],
+      "seed_xyz_sha256": "a0be147e0c52f385067cd52df9c07d8ff829cd3488d4f69c72df544942bd60b0"
+    },
+    {
+      "id": 7,
+      "name": "0139_w039__32_extend_side_k40_s120__L1",
+      "winding": "w039",
+      "origin": [
+        694,
+        703
+      ],
+      "center": [
+        4096,
+        4144
+      ],
+      "seed_xyz_sha256": "397bd8f1f400a6688befb038d494e9e3b4d9ef5de0f859fd6ca63beefe421022"
+    },
+    {
+      "id": 8,
+      "name": "0139_w039__32_extend_side_k40_s120__L2",
+      "winding": "w039",
+      "origin": [
+        795,
+        873
+      ],
+      "center": [
+        4608,
+        5008
+      ],
+      "seed_xyz_sha256": "7f1aea0af0ff65cc54ad37e0086e816b362f08b63d84a3bdd2748d8ca6a6f9e4"
+    },
+    {
+      "id": 9,
+      "name": "0139_w039__32_extend_side_k40_s120__L3",
+      "winding": "w039",
+      "origin": [
+        814,
+        713
+      ],
+      "center": [
+        4704,
+        4192
+      ],
+      "seed_xyz_sha256": "38158c641a0db9f1cb4d874f782519c74c7c9e29747aaa6130def50708d04b54"
+    },
+    {
+      "id": 10,
+      "name": "0139_w040__32_extend_side_k40_s120__L0",
+      "winding": "w040",
+      "origin": [
+        358,
+        317
+      ],
+      "center": [
+        2384,
+        2176
+      ],
+      "seed_xyz_sha256": "3fecae214818a72aef19dfb328d7c700fe2a10bb6334d0b154c9ed8ccacbca0f"
+    },
+    {
+      "id": 11,
+      "name": "0139_w040__32_extend_side_k40_s120__L1",
+      "winding": "w040",
+      "origin": [
+        52,
+        1293
+      ],
+      "center": [
+        832,
+        7120
+      ],
+      "seed_xyz_sha256": "bfa22c15259350ca4feaf419b7d5e2e0836d407df7f311d6d6eb8efcf8dd75e4"
+    },
+    {
+      "id": 12,
+      "name": "0139_w040__32_extend_side_k40_s120__L2",
+      "winding": "w040",
+      "origin": [
+        636,
+        1262
+      ],
+      "center": [
+        3792,
+        6960
+      ],
+      "seed_xyz_sha256": "ae9c8c2835fe3439c4b859d16253004339493d40142207e26ace1abbfa85a948"
+    },
+    {
+      "id": 13,
+      "name": "0139_w040__32_extend_side_k40_s120__L3",
+      "winding": "w040",
+      "origin": [
+        655,
+        229
+      ],
+      "center": [
+        3888,
+        1728
+      ],
+      "seed_xyz_sha256": "b8b68199dc8c7b900e40cd5dc7a6c9f836b3f4e8b4bc2eedbba31f2f40d55bbd"
+    },
+    {
+      "id": 14,
+      "name": "0139_w040__32_extend_side_k40_s120__L4",
+      "winding": "w040",
+      "origin": [
+        731,
+        772
+      ],
+      "center": [
+        4272,
+        4480
+      ],
+      "seed_xyz_sha256": "bba05c47cf53d2b9e731ab19eb4646f225bbc3b2252d7657c445c250f4bfb1ae"
+    },
+    {
+      "id": 15,
+      "name": "0139_w040__32_extend_side_k40_s120__L5",
+      "winding": "w040",
+      "origin": [
+        349,
+        478
+      ],
+      "center": [
+        2336,
+        2992
+      ],
+      "seed_xyz_sha256": "12b84acde9a13df0c4b8d5c1cbdd89e35cbccf930574d8360755779f41922ae7"
+    },
+    {
+      "id": 16,
+      "name": "0139_w041__32_extend_side_k40_s120__L0",
+      "winding": "w041",
+      "origin": [
+        291,
+        270
+      ],
+      "center": [
+        2048,
+        1936
+      ],
+      "seed_xyz_sha256": "d12c9d905260d27cd8ddd338c2730fa348c74cbd5ded5084d6ad2cdffcc14923"
+    },
+    {
+      "id": 17,
+      "name": "0139_w041__32_extend_side_k40_s120__L1",
+      "winding": "w041",
+      "origin": [
+        294,
+        43
+      ],
+      "center": [
+        2064,
+        784
+      ],
+      "seed_xyz_sha256": "f2edb358fe5c761046550d54841a594058d707ded0f98965eda1b1cde32ac4c9"
+    },
+    {
+      "id": 18,
+      "name": "0139_w041__32_extend_side_k40_s120__L2",
+      "winding": "w041",
+      "origin": [
+        942,
+        763
+      ],
+      "center": [
+        5360,
+        4432
+      ],
+      "seed_xyz_sha256": "95f38a742537a41e003acb99e5e3b78366778aef4ee5067b19635adff8c4a7e3"
+    },
+    {
+      "id": 19,
+      "name": "0139_w044__32_extend_side_k40_s120__L0",
+      "winding": "w044",
+      "origin": [
+        681,
+        582
+      ],
+      "center": [
+        4016,
+        3520
+      ],
+      "seed_xyz_sha256": "5825e68992f45f1aff21440a882f852ce0a32e3d059a2da6e30aa8414a13fa27"
+    },
+    {
+      "id": 20,
+      "name": "0139_w044__32_extend_side_k40_s120__L1",
+      "winding": "w044",
+      "origin": [
+        791,
+        320
+      ],
+      "center": [
+        4576,
+        2192
+      ],
+      "seed_xyz_sha256": "66405db4bf25bf21bba90b570333f36a800ef6e0365c7ae068b072f12b26de74"
+    },
+    {
+      "id": 21,
+      "name": "0139_w044__32_extend_side_k40_s120__L2",
+      "winding": "w044",
+      "origin": [
+        801,
+        509
+      ],
+      "center": [
+        4624,
+        3152
+      ],
+      "seed_xyz_sha256": "e0d5170f9390aec22c3727371258d8ce8a3679cf75a381c74bfdb352b72b1c32"
+    },
+    {
+      "id": 22,
+      "name": "0139_w044__32_extend_side_k40_s120__L3",
+      "winding": "w044",
+      "origin": [
+        801,
+        683
+      ],
+      "center": [
+        4624,
+        4032
+      ],
+      "seed_xyz_sha256": "f6e1ee16556a07221a6d18fdf06419b46b52182424ea6e954c2d70b38078e31a"
+    },
+    {
+      "id": 23,
+      "name": "0139_w044__32_extend_side_k40_s120__L4",
+      "winding": "w044",
+      "origin": [
+        681,
+        743
+      ],
+      "center": [
+        4016,
+        4336
+      ],
+      "seed_xyz_sha256": "e9cf4c6be404b0852f5a3cd6bb99d045ae04040dbd44b963f3a200f43d244e43"
+    }
+  ]
+}
