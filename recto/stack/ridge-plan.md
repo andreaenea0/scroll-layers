@@ -1,6 +1,6 @@
 # Does finer CT sampling improve the inside of a triangle?
 
-[Reconstruction](ridge.py) · [Evaluation](ridge_eval.py) · [Flank selection](../winding/solver.py) · [Earlier ATLAS comparison](atlas.md) · [Data and licenses](../../DATA_SOURCES.md)
+[Ink ranking test](layer-plan.md) · [Reconstruction](ridge.py) · [Evaluation](ridge_eval.py) · [Flank selection](../winding/solver.py) · [Earlier ATLAS comparison](atlas.md) · [Data and licenses](../../DATA_SOURCES.md)
 
 A winding traced at a pitch of about 20 voxels can pass close to a reference at its vertices and still miss the material between them. The new command starts with the existing two-flank M7 proposal and samples **raw CT in the interior**. It returns a separate three-times-finer surface in the same frame.
 
