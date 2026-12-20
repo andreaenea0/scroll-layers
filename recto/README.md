@@ -2,6 +2,16 @@
 
 The most difficult part of the [PHerc. 211 extension](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/benchmark/finetune_pherc0211/cases/pherc0211__1_extension) is a tight turn about halfway across. The reference method scores 48.65/100 over the whole extension. The method here scores **80.73/100**. It follows the curve of the surrounding layers in the CT, then uses their intensity profiles to correct the surface. Both stages run on a CPU.
 
+| Registered reference | Thin plate · 17.01 | Scroll Layers · 80.73 |
+|:---:|:---:|:---:|
+| ![Reference fibers](../evidence/recto211-surface-0.png) | ![Thin plate diverging through several sheets](../evidence/recto211-surface-1.png) | ![Recovered fibers and residual error near the crack](../evidence/recto211-surface-2.png) |
+| ![Reference at Z 4325](../evidence/recto211-xy4325-0.png) | ![Thin plate at Z 4325](../evidence/recto211-xy4325-1.png) | ![Correction at Z 4325](../evidence/recto211-xy4325-2.png) |
+| ![Reference at Z 4440](../evidence/recto211-xy4440-0.png) | ![Thin plate at Z 4440](../evidence/recto211-xy4440-1.png) | ![Correction at Z 4440](../evidence/recto211-xy4440-2.png) |
+
+Follow the horizontal fibers down to the branched crack in the first row. The thin plate cuts through several layers. Our trace follows the bend, but the center below the crack is distorted. The middle row shows a visible kink near the break. The lower row follows the same diagonal as the reference for most of the section. These are native XY planes at Z = 4,325 and 4,440. Each line is a mesh intersection. The images use the same CT, gray window and grid bounds. Hatching marks empty cells.
+
+The two worked examples have higher scores than the published alternatives we found for those cases. **This advantage does not hold throughout PHerc. 139.** On the 13 short extensions in the authors' [stratified subset](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/subset80.txt), the mean score is 75.13 for the corrected output and 84.60 for GrowPatch. [See the case scores and figure recipe](evidence.md).
+
 ## Try it
 
 Run from the root of this checkout using Node.js 20 or later. These two examples have no npm packages, compilers or model downloads. Pick a fresh output directory for each run.
