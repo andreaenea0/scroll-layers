@@ -23,6 +23,8 @@ In a [predeclared test](recto/winding/protocol.md), the tool proposed a surface 
 
 *An example with a known target. Compare the bright flecks at upper right, then the path through the diagonal layers at Z 4357. This is the best of the twelve removals by two-voxel coverage. See also [the two full-winding losses to VC3D](recto/winding/panels.md#6--removed-winding-34--z-5098).*
 
+**[Trace a partially present layer](recto/winding/regional.md)** · The global rule rejects w049–w051 of PHerc. 139. Selecting local regions improves the two-voxel F1 against the published part of w050 from 36.30% to 52.67% with the same local peak rule. It also creates proposals in 11 of 36 nominally adjacent pairs. [Check material beyond the partial surface in three CT scans](recto/winding/regional_scan.md).
+
 ## Correct a growing trace
 
 | Registered reference | GrowPatch · 26.97 | Profile flow · 75.91 |

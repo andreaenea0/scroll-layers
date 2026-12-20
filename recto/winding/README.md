@@ -8,6 +8,8 @@ What could go between w045 and w047 of PHerc. 139? This CPU tool starts from two
 
 The [inventory survey](catalog.md) compares all 36 consecutive pairs and the neighboring problem around w041 and w042. The [fine scan check](fine.md) tests the proposal in a different acquisition, including a deliberate shift and a separate check inside the triangles.
 
+**For a partial interval** try the [regional command](regional.md). It can keep detached patches even when the global peak test fails. See the [three-scan assessment](regional_scan.md) of the proposal between w049 and w051, including a check against 38 published grids.
+
 ## Inspect the proposal without running the solver
 
 [Full results](results.md) · [CT overlays and surface views](panels.md) · [Complete test records](geometry.json) · [Independent scan checks](physical.json)
