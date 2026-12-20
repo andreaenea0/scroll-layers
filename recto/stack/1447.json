@@ -1,0 +1,41 @@
+{
+  "bucket": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/",
+  "volume": "20250521151220",
+  "microns": 8.64,
+  "shape": [
+    24297,
+    8343,
+    8343
+  ],
+  "scan": "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr",
+  "surface": "PHerc1447/representations/predictions/surfaces/20250521151220-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+  "meshes": {
+    "58": {
+      "mesh": "PHerc1447/segments/20260928183143-w058/mesh/20260928183143-on-20250521151220-8.64um.tifxyz",
+      "shape": [
+        229,
+        404
+      ],
+      "vertices": 72034,
+      "xyz_sha256": "97affa26877dbfafe4a70a38f989109ae151fc3a4ed47161ba64d19b4c7edf83"
+    },
+    "60": {
+      "mesh": "PHerc1447/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.64um.tifxyz",
+      "shape": [
+        231,
+        420
+      ],
+      "vertices": 75181,
+      "xyz_sha256": "3d7cd90ec454e0f837ae072937e4ca3964b66511767b6a41c92b8cb4e59c4e27"
+    },
+    "62": {
+      "mesh": "PHerc1447/segments/20260928183145-w062/mesh/20260928183145-on-20250521151220-8.64um.tifxyz",
+      "shape": [
+        238,
+        438
+      ],
+      "vertices": 79171,
+      "xyz_sha256": "90d75287fb74dcc0fb466e72844cd105e0e525ad660107df91f5f8a897309609"
+    }
+  }
+}

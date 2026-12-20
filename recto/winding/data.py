@@ -71,7 +71,7 @@ def source_mesh(k, volumes):
     return q, meta["scale"]
 
 
-def save(path, q, scale):
+def save(path, q, scale, volume=VOLUME):
     path = Path(path)
     data = q[inside(q)]
     if not len(data):
@@ -82,7 +82,7 @@ def save(path, q, scale):
         uuid=str(uuid.uuid5(uuid.NAMESPACE_URL, "scroll-layers/" + digest)),
         type="seg",
         format="tifxyz",
-        volume=VOLUME,
+        volume=volume,
         scale=scale,
         bbox=[data.min(0).tolist(), data.max(0).tolist()],
     )
@@ -106,7 +106,7 @@ def sample(volumes, source, xyz, workers=6):
     if (
         not np.isfinite(xyz).all()
         or np.min(xyz) < 0
-        or np.any(xyz.reshape(-1, 3).max(axis=0)[::-1] >= np.array(SHAPE) - 1)
+        or np.any(xyz.reshape(-1, 3).max(axis=0)[::-1] >= np.array(getattr(volumes, "shape", SHAPE)) - 1)
     ):
         raise ValueError("Coordinates outside the reference volume")
     # Accumulate trilinear intensities in source-block order. Read each block once.

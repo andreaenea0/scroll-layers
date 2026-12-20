@@ -2,6 +2,8 @@
 
 **Trace a missing papyrus winding between two existing surfaces, or correct a new trace while keeping approved points fixed.** Both tools run on a CPU and write separate editable TIFXYZ meshes.
 
+**[Recover three missing sheets in one run](recto/stack/README.md)** · The tool now handles gaps from a sparse winding inventory. It fits three ordered surfaces between two known meshes on PHerc. 139 or PHerc. 1447. The [test plan](recto/stack/protocol.md) specifies six intervals on the first scroll and the w058 to w062 interval on the second.
+
 ## A candidate sheet between w045 and w047 of PHerc. 139
 
 [Download the review mesh](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-review.zip) · [Download the stricter subset](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-supported.zip) · [Reconstruct it](recto/winding/README.md) · [Inspect eight CT comparisons](recto/winding/panels.md)

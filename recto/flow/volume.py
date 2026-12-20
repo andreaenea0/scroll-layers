@@ -1,4 +1,4 @@
-"""Read the PHerc. 139 level-zero CT and M7 blocks near a proposed strip."""
+"""Read level-zero CT and M7 blocks near a proposed strip."""
 
 import itertools
 import json
@@ -66,6 +66,9 @@ def decode(data, n):
 class Volumes:
     """A download cache in public bucket layout or local complete Zarr roots."""
 
+    keys = KEYS
+    shape = SHAPE
+
     def __init__(self, cache, online=False, m7=None, ct=None):
         self.cache = Path(cache)
         self.online = online
@@ -73,7 +76,7 @@ class Volumes:
         self.used = {}
 
     def read(self, kind, name):
-        key = KEYS[kind] + "/0/" + name
+        key = self.keys[kind] + "/0/" + name
         n = None if name == ".zarray" else TILE[kind]
         root = self.local[kind]
         if root:
@@ -98,7 +101,7 @@ class Volumes:
         meta = json.loads(self.read(kind, ".zarray"))
         expected = {
             "chunks": [TILE[kind]] * 3, "dtype": "|u1", "fill_value": 0,
-            "order": "C", "filters": None, "shape": list(SHAPE),
+            "order": "C", "filters": None, "shape": list(self.shape),
             "zarr_format": 2, "dimension_separator": "/",
         }
         compressor = meta.get("compressor")
@@ -112,8 +115,8 @@ class Volumes:
             self.validate(kind)
             self.used[kind] = set()
         flat = xyz.reshape(-1, 3)[:, ::-1]
-        if not np.isfinite(flat).all() or np.min(flat) < 0 or np.any(flat.max(0) >= np.array(SHAPE) - 1):
-            raise ValueError("Profile extends beyond PHerc. 139")
+        if not np.isfinite(flat).all() or np.min(flat) < 0 or np.any(flat.max(0) >= np.array(self.shape) - 1):
+            raise ValueError("Profile extends outside the scan")
         result = np.empty(len(flat), dtype=np.float32)
         # 384 contains an integer number of both types of source tile.
         tile = np.floor(flat / 384).astype(int)
