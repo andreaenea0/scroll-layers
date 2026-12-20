@@ -1,5 +1,7 @@
 # Continue a recto surface from one side
 
+**Already have a GrowPatch proposal?** [Try a small native CT correction](fixtures/README.md) or [use the refit on your own trace](#calibrate-the-depth-on-the-approved-band). The calibrated refit improved 25 of 28 public PHerc. 139 extensions, raising the [mean score from 81.82 to 85.96](refit.md). It starts with the existing trace. The standalone solver below grows a new one directly from the measured edge.
+
 The most difficult part of the [PHerc. 211 extension](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/benchmark/finetune_pherc0211/cases/pherc0211__1_extension) is a tight turn about halfway across. The reference method scores 48.65/100 over the whole extension. The method here scores **80.73/100**. It follows the curve of the surrounding layers in the CT, then uses their intensity profiles to correct the surface. Both stages run on a CPU.
 
 | Registered reference | Thin plate · 17.01 | Scroll Layers · 80.73 |
@@ -10,7 +12,7 @@ The most difficult part of the [PHerc. 211 extension](https://github.com/nestorv
 
 Follow the horizontal fibers down to the branched crack in the first row. The thin plate cuts through several layers. Our trace follows the bend, but the center below the crack is distorted. The middle row shows a visible kink near the break. The lower row follows the same diagonal as the reference for most of the section. These are native XY planes at Z = 4,325 and 4,440. Each line is a mesh intersection. The images use the same CT, gray window and grid bounds. Hatching marks empty cells.
 
-The two worked examples have higher scores than the published alternatives we found for those cases. **This advantage does not hold throughout PHerc. 139.** On all 28 extensions in the authors' [stratified subset](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/subset80.txt), the mean score is 68.63 for the corrected output and 81.82 for GrowPatch. [See the case scores and figure recipe](evidence.md).
+The two standalone examples have higher scores than the published alternatives we found for those cases. **This advantage does not hold throughout PHerc. 139.** On all 28 extensions in the authors' [stratified subset](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/subset80.txt), the mean score is 68.63 for the corrected output and 81.82 for GrowPatch. [See the case scores and figure recipe](evidence.md).
 
 ## Try it
 
@@ -68,7 +70,7 @@ node recto/refit.cjs 211 "$RECTO/benchmark/finetune_pherc0211/cases/pherc0211__1
 
 **How it works.** The solver follows shifts in the profile of neighboring layers, including material on both sides of the provisional surface. It integrates the shifts around the two-dimensional grid with the measured vertices as boundary conditions. It uses no preferred absolute brightness. A weak quadratic penalty of 0.0006 limits drift, a second-difference penalty of 0.20 limits bending and the maximum displacement is ten voxels. All three passes use the same settings on every patch. Missing anchors, deep tears and long-range registration error can defeat this approach.
 
-**When to keep the draft.** The 96.88 result is unusually strong. Across all 13 short extensions on PHerc. 139 the same refit reduced the share missed or at least half a winding away from 3.72% to 2.64%, but reduced the mean score from 84.60 to 81.77. In the 1.9 mm example above the [upstream evaluator](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/benchmark/score_surface.py) reported 96.9 for refitted GrowPatch. It also reported 97.3 and 82.2 for the refitted Scroll Layers drafts.
+**Relative refit alone.** The 96.88 result is unusually strong. Across all 13 short extensions on PHerc. 139 the same refit reduced the share missed or at least half a winding away from 3.72% to 2.64%, but reduced the mean score from 84.60 to 81.77. In the 1.9 mm example above the [upstream evaluator](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/benchmark/score_surface.py) reported 96.9 for refitted GrowPatch. It also reported 97.3 and 82.2 for the refitted Scroll Layers drafts.
 
 ### Calibrate the depth on the approved band
 

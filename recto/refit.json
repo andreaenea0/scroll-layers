@@ -1,0 +1,1072 @@
+{
+  "solver": "5777d5414db6634f29e3c8baedc26f5b0dada98d",
+  "benchmark": "54435f432b755469c4214105037507f667dd18f9",
+  "growpatch": "https://github.com/ScrollPrize/villa/releases/download/vc3d-archive-latest-454931750/VC3D-e5707e4-2026-11-23-linux-x86_64.AppImage",
+  "metric": "Original scorer on CPU. Score, coverage, within_1vox and wrong_sheet are fractions on the target mask. p50 and p90 are absolute normal errors in native voxels among covered points. Times are observations with mixed cache and concurrent load. The refit digest covers all float32 XYZ, row-major, little-endian.",
+  "cases": [
+    {
+      "name": "0139_w056__03_extend_side_k64_s40__L0",
+      "config": "cases_ctx64.yaml",
+      "location": 0,
+      "origin": [
+        957,
+        1066
+      ],
+      "known": 2560,
+      "target": 1600,
+      "spacing_vox": 13.363763048331275,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 0.624,
+        "p90": 2.893,
+        "within_1vox": 0.6462,
+        "score": 0.9587,
+        "wrong_sheet": 0,
+        "seconds": 13.1
+      },
+      "refit": {
+        "sha256": "a5caacc2ae231cb9220fc0a800a67aebdf8eeb0bc31b3d6f1c26f4f045ccab33",
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 0.795,
+        "p90": 2.441,
+        "within_1vox": 0.615,
+        "score": 0.9753,
+        "wrong_sheet": 0,
+        "movement_vox": {
+          "p50": 0.7539478578076535,
+          "p95": 2.334525558206918,
+          "max": 3.5128417491063595
+        },
+        "seconds_with_ct": 1.492
+      }
+    },
+    {
+      "name": "0139_w056__04_extend_side_k40_s40__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        981,
+        1090
+      ],
+      "known": 1600,
+      "target": 1600,
+      "spacing_vox": 13.363763048331275,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 0.642,
+        "p90": 2.923,
+        "within_1vox": 0.64,
+        "score": 0.9585,
+        "wrong_sheet": 0,
+        "seconds": 7.4
+      },
+      "refit": {
+        "sha256": "2f49eeaab7d4dd6c59fb443c9968637d6a5268fe8b9c7fa2e46599b423bd2854",
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 0.704,
+        "p90": 2.44,
+        "within_1vox": 0.6475,
+        "score": 0.9742,
+        "wrong_sheet": 0,
+        "movement_vox": {
+          "p50": 0.7708073634309502,
+          "p95": 2.3489721756212694,
+          "max": 3.2894383079654776
+        },
+        "seconds_with_ct": 1.223
+      }
+    },
+    {
+      "name": "0139_w056__04_extend_side_k40_s40__L1",
+      "config": "cases.yaml",
+      "location": 1,
+      "origin": [
+        645,
+        542
+      ],
+      "known": 1600,
+      "target": 1600,
+      "spacing_vox": 13.363763048331275,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 1.433,
+        "p90": 6.499,
+        "within_1vox": 0.3519,
+        "score": 0.7958,
+        "wrong_sheet": 0.0925,
+        "seconds": 10.3
+      },
+      "refit": {
+        "sha256": "6819897aa25562f3618a3320e4ea15e1d6b6005016932fe9e48d6fe33a90a43c",
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 1.24,
+        "p90": 4.837,
+        "within_1vox": 0.4125,
+        "score": 0.8598,
+        "wrong_sheet": 0,
+        "movement_vox": {
+          "p50": 0.47954902544873235,
+          "p95": 2.277790362979657,
+          "max": 2.8633778108028403
+        },
+        "seconds_with_ct": 1.684
+      }
+    },
+    {
+      "name": "0139_w056__05_extend_side_k40_s80__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        961,
+        1070
+      ],
+      "known": 3200,
+      "target": 6400,
+      "spacing_vox": 13.363763048331275,
+      "GrowPatch": {
+        "cells": 6400,
+        "coverage": 0.9972,
+        "p50": 0.882,
+        "p90": 5.335,
+        "within_1vox": 0.5359,
+        "score": 0.8473,
+        "wrong_sheet": 0.0573,
+        "seconds": 18.7
+      },
+      "refit": {
+        "sha256": "6e6c3c2d2e20aa4f5b7a7bc5e8c194427f4435b259ab9180173b93af01fe1abd",
+        "cells": 6400,
+        "coverage": 0.9997,
+        "p50": 0.988,
+        "p90": 3.845,
+        "within_1vox": 0.5031,
+        "score": 0.9033,
+        "wrong_sheet": 0.0056,
+        "movement_vox": {
+          "p50": 1.0244487080198486,
+          "p95": 2.7179402231970227,
+          "max": 3.6407411170301036
+        },
+        "seconds_with_ct": 2.601
+      }
+    },
+    {
+      "name": "0139_w056__05_extend_side_k64_s160__L0",
+      "config": "cases_ctx64.yaml",
+      "location": 0,
+      "origin": [
+        897,
+        1006
+      ],
+      "known": 10240,
+      "target": 25600,
+      "spacing_vox": 13.363763048331275,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9753,
+        "p50": 1.098,
+        "p90": 6.239,
+        "within_1vox": 0.4563,
+        "score": 0.7959,
+        "wrong_sheet": 0.1122,
+        "seconds": 57.1
+      },
+      "refit": {
+        "sha256": "32bfd34ed3a05aec568d01bae596b86ac16548d559d181206f9fda908171c7bc",
+        "cells": 25600,
+        "coverage": 0.9743,
+        "p50": 1.187,
+        "p90": 5.435,
+        "within_1vox": 0.4252,
+        "score": 0.8231,
+        "wrong_sheet": 0.0938,
+        "movement_vox": {
+          "p50": 0.6378087510169734,
+          "p95": 1.7002174041871676,
+          "max": 3.169806322072715
+        },
+        "seconds_with_ct": 8.782
+      }
+    },
+    {
+      "name": "0139_w056__05_extend_side_k64_s160__L1",
+      "config": "cases_ctx64.yaml",
+      "location": 1,
+      "origin": [
+        561,
+        458
+      ],
+      "known": 10240,
+      "target": 25600,
+      "spacing_vox": 13.363763048331275,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 1,
+        "p50": 1.198,
+        "p90": 5.413,
+        "within_1vox": 0.434,
+        "score": 0.8436,
+        "wrong_sheet": 0.0521,
+        "seconds": 51.8
+      },
+      "refit": {
+        "sha256": "5608d9f21d1b19e78131390d48e2f8a06fcae37e4cc6487ed59816cacfb8756a",
+        "cells": 25600,
+        "coverage": 1,
+        "p50": 1.167,
+        "p90": 4.95,
+        "within_1vox": 0.4475,
+        "score": 0.8571,
+        "wrong_sheet": 0.034,
+        "movement_vox": {
+          "p50": 0.3641252978120409,
+          "p95": 1.3437788358914262,
+          "max": 3.013035224622451
+        },
+        "seconds_with_ct": 8.592
+      }
+    },
+    {
+      "name": "0139_w056__07_extend_side_k40_s320__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        841,
+        950
+      ],
+      "known": 12800,
+      "target": 102400,
+      "spacing_vox": 13.363763048331275,
+      "GrowPatch": {
+        "cells": 102400,
+        "coverage": 0.9656,
+        "p50": 1.209,
+        "p90": 6.194,
+        "within_1vox": 0.421,
+        "score": 0.7909,
+        "wrong_sheet": 0.1195,
+        "seconds": 209.1
+      },
+      "refit": {
+        "sha256": "6cf4e0b178aef6400f330fb7e181a69ef260cac7f21ea4d6ed83a58daa4c657a",
+        "cells": 102400,
+        "coverage": 0.9643,
+        "p50": 1.114,
+        "p90": 5.954,
+        "within_1vox": 0.4474,
+        "score": 0.8015,
+        "wrong_sheet": 0.1158,
+        "movement_vox": {
+          "p50": 0.5651123123667876,
+          "p95": 1.686113412390956,
+          "max": 3.278819507438796
+        },
+        "seconds_with_ct": 15.5
+      }
+    },
+    {
+      "name": "0139_w057__04_extend_side_k40_s40__L2",
+      "config": "cases.yaml",
+      "location": 2,
+      "origin": [
+        1087,
+        225
+      ],
+      "known": 1600,
+      "target": 1600,
+      "spacing_vox": 11.961970238928279,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 0.9981,
+        "p50": 2.32,
+        "p90": 4.217,
+        "within_1vox": 0.1638,
+        "score": 0.8001,
+        "wrong_sheet": 0.0162,
+        "seconds": 11.7
+      },
+      "refit": {
+        "sha256": "4551e4ae27e3d0077809625d215ac465e178b4b53cfd409b73a40dd765a65f41",
+        "cells": 1600,
+        "coverage": 0.9981,
+        "p50": 1.404,
+        "p90": 3.202,
+        "within_1vox": 0.345,
+        "score": 0.9123,
+        "wrong_sheet": 0.0044,
+        "movement_vox": {
+          "p50": 1.0989613550208128,
+          "p95": 2.3316058847099463,
+          "max": 2.892477765838118
+        },
+        "seconds_with_ct": 1.498
+      }
+    },
+    {
+      "name": "0139_w057__04_extend_side_k64_s80__L2",
+      "config": "cases_ctx64.yaml",
+      "location": 2,
+      "origin": [
+        1043,
+        181
+      ],
+      "known": 5120,
+      "target": 6400,
+      "spacing_vox": 11.961970238928279,
+      "GrowPatch": {
+        "cells": 6400,
+        "coverage": 0.9973,
+        "p50": 2.011,
+        "p90": 4.829,
+        "within_1vox": 0.2798,
+        "score": 0.7801,
+        "wrong_sheet": 0.0397,
+        "seconds": 27.1
+      },
+      "refit": {
+        "sha256": "9174ba0d27286a8e846e803411f798f97d1711a917235c5bd823f19d7c260b0a",
+        "cells": 6400,
+        "coverage": 0.9981,
+        "p50": 1.474,
+        "p90": 4.187,
+        "within_1vox": 0.3555,
+        "score": 0.8621,
+        "wrong_sheet": 0.0333,
+        "movement_vox": {
+          "p50": 0.8056105530400626,
+          "p95": 1.9943895791677573,
+          "max": 3.182745276673038
+        },
+        "seconds_with_ct": 2.831
+      }
+    },
+    {
+      "name": "0139_w057__05_extend_side_k64_s160__L0",
+      "config": "cases_ctx64.yaml",
+      "location": 0,
+      "origin": [
+        934,
+        1313
+      ],
+      "known": 10240,
+      "target": 25600,
+      "spacing_vox": 11.961970238928279,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9901,
+        "p50": 2.009,
+        "p90": 3.94,
+        "within_1vox": 0.1416,
+        "score": 0.8485,
+        "wrong_sheet": 0.0189,
+        "seconds": 55.3
+      },
+      "refit": {
+        "sha256": "9d488799117aeb3e9efab92c085f612b6789507650d16e7b1b619a1f00115182",
+        "cells": 25600,
+        "coverage": 0.9901,
+        "p50": 1.924,
+        "p90": 3.735,
+        "within_1vox": 0.2809,
+        "score": 0.8521,
+        "wrong_sheet": 0.0182,
+        "movement_vox": {
+          "p50": 0.4210294732053583,
+          "p95": 1.2708725453537375,
+          "max": 2.6673552552459445
+        },
+        "seconds_with_ct": 9.127
+      }
+    },
+    {
+      "name": "0139_w057__07_extend_side_k40_s320__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        878,
+        1257
+      ],
+      "known": 12800,
+      "target": 102400,
+      "spacing_vox": 11.961970238928279,
+      "GrowPatch": {
+        "cells": 102400,
+        "coverage": 0.9907,
+        "p50": 2.052,
+        "p90": 4.824,
+        "within_1vox": 0.1791,
+        "score": 0.797,
+        "wrong_sheet": 0.0595,
+        "seconds": 254.6
+      },
+      "refit": {
+        "sha256": "bd78fd5c4f4fecf02791a6d868429c93cffc2ba3231d49b082ff93ef2ba6699d",
+        "cells": 102400,
+        "coverage": 0.9907,
+        "p50": 2.059,
+        "p90": 4.676,
+        "within_1vox": 0.1759,
+        "score": 0.8012,
+        "wrong_sheet": 0.0558,
+        "movement_vox": {
+          "p50": 0.3354112737872636,
+          "p95": 1.0653490081754824,
+          "max": 3.489324749403679
+        },
+        "seconds_with_ct": 25.258
+      }
+    },
+    {
+      "name": "0139_w057__07_extend_side_k40_s320__L1",
+      "config": "cases.yaml",
+      "location": 1,
+      "origin": [
+        418,
+        1039
+      ],
+      "known": 12800,
+      "target": 102400,
+      "spacing_vox": 11.961970238928279,
+      "GrowPatch": {
+        "cells": 102400,
+        "coverage": 0.9876,
+        "p50": 1.203,
+        "p90": 3.407,
+        "within_1vox": 0.4056,
+        "score": 0.9042,
+        "wrong_sheet": 0.0208,
+        "seconds": 288.5
+      },
+      "refit": {
+        "sha256": "8cd8ebfbe8e2d8a9b6f090c7a228155cf3767c0bef84fe021208d9b79a84426c",
+        "cells": 102400,
+        "coverage": 0.9882,
+        "p50": 0.952,
+        "p90": 2.877,
+        "within_1vox": 0.5163,
+        "score": 0.9332,
+        "wrong_sheet": 0.0173,
+        "movement_vox": {
+          "p50": 0.4867166990839231,
+          "p95": 1.6943306744052342,
+          "max": 3.27571555280366
+        },
+        "seconds_with_ct": 15.481
+      }
+    },
+    {
+      "name": "0139_w058__03_extend_side_k64_s40__L0",
+      "config": "cases_ctx64.yaml",
+      "location": 0,
+      "origin": [
+        825,
+        1606
+      ],
+      "known": 2560,
+      "target": 1600,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 0.9962,
+        "p50": 2.992,
+        "p90": 4.978,
+        "within_1vox": 0.0581,
+        "score": 0.712,
+        "wrong_sheet": 0.0138,
+        "seconds": 8.9
+      },
+      "refit": {
+        "sha256": "bfaeadcb5714e1370657ed0211d3e474df0a698aa2d9e719514cdd70a7c7b7ab",
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 1.118,
+        "p90": 2.639,
+        "within_1vox": 0.46,
+        "score": 0.9634,
+        "wrong_sheet": 0,
+        "movement_vox": {
+          "p50": 1.9591881591338995,
+          "p95": 3.0270454377203877,
+          "max": 3.666974033771182
+        },
+        "seconds_with_ct": 1.383
+      }
+    },
+    {
+      "name": "0139_w058__04_extend_side_k40_s40__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        849,
+        1630
+      ],
+      "known": 1600,
+      "target": 1600,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 0.9956,
+        "p50": 2.99,
+        "p90": 5.014,
+        "within_1vox": 0.0606,
+        "score": 0.7102,
+        "wrong_sheet": 0.0156,
+        "seconds": 8.7
+      },
+      "refit": {
+        "sha256": "a91d07091d79e5592cd84ab7998d40d9c40994716bf4de82b3398ac028ea791a",
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 1.143,
+        "p90": 2.714,
+        "within_1vox": 0.4494,
+        "score": 0.9614,
+        "wrong_sheet": 0,
+        "movement_vox": {
+          "p50": 1.9234496941809225,
+          "p95": 3.022858459847228,
+          "max": 3.564272393309113
+        },
+        "seconds_with_ct": 1.231
+      }
+    },
+    {
+      "name": "0139_w058__04_extend_side_k40_s40__L2",
+      "config": "cases.yaml",
+      "location": 2,
+      "origin": [
+        880,
+        320
+      ],
+      "known": 1600,
+      "target": 1600,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 1.1,
+        "p90": 1.96,
+        "within_1vox": 0.4519,
+        "score": 0.9764,
+        "wrong_sheet": 0.0069,
+        "seconds": 10.2
+      },
+      "refit": {
+        "sha256": "a7a7cc2cb8ad09afcea1ad2c199cda2d6cfa30900611953142579d1c00c4a81c",
+        "cells": 1600,
+        "coverage": 1,
+        "p50": 0.706,
+        "p90": 2.27,
+        "within_1vox": 0.6331,
+        "score": 0.9704,
+        "wrong_sheet": 0.0038,
+        "movement_vox": {
+          "p50": 0.5978669318788346,
+          "p95": 2.1771856205231543,
+          "max": 3.2711319790529103
+        },
+        "seconds_with_ct": 1.52
+      }
+    },
+    {
+      "name": "0139_w058__05_extend_side_k64_s160__L0",
+      "config": "cases_ctx64.yaml",
+      "location": 0,
+      "origin": [
+        765,
+        1546
+      ],
+      "known": 10240,
+      "target": 25600,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9977,
+        "p50": 2.329,
+        "p90": 5.793,
+        "within_1vox": 0.1512,
+        "score": 0.7338,
+        "wrong_sheet": 0.0814,
+        "seconds": 80.7
+      },
+      "refit": {
+        "sha256": "abff9253ebcb67dfe6ce97882423c10b8a1a920eb334044e03eb053f4f44fc8a",
+        "cells": 25600,
+        "coverage": 0.9977,
+        "p50": 2.051,
+        "p90": 5.315,
+        "within_1vox": 0.267,
+        "score": 0.7683,
+        "wrong_sheet": 0.0671,
+        "movement_vox": {
+          "p50": 0.6678863255459164,
+          "p95": 1.7303765995135771,
+          "max": 3.0249360742550877
+        },
+        "seconds_with_ct": 9.191
+      }
+    },
+    {
+      "name": "0139_w058__05_extend_side_k64_s160__L1",
+      "config": "cases_ctx64.yaml",
+      "location": 1,
+      "origin": [
+        740,
+        688
+      ],
+      "known": 10240,
+      "target": 25600,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9602,
+        "p50": 1.071,
+        "p90": 4.159,
+        "within_1vox": 0.4548,
+        "score": 0.8433,
+        "wrong_sheet": 0.0908,
+        "seconds": 95.8
+      },
+      "refit": {
+        "sha256": "6b639c23d36b9c39f871598e9dedf241e1210ff38e6cc51d3b18b308c9997924",
+        "cells": 25600,
+        "coverage": 0.9665,
+        "p50": 0.951,
+        "p90": 4.003,
+        "within_1vox": 0.4993,
+        "score": 0.8568,
+        "wrong_sheet": 0.0782,
+        "movement_vox": {
+          "p50": 0.5876052530230855,
+          "p95": 2.0240993814324932,
+          "max": 4.329315606120573
+        },
+        "seconds_with_ct": 9.79
+      }
+    },
+    {
+      "name": "0139_w058__05_extend_side_k64_s160__L2",
+      "config": "cases_ctx64.yaml",
+      "location": 2,
+      "origin": [
+        796,
+        236
+      ],
+      "known": 10240,
+      "target": 25600,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9912,
+        "p50": 1.033,
+        "p90": 3.538,
+        "within_1vox": 0.4833,
+        "score": 0.9002,
+        "wrong_sheet": 0.0229,
+        "seconds": 46.3
+      },
+      "refit": {
+        "sha256": "fb5c85f84a44e33de70fbc42152afa84947c5b5e25b5529c9ee52cba0188b8cb",
+        "cells": 25600,
+        "coverage": 0.9917,
+        "p50": 0.927,
+        "p90": 3.255,
+        "within_1vox": 0.5277,
+        "score": 0.9144,
+        "wrong_sheet": 0.0261,
+        "movement_vox": {
+          "p50": 0.4873395671434023,
+          "p95": 1.554362917577758,
+          "max": 3.195796917120699
+        },
+        "seconds_with_ct": 8.398
+      }
+    },
+    {
+      "name": "0139_w058__06_extend_side_k40_s160__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        789,
+        1570
+      ],
+      "known": 6400,
+      "target": 25600,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 1,
+        "p50": 2.303,
+        "p90": 5.737,
+        "within_1vox": 0.1583,
+        "score": 0.7382,
+        "wrong_sheet": 0.0765,
+        "seconds": 37.7
+      },
+      "refit": {
+        "sha256": "827dbfa75dd7d0604bb049258dfe44accfe3b3bfa0e30f6e421e2279f1219d7d",
+        "cells": 25600,
+        "coverage": 1,
+        "p50": 2.045,
+        "p90": 5.232,
+        "within_1vox": 0.2709,
+        "score": 0.7741,
+        "wrong_sheet": 0.0606,
+        "movement_vox": {
+          "p50": 0.6781748066429911,
+          "p95": 1.7491656967532914,
+          "max": 3.250183797185903
+        },
+        "seconds_with_ct": 3.897
+      }
+    },
+    {
+      "name": "0139_w058__07_extend_side_k40_s320__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        709,
+        1490
+      ],
+      "known": 12800,
+      "target": 102400,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 102400,
+        "coverage": 0.9716,
+        "p50": 2.083,
+        "p90": 7.537,
+        "within_1vox": 0.1425,
+        "score": 0.7337,
+        "wrong_sheet": 0.1523,
+        "seconds": 202.9
+      },
+      "refit": {
+        "sha256": "0370b04b48b2ea272a89000c9abcce7561809195c3241165773b4eaa24d35cbd",
+        "cells": 102400,
+        "coverage": 0.9725,
+        "p50": 1.747,
+        "p90": 7.031,
+        "within_1vox": 0.2722,
+        "score": 0.7505,
+        "wrong_sheet": 0.1422,
+        "movement_vox": {
+          "p50": 0.5490148137617527,
+          "p95": 1.775607838838242,
+          "max": 3.000000067366347
+        },
+        "seconds_with_ct": 11.385
+      }
+    },
+    {
+      "name": "0139_w058__07_extend_side_k40_s320__L1",
+      "config": "cases.yaml",
+      "location": 1,
+      "origin": [
+        684,
+        632
+      ],
+      "known": 12800,
+      "target": 102400,
+      "spacing_vox": 12.41671770505891,
+      "GrowPatch": {
+        "cells": 102400,
+        "coverage": 0.8996,
+        "p50": 2.005,
+        "p90": 11.189,
+        "within_1vox": 0.2751,
+        "score": 0.5782,
+        "wrong_sheet": 0.3378,
+        "seconds": 301.9
+      },
+      "refit": {
+        "sha256": "c90c831bcbbef7210cf98d6310ab0969260b23c65ba5c9c66137a33cd402b2bc",
+        "cells": 102400,
+        "coverage": 0.9207,
+        "p50": 2.307,
+        "p90": 11.057,
+        "within_1vox": 0.205,
+        "score": 0.5799,
+        "wrong_sheet": 0.3233,
+        "movement_vox": {
+          "p50": 0.7434462022367226,
+          "p95": 2.4707634684864908,
+          "max": 3.652278826171693
+        },
+        "seconds_with_ct": 25.819
+      }
+    },
+    {
+      "name": "0139_w059__03_extend_side_k64_s40__L1",
+      "config": "cases_ctx64.yaml",
+      "location": 1,
+      "origin": [
+        629,
+        1412
+      ],
+      "known": 2560,
+      "target": 1600,
+      "spacing_vox": 12.65629699110618,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 0.98,
+        "p50": 1.004,
+        "p90": 2.047,
+        "within_1vox": 0.4869,
+        "score": 0.9678,
+        "wrong_sheet": 0.02,
+        "seconds": 12.2
+      },
+      "refit": {
+        "sha256": "13a798e88f4e2405a4d27644f0c5d7c44a3a53fd70dee2ed73b2f6692f98cd70",
+        "cells": 1600,
+        "coverage": 0.9794,
+        "p50": 0.821,
+        "p90": 2.091,
+        "within_1vox": 0.5756,
+        "score": 0.9586,
+        "wrong_sheet": 0.0206,
+        "movement_vox": {
+          "p50": 0.7081556948285388,
+          "p95": 1.473333729691902,
+          "max": 2.43379797348938
+        },
+        "seconds_with_ct": 1.417
+      }
+    },
+    {
+      "name": "0139_w059__04_extend_side_k40_s40__L0",
+      "config": "cases.yaml",
+      "location": 0,
+      "origin": [
+        540,
+        773
+      ],
+      "known": 1600,
+      "target": 1600,
+      "spacing_vox": 12.65629699110618,
+      "GrowPatch": {
+        "cells": 1600,
+        "coverage": 0.9944,
+        "p50": 1.835,
+        "p90": 3.643,
+        "within_1vox": 0.2781,
+        "score": 0.8806,
+        "wrong_sheet": 0.0081,
+        "seconds": 9.1
+      },
+      "refit": {
+        "sha256": "9f6946faebc5654b4c193e0a1520c299480b2aedd2220658dd07d35c3dd80776",
+        "cells": 1600,
+        "coverage": 0.9962,
+        "p50": 1.238,
+        "p90": 3.448,
+        "within_1vox": 0.4238,
+        "score": 0.9118,
+        "wrong_sheet": 0.0038,
+        "movement_vox": {
+          "p50": 2.3736265479357006,
+          "p95": 3.4310116451399084,
+          "max": 4.477877442971219
+        },
+        "seconds_with_ct": 1.513
+      }
+    },
+    {
+      "name": "0139_w059__04_extend_side_k64_s80__L1",
+      "config": "cases_ctx64.yaml",
+      "location": 1,
+      "origin": [
+        609,
+        1392
+      ],
+      "known": 5120,
+      "target": 6400,
+      "spacing_vox": 12.65629699110618,
+      "GrowPatch": {
+        "cells": 6400,
+        "coverage": 1,
+        "p50": 0.861,
+        "p90": 2.5,
+        "within_1vox": 0.5691,
+        "score": 0.9614,
+        "wrong_sheet": 0,
+        "seconds": 26.4
+      },
+      "refit": {
+        "sha256": "54066da086aa049beb5b1137013e0b812c5f527ccfff3a52f96ad4dc04fbbdf3",
+        "cells": 6400,
+        "coverage": 1,
+        "p50": 1.077,
+        "p90": 3.072,
+        "within_1vox": 0.4667,
+        "score": 0.9404,
+        "wrong_sheet": 0,
+        "movement_vox": {
+          "p50": 0.8317994008602335,
+          "p95": 1.7178172816471025,
+          "max": 2.4755277681882037
+        },
+        "seconds_with_ct": 2.5
+      }
+    },
+    {
+      "name": "0139_w059__04_extend_side_k64_s80__L2",
+      "config": "cases_ctx64.yaml",
+      "location": 2,
+      "origin": [
+        966,
+        806
+      ],
+      "known": 5120,
+      "target": 6400,
+      "spacing_vox": 12.65629699110618,
+      "GrowPatch": {
+        "cells": 6400,
+        "coverage": 0.913,
+        "p50": 2.245,
+        "p90": 7.35,
+        "within_1vox": 0.2056,
+        "score": 0.6489,
+        "wrong_sheet": 0.2137,
+        "seconds": 27.3
+      },
+      "refit": {
+        "sha256": "ed2ba6421ed5b55e3871b447c82559321e5e550a84650e2bf4dccb7b5cd6182b",
+        "cells": 6400,
+        "coverage": 0.937,
+        "p50": 2.216,
+        "p90": 6.765,
+        "within_1vox": 0.1878,
+        "score": 0.6832,
+        "wrong_sheet": 0.1716,
+        "movement_vox": {
+          "p50": 0.6204399760711069,
+          "p95": 2.8621154081428957,
+          "max": 3.989147816896864
+        },
+        "seconds_with_ct": 3.315
+      }
+    },
+    {
+      "name": "0139_w059__05_extend_side_k64_s160__L2",
+      "config": "cases_ctx64.yaml",
+      "location": 2,
+      "origin": [
+        926,
+        766
+      ],
+      "known": 10240,
+      "target": 25600,
+      "spacing_vox": 12.65629699110618,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9541,
+        "p50": 1.72,
+        "p90": 6.115,
+        "within_1vox": 0.2864,
+        "score": 0.7343,
+        "wrong_sheet": 0.1345,
+        "seconds": 91.5
+      },
+      "refit": {
+        "sha256": "c43f5a1d13a9d9a91c5b03a1878a64237ef4b9f9e48d327d21bc1f39085edf19",
+        "cells": 25600,
+        "coverage": 0.9595,
+        "p50": 1.799,
+        "p90": 5.567,
+        "within_1vox": 0.264,
+        "score": 0.7611,
+        "wrong_sheet": 0.11,
+        "movement_vox": {
+          "p50": 0.5716489187067165,
+          "p95": 2.2417282169083395,
+          "max": 3.2369327917491653
+        },
+        "seconds_with_ct": 3.884
+      }
+    },
+    {
+      "name": "0139_w059__06_extend_side_k40_s160__L1",
+      "config": "cases.yaml",
+      "location": 1,
+      "origin": [
+        593,
+        1376
+      ],
+      "known": 6400,
+      "target": 25600,
+      "spacing_vox": 12.65629699110618,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9981,
+        "p50": 0.994,
+        "p90": 3.048,
+        "within_1vox": 0.5013,
+        "score": 0.9401,
+        "wrong_sheet": 0.0024,
+        "seconds": 69.9
+      },
+      "refit": {
+        "sha256": "57c51dc51ad4471053e5c685465243682b6b5df2f956ba9d43b91e09c49ac1eb",
+        "cells": 25600,
+        "coverage": 0.9981,
+        "p50": 0.773,
+        "p90": 2.66,
+        "within_1vox": 0.5943,
+        "score": 0.959,
+        "wrong_sheet": 0.0019,
+        "movement_vox": {
+          "p50": 0.4891062130314726,
+          "p95": 1.5107432798457547,
+          "max": 3.985992127278596
+        },
+        "seconds_with_ct": 4.102
+      }
+    },
+    {
+      "name": "0139_w059__06_extend_side_k40_s160__L2",
+      "config": "cases.yaml",
+      "location": 2,
+      "origin": [
+        950,
+        790
+      ],
+      "known": 6400,
+      "target": 25600,
+      "spacing_vox": 12.65629699110618,
+      "GrowPatch": {
+        "cells": 25600,
+        "coverage": 0.9605,
+        "p50": 1.77,
+        "p90": 6.398,
+        "within_1vox": 0.2821,
+        "score": 0.7288,
+        "wrong_sheet": 0.1376,
+        "seconds": 44.3
+      },
+      "refit": {
+        "sha256": "dc9281a0361e1ba321cdd5f0383a7a3e688c2006a0e17084eb331fce6c14017c",
+        "cells": 25600,
+        "coverage": 0.9659,
+        "p50": 1.822,
+        "p90": 5.82,
+        "within_1vox": 0.2605,
+        "score": 0.7592,
+        "wrong_sheet": 0.1137,
+        "movement_vox": {
+          "p50": 0.5751369157388643,
+          "p95": 2.1974370759325805,
+          "max": 3.2401517952127667
+        },
+        "seconds_with_ct": 3.617
+      }
+    }
+  ]
+}

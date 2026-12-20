@@ -1,8 +1,27 @@
 # Scroll Layers
 
-**Turn a few marks on a papyrus sheet into a surface you can check and revise in VC3D.** Scroll Layers traces one winding in X-ray CT, writes a new TIFXYZ and can mark places where a reviewer should inspect the fit. The core tools run on a CPU with no training or model weights.
+**Improve a GrowPatch edge without moving the approved surface.** Scroll Layers uses neighboring layers in the CT to correct the depth of a provisional trace. It writes an editable TIFXYZ. The refit runs on a CPU with Node.js 20+ and the local CT blocks. No npm dependencies or model download are needed for this step.
 
-**[Grow an approved edge through a sharp bend](recto/README.md)** · On two public one-sided extensions, Scroll Layers scored **80.73 vs 48.65** on PHerc. 211 and **94.57 vs 90.79** on PHerc. 139. Each comparison uses the strongest published result we found for that case. The authors’ own evaluator confirmed the rounded scores. Across [28 extensions](recto/evidence.md) on PHerc. 139, GrowPatch leads 81.82 to 68.63. [Try your own edge](recto/README.md#start-from-a-traced-edge) with Node.js 20+ and the native CT. Both the draft and the corrected TIFXYZ are editable.
+On [all 28 one-sided extensions](recto/refit.md) in a public PHerc. 139 test set, the calibrated refit improved **25 of 28** GrowPatch results. The mean score rose from **81.82 to 85.96**. The highest published mean we found on these cases was 82.70 with SurfNet. When weighting by the number of target points, a SurfNet variant leads 80.73 to 79.74.
+
+| Registered reference | GrowPatch · 71.02 | After refit · 96.14 |
+|:---:|:---:|:---:|
+| ![Registered reference on w058-40](evidence/refit-w058-40-surface-0.png) | ![GrowPatch on w058-40](evidence/refit-w058-40-surface-1.png) | ![Scroll Layers after GrowPatch on w058-40](evidence/refit-w058-40-surface-2.png) |
+| ![Registered reference section at Z 5740](evidence/refit-w058-40-xy-0.png) | ![GrowPatch section at Z 5740](evidence/refit-w058-40-xy-1.png) | ![Scroll Layers after GrowPatch section at Z 5740](evidence/refit-w058-40-xy-2.png) |
+
+*PHerc. 139, winding 58. In this development example the original trace misses vertical fibers around the center. In the native XY section at Z = 5,740 the corrected line follows the lower side of the bend. These are samples from the same CT. See [a longer patch and a regression](recto/fixtures/README.md).*
+
+**[Run this comparison](recto/fixtures/README.md)** from a checkout. The command reconstructs both inputs from a small CSV, downloads about 64 MiB of public CT and checks the new coordinates against a published digest.
+
+```sh
+node recto/demo.cjs out/w058 --fetch
+```
+
+[Refit your own extension](recto/README.md#calibrate-the-depth-on-the-approved-band) · [Results and reproduction instructions](recto/refit.md) · [Data credits](DATA_SOURCES.md)
+
+**[Start from a measured edge alone](recto/README.md)** · Without GrowPatch, the standalone CT solver follows a tight bend on PHerc. 211 with a score of **80.73 vs 48.65** for the best published alternative we found on that case. Its [28-case mean on PHerc. 139](recto/evidence.md) is 68.63. Use GrowPatch first there when available.
+
+**[Work from a few marked curves](docs/transport.md)** · The Python tools trace a sheet from landmarks, flag regions for review and write surface and point data for VC3D.
 
 **[Download the PHerc. 211 review (1.32 MB)](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.zip)** · **[VC3D store](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.vcobj)** · [Instructions and native checks](docs/review.md)  
 Unzip and open `review.html` to compare two fits at five locations. It runs offline without an install. The archive includes the TIFXYZ and inspection points. The optional read-only store puts both into one file for the matching native project.
