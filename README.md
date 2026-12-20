@@ -1,6 +1,19 @@
 # Scroll Layers
 
-**Repair a gap in a papyrus surface, trace a missing winding, or check a new trace against the CT.** The tools run on a CPU. They keep the input mesh and write proposals separately.
+**Trace multiple turns from public surface predictions on a CPU.** You can also repair a hole, work between known windings or check a candidate against other scans. The tools write proposals separately from the original segments.
+
+## Make a review mesh from M7 alone
+
+[Run the five-slab example or the full experiment](recto/winding/unroll.md) · [Measurements and file digests](recto/winding/unroll.json)
+
+On PHerc. 139 the largest connected grid spans **8.998 turns** and contains **219.71 cm²** of proposed surface. The command needs no hand marks or input meshes. It writes a TIFXYZ segment for VC3D in acquisition `20250728140407`. The area includes known material and a disputed branch. It measures the size of the proposal.
+
+```sh
+python -m pip install -r recto/flow/requirements.txt
+python -m recto.winding.unroll pilot --build --fetch ../cache --slabs 2 --tifxyz
+```
+
+The smaller example gives 56.37 cm². Run from the repository root on Linux with Python 3.10+ and a C++17 compiler. [Check how the trace handles sheet contacts](recto/winding/unroll.md#how-to-inspect-a-point)
 
 ## Try a real gap in VC3D
 
