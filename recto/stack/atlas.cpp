@@ -70,7 +70,10 @@ struct Rays {
             int k=i*cols+j;
             Vec a=v[k],b=v[k+cols],c=v[k+cols+1],d=v[k+1];
             if(!(a.good()&&b.good()&&c.good()&&d.good()))continue;
+            // The six-voxel pitch check applies to reference patches only.
+#ifndef MEASURE_OUTPUT_MESH
             if(!(edge(a,b)&&edge(b,c)&&edge(c,d)&&edge(d,a)))continue;
+#endif
             bins(a,b,c,d,[&](Key key){
                 auto it=map.find(key);
                 if(it==map.end())return;

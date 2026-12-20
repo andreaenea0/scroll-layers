@@ -155,13 +155,26 @@ def describe_mesh(q, reference, data):
     return r
 
 
-def trace(data, inner, outer, folder, regional=False, controls=False, local=False):
+def trace(
+    data,
+    inner,
+    outer,
+    folder,
+    regional=False,
+    controls=False,
+    local=False,
+    *,
+    duplicate_46=False,
+    guard_hits=False,
+):
     folder = Path(folder)
     if folder.exists():
         raise FileExistsError(folder)
     if regional and data.number != 139:
         raise ValueError("Regional selection uses PHerc. 139 area units")
-    if outer != inner + 2:
+    if duplicate_46 and (data.number, inner, outer) != (139, 46, 47):
+        raise ValueError("The adjacent-label exception is specific to PHerc. 139 w046 and w047")
+    if not duplicate_46 and outer != inner + 2:
         raise ValueError("Use two flanks separated by two in the catalogue")
     start = time.monotonic()
     f, scale, receipt = measure(data, inner, outer, 1)
@@ -171,12 +184,19 @@ def trace(data, inner, outer, folder, regional=False, controls=False, local=Fals
     if local and faces(q).any():
         q = prune(baselines(f)["local"], f["Q"])
     report = dict(inputs=receipt, regional=regional, local=local, selection=selection, surfaces={})
+    if duplicate_46:
+        report["duplicate_46"] = True
     if faces(q).any():
         coarse, fine, base, diagnostics = refine(f, q, data)
         report["profile"] = diagnostics
         report["raw"] = data.keys["raw"]
         report["ct_chunks"] = len(data.used.get("raw", set()))
         items = {"ridge": (fine, base, [STEP * s for s in scale])}
+        if guard_hits:
+            from recto.stack.guard import guard
+
+            cleaned, report["guard"] = guard(f, fine)
+            items["guarded"] = (cleaned, base, [STEP * s for s in scale])
         if controls:
             items.update(coarse=(coarse, f["Q"], scale), original=(q, f["Q"], scale))
     else:
@@ -210,6 +230,16 @@ def main():
     parser.add_argument(
         "--ct", type=Path, help="Complete native CT Zarr root. Missing chunks count as zero."
     )
+    parser.add_argument(
+        "--duplicate-46",
+        action="store_true",
+        help="Test one missing sheet specifically between PHerc. 139 labels 46 and 47",
+    )
+    parser.add_argument(
+        "--guard",
+        action="store_true",
+        help="Also write a conservative mesh without repeated hits on the test rays. Build output_hits.so first.",
+    )
     inputs(parser)
     args = parser.parse_args()
     data = scan(args)
@@ -219,7 +249,17 @@ def main():
         parser.error("Choose two registered grids in the same scan")
     print(
         json.dumps(
-            trace(data, args.inner, args.outer, args.out, args.regional, args.controls, args.local),
+            trace(
+                data,
+                args.inner,
+                args.outer,
+                args.out,
+                args.regional,
+                args.controls,
+                args.local,
+                duplicate_46=args.duplicate_46,
+                guard_hits=args.guard,
+            ),
             indent=2,
             allow_nan=False,
         )

@@ -19,8 +19,9 @@ FIELDS = np.dtype([("depth", "=f8"), ("cosine", "=f8"), ("ray", "=i4"), ("face",
 
 
 class Collector:
-    def __init__(self, p, d, t):
-        self.lib = C.CDLL(str(Path(__file__).with_name("atlas.so").resolve()))
+    def __init__(self, p, d, t, *, output=False):
+        libname = "output_hits.so" if output else "atlas.so"
+        self.lib = C.CDLL(str(Path(__file__).with_name(libname).resolve()))
         lib = self.lib
         ptr, num = C.c_void_p, C.c_int
         lib.create_rays.argtypes = [num, ptr, ptr, ptr]

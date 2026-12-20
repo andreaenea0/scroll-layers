@@ -15,6 +15,19 @@ python -m recto.winding.unroll pilot --build --fetch ../cache --slabs 2 --tifxyz
 
 The smaller example gives 56.37 cm². Run from the repository root on Linux with Python 3.10+ and a C++17 compiler. [Check how the trace handles sheet contacts](recto/winding/unroll.md#how-to-inspect-a-point)
 
+## Inspect the gap at PHerc. 139, Z 3410
+
+[Generate both the full and guarded meshes](recto/stack/exports.md#try-it-at-the-reported-gap) · [See six pairs of surface and XY views](recto/stack/export-panels.md) · [Check the result in other scans](recto/stack/exports.md#registered-ct)
+
+These two proposals use the same w046 and w047 meshes. The first row shows the native CT sampled on each surface. The second shows the same transverse slice with each predicted intersection.
+
+| Jay Carter · Interleaf 2.0 | Scroll Layers · CT refinement |
+|---|---|
+| ![Interleaf sampled CT](evidence/exports-46-0-interleaf-surface.png) | ![CT-refined surface](evidence/exports-46-0-ridge-surface.png) |
+| ![Interleaf in amber on XY](evidence/exports-46-0-interleaf-xy.png) | ![CT refinement in mint on XY](evidence/exports-46-0-ridge-xy.png) |
+
+On three gaps with substantial paired coverage, Scroll Layers places **44,039 of 50,668** common crossings within two voxels of an external ATLAS-15k trace. Interleaf reaches **35,143**. Interleaf wins **29 to 28** on the restricted fourth gap. The CT-refined method has access to raw data and a finer grid. The [comparison](recto/stack/exports.md) uses public, unedited outputs and measures geometry. The [ink test](recto/stack/layer-results.md) favors keeping our original M7 estimates available too.
+
 ## Try a real gap in VC3D
 
 The [PHerc. 814 example](docs/mend.md) proposes 145 vertices in three holes and leaves two distorted regions open. All 40,621 known vertices stay fixed. Run from the repository root with Python 3.10+.
