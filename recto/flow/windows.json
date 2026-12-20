@@ -1,0 +1,620 @@
+{
+  "solver": "solve.py in this commit, default settings",
+  "protocol_base": "ce1b0dbcb68dcb0fce10a2bf3deaf4667cb767d8",
+  "benchmark": "54435f432b755469c4214105037507f667dd18f9",
+  "renderer_and_network": "728f25be9a086c530cfaed82836b3da0036dc1db",
+  "model": "domenicor046/reader-v4",
+  "weights_sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+  "voxel_um": 9.362,
+  "scans": {
+    "w035": {
+      "mesh": "PHerc0139/segments/20260317000000-w035_2026031718/mesh/20260317000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        291,
+        262
+      ],
+      "model_grid": [
+        1142,
+        1032
+      ],
+      "model_stride": [
+        0.2540307599032101,
+        0.2530664393521524
+      ],
+      "surface_volume": "PHerc0139/segments/20260317000000-w035_2026031718/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w035",
+      "convention_check_r": 0.9929360125201726
+    },
+    "w039": {
+      "mesh": "PHerc0139/segments/20260302000000-w039_2026030210/mesh/20260302000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        428,
+        386
+      ],
+      "model_grid": [
+        1682,
+        1515
+      ],
+      "model_stride": [
+        0.25399977509601496,
+        0.25412723448166014
+      ],
+      "surface_volume": "PHerc0139/segments/20260302000000-w039_2026030210/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w039",
+      "convention_check_r": 0.9905468322286944
+    },
+    "w040": {
+      "mesh": "PHerc0139/segments/20250831000000-w040_2025083102/mesh/20250831000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        320,
+        399
+      ],
+      "model_grid": [
+        1259,
+        1571
+      ],
+      "model_stride": [
+        0.25340285647167765,
+        0.25336290121969773
+      ],
+      "surface_volume": "PHerc0139/segments/20250831000000-w040_2025083102/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w040",
+      "convention_check_r": 0.9950269924557322
+    },
+    "w041": {
+      "mesh": "PHerc0139/segments/20260108000000-w041_2026010816/mesh/20260108000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        310,
+        401
+      ],
+      "model_grid": [
+        1216,
+        1579
+      ],
+      "model_stride": [
+        0.25429458813102807,
+        0.25332839887630665
+      ],
+      "surface_volume": "PHerc0139/segments/20260108000000-w041_2026010816/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w041",
+      "convention_check_r": 0.9915413221058648
+    },
+    "w044": {
+      "mesh": "PHerc0139/segments/20260115000000-w044_2026011522/mesh/20260115000000-on-20250728140407-9.362um.tifxyz",
+      "shape": [
+        302,
+        408
+      ],
+      "model_grid": [
+        1189,
+        1605
+      ],
+      "model_stride": [
+        0.25335076329438944,
+        0.2537120326185318
+      ],
+      "surface_volume": "PHerc0139/segments/20260115000000-w044_2026011522/surface-volumes/9.362um-1.2m-113keV-volume-20250728140407.zarr",
+      "labels": "ink_9um/labels/native9-scrollprizeorg-21slices/w044",
+      "convention_check_r": 0.9943021550564342
+    }
+  },
+  "primary": "Mean change in tapered score for the 30 spatial cases, GrowPatch followed by anchored profile flow versus the same GrowPatch proposals. Count all 30 cases.",
+  "window": 224,
+  "approved": 40,
+  "extension": 120,
+  "view": 384,
+  "evaluation": 320,
+  "reader_layers": [
+    6,
+    22
+  ],
+  "cases": [
+    {
+      "id": 0,
+      "name": "0139_w040__33_extend_side_k40_s120__L0",
+      "group": "ink",
+      "winding": "w040",
+      "origin": [
+        1018,
+        482
+      ],
+      "center": [
+        5728,
+        3008
+      ],
+      "ink": 41065,
+      "background": 40377,
+      "case_index": 33,
+      "location": 0,
+      "seed_xyz_sha256": "684a872fff06906dd05c3b18a8827c63a72ec341b2fa183c1b922e480b91db2e"
+    },
+    {
+      "id": 1,
+      "name": "0139_w040__33_extend_side_k40_s120__L1",
+      "group": "ink",
+      "winding": "w040",
+      "origin": [
+        188,
+        355
+      ],
+      "center": [
+        1520,
+        2368
+      ],
+      "ink": 49189,
+      "background": 23305,
+      "case_index": 33,
+      "location": 1,
+      "seed_xyz_sha256": "e7e228e6644372320458561eb48c97d6113782e15679ea0ba19fcd00713acc1a"
+    },
+    {
+      "id": 2,
+      "name": "0139_w040__33_extend_side_k40_s120__L2",
+      "group": "ink",
+      "winding": "w040",
+      "origin": [
+        551,
+        1044
+      ],
+      "center": [
+        3360,
+        5856
+      ],
+      "ink": 31282,
+      "background": 25864,
+      "case_index": 33,
+      "location": 2,
+      "seed_xyz_sha256": "8884892895f7620b029ac3234acb837d6366e6e70e09b9a76fe8f27106c9e6d8"
+    },
+    {
+      "id": 3,
+      "name": "0139_w040__33_extend_side_k40_s120__L3",
+      "group": "ink",
+      "winding": "w040",
+      "origin": [
+        529,
+        785
+      ],
+      "center": [
+        3248,
+        4544
+      ],
+      "ink": 27513,
+      "background": 23917,
+      "case_index": 33,
+      "location": 3,
+      "seed_xyz_sha256": "13ca2516abbeddc0f12c4ee5ed923c1865e6af70a760bc58d1ab06b8c076f4fd"
+    },
+    {
+      "id": 4,
+      "name": "0139_w040__33_extend_side_k40_s120__L4",
+      "group": "ink",
+      "winding": "w040",
+      "origin": [
+        535,
+        343
+      ],
+      "center": [
+        3280,
+        2304
+      ],
+      "ink": 25297,
+      "background": 14080,
+      "case_index": 33,
+      "location": 4,
+      "seed_xyz_sha256": "9aaf8d80081437ddfb54275bd9b95956f22067f2255a4e392231b2d985d9fb10"
+    },
+    {
+      "id": 5,
+      "name": "0139_w040__33_extend_side_k40_s120__L5",
+      "group": "ink",
+      "winding": "w040",
+      "origin": [
+        671,
+        933
+      ],
+      "center": [
+        3968,
+        5296
+      ],
+      "ink": 10397,
+      "background": 20770,
+      "case_index": 33,
+      "location": 5,
+      "seed_xyz_sha256": "226860062a6d7b0097ff8834ef62d80e4c1cfad52233c04216cbd48e49478773"
+    },
+    {
+      "id": 6,
+      "name": "0139_w035__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w035",
+      "origin": [
+        849,
+        658
+      ],
+      "case_index": 34,
+      "location": 0,
+      "seed_xyz_sha256": "29e7e796cf9c6c270c809806470e1660d57d1f5cc094ba1353dbf7a6250a1487"
+    },
+    {
+      "id": 7,
+      "name": "0139_w035__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w035",
+      "origin": [
+        668,
+        775
+      ],
+      "case_index": 34,
+      "location": 1,
+      "seed_xyz_sha256": "488e6dbeff7f84dc8ea2bbe31c1c6f3b8b8b6f2835884a3f746d6c310922cc78"
+    },
+    {
+      "id": 8,
+      "name": "0139_w035__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w035",
+      "origin": [
+        822,
+        238
+      ],
+      "case_index": 34,
+      "location": 2,
+      "seed_xyz_sha256": "c1b7383c25eee9a20e1c59320572d301b5e74a0aa08e70de7563f4f3166e82ec"
+    },
+    {
+      "id": 9,
+      "name": "0139_w035__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w035",
+      "origin": [
+        527,
+        466
+      ],
+      "case_index": 34,
+      "location": 3,
+      "seed_xyz_sha256": "2c187f377f6b2653caa63c38299041ef582661b667935aa045fbb483ebd6eeed"
+    },
+    {
+      "id": 10,
+      "name": "0139_w035__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w035",
+      "origin": [
+        441,
+        688
+      ],
+      "case_index": 34,
+      "location": 4,
+      "seed_xyz_sha256": "d3cfab8af6f3fd7c0c60f3a37eaeca58669d3d80c9ff62ec92f62483d850af57"
+    },
+    {
+      "id": 11,
+      "name": "0139_w035__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w035",
+      "origin": [
+        57,
+        324
+      ],
+      "case_index": 34,
+      "location": 5,
+      "seed_xyz_sha256": "370bd27dcafa7c1639da27fb25197f663c3c1c8d2be8476cc51fcc3d0f8b6b67"
+    },
+    {
+      "id": 12,
+      "name": "0139_w039__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w039",
+      "origin": [
+        1281,
+        432
+      ],
+      "case_index": 34,
+      "location": 0,
+      "seed_xyz_sha256": "31dabb6029d77f120af699d33e6ce525c028147d8e6a85e552417c59d54b59af"
+    },
+    {
+      "id": 13,
+      "name": "0139_w039__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w039",
+      "origin": [
+        512,
+        1021
+      ],
+      "case_index": 34,
+      "location": 1,
+      "seed_xyz_sha256": "0d9bf81b59bfdf1cb30772e0bb39fe9b9f6feb5b653cee6edfe15254ff895bc8"
+    },
+    {
+      "id": 14,
+      "name": "0139_w039__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w039",
+      "origin": [
+        1200,
+        614
+      ],
+      "case_index": 34,
+      "location": 2,
+      "seed_xyz_sha256": "0f2b5280380444a1101f036ba7d5e8d50c7bb35d6b264b87f85f496edfca344f"
+    },
+    {
+      "id": 15,
+      "name": "0139_w039__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w039",
+      "origin": [
+        501,
+        218
+      ],
+      "case_index": 34,
+      "location": 3,
+      "seed_xyz_sha256": "40d0fde849e3714224ed9d3ea3a3327a9106f302a1f19e89466e9425dc8acdcc"
+    },
+    {
+      "id": 16,
+      "name": "0139_w039__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w039",
+      "origin": [
+        1037,
+        247
+      ],
+      "case_index": 34,
+      "location": 4,
+      "seed_xyz_sha256": "69ff2543882370b8983fdbac632457bd64afbbf83aa687ebf9dec79fabb00cf0"
+    },
+    {
+      "id": 17,
+      "name": "0139_w039__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w039",
+      "origin": [
+        1234,
+        114
+      ],
+      "case_index": 34,
+      "location": 5,
+      "seed_xyz_sha256": "7c6d108e9e01bc266c3e5406f1985d6c6e451092d5bec0c719d63902c80a2c98"
+    },
+    {
+      "id": 18,
+      "name": "0139_w040__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w040",
+      "origin": [
+        220,
+        515
+      ],
+      "case_index": 34,
+      "location": 0,
+      "seed_xyz_sha256": "c461074cee76b0b806e31dd54774bfe98063d9ea7f612d38e5f9b3410c40ce96"
+    },
+    {
+      "id": 19,
+      "name": "0139_w040__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w040",
+      "origin": [
+        403,
+        110
+      ],
+      "case_index": 34,
+      "location": 1,
+      "seed_xyz_sha256": "c9f20f04370024c1c0f52a50b82157a12d59f6d78f801481b7f4054a0fe17422"
+    },
+    {
+      "id": 20,
+      "name": "0139_w040__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w040",
+      "origin": [
+        889,
+        812
+      ],
+      "case_index": 34,
+      "location": 2,
+      "seed_xyz_sha256": "e5b4d6b50a699fedbee7b515caa6ef7234a06cc5c95eb02b0c28006b18d489c6"
+    },
+    {
+      "id": 21,
+      "name": "0139_w040__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w040",
+      "origin": [
+        598,
+        546
+      ],
+      "case_index": 34,
+      "location": 3,
+      "seed_xyz_sha256": "36fe9e6f532eee6eb3ba26ffd189da4f9f41aa3f3c28c5871a41418e72928f1c"
+    },
+    {
+      "id": 22,
+      "name": "0139_w040__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w040",
+      "origin": [
+        70,
+        929
+      ],
+      "case_index": 34,
+      "location": 4,
+      "seed_xyz_sha256": "f3380d78d64848a63b4b651fa90c3f55163e3f45cc9e8c27a0ab0f265983a61c"
+    },
+    {
+      "id": 23,
+      "name": "0139_w040__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w040",
+      "origin": [
+        259,
+        946
+      ],
+      "case_index": 34,
+      "location": 5,
+      "seed_xyz_sha256": "e0b1dc63e2929b6b42b8577436036c42556f62617b19e0b968e443feeefe4bd7"
+    },
+    {
+      "id": 24,
+      "name": "0139_w041__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w041",
+      "origin": [
+        278,
+        617
+      ],
+      "case_index": 34,
+      "location": 0,
+      "seed_xyz_sha256": "9772bb28eb7d083fe25c410c4c54bda734bf5452c1feeb208fe51ac6b046cabd"
+    },
+    {
+      "id": 25,
+      "name": "0139_w041__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w041",
+      "origin": [
+        804,
+        695
+      ],
+      "case_index": 34,
+      "location": 1,
+      "seed_xyz_sha256": "86dc05d7345d08a3895acf8cb98b2033e1508bc9f2fe5f867d0bf4ad1231a5ee"
+    },
+    {
+      "id": 26,
+      "name": "0139_w041__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w041",
+      "origin": [
+        232,
+        1210
+      ],
+      "case_index": 34,
+      "location": 2,
+      "seed_xyz_sha256": "6b3a452474dd5c16f97a0f406e172e130fddb653d2f6710aa7355539f1ce2e33"
+    },
+    {
+      "id": 27,
+      "name": "0139_w041__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w041",
+      "origin": [
+        628,
+        765
+      ],
+      "case_index": 34,
+      "location": 3,
+      "seed_xyz_sha256": "7b8417afb2b977a347eade0c5196e0f83abf18ea326514de3525934532dca077"
+    },
+    {
+      "id": 28,
+      "name": "0139_w041__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w041",
+      "origin": [
+        106,
+        546
+      ],
+      "case_index": 34,
+      "location": 4,
+      "seed_xyz_sha256": "b8c73779f097a08baf57cb8c160f22e5b8b1ecc081aefd4947aed8ff6457fa47"
+    },
+    {
+      "id": 29,
+      "name": "0139_w041__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w041",
+      "origin": [
+        857,
+        297
+      ],
+      "case_index": 34,
+      "location": 5,
+      "seed_xyz_sha256": "6a0d8eadb1c68e03da788d4ea141e4074a3eb51415940de1d2063679c5e03a21"
+    },
+    {
+      "id": 30,
+      "name": "0139_w044__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w044",
+      "origin": [
+        621,
+        1188
+      ],
+      "case_index": 34,
+      "location": 0,
+      "seed_xyz_sha256": "fa1cc592a5cf8691d85c3ce49e2e795288e54db51b1e5192978fc72fdf71a4a9"
+    },
+    {
+      "id": 31,
+      "name": "0139_w044__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w044",
+      "origin": [
+        102,
+        495
+      ],
+      "case_index": 34,
+      "location": 1,
+      "seed_xyz_sha256": "f7653a03c70b9327c7050fed8292c9be5dda19471b71451a1ae4a0869311f1dd"
+    },
+    {
+      "id": 32,
+      "name": "0139_w044__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w044",
+      "origin": [
+        272,
+        46
+      ],
+      "case_index": 34,
+      "location": 2,
+      "seed_xyz_sha256": "07b8caab3df0dc82e8f2e33636401a081c11418764238b0ec2b0e10862122cd5"
+    },
+    {
+      "id": 33,
+      "name": "0139_w044__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w044",
+      "origin": [
+        10,
+        1315
+      ],
+      "case_index": 34,
+      "location": 3,
+      "seed_xyz_sha256": "3c2198d8a50ea69330727c08a42039637d98703c6ebe80a2f9cbb8d2217ceb11"
+    },
+    {
+      "id": 34,
+      "name": "0139_w044__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w044",
+      "origin": [
+        145,
+        55
+      ],
+      "case_index": 34,
+      "location": 4,
+      "seed_xyz_sha256": "77806bce150287ff0ab763f09a3f6d93c9d1fa6011bd67a2350660a05a592695"
+    },
+    {
+      "id": 35,
+      "name": "0139_w044__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w044",
+      "origin": [
+        423,
+        81
+      ],
+      "case_index": 34,
+      "location": 5,
+      "seed_xyz_sha256": "e05be44c707120675806d1733f1700c378c4b38a1b2ef22c81775bce5f8114af"
+    }
+  ],
+  "secondary": "Change in mean Reader V4 AP across the 6 further supervised cases. Report geometry separately for this group.",
+  "seed_base": 20261220,
+  "development_manifest": "../reading-plan.json"
+}
