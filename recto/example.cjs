@@ -65,14 +65,18 @@ function unpack(crop, block, tile, {shape, origin, step}) {
   }
 }
 
-async function volume(info) {
-  const header = await download(s3+info.volume+".zarray",65536)
-  const meta = JSON.parse(new TextDecoder().decode(header))
+function checkLayout(meta) {
   if (meta.zarr_format !== 2 || meta.dtype !== "|u1" || meta.order !== "C" ||
       String(meta.chunks) !== "128,128,128" || meta.dimension_separator !== "/" ||
       meta.compressor !== null || meta.filters !== null || meta.fill_value !== 0) {
     throw new Error("Unexpected native CT format")
   }
+}
+
+async function volume(info) {
+  const header = await download(s3+info.volume+".zarray",65536)
+  const meta = JSON.parse(new TextDecoder().decode(header))
+  checkLayout(meta)
   const bytes = new Uint8Array(info.shape.reduce((a,b) => a*b))
   const queue = tiles(info)
   console.log("Reading",queue.length,"native CT chunks")
@@ -106,11 +110,16 @@ function decode(info, channels) {
 
 function inputs(info, p) {
   const [w,h] = info.dimensions
-  const right = info.direction === "right"
-  const height = right ? w : h, width = right ? h : w
+  const horizontal = info.direction === "right" || info.direction === "left"
+  const height = horizontal ? w : h, width = horizontal ? h : w
   // Rotate without reflecting the chart. The photometric term depends on
   // the sign of the normal, and swapping axes alone would reverse it.
-  const index = (x,y) => right ? (h-1-x)*w+y : y*w+x
+  const index = {
+    right: (x,y) => (h-1-x)*w+y,
+    down: (x,y) => y*w+x,
+    left: (x,y) => x*w+w-1-y,
+    up: (x,y) => (h-1-y)*w+w-1-x
+  }[info.direction]
   const lines = [], targets = []
   let common = 0, known = 0
   for (let x = 0; x < width; x++) {
@@ -124,19 +133,21 @@ function inputs(info, p) {
     if (end-start+1 !== line.length || end+info.count >= height) {
       throw new Error("Expected consecutive known vertices followed by unused space")
     }
+    if (lines.length && lines.at(-1).x !== x-1) throw new Error("Gap across the measured band")
     known += line.length
     common = Math.max(start,common)
     lines.push({x,end})
     targets.push(Array.from({length:info.count},(_,i) => index(x,end+i+1)))
   }
-  if (known !== info.known || targets.length*info.count !== info.cells) {
+  if ((info.known != null && known !== info.known) ||
+      (info.cells != null && targets.length*info.count !== info.cells)) {
     throw new Error("Unexpected size of the known band or the target")
   }
   const columns = lines.map(({x,end}) => Array.from({length:end-common+1},(_,k) => {
     const j = 3*index(x,k+common)
     return [p[j],p[j+1],p[j+2]]
   }))
-  return {columns, targets}
+  return {columns, targets, known}
 }
 
 function reconstruct(info, channels, bytes) {
@@ -224,4 +235,4 @@ if (require.main === module) {
   })
 }
 
-module.exports = {tiles,unpack,inputs,decode,reconstruct,writeMesh}
+module.exports = {tiles,unpack,inputs,decode,reconstruct,writeMesh,download,s3,digest,checkLayout}

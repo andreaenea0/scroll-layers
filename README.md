@@ -2,7 +2,7 @@
 
 **Turn a few marks on a papyrus sheet into a surface you can check and revise in VC3D.** Scroll Layers traces one winding in X-ray CT, writes a new TIFXYZ and can mark places where a reviewer should inspect the fit. The core tools run on a CPU with no training or model weights.
 
-**[Grow an approved edge through a sharp bend](recto/README.md)** · On two public one-sided extensions, Scroll Layers scored **80.73 vs 48.65** on PHerc. 211 and **94.57 vs 90.79** on PHerc. 139. Each comparison uses the strongest published result we found for that case. These two scores use a local implementation of the authors' metric. The CPU examples need Node.js 20+ and produce editable TIFXYZ surfaces.
+**[Grow an approved edge through a sharp bend](recto/README.md)** · On two public one-sided extensions, Scroll Layers scored **80.73 vs 48.65** on PHerc. 211 and **94.57 vs 90.79** on PHerc. 139. Each comparison uses the strongest published result we found for that case. The authors’ own evaluator confirmed the rounded scores. [Try your own edge](recto/README.md#start-from-a-traced-edge) with Node.js 20+ and the native CT. Both the draft and the corrected TIFXYZ are editable.
 
 **[Download the PHerc. 211 review (1.32 MB)](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.zip)** · **[VC3D store](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/examples/PHerc0211.vcobj)** · [Instructions and native checks](docs/review.md)  
 Unzip and open `review.html` to compare two fits at five locations. It runs offline without an install. The archive includes the TIFXYZ and inspection points. The optional read-only store puts both into one file for the matching native project.

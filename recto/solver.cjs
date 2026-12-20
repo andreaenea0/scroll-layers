@@ -111,7 +111,7 @@ function sectionReader(sample) {
 // Coordinates are relative to the shortest known column, and can be
 // negative inside the measured band. Store the last four measured rows
 // as initial conditions so the first direction is robust to small edits.
-function propagate(sample, columns, count) {
+function* propagate(sample, columns, count) {
   const size = columns.length
   const shared = Math.min(...columns.map(c => c.length))
   const rim = columns.map(c => c.length - shared)
@@ -125,6 +125,8 @@ function propagate(sample, columns, count) {
 
   for (let r = 5; r <= last; r++) {
     const row = T[r-1]
+    // 27 voxels along the normal, ten along the tangent, and the interpolation halo.
+    yield {points:row, radius:34}
     const across = row.map((p,i) =>
       unit(sub(row[Math.min(i+2,size-1)], row[Math.max(i-2,0)])))
     // Limit rotation of the transverse axis. Even very similar local
@@ -420,7 +422,7 @@ function integrate(field, h, match, prior) {
   for (const i of active) h[i] = clip(h[i],7)
 }
 
-function grow(sample, columns, count) {
+function* stages(sample, columns, count) {
   if (!Array.isArray(columns) || columns.length < 5 || columns.length > 1024 ||
       !Number.isInteger(count) || count < 1 || count > 512) {
     throw new Error("Expected 5 to 1024 columns and 1 to 512 new rows")
@@ -439,7 +441,18 @@ function grow(sample, columns, count) {
   if ((count+Math.max(...lengths)-Math.min(...lengths)+4)*columns.length > 150000) {
     throw new Error("Split the proposed strip into shorter or narrower sections")
   }
-  const front = propagate(sample,columns,count)
+  const front = yield* propagate(sample,columns,count)
+  // Read only blocks near the proposed sheet, including the final profile halo.
+  for (let r = 1; r <= front.last; r += 16) {
+    const points = []
+    for (let t = r; t < Math.min(r+16,front.last+1); t++) {
+      for (let i = 0; i < front.size; i++) {
+        const d = t-front.rim[i]
+        if (d >= -5 && d <= count) points.push(front.T[t][i])
+      }
+    }
+    yield {points,radius:60}
+  }
   const field = profiles(sample,front)
   const h = new Float64Array(field.N)
   const prior = appearance(field)
@@ -467,4 +480,24 @@ function grow(sample, columns, count) {
   return {draft,corrected}
 }
 
-module.exports = {sampler, grow}
+function grow(sample, columns, count) {
+  const flow = stages(sample,columns,count)
+  let step = flow.next()
+  while (!step.done) step = flow.next()
+  return step.value
+}
+
+// The numerical method is identical for a preloaded crop and a chunked
+// store. Only I/O between successive updates can be asynchronous.
+async function growTiled(store, columns, count) {
+  const flow = stages(store.sample,columns,count)
+  let step = flow.next()
+  while (!step.done) {
+    const {points,radius} = step.value
+    await store.prepare(points,radius)
+    step = flow.next()
+  }
+  return step.value
+}
+
+module.exports = {sampler, grow, growTiled}

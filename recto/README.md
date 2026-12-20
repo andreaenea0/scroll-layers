@@ -15,6 +15,23 @@ The example reads three public coordinate images and at most 360 MiB of native C
 
 Each output contains `draft.tifxyz`, `corrected.tifxyz` and `result.json`. Both surfaces include the original measured band. Load the copies into a review project for the corresponding level-zero scan. Toggle them separately and inspect adjacent cross sections around the bend before keeping a continuation. The draft can be better. A continuous front can latch onto a neighboring layer.
 
+## Start from a traced edge
+
+Use an approved band from either scan. The [command](extend.cjs) accepts a local TIFXYZ. Give the direction **in the coordinate image** and the number of cells to add. For example, try a short step on PHerc. 139. The second command replays it from the optional cache.
+
+```sh
+node recto/extend.cjs 139 my-band.tifxyz right 20 out/first --fetch ct-cache
+node recto/extend.cjs 139 my-band.tifxyz right 20 out/replay --offline ct-cache
+```
+
+- The two volume IDs are pinned in [cases.json](cases.json). Select `139` or `211` and use native level-zero XYZ. Each step corresponds to about 47.46 µm. Use `right`, `down`, `left` or `up` to choose an edge. Start with 10–40 steps.
+- Export **only approved points**. The command treats every positive XYZ triple as measured. Set all three values to −1 elsewhere. Supply one continuous band at least five vertices wide with at least five shared rows of depth. A ragged boundary is fine. Holes, separated strips and separate validity masks are unsupported.
+- Use little-endian uncompressed float32 TIFF strips named `x.tif`, `y.tif` and `z.tif`. Set `scale` in `meta.json` to match the actual grid pitch near 5.07 voxels. Resample a coarser mesh first. Changing only the metadata would give the wrong step.
+- The command adds empty rows or columns when needed. The `shift` in `result.json` gives the original grid's upper-left corner in the new frame as column and row. Both outputs preserve approved XYZ positions. A fresh directory is required. Review on the original scan before importing changes.
+- `--fetch` reads only the needed level-zero CT blocks from the public S3 dataset. Their addresses disclose the approximate location being traced to the server. Each block takes 2 MiB on disk. Leave out the cache directory to keep only the subsampled intensities in memory. Use `--offline` with an existing cache to disable network access.
+
+For a ready-made input, use the public `sheet.tifxyz` in the [1.9 mm example](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/examples/extension_1.9mm) and run `139` with `right 40`. Both output coordinate digests match the fixed example above. The [tiled sampler](grid.cjs) reads 31 of the 100 blocks in that example's bounding box and 70 of 180 on the 211 input with `down 80`. Run `node recto/test.cjs` for offline checks on the direction transforms and block boundaries.
+
 ## Comparison
 
 These are two public cases from [Mihajlo Nestorović's benchmark](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/docs) at `54435f432b755469c4214105037507f667dd18f9`. The [data credits and terms](../DATA_SOURCES.md) apply. The inputs have a grid pitch of about 5.07 voxels at 9.362 µm per voxel. The extension of 211 uses 2,920 approved positions up to a ragged edge. The extension of 139 uses 1,600 approved positions up to a straight edge.
@@ -31,6 +48,8 @@ These are two public cases from [Mihajlo Nestorović's benchmark](https://github
 | Same · **Scroll Layers corrected** | **94.57** | 100% | 0% |
 
 RF and S5 are the highest published scores we found for these respective cases in the upstream [211 results](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/finetune_pherc0211/scores_recto.jsonl) and [139 results](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/scores.jsonl). They are the authors' reported values. The methods have different inputs and training histories. For example, S5 uses learned weights. We did not retrain any model. The corrected output was selected as primary before scoring. The draft improves on it by 1.94 points on 139. There is no per-case switch.
+
+**Upstream evaluator.** We also ran [the authors' score_surface.py](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/benchmark/score_surface.py) on the files generated from a clean download. It reported 75.6 and 80.7 on 211, then 96.5 and 94.6 on 139, in draft and corrected order. The corrected medians were 1.161 and 1.314 voxels. This used Node.js 22.22.1, Python 3.12.10 and PyTorch 2.10.0 on CPU.
 
 **Evaluation.** The current [measurements](measurements.json) use a separate implementation of the upstream [triangle metric](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/surfnet/eval/score_gpu.py). At each target, find the nearest predicted vertex and the nearest point on its surrounding 4 × 4 quads, split along the upper-left to lower-right diagonal. Coverage requires a tangential residual of at most three voxels. The [score](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/surfnet/eval/score.py) gives full credit up to two voxels of normal error, then decays linearly to zero at half the winding spacing. Uncovered points get zero. The last column also counts missing coverage, so it cannot identify a physical switch on its own. We reproduced the thin-plate scores to four decimals in both examples. The upstream implementation can differ at near ties in the nearest-node search.
 
@@ -52,9 +71,9 @@ python benchmark/score_surface.py --device cpu \
 
 [Case manifest](cases.json) lists the CT origin, step and shape in XYZ, plus the hashes for the input channels, sampled intensity bytes and both output grids. For the intensity hash, X is the outer axis and Y varies fastest. For a coordinate hash, concatenate the three float32 coordinates per vertex in grid row order, little-endian, with `(-1,-1,-1)` for missing vertices. The UUID of a new output surface may differ. The solver receives only the measured band and the sampled CT.
 
-## Use the solver on a new band
+## Solver API and limits
 
-[solver.cjs](solver.cjs) exports `grow(sample, columns, count)`. The first argument is a function of three real coordinates `sample(x,y,z)` returning a trilinearly interpolated intensity in the native 0–255 range. Supply one array of consecutive XYZ triples per column. All arrays start at the same row. Each ends at its own last measured point. The output contains two arrays of columns with only the new positions, starting just beyond those last points. The demo's TIFF adapter is specific to the pinned images.
+[solver.cjs](solver.cjs) exports `grow(sample, columns, count)`. The first argument is a function of three real coordinates `sample(x,y,z)` returning a trilinearly interpolated intensity in the native 0–255 range. Supply one array of consecutive XYZ triples per column. All arrays start at the same row. Each ends at its own last measured point. The output contains two arrays of columns with only the new positions, starting just beyond those last points. The fixed example checks the original input hashes. Use the edge command above for other TIFXYZ files.
 
 Use at least five columns and a shared band at least five rows deep. The cross product of increasing column and increasing row must point from the darker trough into the brighter sheet. Rotate the grid when changing growth direction. A reflection reverses this sign. The constants assume the fine pitch and contrast above. The tool has no missing-data detector or automatic stopping test. Keep the requested extent short and inspect it.
 
