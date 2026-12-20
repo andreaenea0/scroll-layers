@@ -11,6 +11,8 @@ On [all 28 one-sided extensions](recto/refit.md) in a public PHerc. 139 test set
 
 *PHerc. 139, winding 58. In this development example the original trace misses vertical fibers around the center. In the native XY section at Z = 5,740 the corrected line follows the lower side of the bend. These are samples from the same CT. See [a longer patch and a regression](recto/fixtures/README.md).*
 
+[On all 16 tests with varying widths of the approved strip](recto/refit.md#varying-the-width-of-the-approved-strip), the same correction also improved GrowPatch. Across both groups it improved 41 of 44 scores. Some targets repeat. We have selected [20 disjoint windows](recto/windows.md) to test spatial transfer.
+
 **[Run this comparison](recto/fixtures/README.md)** from a checkout. The command reconstructs both inputs from a small CSV, downloads about 64 MiB of public CT and checks the new coordinates against a published digest.
 
 ```sh

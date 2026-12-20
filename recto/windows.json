@@ -1,0 +1,353 @@
+{
+  "benchmark": "54435f432b755469c4214105037507f667dd18f9",
+  "code": "62999b65937f224ac2800589f47b1be9818d03fa",
+  "seed": 20261220,
+  "primary": "--carry",
+  "comparators": [
+    "GrowPatch",
+    "--calibrate"
+  ],
+  "description": "Fresh non-overlapping windows after excluding every generated main and ctx case window on the same PHerc. 139 reference grid. Each record gives the zero-based window origin in row, column order. All windows include the left strip, target and surrounding margins.",
+  "cases": [
+    {
+      "name": "0139_w056__31_extend_side_k40_s320__L0",
+      "surface": "0139_w056",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 320
+      },
+      "location": 0,
+      "origin": [
+        885,
+        1397
+      ],
+      "extent": 424,
+      "spacing_vox": 13.363763048331275
+    },
+    {
+      "name": "0139_w056__30_extend_side_k40_s160__L1",
+      "surface": "0139_w056",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 1,
+      "origin": [
+        195,
+        1350
+      ],
+      "extent": 264,
+      "spacing_vox": 13.363763048331275
+    },
+    {
+      "name": "0139_w056__30_extend_side_k40_s160__L2",
+      "surface": "0139_w056",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 2,
+      "origin": [
+        963,
+        24
+      ],
+      "extent": 264,
+      "spacing_vox": 13.363763048331275
+    },
+    {
+      "name": "0139_w056__30_extend_side_k40_s160__L3",
+      "surface": "0139_w056",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 3,
+      "origin": [
+        489,
+        1071
+      ],
+      "extent": 264,
+      "spacing_vox": 13.363763048331275
+    },
+    {
+      "name": "0139_w056__30_extend_side_k40_s160__L4",
+      "surface": "0139_w056",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 4,
+      "origin": [
+        619,
+        61
+      ],
+      "extent": 264,
+      "spacing_vox": 13.363763048331275
+    },
+    {
+      "name": "0139_w057__31_extend_side_k40_s320__L0",
+      "surface": "0139_w057",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 320
+      },
+      "location": 0,
+      "origin": [
+        857,
+        812
+      ],
+      "extent": 424,
+      "spacing_vox": 11.961970238928279
+    },
+    {
+      "name": "0139_w057__30_extend_side_k40_s160__L1",
+      "surface": "0139_w057",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 1,
+      "origin": [
+        678,
+        131
+      ],
+      "extent": 264,
+      "spacing_vox": 11.961970238928279
+    },
+    {
+      "name": "0139_w057__30_extend_side_k40_s160__L2",
+      "surface": "0139_w057",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 2,
+      "origin": [
+        669,
+        433
+      ],
+      "extent": 264,
+      "spacing_vox": 11.961970238928279
+    },
+    {
+      "name": "0139_w057__30_extend_side_k40_s160__L3",
+      "surface": "0139_w057",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 3,
+      "origin": [
+        264,
+        385
+      ],
+      "extent": 264,
+      "spacing_vox": 11.961970238928279
+    },
+    {
+      "name": "0139_w057__30_extend_side_k40_s160__L4",
+      "surface": "0139_w057",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 4,
+      "origin": [
+        86,
+        904
+      ],
+      "extent": 264,
+      "spacing_vox": 11.961970238928279
+    },
+    {
+      "name": "0139_w058__31_extend_side_k40_s320__L0",
+      "surface": "0139_w058",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 320
+      },
+      "location": 0,
+      "origin": [
+        206,
+        846
+      ],
+      "extent": 424,
+      "spacing_vox": 12.41671770505891
+    },
+    {
+      "name": "0139_w058__30_extend_side_k40_s160__L1",
+      "surface": "0139_w058",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 1,
+      "origin": [
+        284,
+        1307
+      ],
+      "extent": 264,
+      "spacing_vox": 12.41671770505891
+    },
+    {
+      "name": "0139_w058__30_extend_side_k40_s160__L2",
+      "surface": "0139_w058",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 2,
+      "origin": [
+        466,
+        88
+      ],
+      "extent": 264,
+      "spacing_vox": 12.41671770505891
+    },
+    {
+      "name": "0139_w058__30_extend_side_k40_s160__L3",
+      "surface": "0139_w058",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 3,
+      "origin": [
+        1077,
+        1085
+      ],
+      "extent": 264,
+      "spacing_vox": 12.41671770505891
+    },
+    {
+      "name": "0139_w058__30_extend_side_k40_s160__L4",
+      "surface": "0139_w058",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 4,
+      "origin": [
+        282,
+        505
+      ],
+      "extent": 264,
+      "spacing_vox": 12.41671770505891
+    },
+    {
+      "name": "0139_w059__31_extend_side_k40_s320__L0",
+      "surface": "0139_w059",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 320
+      },
+      "location": 0,
+      "origin": [
+        899,
+        96
+      ],
+      "extent": 424,
+      "spacing_vox": 12.65629699110618
+    },
+    {
+      "name": "0139_w059__30_extend_side_k40_s160__L1",
+      "surface": "0139_w059",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 1,
+      "origin": [
+        548,
+        238
+      ],
+      "extent": 264,
+      "spacing_vox": 12.65629699110618
+    },
+    {
+      "name": "0139_w059__30_extend_side_k40_s160__L2",
+      "surface": "0139_w059",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 2,
+      "origin": [
+        1010,
+        1411
+      ],
+      "extent": 264,
+      "spacing_vox": 12.65629699110618
+    },
+    {
+      "name": "0139_w059__30_extend_side_k40_s160__L3",
+      "surface": "0139_w059",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 3,
+      "origin": [
+        80,
+        844
+      ],
+      "extent": 264,
+      "spacing_vox": 12.65629699110618
+    },
+    {
+      "name": "0139_w059__30_extend_side_k40_s160__L4",
+      "surface": "0139_w059",
+      "case": {
+        "kind": "extend",
+        "layout": "side",
+        "known": 40,
+        "size": 160
+      },
+      "location": 4,
+      "origin": [
+        137,
+        322
+      ],
+      "extent": 264,
+      "spacing_vox": 12.65629699110618
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Starting from the same GrowPatch proposals, [the calibrated refit](https://github.com/andreaenea0/scroll-layers/tree/5777d5414db6634f29e3c8baedc26f5b0dada98d/recto) improved **25 of the 28** PHerc. 139 extension scores in [Mihajlo Nestorović’s public 80-case subset](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/subset80.txt). It held all 190,720 supplied positions fixed across the runs. All 15 long extensions improved over GrowPatch. Three short examples regressed, by at most 2.10 points. [Try one patch and inspect a success, a partial recovery and a regression](fixtures/README.md).
 
-## Results
+## The 28 extensions
 
 | Method | Mean | Location | Pooled | Within one voxel | Missed or far |
 |:---|---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ The refit has the highest mean in this table. **When weighting by area, the stro
 
 The 13 short cases informed development. The calibrated code was published before its evaluation on the 15 longer extensions. We had already seen the other methods’ results and our [direct CT results](evidence.md) on those cases. The 28 cases span four windings and 11 locations. Several target regions coincide or overlap. They are useful for comparing two methods on the same input but cannot stand in for 28 independent sites or a new scroll.
 
-## Per case
+## Per extension
 
 | Benchmark case | G | GF4CmedK | GF4Cmedx1TK | Refit | Δ vs G | Missed or far, G → refit |
 |:---|---:|---:|---:|---:|---:|---:|
@@ -67,6 +67,51 @@ G is GrowPatch. GF4CmedK refines G with SurfNet and retains G where estimates di
 The tables use the published four-decimal summaries for previously reported methods. We ran GrowPatch again for every input and passed its fine-grid result to the same calibrated correction in all cases. Both surfaces were scored by the [original evaluator](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/benchmark/score_surface.py) on CPU. The JSON includes our GrowPatch measurements. All 28 GrowPatch scores match the published values to four decimal places. Three of the corresponding `wrong_sheet` fractions differ by 0.0001.
 
 The [metric](README.md#comparison) allows two voxels of normal error before the score begins to decline, with zero at half the winding spacing. A target that misses the proposal laterally by over three voxels scores zero. The surface grid can be completely filled and still miss part of the target. An accepted geometric fit still needs inspection against the scan.
+
+## Varying the width of the approved strip
+
+The other **16 side cases** in the [same 80-case subset](https://github.com/nestorvfx/RectoLocalScrollSolvers/blob/54435f432b755469c4214105037507f667dd18f9/docs/results/subset80.txt) all require a 160 × 160 extension. The measured strip is 5, 10, 20 or 80 columns wide. We used the same `--calibrate` command, with the same settings. The refit improved the GrowPatch score in all 16 cases. GF4Cmedx1TK still leads this group on mean score by 0.10 points. The lowest mean missed-or-far rate among the four methods below belongs to the refit.
+
+| Method | Mean | Location | Pooled | Within one voxel | Missed or far |
+|:---|---:|---:|---:|---:|---:|
+| G · GrowPatch | 86.76 | 86.02 | 86.76 | 39.51% | 4.75% |
+| GF4CmedK | 88.84 | 88.14 | 88.84 | 44.28% | 4.32% |
+| GF4Cmedx1TK | 89.33 | 88.40 | 89.33 | 42.58% | 4.21% |
+| **G + calibrated refit** | 89.23 | 88.33 | 89.23 | 48.05% | 3.91% |
+
+| Benchmark case | G | GF4CmedK | GF4Cmedx1TK | Refit | Δ vs G | Missed or far, G → refit |
+|:---|---:|---:|---:|---:|---:|---:|
+| `0139_w056__09_context_side_k10_s160__L1` | 84.88 | 85.21 | 85.35 | 86.08 | +1.20 | 5.03% → 3.33% |
+| `0139_w056__10_context_side_k20_s160__L0` | 82.20 | 84.22 | 83.53 | 84.65 | +2.45 | 9.44% → 7.95% |
+| `0139_w056__10_context_side_k20_s160__L2` | 93.70 | 96.11 | 94.80 | 96.99 | +3.29 | 0.46% → 0.44% |
+| `0139_w057__08_context_side_k5_s160__L1` | 89.65 | 97.42 | 97.62 | 95.06 | +5.41 | 1.10% → 0.54% |
+| `0139_w057__10_context_side_k20_s160__L0` | 83.91 | 87.46 | 92.49 | 84.45 | +0.54 | 2.19% → 2.02% |
+| `0139_w057__10_context_side_k20_s160__L1` | 89.30 | 94.58 | 97.00 | 94.46 | +5.16 | 1.59% → 1.14% |
+| `0139_w057__11_context_side_k80_s160__L1` | 89.74 | 93.60 | 97.27 | 95.00 | +5.26 | 1.20% → 0.66% |
+| `0139_w058__08_context_side_k5_s160__L1` | 81.87 | 82.34 | 84.82 | 83.20 | +1.33 | 11.69% → 9.86% |
+| `0139_w058__09_context_side_k10_s160__L1` | 82.21 | 83.02 | 86.08 | 83.71 | +1.50 | 11.29% → 9.40% |
+| `0139_w058__10_context_side_k20_s160__L0` | 73.43 | 76.42 | 75.90 | 76.99 | +3.56 | 7.83% → 6.21% |
+| `0139_w058__10_context_side_k20_s160__L1` | 83.41 | 83.72 | 83.62 | 84.93 | +1.52 | 9.92% → 8.25% |
+| `0139_w058__10_context_side_k20_s160__L2` | 90.34 | 91.38 | 89.15 | 91.59 | +1.25 | 2.24% → 2.52% |
+| `0139_w058__11_context_side_k80_s160__L1` | 83.31 | 84.25 | 84.53 | 84.86 | +1.55 | 10.03% → 8.49% |
+| `0139_w059__08_context_side_k5_s160__L1` | 93.16 | 93.74 | 91.26 | 94.86 | +1.70 | 0.97% → 0.93% |
+| `0139_w059__09_context_side_k10_s160__L1` | 93.06 | 93.53 | 92.04 | 94.96 | +1.90 | 0.86% → 0.82% |
+| `0139_w059__11_context_side_k80_s160__L1` | 94.06 | 94.47 | 93.75 | 95.87 | +1.81 | 0.12% → 0.08% |
+
+All 16 recomputed GrowPatch scores match the published values to four decimals. Four of the `wrong_sheet` fractions differ by 0.0001. Width variants repeat some locations. The 16 tests share just nine target masks.
+
+## All 44 one-sided tests
+
+Across both groups the same correction improved 41 of 44 scores over GrowPatch, holding 258,720 approved coordinates fixed. The 1,217,600 target positions count repeated trials. They correspond to 26 different square masks at 12 locations on four registered windings. The comparisons are paired, with the full set of losses retained.
+
+| Method | Mean | Location | Pooled | Within one voxel | Missed or far |
+|:---|---:|---:|---:|---:|---:|
+| G · GrowPatch | 83.62 | 84.30 | 80.94 | 35.96% | 6.05% |
+| GF4CmedK | 84.94 | 85.75 | 82.85 | 40.07% | 6.02% |
+| GF4Cmedx1TK | 84.59 | 84.93 | 83.62 | 37.95% | 6.50% |
+| **G + calibrated refit** | 87.15 | 87.88 | 82.93 | 43.67% | 4.84% |
+
+Removing depth calibration also weakens performance. On the first 28 extensions, the relative profile alignment alone scores 79.59, against 81.82 for GrowPatch and 85.96 with calibration. The [JSON](refit.json) includes the case-level results of this ablation. We report the version with calibration on every case.
 
 ## Reproduce one trial or the full set
 
