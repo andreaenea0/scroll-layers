@@ -84,6 +84,18 @@ node recto/refit.cjs 139 known.tifxyz grow/surface right 40 out/calibrated --fet
 
 This mode was developed using the 13 short PHerc. 139 extension cases. It is a single fixed rule, including on the longer 7.6 and 15.2 mm extensions. It can sacrifice accuracy on individual examples. On the first GrowPatch trial the calibrated shift recovered less of the large error than the original refit. If the measured band has atypical contrast or contains a tear, check the alignment on both sides before using the proposal.
 
+### Estimate a persistent shift on longer extensions
+
+The first calibrated refit gradually removes its depth estimate with distance. On a long trace, GrowPatch can stay at the same offset for many millimeters. `--carry` allows a shift to persist where two estimates of direction agree. It uses the same inputs and still locks all approved vertices. Use it in place of `--calibrate`.
+
+```sh
+node recto/refit.cjs 139 known.tifxyz grow/surface right 160 out/long --fetch ct-cache --carry
+```
+
+[The code](calibrate.cjs) compares the CT centroid on the first 24 new columns with the last six approved ones. It also measures the mean correction from relative alignment on those same 24 columns. Where they agree in sign, it takes the smaller of twice the centroid difference and 1.6 times the relative shift, capped at 1.75 voxels. Opposite signs cancel the persistent term. A local change in centroid contributes 55% of its deviation from the strip mean. Both terms fade in over the first 48 grid steps. The combined depth component is still limited to three voxels. A bad first strip can bias a large area. Check far from the seam as well as right next to it.
+
+This option is experimental. We used sampled CT profiles and error maps from the 13 short extensions and five 7.6 mm extensions in development. The [28-case comparison](refit.md) uses the earlier `--calibrate` mode throughout. Its scores do not describe `--carry`.
+
 ## Comparison
 
 These are two public cases from [Mihajlo Nestorović's benchmark](https://github.com/nestorvfx/RectoLocalScrollSolvers/tree/54435f432b755469c4214105037507f667dd18f9/docs) at `54435f432b755469c4214105037507f667dd18f9`. The [data credits and terms](../DATA_SOURCES.md) apply. The inputs have a grid pitch of about 5.07 voxels at 9.362 µm per voxel. The extension of 211 uses 2,920 approved positions up to a ragged edge. The extension of 139 uses 1,600 approved positions up to a straight edge.

@@ -7,6 +7,7 @@ const {decodeChannel,emptyChannel} = require("./tiff.cjs")
 const {grow,growTiled,refit} = require("./solver.cjs")
 const {continuation} = require("./refit.cjs")
 const {makeGrid} = require("./grid.cjs")
+const {agreement,persistentOffset} = require("./calibrate.cjs")
 
 // Write the same 8 by 6 band with each of four rotations. The local
 // frame and all proposed native coordinates should remain unchanged.
@@ -59,6 +60,20 @@ async function test() {
   }
   const store = {...grid,native:() => makeGrid([256,256,256],[1,1,1],
     ([x,y,z]) => new Uint8Array(128**3).fill(115+x+y+8*z))}
+  assert.equal(agreement(.8,-.4),0)
+  assert.equal(agreement(-.5,-1),-1)
+  assert.equal(agreement(3,2),1.75)
+  const front = {size:2,count:25,rim:[5,6]}
+  const shifts = new Float64Array(62).fill(-10)
+  const values = new Float64Array(62).fill(10)
+  for (let i = 0; i < 2; i++) for (let d = 0; d < 24; d++) {
+    const j = (front.rim[i]+d)*2+i
+    shifts[j] = 1
+    values[j] = 1.5
+  }
+  assert.equal(persistentOffset(front,shifts,values,1),1)
+  const carried = await refit(store,base.columns,streamed.draft,"carry")
+  assert.equal(carried.flat(2).every(Number.isFinite),true)
   const adjusted = await refit(store,base.columns,streamed.draft,true)
   for (const [i,line] of adjusted.entries()) for (let k = 0; k < line.length; k++) {
     const shift = Math.hypot(...line[k].map((v,a) => v-streamed.draft[i][k][a]))

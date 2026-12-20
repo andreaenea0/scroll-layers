@@ -541,7 +541,7 @@ async function refit(store, columns, continuation, calibrate = false) {
     integrate(field,h,match,null)
   }
   const heights = calibrate
-    ? await require("./calibrate.cjs").calibrate(store.native(),front,h)
+    ? await require("./calibrate.cjs").calibrate(store.native(),front,h,calibrate === "carry")
     : h
   const result = []
   for (let i = 0; i < size; i++) {

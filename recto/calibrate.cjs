@@ -52,7 +52,26 @@ function smooth(values,valid,size) {
   return out
 }
 
-async function calibrate(grid,front,flow) {
+// A systematic depth error can persist beyond the part of the surface
+// supported by the rim. Estimate it on the first strip only. The profile
+// shifts and centroid displacement must favor the same direction.
+function agreement(centroid,shift) {
+  const sign = Math.sign(centroid)
+  return sign*Math.min(1.75,2*Math.abs(centroid),1.6*Math.max(0,sign*shift))
+}
+
+function persistentOffset({size,rim,count},flow,values,base) {
+  const width = Math.min(24,count)
+  let a = 0, b = 0
+  for (let i = 0; i < size; i++) for (let d = 0; d < width; d++) {
+    const j = (rim[i]+d)*size+i
+    a += values[j]
+    b += flow[j]
+  }
+  return agreement(a/(size*width)-base,b/(size*width))
+}
+
+async function calibrate(grid,front,flow,carry = false) {
   const {size,last,T,rim,count} = front
   const n = size*last, values = new Float64Array(n), valid = new Uint8Array(n)
   const lo = i => Math.max(1,rim[i]-5), hi = i => rim[i]+count
@@ -81,6 +100,7 @@ async function calibrate(grid,front,flow) {
   if (grid.stats().outside) throw new Error("Calibration reached outside the native scan")
   const base = measured/approved, mean = proposed/moved
   const local = smooth(values,valid,size)
+  const offset = carry ? persistentOffset(front,flow,values,base) : 0
   const out = new Float64Array(n)
   for (let i = 0; i < size; i++) for (let d = 1; d <= count; d++) {
     const j = (rim[i]+d-1)*size+i
@@ -88,9 +108,17 @@ async function calibrate(grid,front,flow) {
     // changes within the patch. Taper at the seam and far from the anchors.
     const delta = .85*(.7*mean+.3*local[j]-base)
     const fade = (1-Math.exp(-d/3))*Math.exp(-((d/70)**2))
-    out[j] = .30*flow[j]+fade*Math.max(-3,Math.min(3,delta))
+    let shift = fade*Math.max(-3,Math.min(3,delta))
+    if (carry) {
+      // As support from the boundary fades, retain only the agreed
+      // direction and adapt to the local change from the strip mean.
+      const far = 1-Math.exp(-((d/48)**2))
+      shift += far*(offset+.55*(local[j]-mean))
+      shift = Math.max(-3,Math.min(3,shift))
+    }
+    out[j] = .30*flow[j]+shift
   }
   return out
 }
 
-module.exports = {calibrate,center}
+module.exports = {calibrate,center,agreement,persistentOffset}
