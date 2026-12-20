@@ -1,0 +1,117 @@
+# Scroll Layers
+
+**Turn a few marks on a papyrus sheet into a surface you can check and revise in VC3D.** Scroll Layers traces one winding in X-ray CT, writes a new TIFXYZ and can mark places where a reviewer should inspect the fit. The core tools run on a CPU with no training or model weights.
+
+![PHerc0211, the same native CT sampled on the published mesh, a cubic interpolant and our fit](evidence/211-5s-detail.png)
+
+![Intersections of all three surfaces with two matched XY planes on PHerc0211](evidence/211-5s-xy.png)
+
+*PHerc0211, detail from a 5.52 cm² region. Five guide rows supplied 490 of 16,060 positions. The CT fit recovered 14,166 of 15,714 reference cells (90.15%) against 8,236 (52.41%) for cubic interpolation. Of the 15,339 proposed cells, 327 were at least eight voxels away. This is a development example with landmarks sampled from the published mesh.* [Full surface, matched views on other scrolls and reproduction](docs/spans.md) · [Data credits](DATA_SOURCES.md)
+
+## Choose a starting point
+
+| What you have | What to run | What to inspect |
+|---|---|---|
+| A short rim or seven points with forward directions | [`trace`](docs/method.md) | A new strip up to 360 voxels wide and 240 deep. Add [`--fiber-check`](docs/fiber.md) to prune weak continuations. |
+| Two or more corresponding curves | [`points` and `span`](docs/spans.md) | A connected sheet where possible, with optional review points. |
+| A sparse grid of landmarks | [`draft --fit transport`](docs/transport.md) and [`revise`](docs/edits.md) | A draft with movable VC3D points. Check each highlighted region in adjacent XY slices. |
+| A gap in a pitch-20 sheet and a scan | [`holes`](docs/holes.md) | Enclosed patches with local CT support. Known positions stay fixed. |
+| An Inpaint fill, its original mesh and the CT | [`refit`](docs/refit.md) | Normal adjustments and a marker at each gap’s largest move. |
+| Two overlapping traces of one sheet | [`transfer`](docs/transfer.md) | A proposed patch or corrections to an existing Inpaint fill. |
+| A CT accept prediction as well as a fiber-checked trace | [`choose`](docs/choice.md) or [`check-edge`](docs/spot.md) | One intact proposal, optionally with a VC3D marker for inspection. |
+
+Keep a separate review workspace. A smooth surface can cross to the next winding. Preserve the source and verify the continuation in CT before merging or tracing further. For native interchange see [point collections](docs/points.md) and [VC object stores](docs/vc3d.md). The optional CT accept comparison requires upstream code and weights.
+
+## Try it on real CT
+
+Use a Python 3.10+ environment with a C++17 compiler and Python development headers. Tested on Linux x86-64. The first example uses only the main dependencies.
+
+```bash
+git clone https://github.com/andreaenea0/scroll-layers.git
+cd scroll-layers
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m bench.example --fetch --cache cache --out output/first.tifxyz \
+    --save-prompt example.json
+```
+
+This example fetches two small public evaluation files and 31 CT blocks (62 MiB of CT). It needs no reference mesh. On the tested build, PHerc1447 produced **347 quads, 398 vertices, 0.05144 cm²**. The first run includes download time. Use the same cache and a new destination to require additional support from the local fiber texture.
+
+```bash
+scroll-layers trace --prompt example.json --cache cache \
+    --fiber-check --out output/cautious.tifxyz
+```
+
+## Continue your own surface
+
+Install `python -m pip install -e '.[zarr]'` for a local Zarr store. The example below takes row 58 and derives the growth direction from row 57. Adapt the indices to your segment. Use the same acquisition and orientation as the mesh.
+
+```bash
+scroll-layers trace --rim segment.tifxyz --side bottom --index 58 \
+    --start 0 --stop 299 --offset 0 --volume scan.zarr \
+    --out output/extension.tifxyz
+```
+
+- Select an unbroken interval on two lines. `--stop` is exclusive. `--offset` skips voxels of arc along the rim before the 360-voxel window. Sides refer to the grid. `top` and `bottom` take a row, `left` and `right` a column.
+- Input is native uint8 CT in ZYX array order. Points and directions are XYZ. Local `.npy` arrays and Zarr level 0 work. For a supported public S3 URL add `--cache cache --fetch`. Without `--fetch` the reader stays offline.
+- Open the new directory as a TIFXYZ surface. It contains `x.tif`, `y.tif`, `z.tif`, `mask.tif` and `meta.json`. Missing coordinates are −1. A local scan needs `--voxel-um` for physical area. Exit code 3 means no complete face survived and no surface was written.
+- To inspect the input first, use `scroll-layers seed --rim segment.tifxyz --side bottom --index 58 --start 0 --stop 299 --out rim.json`. [Python interface, input constraints and method](docs/method.md).
+
+## Build a patch and correct a marker
+
+From the checkout, install the optional readers and analysis tools. Add the `vc3d` extra for LZW-compressed TIFF. Use a fresh output directory for each run.
+
+```bash
+python -m pip install -e '.[benchmark,zarr]'
+python -m bench.click_example --cache cache --fetch --out output/clicks
+```
+
+Open `output/clicks/proposed.tifxyz` in the PHerc0800 acquisition named in `acquisition.txt`. The two curves in this example use 18 measured points. Load `review.json` in VC3D to inspect seven locations. For a fit that can take corrections, try the [editable example](docs/edits.md) or start with [49 landmarks on PHercParis4](docs/transport.md).
+
+## How well does the surface follow the sheet?
+
+We score geometry against published meshes. For a match, the reference location must be within four scan voxels of the prediction and the normal cosine must be at least 0.8. Coverage includes stops. The reverse check starts from proposed faces. A distant face is at least eight voxels from the reference. These tests cannot establish ink readability or the fraction of a scroll unrolled.
+
+### From sparse landmarks
+
+We fixed the transport solver and sampled CT before predicting **24 additional regions** on PHerc0172, PHerc1667 and PHercParis4. Each crop has 5,184 reference faces and a 7 × 7 grid of known positions. The compact screen allows certain small enclosed zero clusters. Use strict support by default on unfamiliar scans.
+
+| Fit | Matched reference faces | Coverage |
+|---|---:|---:|
+| Natural cubic through the same points | 65,956 / 124,416 | 53.01% |
+| Natural cubic with compact screen | 53,397 / 124,416 | 42.92% |
+| **Transport with compact screen** | **76,050 / 124,416** | **61.13%** |
+
+Transport gained coverage in 19 regions and lost it in five. The gain on PHerc0172 was 27.86 percentage points. On PHerc1667 coverage fell by 16.47 points. One region had zero-valued CT throughout the sampled profiles and the solver returned nothing. The proposed faces had 75.48% reverse agreement overall, with 8,522 of 100,898 distant. Corresponding landmarks came from the reference. Real placement errors can change the result.
+
+[Study protocol and reproduction](docs/transport.md) · [PHerc0172](evidence/PHerc0172-B1.png) · [PHerc1667 failure](evidence/PHerc1667-B1.png) · [PHercParis4](evidence/PHercParis4-B1.png) · [Placement and scan sensitivity](docs/regions.md)
+
+### From seven rim points
+
+We tested 829 starts across 22 scrolls. The first 439 come from [CanadaApollo6](https://huggingface.co/CanadaApollo6/sheet-tracer-ct-accept/tree/36262f70820155b196e5c2cd3468923011e34201/eval). Another 216 are on 15 other scrolls. We then selected 174 spatially separated starts on previously studied scrolls. The figures below use our [CPU replay](comparisons/README.md) of CT accept. The authors' published scores differ. **Longer** selects the proposal with more complete central faces from CT accept and our fiber-checked tracer, breaking ties in favor of CT accept.
+
+| Starts | CT accept coverage | Longer coverage | Reverse agreement, CT accept → Longer | Distant faces, CT accept → Longer |
+|---|---:|---:|---:|---:|
+| [439](docs/choice.md) | 42.68% | 57.16% | 93.76% → 94.16% | 188 / 29,963 → 229 / 42,001 |
+| [216](docs/choice.md) | 41.54% | 54.33% | 96.42% → 95.97% | 25 / 13,216 → 49 / 18,449 |
+| [174 new locations](docs/separated.md) | 40.97% | 58.52% | 94.67% → 90.93% | 17 / 11,458 → 66 / 16,588 |
+
+Each scroll has equal weight. Reverse agreement averages over starts with central faces, so the active sets can differ. On the 145 shared active starts in the last cohort it went from 94.67% to 94.18%. **One PHerc0257 prediction contributed 49 of the 66 distant faces.** Longer needs review even when the gain is large. In a [simulation of one yes/no check](docs/spot.md) on each active proposal, setting aside the three rejected extensions reduced distant faces from 66 to 11, with 58.10% coverage. That discard rule was explored after scoring. Human decisions may differ.
+
+For the stand-alone tracer on the first 439 starts, the [default](evidence/revised/default-summary.md) yields 58.68% coverage and 91.59% reverse agreement. The [fiber screen](evidence/revised/fiber-summary.md) yields 49.48% and 95.99%, leaving 39 more starts empty. Median default compute time was 1.74 CPU seconds per start excluding input. See [rerun instructions](docs/replay.md), [earlier matched CT views](docs/benchmark.md), [manually labeled sheet IDs](validation/README.md) and [two-curve check](edge_trial/README.md).
+
+### Inside gaps
+
+[Refitting the standard Inpaint output in CT](docs/refit.md) reduced mean absolute normal error from 1.969 to 1.766 voxels over 48,918 withheld positions on PHerc.9B, PHerc0139, PHerc0800 and PHerc1447. It improved 163 of 242 gaps and worsened 56, leaving 23 unchanged. Errors above eight voxels fell from 1,524 to 1,265, including 84 new ones. On a fifth scroll, PHerc0814, this version worsened the mean from 0.982 to 0.988. The optional support-weighted correction reached 0.961 there.
+
+[First gap on each of four scans](evidence/refit-first.png) · [Largest gain and largest loss](evidence/refit-extremes.png) · [Example using a real fill](docs/refit.md#start-with-pherc0800)
+
+On **14 additional PHerc.9B gaps** with a second trace available, the mean absolute normal error over 1,786 removed positions was 1.249 voxels with standard Inpaint, 0.915 with full donor projection, 0.940 with damped transfer and **0.506** with Scroll Layers. Errors over four voxels fell from 94 to 15 relative to Inpaint, including two new errors. These are artificial gaps. An automatic search across a wider collection found suitable donors for just 27 of 242 gaps, all on PHerc.9B.
+
+[Matched native CT and XY sections](evidence/PHerc0009B-transfer.png) · [Transfer method, comparison sources and limitations](docs/transfer.md) · [Repairs without a second trace](docs/holes.md)
+
+## Reuse
+
+The original software is [MIT licensed](LICENSE). The scans, evaluation data, numerical derivatives and figures have [separate attribution and noncommercial terms](DATA_SOURCES.md). This is an independent contribution to the [Vesuvius Challenge](https://scrollprize.org/). Thanks to the scan and annotation teams, the developers of Villa, ATLAS-15k and VC3D, CanadaApollo6, Alex Thimonier and daskaersan for the public inputs and comparisons.

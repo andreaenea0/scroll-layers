@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-20 07:37:34 UTC",
+  "scope": "Internal decision record before applying our transfer procedure to the 14 replication windows. The published baseline statistics, reference sources, masks and descriptions for both groups were already available. Selection is by the original authors. We developed the procedure on their 24 earlier windows. This replay is neither blinded nor an independent acquisition.",
+  "protocol": "Use the pinned 3008-evidence windows, the standard Inpaint coordinates and the single paired donor ID specified in each published design. Rebuild the donor pool from the public full traces after marking all 38 window masks on their own source meshes as unavailable. The six traces used in these pairs can be closely related. Do not select among donor IDs or alter the regions. Masked input and original fill supply the hole boundary. No reference depth, CT, surface model or ink data enter this refinement.",
+  "method": "Use the same normal-intersection, screened offset correction, rim attenuation, geometry and contact tests for both groups. Keep standard Inpaint at every rejection. Keep the 24 development examples and 14 replication examples separate. Record the identity of every numerical source and every masked donor and proposal. Freeze all proposals before scoring either group.",
+  "outcomes": "Primary outcome is the mean absolute normal error over every removed vertex, using the original trace normal, in PHerc0009B level-two voxels of 9.604 um. Count errors strictly over four and eight, both total and newly introduced relative to the standard fill. Also report medians, 95th percentiles, maximum rotation of any incident triangle using both diagonals, improvements and regressions by hole and the number changed. Compare with standard Inpaint, rim consensus, full projection and damped transfer on the same masks. Report all results including adverse cases. These scores indicate geometric agreement only.",
+  "visuals": "Use the first window of each series and the replication case with the largest mean error increase over the original fill, or the smallest gain if all improve.",
+  "sources": {
+    "scroll_layers/overlap.py": "b6fbf11233262ef52ec873abd6876b4c059f700132e16a05aae8941bb78bb36a",
+    "scroll_layers/_projection.py": "9f5a18d42fb35d4cd21d993d4516e6dd53037f070e71b7508fcb1a0978cb5b64",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/_patch.py": "491c7915104dfc9357afc7f1375bea9a730990be5e70e7ca770e206cdcee0c2f",
+    "scroll_layers/holes.py": "5e58fcae8ffc1490f84a2f2bd6cb449dd82d3ead80249ea7de174198a69742b8",
+    "bench/overlap_inputs.py": "5bc6fcbb0e0a22b3d8497950bd322a628fbe92355573694515f7398c63306201",
+    "bench/overlap_trial.py": "736b4fae43b96fb80ec2e51ecbe378439f082b4aa061b1f1042cfc1fbf3f7281"
+  }
+}

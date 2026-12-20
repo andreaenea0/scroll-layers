@@ -1,0 +1,41 @@
+{
+  "experiment": "Bidirectional tracing between sparse guide curves",
+  "recorded_utc": "2026-12-20 01:08:20 UTC",
+  "scope": "Separate task from seven-point extension. This plan fixes the numerical method before predicting the five regions below. It is an internal dated record, with no external preregistration.",
+  "files": {
+    "scroll_layers/_bridge.py": "df96ae5f8e66d48059bcf7a29db5aeaf020ba76b73de1818c2634482b65af6e2",
+    "scroll_layers/span.py": "bee0072c762bd9246d8efd5a8c8b58cf34b6b648743110b3e82facaf66e83aab",
+    "scroll_layers/_front.py": "961f47cc2a6360712d375dba64e9568f7fc84b6e82fbf4e72e2210f25aecd495",
+    "scroll_layers/_geometry.py": "046d1e59ad1e13dfd3f99aec2b75b9dae3ec4e779b5d53bd4a5959172d941753",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/kernels.cpp": "3c1d9005ec8d784da6e8cd5999b9ffb2ee4237b85df08c61b671a371ba453a8b",
+    "scroll_layers/trace.py": "8d3d9565688ad5a6100c7317fead814879cc1076e3bab57d933a9da56ecd77fc",
+    "scroll_layers/volume.py": "67a9321ffaa0165cbad95d943c17832b1ddb517e3d1e14eb64a7b1494a9e7952",
+    "scroll_layers/tifxyz.py": "28d220b55987be6c4b02e84ecba0378fddaafea6116b411b3d9ece3dc4475ac9",
+    "bench/metric.py": "644e32f8afb24713cd15655d3234005e690b75fb170bbfd5538972c782dab77d"
+  },
+  "selection": {
+    "cases": [
+      "0800-small",
+      "1203-small",
+      "1203-large",
+      "0841-secondary",
+      "0009B-secondary"
+    ],
+    "primary": [
+      "0800-small",
+      "1203-small",
+      "1203-large"
+    ],
+    "guides_file_sha256": "a44279611462cceda1dbfe7a5b423214fb1fbd8b7f205367429a77f2c47741cc",
+    "selection_file_sha256": "02bb3abbdf032cd393e31726fe01ed73c4ba8712288e51c6648543607a433b6d",
+    "sources_sha256": "4963c11e82b0b16e10f666161b4d109dfc3a63abfbc1f15bc583d86d6d7b998d",
+    "design": "Geometry-based selection from a convenience pool of public TIFXYZ. One region per scroll except two non-overlapping regions from PHerc1203. Triangles with shared vertices are outside the pairwise intersection audit. Includes a difficult 96-cell raw mesh with a maximum adjacent turn above 80 degrees. The preliminary turn criterion was relaxed before running the tracer."
+  },
+  "development": "PHerc0211 is a development example. We tried different guide densities there and examined the errors. A small full-CT crop from the same reference provides a VC3D comparison. These are reported separately. All four other scrolls have been used in other work, including the seven-point tracer experiments. The independent targets here are the unobserved parts of specific grids.",
+  "inputs": "Pitch-20 vertices on rows at intervals of 12 cells, with one anchor every 3 columns. No neighboring rows, derivatives, normals, reference interiors, labels or ink maps. Only guide JSON and uint8 level-zero CT enter tracing. No learned models. Predictions use a single CPU process with numerical library threads set to one. No region-specific parameters.",
+  "comparisons": "Natural tensor-product cubic spline on these same sparse points, one-way paths from each side, and fusion before correction. One-way paths and fused grids are ablations. The full span uses the CT and geometry mask with no maximum risk cut. The risk map is diagnostic. Any mask threshold comparisons are exploratory.",
+  "scoring": "Use every target face center and every complete output face center. Count a hit when bilinear closest distance <=4 voxels and the oriented normal cosine >=0.8. Report coverage over all targets, reverse matches over returned faces, count of output centers at least 8 voxels distant and irregular quads. Also report coverage restricted to face centers more than 40 nominal voxels from all guide curves. No blank output can improve coverage. For an empty output report zero coverage and undefined precision. Each region is reported separately. Nominal reference area, output area and matched counts are distinct.",
+  "registration": "Match every reference file to a source checksum. PHerc1203 raw volume selection is inferred from native pitch and catalog. For each region measure CT intensity on the public mesh and at offsets +-20 and +-40 voxels. Report the valid center fraction and central contrast against those offsets. Flag weak alignment if less than 95% of center samples are nonzero or mean central contrast is nonpositive. No shifts, tuning or replacing a region after this check. This test is descriptive and cannot establish winding or recto identity.",
+  "stopping": "Evaluate all five once. On interruptions, keep only complete runs or recompute using identical inputs. Report failures and missing outputs. Do not select or drop regions according to the final score."
+}

@@ -1,0 +1,105 @@
+{
+  "files": {
+    "bench/aggregate.py": "b107c1b38bb62568421db3ef2dddfe6507a560fd3477d1d4c2c831fa2a6c1057",
+    "bench/development.py": "37efaa5bd8559ec5bcfa6a89c8384c875bbcafb50aa058ff090c6e07ae0d7dd5",
+    "bench/metric.py": "644e32f8afb24713cd15655d3234005e690b75fb170bbfd5538972c782dab77d",
+    "bench/run.py": "6160fd49ca6d71318a3a58e801f346b398b53a76c33673b546cd334a221fbccc",
+    "bench/sources.py": "eb3988162b760002e1c5d34c31fb503566a652abde7b6300273ad51663a18d61",
+    "scroll_layers/_agreement.py": "f2cd977e1579eb43a9366fbd7b8d7d705915269ebcf6d4a92d24ab9ce0c32520",
+    "scroll_layers/_front.py": "961f47cc2a6360712d375dba64e9568f7fc84b6e82fbf4e72e2210f25aecd495",
+    "scroll_layers/_geometry.py": "046d1e59ad1e13dfd3f99aec2b75b9dae3ec4e779b5d53bd4a5959172d941753",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/kernels.cpp": "3c1d9005ec8d784da6e8cd5999b9ffb2ee4237b85df08c61b671a371ba453a8b",
+    "scroll_layers/trace.py": "8d3d9565688ad5a6100c7317fead814879cc1076e3bab57d933a9da56ecd77fc",
+    "scroll_layers/volume.py": "67a9321ffaa0165cbad95d943c17832b1ddb517e3d1e14eb64a7b1494a9e7952"
+  },
+  "frozen_utc": "2026-12-19 23:47:24 UTC",
+  "limit": 17.5,
+  "output": "13 x 37 vertices, pitch 10 across and 20 forward",
+  "primary": {
+    "comparison": "Pre-existing public scores of all nine methods. Main reference is accepted. Calibration never uses candidate predictions on these 439 starts. These are public, not a secret test. Prior work includes other regions on some of the scrolls.",
+    "metric": "All 576 central queries for each start. Forward hit within four voxels and cosine >= 0.8. Equal starts within each scroll, then equal scrolls. Keep every failure or abstention. Precision averages reverse hit fractions over starts returning central faces for each scroll, then scrolls. Pool distant counts at >=8 voxels over all central predicted faces. Report total folded faces, shared-start reverse precision, active counts, per-scroll coverage, paired 95% intervals by start and 1024-voxel block (10000 draws, seed 151215). No claim of sheet identity from mesh distances.",
+    "prompts_sha256": "d806bebda816736c6838ad67d5ef0e592a87cd532e661fd2148d487d2c7950c6",
+    "protocol": "CanadaApollo6/sheet-tracer-ct-accept@36262f70820155b196e5c2cd3468923011e34201/eval",
+    "scrolls": [
+      "PHerc0125",
+      "PHerc0800",
+      "PHerc0826",
+      "PHerc1203",
+      "PHerc1218",
+      "PHerc1447",
+      "PHerc1545"
+    ],
+    "starts": 439
+  },
+  "revision": "62f1fd6fc0f299224c27c4b5bb839c8b49e444f8ad16b77551eeba62fd1a34fc",
+  "secondary": {
+    "Paris4": {
+      "prompt_file_sha256": "7a80b065011132e758305ceca388b5a4d28da4c02d12ad48b030a057c3b89b60",
+      "protocol": "One annotated region, 84 central slots per sheet. For two 10-voxel cells at each 20-voxel nominal slot require both valid and sample halfway on their common edge. Also show the decimated 19-column result. Score all categories including unlabelled and missing.",
+      "starts": 6
+    },
+    "external_ATLAS": {
+      "ids_sha256": "79014404f4d399fe44b405fd9df619fe17e82849c6edbb9ce400e5c43c82cb34",
+      "prompts_sha256": "f27f9a81daef6c56a419225e58b953498c28da5ee3cf15941e6bca3631a61450",
+      "scrolls": 15,
+      "selection": "First 16 eligible starts of first 48 hash-ranked per remaining scroll, or all eligible in that list. Separate from published comparisons.",
+      "starts": 216
+    },
+    "native": {
+      "prompt_file_sha256": "c369ddc41be559548e876115fdbf19e657f474106685c6209eaeeeaf2782c43a",
+      "protocol": "PHerc0841 and PHerc0009B, 12 each versus straight extrusion. Keep TIFXYZ geometry at its published position. See pilot protocol. These scrolls also occur in extra ATLAS study.",
+      "starts": 24
+    },
+    "visual_replay": {
+      "named_examples_from_baseline": [
+        "PHerc0800-x04155-y05097-z11788",
+        "PHerc1447-x03375-y04625-z11478",
+        "PHerc0125-x06227-y04355-z10721"
+      ],
+      "ordered_per_scroll_sample": [
+        "PHerc0125-x01397-y03398-z08454",
+        "PHerc0800-x05486-y04968-z11894",
+        "PHerc0826-x03264-y04372-z08656",
+        "PHerc1203-x02082-y02843-z07203",
+        "PHerc1218-x02134-y04231-z06193",
+        "PHerc1447-x03233-y03485-z07104",
+        "PHerc1545-x04996-y03605-z10001",
+        "PHerc0125-x02877-y03701-z09670",
+        "PHerc0800-x05289-y03728-z09300",
+        "PHerc0826-x04163-y03275-z04163",
+        "PHerc1203-x04351-y04662-z04922",
+        "PHerc1218-x03576-y04476-z10390",
+        "PHerc1447-x04179-y03813-z05095",
+        "PHerc1545-x02449-y02532-z10427",
+        "PHerc0125-x03088-y03788-z12116",
+        "PHerc0800-x04070-y05916-z11704",
+        "PHerc0826-x04952-y05560-z10571",
+        "PHerc1203-x03405-y02869-z05284",
+        "PHerc1218-x04419-y04884-z12425",
+        "PHerc1447-x04967-y02834-z11894",
+        "PHerc1545-x03860-y01828-z04826"
+      ],
+      "plan": "Run Villa, refit and accepted on the same starts using an independent CPU environment. Include all three named cases, a hash sample of three per scroll, and expand to all starts if feasible. Distinguish reruns from author scores. Additional diagnostic examples must be labelled as selected."
+    }
+  },
+  "selected_on": {
+    "prompt_count": 180,
+    "prompts_sha256": "d2dcfb89c218b5c61e81b4dd926576e765a8552bc355e319f3574fe1cdf9b319",
+    "scrolls": [
+      "PHerc0139",
+      "PHerc0175A",
+      "PHerc0306B",
+      "PHerc0814",
+      "PHerc0846A",
+      "PHerc0846B"
+    ],
+    "selection": "Calibration on development only. Two optical profile relaxations after path fusion. Keep disagreement <= 17.5, local contrast and connected regular faces."
+  },
+  "study": "Scroll Layers single-step r1",
+  "tools": {
+    "numpy": "array math",
+    "pybind11": "C++ kernels",
+    "scipy": "sparse direct solve"
+  }
+}

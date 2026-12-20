@@ -1,0 +1,1093 @@
+[
+  {
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz",
+    "accession": "PHerc1447",
+    "measured": 14600,
+    "proposed": 59,
+    "new_faces": 101,
+    "components": [
+      {
+        "id": 1,
+        "vertices": 21,
+        "bbox_rc": [
+          [
+            12,
+            16
+          ],
+          [
+            41,
+            47
+          ]
+        ],
+        "blocks": 19,
+        "ct_sha256": "fe1cb005a6136e84ea09d5cac73b238927cb46878cac1b788268dbbbdabc3ca4",
+        "interior_observed": true,
+        "max_update": 5.9279159318144155,
+        "supported": 21,
+        "metrics": {
+          "pitch": 0.13108517701074673,
+          "stretch": 0.16858216247157887,
+          "shear": 0.017377003319969386,
+          "normal": 0.5841832063488472,
+          "spread": 2.848113564953275,
+          "ct_shift": 1.1855831863628832
+        },
+        "risk": 1.4240567824766375,
+        "status": "spread"
+      },
+      {
+        "id": 2,
+        "vertices": 12,
+        "bbox_rc": [
+          [
+            21,
+            26
+          ],
+          [
+            38,
+            41
+          ]
+        ],
+        "blocks": 16,
+        "ct_sha256": "13b27b6623b697bfde35822c3e0e1c43131b66917ee143c1e9acb37e2bb2ab0a",
+        "interior_observed": true,
+        "max_update": 3.384251766779968,
+        "supported": 12,
+        "metrics": {
+          "pitch": 0.04207863062932143,
+          "stretch": 0.0710700912588455,
+          "shear": 0.007178203042269349,
+          "normal": 0.2770495612289446,
+          "spread": 1.7385804523963666,
+          "ct_shift": 0.6768503533559935
+        },
+        "risk": 0.8692902261981833,
+        "status": "proposed"
+      },
+      {
+        "id": 3,
+        "vertices": 21,
+        "bbox_rc": [
+          [
+            23,
+            27
+          ],
+          [
+            60,
+            66
+          ]
+        ],
+        "blocks": 11,
+        "ct_sha256": "0b04f38e0b3ee2f28759a5e37113b7627bfb3ef2bb731c6d02060a4c7dca560b",
+        "interior_observed": true,
+        "max_update": 4.454081282559235,
+        "supported": 21,
+        "metrics": {
+          "pitch": 0.054685930827495254,
+          "stretch": 0.07133712043074891,
+          "shear": 0.0018736608550931066,
+          "normal": 0.1383710066545829,
+          "spread": 1.6874569091817606,
+          "ct_shift": 0.890816256511847
+        },
+        "risk": 0.8437284545908803,
+        "status": "proposed"
+      },
+      {
+        "id": 4,
+        "vertices": 10,
+        "bbox_rc": [
+          [
+            24,
+            26
+          ],
+          [
+            49,
+            54
+          ]
+        ],
+        "blocks": 8,
+        "ct_sha256": "ee0dccee8e0fac0d9949ba202b370e9d470d586a82433f845d04411dde1f4018",
+        "interior_observed": true,
+        "max_update": 1.6502531726078948,
+        "supported": 10,
+        "metrics": {
+          "pitch": 0.01679256673126093,
+          "stretch": 0.023935492427052396,
+          "shear": 0.0015432738624470144,
+          "normal": 0.10034007924398983,
+          "spread": 0.821562297695187,
+          "ct_shift": 0.33005063452157896
+        },
+        "risk": 0.4107811488475935,
+        "status": "proposed"
+      },
+      {
+        "id": 5,
+        "vertices": 10,
+        "bbox_rc": [
+          [
+            30,
+            34
+          ],
+          [
+            56,
+            59
+          ]
+        ],
+        "blocks": 8,
+        "ct_sha256": "068581138e0aa1f4eaeb3e9ea447d956bdaf6eeb810a359719e17b4b82721098",
+        "interior_observed": true,
+        "max_update": 0.4339810144310252,
+        "supported": 10,
+        "metrics": {
+          "pitch": 0.016026352802056956,
+          "stretch": 0.017995561575059327,
+          "shear": 0.00024207267313181013,
+          "normal": 0.05760258217653628,
+          "spread": 0.8292499247584866,
+          "ct_shift": 0.08679620288620504
+        },
+        "risk": 0.4146249623792433,
+        "status": "proposed"
+      },
+      {
+        "id": 6,
+        "vertices": 4,
+        "bbox_rc": [
+          [
+            56,
+            58
+          ],
+          [
+            75,
+            77
+          ]
+        ],
+        "blocks": 6,
+        "ct_sha256": "82a67136ee93b3d879cb8b08d91ec22922f5c8b04c445ec0bb2b0cabad437512",
+        "interior_observed": false,
+        "max_update": 1.7781908219586038,
+        "supported": 4,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 7,
+        "vertices": 6,
+        "bbox_rc": [
+          [
+            77,
+            80
+          ],
+          [
+            22,
+            24
+          ]
+        ],
+        "blocks": 11,
+        "ct_sha256": "04b7de82199674d65047bbab77b8758458e4e6c48a6d4031f55ca3efa884641e",
+        "interior_observed": true,
+        "max_update": 3.191359030430164,
+        "supported": 6,
+        "metrics": {
+          "pitch": 0.030066180316905753,
+          "stretch": 0.04445020173772685,
+          "shear": 0.00040909705724145873,
+          "normal": 0.10381032531530682,
+          "spread": 1.1242237815288094,
+          "ct_shift": 0.6382718060860328
+        },
+        "risk": 0.5621118907644047,
+        "status": "proposed"
+      },
+      {
+        "id": 8,
+        "vertices": 8,
+        "bbox_rc": [
+          [
+            79,
+            82
+          ],
+          [
+            69,
+            72
+          ]
+        ],
+        "blocks": 12,
+        "ct_sha256": "11c29d384c495236dd8ca9874b73d5fc5991f1135108fbcf7df4a476e69aa87a",
+        "interior_observed": false,
+        "max_update": 0.3206481453097785,
+        "supported": 0,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 9,
+        "vertices": 11,
+        "bbox_rc": [
+          [
+            81,
+            85
+          ],
+          [
+            27,
+            31
+          ]
+        ],
+        "blocks": 12,
+        "ct_sha256": "c95d0f99fb2a7fa70c36611f0708d49cc40e511ac67fc82122b403ee0c1c26da",
+        "interior_observed": false,
+        "max_update": 0.9161294158473038,
+        "supported": 0,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 10,
+        "vertices": 31,
+        "bbox_rc": [
+          [
+            82,
+            92
+          ],
+          [
+            76,
+            80
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 11,
+        "vertices": 4,
+        "bbox_rc": [
+          [
+            88,
+            90
+          ],
+          [
+            69,
+            71
+          ]
+        ],
+        "blocks": 12,
+        "ct_sha256": "259d0154674d1703c68d294cd4e33dd58ebca76c74c747701f91f334070da9e4",
+        "interior_observed": false,
+        "max_update": 0.09252049678015575,
+        "supported": 0,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 12,
+        "vertices": 9,
+        "bbox_rc": [
+          [
+            91,
+            94
+          ],
+          [
+            17,
+            21
+          ]
+        ],
+        "blocks": 8,
+        "ct_sha256": "896bb5f536ac4393e24a35c503c92840fe5650a7d63e5bca11deb2ecba2e4839",
+        "interior_observed": false,
+        "max_update": 0.22957651204765567,
+        "supported": 0,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 13,
+        "vertices": 7,
+        "bbox_rc": [
+          [
+            93,
+            97
+          ],
+          [
+            80,
+            83
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 14,
+        "vertices": 4,
+        "bbox_rc": [
+          [
+            102,
+            104
+          ],
+          [
+            90,
+            92
+          ]
+        ],
+        "blocks": 12,
+        "ct_sha256": "496a388ef1d85fe3d3e8aa2372b575378e4c341f1f854919ad04bfee50a80cf7",
+        "interior_observed": false,
+        "max_update": 0.1274335029252285,
+        "supported": 0,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 15,
+        "vertices": 13,
+        "bbox_rc": [
+          [
+            133,
+            138
+          ],
+          [
+            16,
+            19
+          ]
+        ],
+        "blocks": 12,
+        "ct_sha256": "daf37f45b896415405b1abe9f9e617045a8174f0fa3aa460ab31c9570d086ec3",
+        "interior_observed": false,
+        "max_update": 0.23367574416826078,
+        "supported": 0,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 16,
+        "vertices": 15,
+        "bbox_rc": [
+          [
+            141,
+            146
+          ],
+          [
+            26,
+            30
+          ]
+        ],
+        "status": "collar outside CT"
+      },
+      {
+        "id": 17,
+        "vertices": 4,
+        "bbox_rc": [
+          [
+            148,
+            150
+          ],
+          [
+            84,
+            86
+          ]
+        ],
+        "status": "collar outside CT"
+      }
+    ]
+  },
+  {
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz",
+    "accession": "PHerc0814",
+    "measured": 33729,
+    "proposed": 0,
+    "new_faces": 0,
+    "components": [
+      {
+        "id": 1,
+        "vertices": 34,
+        "bbox_rc": [
+          [
+            36,
+            43
+          ],
+          [
+            72,
+            78
+          ]
+        ],
+        "blocks": 11,
+        "ct_sha256": "32cbdbaf693344c6995f8f7a5c42db2956760a183a74a2760f392ddb1fd1a5ab",
+        "interior_observed": false,
+        "max_update": 5.475503591393591,
+        "supported": 34,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 2,
+        "vertices": 99,
+        "bbox_rc": [
+          [
+            58,
+            72
+          ],
+          [
+            208,
+            218
+          ]
+        ],
+        "blocks": 28,
+        "ct_sha256": "e5e4fee9a20da5a935214729d46c926285845af1854a7f7711326681a4ad76b3",
+        "interior_observed": false,
+        "max_update": 7.2177483650656615,
+        "supported": 82,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 3,
+        "vertices": 67,
+        "bbox_rc": [
+          [
+            65,
+            73
+          ],
+          [
+            180,
+            192
+          ]
+        ],
+        "blocks": 24,
+        "ct_sha256": "d6bf63932c32bd4a117aed8a442d64312c3c30be2e1457e88a90d90d21c75226",
+        "interior_observed": false,
+        "max_update": 6.791800174329068,
+        "supported": 64,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 4,
+        "vertices": 70,
+        "bbox_rc": [
+          [
+            77,
+            90
+          ],
+          [
+            174,
+            181
+          ]
+        ],
+        "blocks": 23,
+        "ct_sha256": "cf85c6e2896256a8d249be7fb9c43cacea353b901111ba88453ca925229f149c",
+        "interior_observed": true,
+        "max_update": 3.471166504574464,
+        "supported": 69,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 5,
+        "vertices": 357,
+        "bbox_rc": [
+          [
+            90,
+            110
+          ],
+          [
+            129,
+            155
+          ]
+        ],
+        "blocks": 60,
+        "ct_sha256": "50a23b6469c7e30c7b3d6e8aa308e7d0ec797c803b67bc09cc37010013f1d9bb",
+        "interior_observed": false,
+        "max_update": 7.349767746338285,
+        "supported": 314,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 6,
+        "vertices": 196,
+        "bbox_rc": [
+          [
+            100,
+            113
+          ],
+          [
+            233,
+            264
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 7,
+        "vertices": 45,
+        "bbox_rc": [
+          [
+            129,
+            138
+          ],
+          [
+            93,
+            99
+          ]
+        ],
+        "blocks": 20,
+        "ct_sha256": "14cc0f4d10de6a325c307fe78dbf12ee6dac0289a702ee1b82507d6a6514c2bc",
+        "interior_observed": false,
+        "max_update": 6.580506731547956,
+        "supported": 35,
+        "status": "unsupported CT"
+      }
+    ]
+  },
+  {
+    "source": "20250929040153-on-20250804134230-9.362um.tifxyz",
+    "accession": "PHerc0814",
+    "measured": 40621,
+    "proposed": 0,
+    "new_faces": 0,
+    "components": [
+      {
+        "id": 1,
+        "vertices": 43,
+        "bbox_rc": [
+          [
+            30,
+            39
+          ],
+          [
+            307,
+            313
+          ]
+        ],
+        "blocks": 23,
+        "ct_sha256": "61f34336e17610d5e64399ee2e8b7a502942b5a8a4c6b6691676dff3548be6cc",
+        "interior_observed": false,
+        "max_update": 4.235197780273126,
+        "supported": 24,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 2,
+        "vertices": 2,
+        "bbox_rc": [
+          [
+            65,
+            66
+          ],
+          [
+            390,
+            392
+          ]
+        ],
+        "blocks": 10,
+        "ct_sha256": "cfcc6d08525c10efaee7182e4cf4a95902467e49b7b0f8dfe0077d1d2d7afe2c",
+        "interior_observed": false,
+        "max_update": 0.9474850062133561,
+        "supported": 0,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 3,
+        "vertices": 29,
+        "bbox_rc": [
+          [
+            67,
+            74
+          ],
+          [
+            430,
+            436
+          ]
+        ],
+        "blocks": 38,
+        "ct_sha256": "f43414600332f3dbfa514a8d600b36d37523e02fbbd1908fc810e7a1e495f1bb",
+        "interior_observed": false,
+        "max_update": 4.721913015971673,
+        "supported": 24,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 4,
+        "vertices": 42,
+        "bbox_rc": [
+          [
+            69,
+            77
+          ],
+          [
+            337,
+            344
+          ]
+        ],
+        "blocks": 18,
+        "ct_sha256": "5ba3fb44683426064c88022a26f130c63b6804038edccfd76d82b9879996e5bc",
+        "interior_observed": false,
+        "max_update": 7.000112972047668,
+        "supported": 38,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 5,
+        "vertices": 60,
+        "bbox_rc": [
+          [
+            116,
+            126
+          ],
+          [
+            342,
+            349
+          ]
+        ],
+        "blocks": 24,
+        "ct_sha256": "4d94a16be6e9ef9805db381036722cb58e54b3ecd7373736310b4861bb147db9",
+        "interior_observed": true,
+        "max_update": 6.986374391509671,
+        "supported": 59,
+        "status": "unsupported CT"
+      }
+    ]
+  },
+  {
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz",
+    "accession": "PHerc0814",
+    "measured": 96291,
+    "proposed": 0,
+    "new_faces": 0,
+    "components": [
+      {
+        "id": 1,
+        "vertices": 79,
+        "bbox_rc": [
+          [
+            30,
+            43
+          ],
+          [
+            695,
+            704
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 2,
+        "vertices": 35,
+        "bbox_rc": [
+          [
+            38,
+            45
+          ],
+          [
+            966,
+            971
+          ]
+        ],
+        "blocks": 20,
+        "ct_sha256": "746cd9b0c7c1b61e209ef91aeaef7e1ff73851b2eda09a17d35f02d17af8c1f2",
+        "interior_observed": false,
+        "max_update": 4.377296501870892,
+        "supported": 29,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 3,
+        "vertices": 69,
+        "bbox_rc": [
+          [
+            43,
+            58
+          ],
+          [
+            1009,
+            1016
+          ]
+        ],
+        "blocks": 24,
+        "ct_sha256": "53183320f6078b7beae43f4ef79efdfcf8990c90cbcba4c3437e48887971fa9f",
+        "interior_observed": false,
+        "max_update": 6.92520240761798,
+        "supported": 64,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 4,
+        "vertices": 147,
+        "bbox_rc": [
+          [
+            58,
+            73
+          ],
+          [
+            231,
+            243
+          ]
+        ],
+        "blocks": 39,
+        "ct_sha256": "084f4be0ea1010bcab75af2facbe5d5a3caf347127cee98956d58d4e71742e24",
+        "interior_observed": false,
+        "max_update": 7.259261911994432,
+        "supported": 97,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 5,
+        "vertices": 129,
+        "bbox_rc": [
+          [
+            58,
+            68
+          ],
+          [
+            762,
+            778
+          ]
+        ],
+        "blocks": 33,
+        "ct_sha256": "c131699b079c9057f4dc9744b205ce4019184a3728cf45267dd35a62ffa3f9b2",
+        "interior_observed": false,
+        "max_update": 7.342846506985444,
+        "supported": 109,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 6,
+        "vertices": 37,
+        "bbox_rc": [
+          [
+            64,
+            71
+          ],
+          [
+            517,
+            524
+          ]
+        ],
+        "blocks": 19,
+        "ct_sha256": "c43e018341ff50bd2253cfe9886abfae487144931784a03478e6b19973dad063",
+        "interior_observed": false,
+        "max_update": 7.239068308211951,
+        "supported": 25,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 7,
+        "vertices": 68,
+        "bbox_rc": [
+          [
+            67,
+            75
+          ],
+          [
+            995,
+            1006
+          ]
+        ],
+        "blocks": 27,
+        "ct_sha256": "1e0eeedbfbef9b420488855223b505d4f5afe5d1079aca0d1d61c5887b942a93",
+        "interior_observed": false,
+        "max_update": 7.2771266128575425,
+        "supported": 53,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 8,
+        "vertices": 1416,
+        "bbox_rc": [
+          [
+            68,
+            112
+          ],
+          [
+            151,
+            267
+          ]
+        ],
+        "status": "too large"
+      },
+      {
+        "id": 9,
+        "vertices": 29,
+        "bbox_rc": [
+          [
+            71,
+            82
+          ],
+          [
+            815,
+            820
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 10,
+        "vertices": 10,
+        "bbox_rc": [
+          [
+            77,
+            81
+          ],
+          [
+            822,
+            825
+          ]
+        ],
+        "blocks": 18,
+        "ct_sha256": "0c1ec58f73139b30295894b251b476f5f34e1b1490f328e8be51a01f8570ae30",
+        "interior_observed": false,
+        "max_update": 2.534351880444294,
+        "supported": 7,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 11,
+        "vertices": 240,
+        "bbox_rc": [
+          [
+            95,
+            109
+          ],
+          [
+            953,
+            985
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 12,
+        "vertices": 136,
+        "bbox_rc": [
+          [
+            99,
+            113
+          ],
+          [
+            266,
+            280
+          ]
+        ],
+        "blocks": 31,
+        "ct_sha256": "354b64cdca7459803d7d3d168fe703dfeb0e696899d0a9923eeff45509618fe6",
+        "interior_observed": false,
+        "max_update": 7.312899790127076,
+        "supported": 129,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 13,
+        "vertices": 335,
+        "bbox_rc": [
+          [
+            103,
+            123
+          ],
+          [
+            509,
+            550
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 14,
+        "vertices": 71,
+        "bbox_rc": [
+          [
+            108,
+            123
+          ],
+          [
+            215,
+            221
+          ]
+        ],
+        "blocks": 26,
+        "ct_sha256": "1dd4869e157544e7df1c45db68d1595f3a5f740535324196082a629b05b3502a",
+        "interior_observed": false,
+        "max_update": 6.917013316516788,
+        "supported": 64,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 15,
+        "vertices": 128,
+        "bbox_rc": [
+          [
+            114,
+            130
+          ],
+          [
+            722,
+            735
+          ]
+        ],
+        "blocks": 36,
+        "ct_sha256": "b3b2e823c0c0fdf72a1ca34d0c319d0089e7011213e7edd8d6852ae487b30f6f",
+        "interior_observed": false,
+        "max_update": 7.334063481427885,
+        "supported": 116,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 16,
+        "vertices": 48,
+        "bbox_rc": [
+          [
+            120,
+            128
+          ],
+          [
+            848,
+            855
+          ]
+        ],
+        "blocks": 21,
+        "ct_sha256": "11cb00e859e897f5cabc0a45f4e2c3f2118ce113fa91102a7f939bfd5e776bd8",
+        "interior_observed": true,
+        "max_update": 5.591328781420101,
+        "supported": 46,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 17,
+        "vertices": 349,
+        "bbox_rc": [
+          [
+            134,
+            148
+          ],
+          [
+            52,
+            92
+          ]
+        ],
+        "blocks": 58,
+        "ct_sha256": "4f06bde8c26555af6f3248eb2f16c84aa28c775d937aed3b3af1a67f952d1242",
+        "interior_observed": false,
+        "max_update": 7.3456849877518335,
+        "supported": 292,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 18,
+        "vertices": 112,
+        "bbox_rc": [
+          [
+            142,
+            156
+          ],
+          [
+            879,
+            892
+          ]
+        ],
+        "blocks": 35,
+        "ct_sha256": "98a892afae6b0017ac08e564e35276c45cac86426fa103db52d856a7752a9c4a",
+        "interior_observed": false,
+        "max_update": 5.803688067940914,
+        "supported": 95,
+        "status": "unsupported CT"
+      },
+      {
+        "id": 19,
+        "vertices": 320,
+        "bbox_rc": [
+          [
+            161,
+            207
+          ],
+          [
+            343,
+            368
+          ]
+        ],
+        "status": "incomplete context"
+      },
+      {
+        "id": 20,
+        "vertices": 45,
+        "bbox_rc": [
+          [
+            170,
+            177
+          ],
+          [
+            322,
+            329
+          ]
+        ],
+        "blocks": 15,
+        "ct_sha256": "21e5488d60b6d1197a4100ed48079b1f6dd426dab6c3aea3ccefa4c976d4ba8d",
+        "interior_observed": true,
+        "max_update": 6.425657892874559,
+        "supported": 45,
+        "metrics": {
+          "pitch": 0.45883113143224197,
+          "stretch": 0.6092917600519637,
+          "shear": 0.09227622789208523,
+          "normal": 2.3346391384364096,
+          "spread": 2.943444254031327,
+          "ct_shift": 1.2851315785749118
+        },
+        "risk": 1.4717221270156635,
+        "status": "spread"
+      }
+    ]
+  },
+  {
+    "source": "20251226000000-on-20250728140407-9.362um.tifxyz",
+    "accession": "PHerc0139",
+    "measured": 171196,
+    "proposed": 0,
+    "new_faces": 0,
+    "components": [
+      {
+        "id": 1,
+        "vertices": 4,
+        "bbox_rc": [
+          [
+            87,
+            89
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "blocks": 16,
+        "ct_sha256": "2a1bdd28d92af53fadf989c3d038cab6acf43ebb73f1750d5dc5460b4a4f4059",
+        "interior_observed": true,
+        "max_update": 0.6975629488889301,
+        "supported": 4,
+        "status": "inverted or irregular face"
+      }
+    ]
+  },
+  {
+    "source": "20261028201525",
+    "accession": "PHerc0211",
+    "measured": 22420,
+    "proposed": 0,
+    "new_faces": 0,
+    "components": [
+      {
+        "id": 1,
+        "vertices": 6,
+        "bbox_rc": [
+          [
+            73,
+            76
+          ],
+          [
+            182,
+            184
+          ]
+        ],
+        "blocks": 8,
+        "ct_sha256": "c8b91586a3f96c893319d2fcba9ba901e4139b45f0e1e7fafece4aba158c216a",
+        "interior_observed": true,
+        "max_update": 1.4833173635929668,
+        "supported": 6,
+        "metrics": {
+          "pitch": 0.9736864992816902,
+          "stretch": 1.3202189441171863,
+          "shear": 0.47574029409102003,
+          "normal": 0.7087948050563209,
+          "spread": 2.044962749367231,
+          "ct_shift": 0.2966634727185934
+        },
+        "risk": 1.3202189441171863,
+        "status": "stretch"
+      }
+    ]
+  }
+]

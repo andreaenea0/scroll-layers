@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-12-20 06:47:58 UTC",
+  "scope": "Internal decision record, without external preregistration. The 12 earlier A regions were used in solver development and are excluded. The 24 B regions and their 49-point landmark sets have been fixed. Native profile stacks have been sampled from the specified prompts. No B proposal has been fitted or measured against its target.",
+  "sites_sha256": "3963155ffb653d01516b1df2feee3cc71e757aa71ae65b9d4c4cf5c78dba3074",
+  "marks_sha256": "6307fb0cb8350515c8e328e7fd77a40b0ab56eb1254281ff5e8b238fba6143c7",
+  "profile_dictionary_sha256": "5d684d67cb883656e575574d1e8131eee921c1f9fc16ade1b31bdccb3076ea51",
+  "profile_hashing": "sha256(json.dumps({case: sha256(raw_uint8_profile_stack_bytes) for case in all_cases}, sort_keys=True).encode()). Each individual digest is lower-case hexadecimal.",
+  "regions": "Use regions.spatial with the frozen fourth-study source inventory. In its original order, take up to one more intact region per segment per pass until each of three acquisitions has eight. For PHerc0172 exclude third-study boxes too. On the same acquisition require a gap over 320 native voxels on at least one axis between every new reference bounding box and each excluded or earlier box. Boxes describe the meshes, not all CT chunks. This tests other positions on the same nine segments, including eight from one PHercParis4 segment. Do not treat them as 24 independent scrolls.",
+  "input": "The 49 positions at stride 12 on both axes of a 73 by 73 pitch-20 grid. The solver receives these coordinates, the native scan and its spacing only. No target masks, derivatives, tangents, segmentation probabilities or model weights. Score only after all 24 estimates have been saved and verified.",
+  "methods": "The primary pair is the signed transport fit under the compact support assumption versus the unmasked natural cubic interpolant through the same positions. Also score the interpolant under identical strict and compact native CT screens, transport under strict screening and the unchecked diagnostic geometry. Use unchanged transport and screen source below for every case. The compact screen relies on an assumption about clipped black signal. It is not the default.",
+  "outcomes": "Primary endpoint is oriented coverage within four native voxels, including missing output in the denominator, averaged over 24 regions of 5184 faces. Report the paired change against the unmasked spline, gains and losses by region, reverse matches over proposals, number of faces distant by at least eight native voxels and their largest edge-connected group. Report results on every scan, the number of positive and negative region differences, the sum of correctly matched reference area and the sum of largest connected matched areas separately on reference and proposed faces. Include screened spline controls and timing. Require no irregular accepted cell. Do not infer identity of the winding, human annotation performance, or text legibility.",
+  "visuals": "Use B1 on all three scans as examples selected by order before scoring. Also identify the largest coverage regression or smallest gain and the largest distant connected component. Do not substitute better looking examples for B1.",
+  "source_sha256": {
+    "scroll_layers/_profiles.py": "6179f37a177bb465d6204fea39d55f9de7d449df955588cf7f6aafa19359252a",
+    "scroll_layers/transport.py": "1a2721cbd08ea65e5df12b72c048d791a9aa02b44104a4c731d7d92b19fbd948",
+    "scroll_layers/_geometry.py": "3c672b3d03df41a7aa6bff2938378eb43b15e8db655aa18d1b8c34dfa2a48ecb",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/span.py": "aebb267fd9bd1410cfeb10309cddc23503443fa54c13a5be0335e098c55761d4",
+    "scroll_layers/lattice.py": "905341d73e044e1628eaa31be49fbb030a30e23f303a95fbd05e11d454b5ed68",
+    "scroll_layers/scan.py": "dd230da6432a3eab6dfee875ce72ab28e56f780e1486746b5ba7eb01fd5d64c6",
+    "scroll_layers/volume.py": "3e7315945afe2ac5e54c75e0a3adb38546c2d690be7f77785024d32312af354c",
+    "scroll_layers/enclosure.cpp": "6fd3ce36f4328ea6cd14f7556718d23118a696b8711b2a0d58a4082678308db2",
+    "scroll_layers/screen.py": "36329527340a2b59f233eba4f510217fc0ad74b108d6b8291afeba9e524df4f6",
+    "bench/span_score.py": "03fd98173cb7ccd4e5f0e8a4f2766303ce781271726074eba547088a0ef73533",
+    "regions/fourth.py": "5d9cd911f0a63ac876f9ab2a1d7b97a7f9c0fd042c4e78d246ebe6bc68814c56",
+    "regions/spatial.py": "19ab680451d66706f83187fc7d7aa48de2543167c1f6f0e8a88f1eddc710bfd1",
+    "regions/quality.py": "f5208808c29146406f76807a44e8aa64b7099c18d3a39db1721608a3713ad69b",
+    "regions/transport.py": "3dfeb6019735679f1f5c93821d43f16e72901d649fc72b788d9cda6f759804d1"
+  }
+}

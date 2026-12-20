@@ -1,0 +1,19 @@
+{
+  "experiment": "Fiber check for single-step Scroll Layers",
+  "recorded_utc": "2026-12-20 00:39:46 UTC",
+  "base_revision": "62f1fd6fc0f299224c27c4b5bb839c8b49e444f8ad16b77551eeba62fd1a34fc",
+  "files": {
+    "scroll_layers/fiber.py": "3596db63beebe4db6abed054732f42b9f75f6d1ae7c647d4238b3e1e2cdee1fa",
+    "bench/fiber.py": "c2b5ed639a0b72813bf0c9d52025f714d0876ca1457825a9a254aba12ce06213"
+  },
+  "development": "Exploratory analysis of both the 180 development starts and the 439 evaluation starts. Several smoothers, thresholds, combinations of brightness and horizontal fiber contrast, and a competing-peak test were investigated. The 439 sites cannot independently validate the filter. The published primary 17.5 method and its study plan remain unchanged.",
+  "selection": "Use only complete accepted quads from the default solver. Average 15 normal profiles per face. Measure narrow minus broad response for anisotropic contrast and brightness. Give brightness a weight of 0.09, aggregate to vertices with widths 1.7 and 4.8, weight evidence by 3.5 after clipping, and smooth part of the disagreement at two scales. Retain risk <= 9 and edge connections to the seed. Do not adjust the fit.",
+  "confirmation": {
+    "source": "Secondary external_ATLAS split from evidence/plan.json",
+    "sites": 216,
+    "scrolls": 15,
+    "prompts_sha256": "f27f9a81daef6c56a419225e58b953498c28da5ee3cf15941e6bca3631a61450",
+    "disclosure": "Default results for this separate set had already been computed and transferred. They were kept unexamined during development of this mask. Two of these scrolls also occur in the separate 24-start TIFXYZ study. This is a local timestamp, without external registration.",
+    "comparison": "Apply the filter once. Report default and filtered results on all starts, including coverage with stops, active counts, reverse precision, shared-start precision, distant faces pooled, folds and per-scroll data. Use the same metric and paired resampling as the primary run. Report how many scrolls have active starts if any method stops on an entire scroll. Compare with native CT reruns when available. Do not pool the primary and external cohorts."
+  }
+}

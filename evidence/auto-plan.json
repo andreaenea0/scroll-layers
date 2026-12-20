@@ -1,0 +1,45 @@
+{
+  "experiment": "Texture-guided weighting of the normal-offset step",
+  "recorded_utc": "2026-12-20 01:22:56 UTC",
+  "files": {
+    "scroll_layers/_bridge.py": "cd804c016c47264d6a057141a63ec372010e8cc8af6c70a3d51f436d82564057",
+    "scroll_layers/span.py": "131f8f9439a57ed0ec3fc84cab3269bc775b6d05122f9f52a4788dbddd6ddc6e",
+    "scroll_layers/_front.py": "961f47cc2a6360712d375dba64e9568f7fc84b6e82fbf4e72e2210f25aecd495",
+    "scroll_layers/_geometry.py": "046d1e59ad1e13dfd3f99aec2b75b9dae3ec4e779b5d53bd4a5959172d941753",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/kernels.cpp": "3c1d9005ec8d784da6e8cd5999b9ffb2ee4237b85df08c61b671a371ba453a8b",
+    "scroll_layers/trace.py": "8d3d9565688ad5a6100c7317fead814879cc1076e3bab57d933a9da56ecd77fc",
+    "scroll_layers/volume.py": "67a9321ffaa0165cbad95d943c17832b1ddb517e3d1e14eb64a7b1494a9e7952",
+    "scroll_layers/tifxyz.py": "28d220b55987be6c4b02e84ecba0378fddaafea6116b411b3d9ece3dc4475ac9",
+    "bench/metric.py": "644e32f8afb24713cd15655d3234005e690b75fb170bbfd5538972c782dab77d",
+    "bench/span_predict.py": "563c618a6041d865a3077bed66d76774e85c712aa18dd8d0ff990357774e3f09",
+    "bench/span_score.py": "a787ad86c32fdc1285364c4071190c4899f52909523effd68e24197435e9fff9",
+    "regions/regions.py": "55261f35dcbb7e8b40f920a2a39dccf1544f3381d1cb7b6a073b8b707815d20c",
+    "regions/audit.py": "967eea3cd565b04224321e524eca7f2baec92fdd16058eea1480e586a7a77ec0"
+  },
+  "scope": "The five-region study fixed in span-plan.json and the PHerc0211 guide spacing study informed the design of this second test. No result from any of the eight new regions has been computed at the time of this record. Other experiments, including seven-point tracing, have used data from these scrolls. A global blind test cannot be inferred. No model is trained.",
+  "fixed_rule": "Run opposed chord and tensor fronts. Let m be the median Euclidean disagreement of the projected opposed estimates on the pitch-20 nodes of a band. Let t be the mean response of the existing BALANCED texture score at the two interpolated ends of the guide, evaluated over a stack of +/-20 native voxels. Apply a fraction clip(0.22*(t-1)+0.11*(m-4),0,1) of the normal correction. No coordinate or acquisition conditional. Use the same evidence, orientation and connectivity checks as the original full correction. Do not mask by diagnostic risk.",
+  "selection": {
+    "scrolls": [
+      "PHerc0139",
+      "PHerc0306B",
+      "PHerc0343",
+      "PHerc0814",
+      "PHerc1447"
+    ],
+    "cases": [
+      "PHerc0139-1",
+      "PHerc0139-2",
+      "PHerc0306B-1",
+      "PHerc0306B-2",
+      "PHerc0343-1",
+      "PHerc0814-1",
+      "PHerc1447-1",
+      "PHerc1447-2"
+    ],
+    "guides_file_sha256": "3f4e420f96f213f01e62d1db911bb951995493248111356580421f2577cd1138",
+    "selection_file_sha256": "c0283d077c5d0841bc7007c1023c99fedc8e94d9a76898975ce068a21e778b63",
+    "design": "New native TIFXYZ regions on five other scrolls, up to two per scroll, with matching pitch and direct registration. Prefer 72 cell sides and then 60. Use the same criteria on area, geometry, non-overlap and physical spread as the first study. The first eight non-raw source directories per scroll in a fixed hash order, or fewer if two regions found, are the search pool. Only the standard resolution named by the source mesh is used. A primary volume for each scroll is specified. Coordinates from curves every 12 rows, sampled every 3 columns, and public CT only."
+  },
+  "scoring": "Repeat the center, reverse, interior, registration and distant-face protocol in span-plan.json on all eight. Compare full correction, automatic correction, no correction and spline. Report every region and simple equal-scroll means, averaging within scroll first. Signed primary comparisons are auto minus full and auto minus none for coverage. No guaranteed gain. If a method returns no faces count zero coverage and report undefined reverse precision. Include any failures in the report. If a job is interrupted keep complete cases and resume without changing the method."
+}

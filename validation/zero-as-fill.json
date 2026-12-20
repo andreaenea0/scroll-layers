@@ -1,0 +1,450 @@
+{
+  "summary": {
+    "straight": {
+      "counts": {
+        "target": 41,
+        "other": 91,
+        "background": 372,
+        "outside": 0,
+        "short": 0,
+        "missing": 0
+      },
+      "total": 504,
+      "target_fraction": 0.08134920634920635
+    },
+    "trace": {
+      "counts": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 504
+      },
+      "total": 504,
+      "target_fraction": 0.0
+    },
+    "pitch20": {
+      "counts": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 504
+      },
+      "total": 504,
+      "target_fraction": 0.0
+    },
+    "pitch20_same_support": {
+      "counts": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 504
+      },
+      "total": 504,
+      "target_fraction": 0.0
+    },
+    "straight_to_trace": {
+      "target": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 41
+      },
+      "other": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 91
+      },
+      "background": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 372
+      },
+      "outside": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 0
+      },
+      "short": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 0
+      },
+      "missing": {
+        "target": 0,
+        "other": 0,
+        "background": 0,
+        "outside": 0,
+        "short": 0,
+        "missing": 0
+      }
+    }
+  },
+  "cases": {
+    "paris4-01": {
+      "instance": 163,
+      "straight": {
+        "counts": {
+          "target": 3,
+          "other": 14,
+          "background": 67,
+          "outside": 0,
+          "short": 0,
+          "missing": 0
+        },
+        "target_fraction": 0.03571428571428571
+      },
+      "trace": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20_same_support": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      }
+    },
+    "paris4-02": {
+      "instance": 162,
+      "straight": {
+        "counts": {
+          "target": 4,
+          "other": 1,
+          "background": 79,
+          "outside": 0,
+          "short": 0,
+          "missing": 0
+        },
+        "target_fraction": 0.047619047619047616
+      },
+      "trace": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20_same_support": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      }
+    },
+    "paris4-03": {
+      "instance": 161,
+      "straight": {
+        "counts": {
+          "target": 17,
+          "other": 10,
+          "background": 57,
+          "outside": 0,
+          "short": 0,
+          "missing": 0
+        },
+        "target_fraction": 0.20238095238095238
+      },
+      "trace": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20_same_support": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      }
+    },
+    "paris4-04": {
+      "instance": 72,
+      "straight": {
+        "counts": {
+          "target": 6,
+          "other": 21,
+          "background": 57,
+          "outside": 0,
+          "short": 0,
+          "missing": 0
+        },
+        "target_fraction": 0.07142857142857142
+      },
+      "trace": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20_same_support": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      }
+    },
+    "paris4-05": {
+      "instance": 159,
+      "straight": {
+        "counts": {
+          "target": 5,
+          "other": 26,
+          "background": 53,
+          "outside": 0,
+          "short": 0,
+          "missing": 0
+        },
+        "target_fraction": 0.05952380952380952
+      },
+      "trace": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20_same_support": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      }
+    },
+    "paris4-06": {
+      "instance": 160,
+      "straight": {
+        "counts": {
+          "target": 6,
+          "other": 19,
+          "background": 59,
+          "outside": 0,
+          "short": 0,
+          "missing": 0
+        },
+        "target_fraction": 0.07142857142857142
+      },
+      "trace": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      },
+      "pitch20_same_support": {
+        "counts": {
+          "target": 0,
+          "other": 0,
+          "background": 0,
+          "outside": 0,
+          "short": 0,
+          "missing": 84
+        },
+        "target_fraction": 0.0
+      }
+    }
+  },
+  "sections": {
+    "trace": {
+      "target": {
+        "slots": 0,
+        "five_sections": 0,
+        "same_five": 0,
+        "any_other": 0,
+        "observed_ids": {}
+      },
+      "other": {
+        "slots": 0,
+        "five_sections": 0,
+        "same_five": 0,
+        "any_other": 0,
+        "observed_ids": {}
+      },
+      "background": {
+        "slots": 0,
+        "five_sections": 0,
+        "same_five": 0,
+        "any_other": 0,
+        "observed_ids": {}
+      }
+    },
+    "straight": {
+      "target": {
+        "slots": 41,
+        "five_sections": 41,
+        "same_five": 34,
+        "any_other": 1,
+        "observed_ids": {
+          "163": 3,
+          "162": 4,
+          "161": 17,
+          "72": 6,
+          "159": 5,
+          "160": 6
+        }
+      },
+      "other": {
+        "slots": 91,
+        "five_sections": 91,
+        "same_five": 76,
+        "any_other": 91,
+        "observed_ids": {
+          "244": 14,
+          "72": 1,
+          "162": 5,
+          "160": 35,
+          "71": 17,
+          "161": 19
+        }
+      },
+      "background": {
+        "slots": 372,
+        "five_sections": 372,
+        "same_five": 325,
+        "any_other": 26,
+        "observed_ids": {
+          "0": 372
+        }
+      }
+    }
+  }
+}

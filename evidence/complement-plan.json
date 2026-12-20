@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-12-20 02:34:28 UTC",
+  "design": "Exploratory add-on to another tracer. We inspected the separate scores and development examples in all cohorts and the joint outcomes of the 216 starts. We fixed the two policies below before computing their joint results on the 439 public starts. This is a retrospective check, not an independent trial.",
+  "reference": "Original CT accept at its published setting and the optional fiber-checked tracer. Run the same policies on a local replay if available and report the stricter CT mask separately. Use the same prompts, and no new training.",
+  "choices": [
+    "Rescue. Keep CT accept if it produced any complete central quad. Substitute the fiber-checked patch only where CT accept produced none and the alternative offers one or more. If neither returned central faces, retain the first result.",
+    "Longer. Choose the patch with more complete central quads. Ties go to CT accept."
+  ],
+  "scope": "Use the existing count of valid faces in the central band of the nominal extension grid. It needs no reference geometry. Never combine faces from two patches. Score the unchanged patch chosen by the policy. For the primary estimate use all 439 starts, paired within the published spatial cubes, report changes versus CT accept and losses in reverse precision or distant rate. Validate the face counts on available grid reruns. This tests incremental utility for users of the other model. It is not a standalone solver."
+}

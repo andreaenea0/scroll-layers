@@ -1,0 +1,530 @@
+{
+  "auto": {
+    "PHerc0139-1": {
+      "register": {
+        "tiles": 574,
+        "faces": 4990,
+        "distant": 87,
+        "miss": 453,
+        "10": {
+          "tiles": 58,
+          "faces": 459,
+          "distant": 74,
+          "miss": 176,
+          "expected_distant": 8.790940766550523
+        },
+        "20": {
+          "tiles": 115,
+          "faces": 952,
+          "distant": 80,
+          "miss": 265,
+          "expected_distant": 17.430313588850176
+        },
+        "50": {
+          "tiles": 287,
+          "faces": 2474,
+          "distant": 87,
+          "miss": 385,
+          "expected_distant": 43.5
+        }
+      }
+    },
+    "PHerc0139-2": {
+      "register": {
+        "tiles": 573,
+        "faces": 4985,
+        "distant": 150,
+        "miss": 728,
+        "10": {
+          "tiles": 58,
+          "faces": 514,
+          "distant": 44,
+          "miss": 156,
+          "expected_distant": 15.18324607329843
+        },
+        "20": {
+          "tiles": 115,
+          "faces": 1026,
+          "distant": 105,
+          "miss": 327,
+          "expected_distant": 30.104712041884817
+        },
+        "50": {
+          "tiles": 287,
+          "faces": 2506,
+          "distant": 115,
+          "miss": 495,
+          "expected_distant": 75.13089005235602
+        }
+      }
+    },
+    "PHerc0306B-1": {
+      "register": {
+        "tiles": 574,
+        "faces": 5053,
+        "distant": 7,
+        "miss": 230,
+        "10": {
+          "tiles": 58,
+          "faces": 512,
+          "distant": 7,
+          "miss": 122,
+          "expected_distant": 0.7073170731707317
+        },
+        "20": {
+          "tiles": 115,
+          "faces": 1025,
+          "distant": 7,
+          "miss": 156,
+          "expected_distant": 1.4024390243902438
+        },
+        "50": {
+          "tiles": 287,
+          "faces": 2540,
+          "distant": 7,
+          "miss": 208,
+          "expected_distant": 3.5
+        }
+      }
+    },
+    "PHerc0306B-2": {
+      "register": {
+        "tiles": 572,
+        "faces": 5075,
+        "distant": 94,
+        "miss": 477,
+        "10": {
+          "tiles": 58,
+          "faces": 491,
+          "distant": 75,
+          "miss": 184,
+          "expected_distant": 9.531468531468532
+        },
+        "20": {
+          "tiles": 115,
+          "faces": 992,
+          "distant": 87,
+          "miss": 292,
+          "expected_distant": 18.8986013986014
+        },
+        "50": {
+          "tiles": 286,
+          "faces": 2516,
+          "distant": 94,
+          "miss": 438,
+          "expected_distant": 47.0
+        }
+      }
+    },
+    "PHerc0343-1": {
+      "register": {
+        "tiles": 548,
+        "faces": 4615,
+        "distant": 388,
+        "miss": 1228,
+        "10": {
+          "tiles": 55,
+          "faces": 275,
+          "distant": 87,
+          "miss": 180,
+          "expected_distant": 38.941605839416056
+        },
+        "20": {
+          "tiles": 110,
+          "faces": 703,
+          "distant": 202,
+          "miss": 399,
+          "expected_distant": 77.88321167883211
+        },
+        "50": {
+          "tiles": 274,
+          "faces": 2155,
+          "distant": 333,
+          "miss": 811,
+          "expected_distant": 194.0
+        }
+      }
+    },
+    "PHerc0814-1": {
+      "register": {
+        "tiles": 396,
+        "faces": 3201,
+        "distant": 9,
+        "miss": 148,
+        "10": {
+          "tiles": 40,
+          "faces": 316,
+          "distant": 4,
+          "miss": 46,
+          "expected_distant": 0.9090909090909091
+        },
+        "20": {
+          "tiles": 80,
+          "faces": 625,
+          "distant": 4,
+          "miss": 74,
+          "expected_distant": 1.8181818181818181
+        },
+        "50": {
+          "tiles": 198,
+          "faces": 1564,
+          "distant": 8,
+          "miss": 115,
+          "expected_distant": 4.5
+        }
+      }
+    },
+    "PHerc1447-1": {
+      "register": {
+        "tiles": 548,
+        "faces": 4503,
+        "distant": 801,
+        "miss": 1735,
+        "10": {
+          "tiles": 55,
+          "faces": 306,
+          "distant": 205,
+          "miss": 265,
+          "expected_distant": 80.39233576642336
+        },
+        "20": {
+          "tiles": 110,
+          "faces": 707,
+          "distant": 326,
+          "miss": 481,
+          "expected_distant": 160.78467153284672
+        },
+        "50": {
+          "tiles": 274,
+          "faces": 2112,
+          "distant": 686,
+          "miss": 1233,
+          "expected_distant": 400.5
+        }
+      }
+    },
+    "PHerc1447-2": {
+      "register": {
+        "tiles": 576,
+        "faces": 5172,
+        "distant": 203,
+        "miss": 971,
+        "10": {
+          "tiles": 58,
+          "faces": 510,
+          "distant": 65,
+          "miss": 239,
+          "expected_distant": 20.44097222222222
+        },
+        "20": {
+          "tiles": 116,
+          "faces": 1032,
+          "distant": 83,
+          "miss": 375,
+          "expected_distant": 40.88194444444444
+        },
+        "50": {
+          "tiles": 288,
+          "faces": 2580,
+          "distant": 140,
+          "miss": 680,
+          "expected_distant": 101.5
+        }
+      }
+    }
+  },
+  "full": {
+    "0009B-secondary": {
+      "register": {
+        "tiles": 1022,
+        "faces": 9049,
+        "distant": 175,
+        "miss": 808,
+        "10": {
+          "tiles": 103,
+          "faces": 915,
+          "distant": 114,
+          "miss": 354,
+          "expected_distant": 17.636986301369863
+        },
+        "20": {
+          "tiles": 205,
+          "faces": 1812,
+          "distant": 141,
+          "miss": 541,
+          "expected_distant": 35.102739726027394
+        },
+        "50": {
+          "tiles": 511,
+          "faces": 4505,
+          "distant": 170,
+          "miss": 724,
+          "expected_distant": 87.5
+        }
+      }
+    },
+    "0800-small": {
+      "register": {
+        "tiles": 398,
+        "faces": 3563,
+        "distant": 2,
+        "miss": 249,
+        "10": {
+          "tiles": 40,
+          "faces": 357,
+          "distant": 2,
+          "miss": 109,
+          "expected_distant": 0.20100502512562815
+        },
+        "20": {
+          "tiles": 80,
+          "faces": 716,
+          "distant": 2,
+          "miss": 145,
+          "expected_distant": 0.4020100502512563
+        },
+        "50": {
+          "tiles": 199,
+          "faces": 1778,
+          "distant": 2,
+          "miss": 222,
+          "expected_distant": 1.0
+        }
+      }
+    },
+    "0841-secondary": {
+      "register": {
+        "tiles": 731,
+        "faces": 5227,
+        "distant": 582,
+        "miss": 1662,
+        "10": {
+          "tiles": 74,
+          "faces": 421,
+          "distant": 129,
+          "miss": 240,
+          "expected_distant": 58.91655266757866
+        },
+        "20": {
+          "tiles": 147,
+          "faces": 917,
+          "distant": 254,
+          "miss": 496,
+          "expected_distant": 117.03693570451436
+        },
+        "50": {
+          "tiles": 366,
+          "faces": 2497,
+          "distant": 471,
+          "miss": 1097,
+          "expected_distant": 291.39808481532145
+        }
+      }
+    },
+    "1203-large": {
+      "register": {
+        "tiles": 1019,
+        "faces": 9069,
+        "distant": 417,
+        "miss": 2022,
+        "10": {
+          "tiles": 102,
+          "faces": 863,
+          "distant": 155,
+          "miss": 402,
+          "expected_distant": 41.74092247301276
+        },
+        "20": {
+          "tiles": 204,
+          "faces": 1762,
+          "distant": 234,
+          "miss": 669,
+          "expected_distant": 83.48184494602552
+        },
+        "50": {
+          "tiles": 510,
+          "faces": 4493,
+          "distant": 361,
+          "miss": 1398,
+          "expected_distant": 208.70461236506378
+        }
+      }
+    },
+    "1203-small": {
+      "register": {
+        "tiles": 395,
+        "faces": 3504,
+        "distant": 352,
+        "miss": 1148,
+        "10": {
+          "tiles": 40,
+          "faces": 340,
+          "distant": 90,
+          "miss": 186,
+          "expected_distant": 35.64556962025316
+        },
+        "20": {
+          "tiles": 79,
+          "faces": 670,
+          "distant": 158,
+          "miss": 381,
+          "expected_distant": 70.4
+        },
+        "50": {
+          "tiles": 198,
+          "faces": 1732,
+          "distant": 214,
+          "miss": 710,
+          "expected_distant": 176.44556962025317
+        }
+      }
+    }
+  },
+  "demo": {
+    "211-5s": {
+      "register": {
+        "tiles": 1740,
+        "faces": 15339,
+        "distant": 327,
+        "miss": 1204,
+        "10": {
+          "tiles": 174,
+          "faces": 1473,
+          "distant": 157,
+          "miss": 460,
+          "expected_distant": 32.7
+        },
+        "20": {
+          "tiles": 348,
+          "faces": 3016,
+          "distant": 225,
+          "miss": 712,
+          "expected_distant": 65.4
+        },
+        "50": {
+          "tiles": 870,
+          "faces": 7662,
+          "distant": 289,
+          "miss": 1011,
+          "expected_distant": 163.5
+        }
+      }
+    },
+    "211-7d": {
+      "register": {
+        "tiles": 1757,
+        "faces": 15396,
+        "distant": 192,
+        "miss": 960,
+        "10": {
+          "tiles": 176,
+          "faces": 1538,
+          "distant": 133,
+          "miss": 450,
+          "expected_distant": 19.232783153101877
+        },
+        "20": {
+          "tiles": 352,
+          "faces": 3079,
+          "distant": 184,
+          "miss": 647,
+          "expected_distant": 38.465566306203755
+        },
+        "50": {
+          "tiles": 879,
+          "faces": 7710,
+          "distant": 192,
+          "miss": 890,
+          "expected_distant": 96.05463858850312
+        }
+      }
+    },
+    "211-7s": {
+      "register": {
+        "tiles": 1744,
+        "faces": 15406,
+        "distant": 197,
+        "miss": 1094,
+        "10": {
+          "tiles": 175,
+          "faces": 1517,
+          "distant": 134,
+          "miss": 496,
+          "expected_distant": 19.7677752293578
+        },
+        "20": {
+          "tiles": 349,
+          "faces": 3065,
+          "distant": 184,
+          "miss": 757,
+          "expected_distant": 39.42259174311926
+        },
+        "50": {
+          "tiles": 872,
+          "faces": 7697,
+          "distant": 197,
+          "miss": 1020,
+          "expected_distant": 98.5
+        }
+      }
+    },
+    "211-wide": {
+      "register": {
+        "tiles": 387,
+        "faces": 3378,
+        "distant": 0,
+        "miss": 117,
+        "10": {
+          "tiles": 39,
+          "faces": 314,
+          "distant": 0,
+          "miss": 20,
+          "expected_distant": 0.0
+        },
+        "20": {
+          "tiles": 78,
+          "faces": 661,
+          "distant": 0,
+          "miss": 55,
+          "expected_distant": 0.0
+        },
+        "50": {
+          "tiles": 194,
+          "faces": 1695,
+          "distant": 0,
+          "miss": 97,
+          "expected_distant": 0.0
+        }
+      }
+    },
+    "211-short": {
+      "register": {
+        "tiles": 32,
+        "faces": 282,
+        "distant": 0,
+        "miss": 15,
+        "10": {
+          "tiles": 4,
+          "faces": 30,
+          "distant": 0,
+          "miss": 2,
+          "expected_distant": 0.0
+        },
+        "20": {
+          "tiles": 7,
+          "faces": 57,
+          "distant": 0,
+          "miss": 2,
+          "expected_distant": 0.0
+        },
+        "50": {
+          "tiles": 16,
+          "faces": 138,
+          "distant": 0,
+          "miss": 6,
+          "expected_distant": 0.0
+        }
+      }
+    }
+  }
+}

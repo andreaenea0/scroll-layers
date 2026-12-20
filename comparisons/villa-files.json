@@ -1,0 +1,278 @@
+{
+  "LICENSE": {
+    "git": "f8512279210f3ba1acc3101a4a1e80eaf79aa4cc",
+    "sha256": "87070eec603117b5365e2172999e81b08890aef91c1673383cf9779ee9c89976",
+    "size": 1075
+  },
+  "vc_reader/CMakeLists.txt": {
+    "git": "571d477f991b00b61cea8f725c154f7f92742390",
+    "sha256": "5448ce289f1cd271c066ebe4ef7867fdc199122ab550506870d9432d8e918362",
+    "size": 25918
+  },
+  "vc_reader/cmake/InstallNative.cmake": {
+    "git": "c5026a3f6560fd332684f4c2e8c33bfa220fc4af",
+    "sha256": "53f0ead16ee151903d2168ada6ac53f296c73cc53be9d6580a22ef6fc46c5825",
+    "size": 1248
+  },
+  "vc_reader/cmake/NativeReader.cmake": {
+    "git": "66d65fb6e34b0597806dada3452e042f64871d40",
+    "sha256": "5586ec63e2a3ca708bdd30aa5096879a24690ed9d9b35f73f317188e968d4ae1",
+    "size": 7130
+  },
+  "vc_reader/cmake/NativeTargets.cmake": {
+    "git": "9c0a5ef72cc578f7fe7906ce987e819e744bb75a",
+    "sha256": "d32ee49f2b1b3b0858a13d786c57640fe0ee270f1fdb3ef3bfef4135a969bd02",
+    "size": 10245
+  },
+  "vc_reader/include/vc_reader/resident_sampling.hpp": {
+    "git": "4ce9877d0ae068a9684a6b70826367b8d0814b23",
+    "sha256": "160022eb2d485207aedfd01f42107782ee9bda95ffc6ee259855aa7bf5366d5f",
+    "size": 1842
+  },
+  "vc_reader/pyproject.toml": {
+    "git": "74c6e1d9641f358ec9c9edd189e02b5f0aaeee5f",
+    "sha256": "aef56c5414d6aa553e01fef4f121e14616c4999c111470e801d47981ef4ed950",
+    "size": 1528
+  },
+  "vc_reader/src/cpp/rounding.hpp": {
+    "git": "65e42c6ce5784e4f826fc60d721e4295df61cfa2",
+    "sha256": "93aa0540b758aff275f9493c7c581e0be8cc5efe0524c20c782966268f5564ba",
+    "size": 2260
+  },
+  "vc_reader/src/cpp/sample_point.hpp": {
+    "git": "8e793caa0ec54bbdd9819a50da7bd0ad1397e2ea",
+    "sha256": "e74343f2134777d3dec179792774f29547257db8f20eaab16517830ab8d590e6",
+    "size": 5777
+  },
+  "vc_reader/src/cpp/sampling/resident.cpp": {
+    "git": "3a35a930c5c73b7f370425292e1d81b85c7c3c4b",
+    "sha256": "05c6abde0425cb7c79bd596dbb65843a6440eff682fd8a5502df7d926d18a2a2",
+    "size": 3886
+  },
+  "vc_reader/src/cpp/sampling/resident.hpp": {
+    "git": "ef71775a10749504f1e57c404ea020815dc73220",
+    "sha256": "7d0676391b116203e53cdc1ca40eabe095cd2b4b1f1511fc337229dcf15efedb",
+    "size": 6498
+  },
+  "vc_reader/src/cpp/sampling_math.hpp": {
+    "git": "21cfe3ac62d2d9b0d7a3807bccd72328df4c50b9",
+    "sha256": "ceb6ba8ad603f81db570544bd81a612160b3e0af546339845e8b0e75fce6d558",
+    "size": 9689
+  },
+  "vc_reader/src/cpp/transforms/cpu/normalization.hpp": {
+    "git": "d0519785eb46c8977da4bb9e2d89f58258a18a4c",
+    "sha256": "85f0abef69134207c9783167ac106223f31f4d3ee68e84a941a5672a5888fabe",
+    "size": 15648
+  },
+  "vc_reader/src/vc_reader/geometry.py": {
+    "git": "6f84d7a8b3d5e871aff5b054cc230e2f51e1b218",
+    "sha256": "dc87f45e9e8fb14c133ed672d05bf4b3c708ebd50ebd826d01a22712426b2f35",
+    "size": 21405
+  },
+  "vc_reader/src/vc_reader/tifxyz.py": {
+    "git": "a365b63f5941a5e10a92b0ed3a7c04c2bb5deb79",
+    "sha256": "d795493136b27066365f65806c5277285361599a876d877e7069ac85b4c84a25",
+    "size": 3396
+  },
+  "vc_reader/src/vc_reader/torch.py": {
+    "git": "31448086291d48f1c6314fb4b9cb8f11f40b55ed",
+    "sha256": "21b09e4b49908d07f1c5ebc190c2729c3bc8cac5881da8f93de94eb3f564f1a7",
+    "size": 20640
+  },
+  "vc_reader/third_party/volcomp/CMakeLists.txt": {
+    "git": "206574f1f09f4da734612c9cc48c3eb2397c3784",
+    "sha256": "bec4ac93f8083a1203f442136dadc2c141acf1eb74662a20063b15f5de0a3973",
+    "size": 1457
+  },
+  "vesuvius/.python-version": {
+    "git": "6324d401a069f4020efcf0ff07442724b52f47c2",
+    "sha256": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+    "size": 5
+  },
+  "vesuvius/pyproject.toml": {
+    "git": "370e27b49b680addecefb1a8207dd630e12a024f",
+    "sha256": "4d5779163c0a920ad85121a580ed09fdf9a5506dde9f8bc8bf29f958363d881e",
+    "size": 6932
+  },
+  "vesuvius/src/vesuvius/models/build/activations.py": {
+    "git": "b5539277f69e50d74acc61d59cbed2680ac870be",
+    "sha256": "f5e376d29074d8ca1a28e49205d5081a40f66dc4add4178028f9b6fa602bd680",
+    "size": 4074
+  },
+  "vesuvius/src/vesuvius/models/build/resblocks.py": {
+    "git": "09587cbc56bfb7d4aab9e1e03d6505b49e98b6c2",
+    "sha256": "32b1b014e824b96109788a5209e70a6be1bbb062ac9efbc67dda0cf086e7065a",
+    "size": 20837
+  },
+  "vesuvius/src/vesuvius/models/build/simple_conv_blocks.py": {
+    "git": "5276d20fd3857336dff726fc5b9ee4d587c962e6",
+    "sha256": "44db0cd8811613a1b6d2788a279d07b381b90604a8c8966e0b481424b890ea51",
+    "size": 6400
+  },
+  "vesuvius/src/vesuvius/models/utilities/utils.py": {
+    "git": "fdc86152162b6a9f990e49899d9245fb87e67b47",
+    "sha256": "63ba098067e263618b01f21d790f7817a8b7e23863d9ca463cd5a69070838571",
+    "size": 20679
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/models/blocks.py": {
+    "git": "e0cb0b9a0ad692409b230f9c600c372723b33ef1",
+    "sha256": "3652ca8cfa84f035d6298194fa8ef7273e55a4b5986ba8ae3a2bb29444a5fa22",
+    "size": 8676
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/models/weights.py": {
+    "git": "0017296e88a018723bce0389e3e9693b8192e2fa",
+    "sha256": "2dcde6788ef7b31e6fa9e43c9c03062b177183272e3c853b8efcb1366bef4482",
+    "size": 1932
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/compile.py": {
+    "git": "ee51913847be871ba7308dc18a671c525bca7b55",
+    "sha256": "9ac4b1bfc39279a89f6ac3f24ed14aada6b6b6eb085dee60b74d99da2b533cab",
+    "size": 622
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/crop_sampling/gpu.py": {
+    "git": "356cf3b6c232f7b9febe0f42fba4f046f875e862",
+    "sha256": "8bd9efc032f35adc4a5ee1fed239b6540ecfa09e6f751d541802892a24706452",
+    "size": 3565
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/crop_sampling/normalization.py": {
+    "git": "85aba8fdfc584600415f35c8e1fe8b7081742a7b",
+    "sha256": "f7bacf9e5caa3f0652ad2d7c110e45297c980cb4d5fec4edaa6c62c0b9bdb9e8",
+    "size": 4385
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/geometry.py": {
+    "git": "0f6a0092cf54459314d3c77eb70c07fe2d01e55a",
+    "sha256": "4764e5afa06ebde03819a8cd25a2e565bfea6411c3dfab45b65865c54430382a",
+    "size": 8538
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/hub.py": {
+    "git": "92d22b6ee07e3fe0861519ae4231897e856c8519",
+    "sha256": "bdc8c4ec8a0cd84f38a85b5cd2db422507395f60744ac125a859c4db16d0f9a5",
+    "size": 1632
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/io.py": {
+    "git": "b7dd17bceb1932e8e9a4d93dacbbe1a37c0cd09c",
+    "sha256": "ade9bed34ea2e41c198357c91244b28c87c54e5b7c3b38c5f4d0aa99c9d77d33",
+    "size": 1539
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/paths.py": {
+    "git": "27e6dc54d5ddea9363d2f4256014df39e038665b",
+    "sha256": "219ed010c42c6797c538af99c453903e54575b7c60cb55fdbf539773604bdc08",
+    "size": 4028
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/shared/retired.py": {
+    "git": "6588ddd188c6389af767136826fef113dac19802",
+    "sha256": "9d8acb2a620be4a8d3701e939bb7cdb837d4cbaa1113abf93f792fafe86c1443",
+    "size": 608
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/__init__.py": {
+    "git": "8cb45622e30b4306779d1e829514f1051fe11f2f",
+    "sha256": "cb232920c270c9cd5e06cd7b8ff7ad10f2640f9c7aa65ae41d73111b3506602c",
+    "size": 72
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/checkpoint.py": {
+    "download_sha256": "253f6cdbec0744cf941cb5ba15a48e6b8d44bd2f2ed13fb1e84a431f24acfed8",
+    "git": "0994106566d6f28010e45cf8820201bb4cb7a45a",
+    "sha256": "7c7577b4a89db1b24ff345c513ee642a109e740755e870d0cec07fc819932e1c",
+    "size": 756
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/config.py": {
+    "git": "11a818e3309847ca2f6ff72cefb7bc12e9966253",
+    "sha256": "f90b9ea5671a4256b1633dd89b10740c08d5b8b27da733878c52257102db2c16",
+    "size": 24245
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/data/episodes.py": {
+    "git": "45c46c53b3978c4ef16571b6d1e8f07e19b105c3",
+    "sha256": "1c54459f6770fb70e1f1a137d129ea92a4ea5649ed8385dc6536b981d7df20d0",
+    "size": 33904
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/data/fibers.py": {
+    "git": "2cb3b46702ce414b6c6220d9676adb2ab5e22f97",
+    "sha256": "e43507c085bcee3da0ef01c4cb17c19c0c89186df5fb195d634fb19a6a2121bf",
+    "size": 4797
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/data/patches.py": {
+    "git": "42b8d5efa52dd1136f3702e580c379658d526cea",
+    "sha256": "c33dc91990ed47161a65678d46595507b696e22939f16b6cd4f79b6934e7f15c",
+    "size": 7570
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/geometry.py": {
+    "git": "3e2e832f5a5365bc69b31df673f549dfbf0f1aa9",
+    "sha256": "240defa6aff8bdb3df20d5b8a4cbc722bda1374f65ea2f8d922f1ff087da3284",
+    "size": 11630
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/model.py": {
+    "git": "37832102745ec81e4bbfc6d865bf591a40ced502",
+    "sha256": "2b76d02d1ec1ded091d5204d787b658d8f82aeeda2b8a08892b5a20be6eb64f3",
+    "size": 10492
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/sampling.py": {
+    "git": "befc97bfe2e3eefd53965b231fad1a251eb13ec4",
+    "sha256": "668d49b3ddec8b1d7a8b12faabb83b281c9eb095097ec8a265165bb1f9f9cb8f",
+    "size": 2333
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/__init__.py": {
+    "git": "238318ebbc23973e888a23a23252d8c50a9bfdcf",
+    "sha256": "7b891a20b91afbfdd223a623b6d70b07e4303c8738a7dcb717e098d76ca71c7c",
+    "size": 78
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/ct_accept/__init__.py": {
+    "git": "676fba39bf6a4c042d60d88042e1e10ac69c09ab",
+    "sha256": "d3717ff40e1539ada7218f8d56b875e01c7bd038dccf6c3803699e01c0c3bc53",
+    "size": 559
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/ct_accept/__main__.py": {
+    "git": "7ea7bb39ceb634c613d8490109f201e167e212f0",
+    "sha256": "7ae6dac7e3c52bac6b489fe4c3e22ea030efa036567522280c4148566cd6c155",
+    "size": 5140
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/ct_accept/accept.py": {
+    "git": "643d717e9e4766e989c87f5d17b95b675b233ccb",
+    "sha256": "0faaa94c2cf5da58a1e9c8288a1404dec0eea853c1c51d46d9b07184202465dd",
+    "size": 5102
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/ct_accept/consensus.py": {
+    "git": "450f4ce3e13195361c79eac768fcc920ea142aa0",
+    "sha256": "0c50a30e40dab265549907aee753dfa3a212847ef0e023325e4d3ac546e9cb74",
+    "size": 11473
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/ct_accept/local_tracer.py": {
+    "git": "030a21c016e1d3cf3651959bb3c501eff2e40f1a",
+    "sha256": "37adb5496d1e0cf0a6a1bf29afae889443265b9af9b50a24ba4d5c9719db153a",
+    "size": 10084
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/ct_accept/pipeline.py": {
+    "git": "bd86f510f38a0b4d23c179e0a4623b91b6b14c19",
+    "sha256": "6ae92dc2bdd27421290f8ed396b3323920d74c2b64066b81887ce2af88df4913",
+    "size": 6227
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/ct_accept/refit.py": {
+    "git": "154ec162cabc3f3dee0f81dfac607696c7960555",
+    "sha256": "4e81951b34614c34fa3cc7648788cad2a961672d2a935abd815e019e33825301",
+    "size": 7656
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/inference.py": {
+    "git": "12fa7a0501a84f5111669e69c216d2a2a86d906f",
+    "sha256": "8228156f5e82ff04d6525e4dcaafb59b583638b325edf9989fdee2b689e5e749",
+    "size": 22635
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/neighbor.py": {
+    "git": "1847de8b368d54d94d458379f67f90f360ce3fd7",
+    "sha256": "8495cbc7e6d67ce8a826fe6fed420730b828fc5e89f3b020abc17a3349d1158f",
+    "size": 3314
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/rollout.py": {
+    "git": "0625aa7511a5737c11b125c5c4059cfbd911a62b",
+    "sha256": "8ad061af5e17c6c7fa2ba875571fb4df8bed3087600242bbbf595dd932dd2ae9",
+    "size": 13672
+  },
+  "vesuvius/src/vesuvius/neural_tracing/tracers/sheets/tracing/seeding.py": {
+    "git": "6507717f16a30cdbe0c0ead0ed3c1cdaf5cd0680",
+    "sha256": "bb90f0f5cfb566191c626b58ee0931ff3e8bd0d4cd813eaf50ff6d425f9cd39c",
+    "size": 3999
+  },
+  "vesuvius/uv.lock": {
+    "git": "dd2e2298334cff13c695f180a12a07811dd2b4df",
+    "sha256": "8ecb748fe38855eef2ad762c6d4af4b8ce04f7e15e23cfc51c5bd0057bb000a0",
+    "size": 430849
+  }
+}

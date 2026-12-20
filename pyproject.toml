@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "pybind11>=3.0,<4"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scroll-layers"
+version = "0.2.0"
+description = "Trace and revise editable papyrus surfaces in native X-ray CT on a CPU."
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "tifffile>=2023.8.12"]
+
+[project.optional-dependencies]
+zarr = ["zarr>=2.16", "numcodecs>=0.12"]
+benchmark = ["pyarrow>=16", "Pillow>=10"]
+vc3d = ["imagecodecs>=2024.1.1"]
+review = ["Pillow>=10"]
+
+[project.scripts]
+scroll-layers = "scroll_layers.cli:main"
+
+[tool.setuptools]
+packages = ["scroll_layers"]

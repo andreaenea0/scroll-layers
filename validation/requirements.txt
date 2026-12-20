@@ -1,0 +1,7 @@
+# Reproduction environment for CPython 3.12 on Linux x86-64.
+numpy==2.3.5
+scipy==1.17.0
+tifffile==2026.12.12
+scikit-image==0.26.0
+numcodecs==0.17.1
+Pillow==13.0.0

@@ -1,0 +1,794 @@
+{
+  "211-5s": {
+    "anchors": 490,
+    "target_vertices": 16060,
+    "target_faces": 15714,
+    "target_area_cm2": 5.522019300744303,
+    "middle_targets": 11058,
+    "solution_components": 1,
+    "largest_component_faces": 15714,
+    "methods": {
+      "spline": {
+        "faces": 15714,
+        "area_cm2": 5.442813086316037,
+        "hits": 8236,
+        "coverage": 0.5241186203385516,
+        "middle_hits": 4417,
+        "middle_coverage": 0.39943931994935794,
+        "matched": 8317,
+        "reverse": 0.5292732595138093,
+        "distant": 3458,
+        "distant_rate": 0.22005854651902762,
+        "irregular": 0,
+        "middle_faces": 11058,
+        "middle_matched": 4490,
+        "middle_distant": 3327
+      },
+      "forward": {
+        "faces": 15714,
+        "area_cm2": 5.6134048985602565,
+        "hits": 11805,
+        "coverage": 0.7512409316533027,
+        "middle_hits": 8203,
+        "middle_coverage": 0.7418158799059504,
+        "matched": 11740,
+        "reverse": 0.7471044928089602,
+        "distant": 1086,
+        "distant_rate": 0.06911034746086292,
+        "irregular": 29,
+        "middle_faces": 11058,
+        "middle_matched": 8163,
+        "middle_distant": 803
+      },
+      "backward": {
+        "faces": 15714,
+        "area_cm2": 5.584273040859392,
+        "hits": 11892,
+        "coverage": 0.7567773959526537,
+        "middle_hits": 8152,
+        "middle_coverage": 0.7372038343280882,
+        "matched": 11809,
+        "reverse": 0.7514954817360315,
+        "distant": 876,
+        "distant_rate": 0.05574646811760214,
+        "irregular": 2,
+        "middle_faces": 11058,
+        "middle_matched": 8087,
+        "middle_distant": 673
+      },
+      "fused": {
+        "faces": 15714,
+        "area_cm2": 5.551126541525859,
+        "hits": 13549,
+        "coverage": 0.8622247677230495,
+        "middle_hits": 9181,
+        "middle_coverage": 0.8302586362814253,
+        "matched": 13525,
+        "reverse": 0.8606974672266768,
+        "distant": 465,
+        "distant_rate": 0.029591447117220313,
+        "irregular": 0,
+        "middle_faces": 11058,
+        "middle_matched": 9161,
+        "middle_distant": 408
+      },
+      "solution": {
+        "faces": 15714,
+        "area_cm2": 5.56001964620681,
+        "hits": 14519,
+        "coverage": 0.9239531627847779,
+        "middle_hits": 10078,
+        "middle_coverage": 0.91137637909206,
+        "matched": 14518,
+        "reverse": 0.9238895252640957,
+        "distant": 375,
+        "distant_rate": 0.023864070255822833,
+        "irregular": 0,
+        "middle_faces": 11058,
+        "middle_matched": 10077,
+        "middle_distant": 334
+      }
+    },
+    "measurement": {
+      "anchors_sha256": "5ecb90af27f94f906f21cbbd032b6f2876f7de6ab0dfd2fb78670cba99178e9b",
+      "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0",
+      "geometry_sha256": "972b8a751db8e04c137d9b475a7184f6726df784ebfe80ce63b75bfe7a4a28ab",
+      "array_sha256": {
+        "spline": "5b2c7bc98ea7431e0f71d7436e0217e91a71ff545dde4f169bfa6afa3489db43",
+        "forward_0_14": "fc1fa725f9962497b2601682fc213dafa83be3790ca8cf575770d561d2abe048",
+        "backward_0_14": "b08c3d0c527a30bd4c010537d227553024bf8a316e2f53b5d66d8499809ee715",
+        "fused": "422ed92afdcb920b7f9a01a8d85d5dbf6ec52c9312164d7e83129568d17e0570",
+        "forward_14_28": "daf8d33dc9e3b30d5d469ddebbfb4605df1e113cf6a97c604fa6b9ff759f544c",
+        "backward_14_28": "556ecc65be702e21a6f82d4a2d0a43198754781c21d337c538327b473d32fc06",
+        "forward_28_41": "2c808a7a60955d9d9c50dc36afbb1d12e114a2e84fb220968319105022d9acdf",
+        "backward_28_41": "29e6cc46e9485ba124f4cbf1ed3ae5c07a2204cea887d63810ada0afddfbee89",
+        "forward_41_54": "25ac16a9ff2fa9c0ebbf9d0f83ae83a1d6f32d9d483214eea5021b1c64c8b268",
+        "backward_41_54": "76ed12b089d1112bd6370a6f5a0fcb879e51e31fa06fcd043afbd4a79ef7db0c",
+        "unmasked": "18424d62025f87f73126c42c7fec85600d888cfc448d9d62b4c4e80fdf0e2557",
+        "solution": "18424d62025f87f73126c42c7fec85600d888cfc448d9d62b4c4e80fdf0e2557",
+        "valid": "6affa846d850fe92fc97900cad7b0481c6ab60a88c099b36d093840b06770828",
+        "risk": "5247b416fc1010a7e1e52f9225568ce51ef8ea6ee15036c6e7db46a21054e70a"
+      },
+      "windows": [
+        {
+          "rows": [
+            0,
+            14
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 324,
+          "ct_sha256": "58feda7f1d9148bea79e5abc8a17bf8a2f13bf4992d1ed2c1ae645bfc3c8a235"
+        },
+        {
+          "rows": [
+            14,
+            28
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 292,
+          "ct_sha256": "4e29356ca2cb63b1f6810f904810fcdac9fe765b3da890e9ef55c11d91751224"
+        },
+        {
+          "rows": [
+            28,
+            41
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 271,
+          "ct_sha256": "0b8db32eba57d1c57e2e31dd9368bc6ef40f133f016a6b26e641caa5bdf8402b"
+        },
+        {
+          "rows": [
+            41,
+            54
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 285,
+          "ct_sha256": "d82e52f279d39b1807fd2575547c540fb1f57f628fabffb56dd6f41d3b7760cf"
+        }
+      ],
+      "elapsed_seconds": 111.64158064399999,
+      "cpu_seconds": 71.97
+    }
+  },
+  "211-7d": {
+    "anchors": 1029,
+    "target_vertices": 16115,
+    "target_faces": 15768,
+    "target_area_cm2": 5.5410568086082,
+    "middle_targets": 8760,
+    "solution_components": 1,
+    "largest_component_faces": 15768,
+    "methods": {
+      "spline": {
+        "faces": 15768,
+        "area_cm2": 5.492326154739052,
+        "hits": 10720,
+        "coverage": 0.6798579401319127,
+        "middle_hits": 4659,
+        "middle_coverage": 0.5318493150684932,
+        "matched": 10785,
+        "reverse": 0.6839802130898022,
+        "distant": 1635,
+        "distant_rate": 0.1036910197869102,
+        "irregular": 0,
+        "middle_faces": 8760,
+        "middle_matched": 4707,
+        "middle_distant": 1517
+      },
+      "forward": {
+        "faces": 15768,
+        "area_cm2": 5.598167129292656,
+        "hits": 12798,
+        "coverage": 0.8116438356164384,
+        "middle_hits": 6892,
+        "middle_coverage": 0.7867579908675799,
+        "matched": 12757,
+        "reverse": 0.8090436326737697,
+        "distant": 654,
+        "distant_rate": 0.04147640791476408,
+        "irregular": 1,
+        "middle_faces": 8760,
+        "middle_matched": 6869,
+        "middle_distant": 401
+      },
+      "backward": {
+        "faces": 15768,
+        "area_cm2": 5.597465962370559,
+        "hits": 12900,
+        "coverage": 0.8181126331811264,
+        "middle_hits": 6906,
+        "middle_coverage": 0.7883561643835616,
+        "matched": 12835,
+        "reverse": 0.8139903602232369,
+        "distant": 584,
+        "distant_rate": 0.037037037037037035,
+        "irregular": 0,
+        "middle_faces": 8760,
+        "middle_matched": 6862,
+        "middle_distant": 395
+      },
+      "fused": {
+        "faces": 15768,
+        "area_cm2": 5.571839982801695,
+        "hits": 14216,
+        "coverage": 0.9015728056823947,
+        "middle_hits": 7466,
+        "middle_coverage": 0.852283105022831,
+        "matched": 14192,
+        "reverse": 0.900050735667174,
+        "distant": 213,
+        "distant_rate": 0.013508371385083713,
+        "irregular": 0,
+        "middle_faces": 8760,
+        "middle_matched": 7444,
+        "middle_distant": 194
+      },
+      "solution": {
+        "faces": 15768,
+        "area_cm2": 5.586983822976206,
+        "hits": 14858,
+        "coverage": 0.9422881785895485,
+        "middle_hits": 8041,
+        "middle_coverage": 0.9179223744292238,
+        "matched": 14833,
+        "reverse": 0.9407026889903602,
+        "distant": 208,
+        "distant_rate": 0.013191273465246067,
+        "irregular": 0,
+        "middle_faces": 8760,
+        "middle_matched": 8025,
+        "middle_distant": 186
+      }
+    },
+    "measurement": {
+      "anchors_sha256": "897bf074dff639f6472aede57f294c7344b16d1b3e19c0b3c8d89bd41c4f4985",
+      "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0",
+      "geometry_sha256": "2ad9619cc2cd69ded5588d716c4c93639e0bd52d59cf1c95ae076901ee54ec02",
+      "array_sha256": {
+        "spline": "6c05ff8c736a6eaa21435c9ee7f9ce95708f9db0618fdb09452a6e522be9ef9e",
+        "forward_0_9": "a41922cffcaaa5601cffd9819c3150a2827d4c2c04370aaf0fd946f221ce58b7",
+        "backward_0_9": "0e75f05beaaa0a5bd295441afd6d02a206e48c79819b099281b8b7186f0dd8cc",
+        "fused": "971f1f49527e86f8974c81f77edc96badfabd0c4415a380f66b9591983e86006",
+        "forward_9_18": "d8c78714f63180662fefa41a20fdcaf10dade5a33ad8bfab382fdaf48c1bfcb2",
+        "backward_9_18": "bd1d39d4dc8a40378a31d0246655fdcbc35fefa71fd0dc61d491cfa5a6a2c624",
+        "forward_18_27": "389bdef12a2704c17652e0a666975ec0044fcc7fb4276f388cb1a2caa39e774b",
+        "backward_18_27": "394b2bcecbef80a2052098b8d1543f5f5a057795dfa90e94dabf816c63d779e3",
+        "forward_27_36": "b74b368cc2680ccab8a1c7953d37ee08de1b2673474d26f8c3afd3bd3d013801",
+        "backward_27_36": "569404f86b61dc479bfc8b1fd5747e46fce4b16d54b4cc8345d32a16e6d49186",
+        "forward_36_45": "17943829b4cc56e3ebf9ae3bb1192267cab7feb777de0aa7a07a9fe87e4b658f",
+        "backward_36_45": "344e621a5c9ca993eee2471dfa0526be7200ce4b6f0d14207ed0dfe709a24e2c",
+        "forward_45_54": "0bb88b650d9bbeea459587fd42e58ef8c9029aafa031f9e5538ac8ad1fb9dddd",
+        "backward_45_54": "87775fac98a1cd0de3bd91d2eca8777e27efb7c491318149989aa80c66a198de",
+        "unmasked": "4631770646774a428356b1c5d5778badb0e07f0e9a35471edee3f5a9f596c8b6",
+        "solution": "4631770646774a428356b1c5d5778badb0e07f0e9a35471edee3f5a9f596c8b6",
+        "valid": "acf08223dff11b9fb87f13a07798dc8281669d2b5a583ba0842e117871908969",
+        "risk": "94f0f770b2f12d280bb9e9ff4d463d733ff8dbcafb2b83e6e310128224cdc466"
+      },
+      "windows": [
+        {
+          "rows": [
+            0,
+            9
+          ],
+          "cols": [
+            0,
+            292
+          ],
+          "blocks": 241,
+          "ct_sha256": "64da1000deec8a2554904f8449cce13b8afea7f8bc9ec30a523a0f8189c26ffa"
+        },
+        {
+          "rows": [
+            9,
+            18
+          ],
+          "cols": [
+            0,
+            292
+          ],
+          "blocks": 232,
+          "ct_sha256": "0a499ff22c4905f04f03e0974a4da19a154a79ed6a58264e444420e8a1d2db14"
+        },
+        {
+          "rows": [
+            18,
+            27
+          ],
+          "cols": [
+            0,
+            292
+          ],
+          "blocks": 245,
+          "ct_sha256": "371f1b48fe52f87bff55d1345cd42dc6b9e5c879af877c29852f812c5b4e53ed"
+        },
+        {
+          "rows": [
+            27,
+            36
+          ],
+          "cols": [
+            0,
+            292
+          ],
+          "blocks": 230,
+          "ct_sha256": "5171a92971439b43f89f2d20b1e0db9385818469606d899754be407ed23f4af0"
+        },
+        {
+          "rows": [
+            36,
+            45
+          ],
+          "cols": [
+            0,
+            292
+          ],
+          "blocks": 243,
+          "ct_sha256": "6b41674c78245038bb326f6a1330fc9d7e0a0e4a5493452177a9217ff740ae80"
+        },
+        {
+          "rows": [
+            45,
+            54
+          ],
+          "cols": [
+            0,
+            292
+          ],
+          "blocks": 248,
+          "ct_sha256": "8c5662c91170507611a76dff888dc883eeeeb556c2f695a826809db9050995f5"
+        }
+      ],
+      "elapsed_seconds": 133.17550997599938,
+      "cpu_seconds": 68.84000000000002
+    }
+  },
+  "211-7s": {
+    "anchors": 686,
+    "target_vertices": 16060,
+    "target_faces": 15714,
+    "target_area_cm2": 5.522019300744303,
+    "middle_targets": 8730,
+    "solution_components": 1,
+    "largest_component_faces": 15714,
+    "methods": {
+      "spline": {
+        "faces": 15714,
+        "area_cm2": 5.460433191644913,
+        "hits": 10561,
+        "coverage": 0.6720758559246531,
+        "middle_hits": 4598,
+        "middle_coverage": 0.5266895761741123,
+        "matched": 10637,
+        "reverse": 0.6769123074964999,
+        "distant": 1632,
+        "distant_rate": 0.10385643375334097,
+        "irregular": 0,
+        "middle_faces": 8730,
+        "middle_matched": 4643,
+        "middle_distant": 1496
+      },
+      "forward": {
+        "faces": 15714,
+        "area_cm2": 5.573566104778536,
+        "hits": 12631,
+        "coverage": 0.8038055237367953,
+        "middle_hits": 6813,
+        "middle_coverage": 0.7804123711340206,
+        "matched": 12583,
+        "reverse": 0.8007509227440499,
+        "distant": 694,
+        "distant_rate": 0.04416443935344279,
+        "irregular": 0,
+        "middle_faces": 8730,
+        "middle_matched": 6786,
+        "middle_distant": 425
+      },
+      "backward": {
+        "faces": 15714,
+        "area_cm2": 5.569282818184343,
+        "hits": 12705,
+        "coverage": 0.8085147002672776,
+        "middle_hits": 6802,
+        "middle_coverage": 0.7791523482245132,
+        "matched": 12650,
+        "reverse": 0.8050146366297569,
+        "distant": 661,
+        "distant_rate": 0.04206440117093038,
+        "irregular": 1,
+        "middle_faces": 8730,
+        "middle_matched": 6773,
+        "middle_distant": 437
+      },
+      "fused": {
+        "faces": 15714,
+        "area_cm2": 5.543361544797211,
+        "hits": 14039,
+        "coverage": 0.8934071528573246,
+        "middle_hits": 7391,
+        "middle_coverage": 0.8466208476517755,
+        "matched": 14028,
+        "reverse": 0.8927071401298206,
+        "distant": 261,
+        "distant_rate": 0.016609392898052692,
+        "irregular": 0,
+        "middle_faces": 8730,
+        "middle_matched": 7380,
+        "middle_distant": 230
+      },
+      "solution": {
+        "faces": 15714,
+        "area_cm2": 5.561851495558798,
+        "hits": 14691,
+        "coverage": 0.9348988163421154,
+        "middle_hits": 7930,
+        "middle_coverage": 0.9083619702176403,
+        "matched": 14666,
+        "reverse": 0.9333078783250605,
+        "distant": 205,
+        "distant_rate": 0.013045691739849815,
+        "irregular": 0,
+        "middle_faces": 8730,
+        "middle_matched": 7913,
+        "middle_distant": 183
+      }
+    },
+    "measurement": {
+      "anchors_sha256": "22a15ed30ef39d557475e6347f6122ea812c673ee29562996e4a71eb5afdd2d4",
+      "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0",
+      "geometry_sha256": "69c2ef137bc9cefed26e35570bb2162e62ebafe3c10b843d52dd27773755de67",
+      "array_sha256": {
+        "spline": "a07e252bd3d27ac9a1a1f5cae812a2528b22cb8f83c1ed02d74ed133ea1ad890",
+        "forward_0_9": "38fad8fa73f6b622266a3c2f2e1ec566f826d9d70ad12554d443ef87fa6e3777",
+        "backward_0_9": "60200b72b81e135f9fb5601e86626a5ef9f3da9260243bbe01e866f30da63832",
+        "fused": "841e147a78f983cee727e774acf69eec50a49dbda1f1c0874aacd09241f6a6c8",
+        "forward_9_18": "e4a33e812b3e89f5f6d1d7c0b3923c2a44de85625a34b9514a2d7b635da0579f",
+        "backward_9_18": "4bcb96295144b23af04b7f9f1b54505e2525bdfe88706986a1b65d73688ce75b",
+        "forward_18_27": "879e140da04482730b913a5245d07d0feb25b5a0b823074a4b6ff6c151abcd25",
+        "backward_18_27": "e589e93d264d3fdf8e0b52fbb2ff5bc425fe5c7be60f4895ad0aa57f5037049a",
+        "forward_27_36": "fd54ec68f07916fe34a5d0a426ee2b1972dcc40502723fa78043c9760a70cc57",
+        "backward_27_36": "5835a97a519157fbc4b69b1de533980a7de9627fa6ef8aff6c0d791be42fe122",
+        "forward_36_45": "2180b395822572569eca9faada700d400f4bf3e2d47234e1ce3217e4bfb4bc60",
+        "backward_36_45": "79308af4bf0d999c703e3ebee98b3693678421050a6694b371c35968f66283fd",
+        "forward_45_54": "d4dcdc7b509c9725d20b2961211e25425c32346ccdcc36a8460aa3135011010e",
+        "backward_45_54": "54d50d6db3c122902152601538eb97facaac7e662e90df78f4d45c2b09e81399",
+        "unmasked": "7bc5cfd03c4f248a705b808ba46e062062b3a6047f8eda83608be32bc674f132",
+        "solution": "7bc5cfd03c4f248a705b808ba46e062062b3a6047f8eda83608be32bc674f132",
+        "valid": "6affa846d850fe92fc97900cad7b0481c6ab60a88c099b36d093840b06770828",
+        "risk": "897f3047886c7a9f213e21194cb79ab40260356676ad4f46879725e76cbe7a4d"
+      },
+      "windows": [
+        {
+          "rows": [
+            0,
+            9
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 241,
+          "ct_sha256": "64da1000deec8a2554904f8449cce13b8afea7f8bc9ec30a523a0f8189c26ffa"
+        },
+        {
+          "rows": [
+            9,
+            18
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 233,
+          "ct_sha256": "6a2002b043275ae8c08a28e87fed7641786341f1c6524c7a3db44e6e6cc483a6"
+        },
+        {
+          "rows": [
+            18,
+            27
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 242,
+          "ct_sha256": "a80a53a952d4ca58a00b252f1ca1f4888f4761f0fcad9d2f778fa6667f4a86cd"
+        },
+        {
+          "rows": [
+            27,
+            36
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 229,
+          "ct_sha256": "3efde1f9fd325c4a1d06410c3d10549bd60a841c6a2072f920f0c437fd9b815b"
+        },
+        {
+          "rows": [
+            36,
+            45
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 240,
+          "ct_sha256": "69998482226f1a530ca72c349f8a03b5fd0ed33495cc4a48e5ff9d7c6b042b70"
+        },
+        {
+          "rows": [
+            45,
+            54
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 246,
+          "ct_sha256": "508259195d4b7325f942b8799e6a07177e59e9dacf6321d8e6cf83314e9bca46"
+        }
+      ],
+      "elapsed_seconds": 149.9044397079997,
+      "cpu_seconds": 59.64999999999998
+    }
+  },
+  "211-wide": {
+    "anchors": 196,
+    "target_vertices": 3796,
+    "target_faces": 3492,
+    "target_area_cm2": 1.2283098106479509,
+    "middle_targets": 2328,
+    "solution_components": 1,
+    "largest_component_faces": 3492,
+    "methods": {
+      "spline": {
+        "faces": 3492,
+        "area_cm2": 1.212539919075077,
+        "hits": 1963,
+        "coverage": 0.5621420389461627,
+        "middle_hits": 1011,
+        "middle_coverage": 0.43427835051546393,
+        "matched": 1982,
+        "reverse": 0.5675830469644902,
+        "distant": 769,
+        "distant_rate": 0.2202176403207331,
+        "irregular": 0,
+        "middle_faces": 2328,
+        "middle_matched": 1025,
+        "middle_distant": 707
+      },
+      "forward": {
+        "faces": 3492,
+        "area_cm2": 1.2435337771947097,
+        "hits": 3032,
+        "coverage": 0.868270332187858,
+        "middle_hits": 2037,
+        "middle_coverage": 0.875,
+        "matched": 2998,
+        "reverse": 0.8585337915234822,
+        "distant": 40,
+        "distant_rate": 0.011454753722794959,
+        "irregular": 1,
+        "middle_faces": 2328,
+        "middle_matched": 2014,
+        "middle_distant": 21
+      },
+      "backward": {
+        "faces": 3492,
+        "area_cm2": 1.24370329637341,
+        "hits": 2587,
+        "coverage": 0.7408361970217641,
+        "middle_hits": 1677,
+        "middle_coverage": 0.720360824742268,
+        "matched": 2578,
+        "reverse": 0.7382588774341352,
+        "distant": 205,
+        "distant_rate": 0.05870561282932417,
+        "irregular": 0,
+        "middle_faces": 2328,
+        "middle_matched": 1670,
+        "middle_distant": 141
+      },
+      "fused": {
+        "faces": 3492,
+        "area_cm2": 1.2351234368278052,
+        "hits": 3153,
+        "coverage": 0.9029209621993127,
+        "middle_hits": 2034,
+        "middle_coverage": 0.8737113402061856,
+        "matched": 3156,
+        "reverse": 0.9037800687285223,
+        "distant": 22,
+        "distant_rate": 0.006300114547537228,
+        "irregular": 0,
+        "middle_faces": 2328,
+        "middle_matched": 2038,
+        "middle_distant": 19
+      },
+      "solution": {
+        "faces": 3492,
+        "area_cm2": 1.2394481285847807,
+        "hits": 3371,
+        "coverage": 0.9653493699885453,
+        "middle_hits": 2246,
+        "middle_coverage": 0.9647766323024055,
+        "matched": 3367,
+        "reverse": 0.9642038946162658,
+        "distant": 4,
+        "distant_rate": 0.001145475372279496,
+        "irregular": 0,
+        "middle_faces": 2328,
+        "middle_matched": 2242,
+        "middle_distant": 3
+      }
+    },
+    "measurement": {
+      "anchors_sha256": "08e50279bde62d40861b46e4ea2ea0cc07a8f0a3735e224c53f9a7307c0dc9f8",
+      "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0",
+      "geometry_sha256": "c61f7602e4b0ab08524d1b03c7aae964ae8f22847e61c0e3097400cc64d1765d",
+      "array_sha256": {
+        "spline": "1c446db2befefed31ee49e34b6294be0b360f6b932734c3a3bf6bfb459f9d3d2",
+        "forward_0_12": "7d36a63d526f80d9c8c689d2e67c226e2f096c3e20cd067cea3f3611b48be874",
+        "backward_0_12": "dead752b894a319b5f8c54a42853de6b187686c108fa6cc21227abdf7227541f",
+        "fused": "7ef63569621fe994cec61c4898deae0c9a5afe0e0b734df682f2ae9683fda716",
+        "unmasked": "4084a53d607761856d49be0de8a6b778f4f0b26da79b5f896be6f2e1b4fbb89b",
+        "solution": "4084a53d607761856d49be0de8a6b778f4f0b26da79b5f896be6f2e1b4fbb89b",
+        "valid": "adc9333f0814ef6c217211f8a6cb47df484f3f52a3f43b611cab809f1502fa81",
+        "risk": "c2590de749220022055d6938b3516cfea2f7dfc410a9e8e094797cbe3afca597"
+      },
+      "windows": [
+        {
+          "rows": [
+            0,
+            12
+          ],
+          "cols": [
+            0,
+            291
+          ],
+          "blocks": 281,
+          "ct_sha256": "aeda641a319cd05f40660b0e0adc2d1c44cb6fa5a0937c5eefcb73101af65383"
+        }
+      ],
+      "elapsed_seconds": 38.7652648330004,
+      "cpu_seconds": 10.960000000000008
+    }
+  },
+  "211-short": {
+    "anchors": 18,
+    "target_vertices": 325,
+    "target_faces": 288,
+    "target_area_cm2": 0.10135963107420312,
+    "middle_targets": 192,
+    "solution_components": 1,
+    "largest_component_faces": 288,
+    "methods": {
+      "spline": {
+        "faces": 288,
+        "area_cm2": 0.09944659214121516,
+        "hits": 91,
+        "coverage": 0.3159722222222222,
+        "middle_hits": 23,
+        "middle_coverage": 0.11979166666666667,
+        "matched": 95,
+        "reverse": 0.3298611111111111,
+        "distant": 153,
+        "distant_rate": 0.53125,
+        "irregular": 0,
+        "middle_faces": 192,
+        "middle_matched": 25,
+        "middle_distant": 141
+      },
+      "forward": {
+        "faces": 288,
+        "area_cm2": 0.10310209476116866,
+        "hits": 253,
+        "coverage": 0.8784722222222222,
+        "middle_hits": 169,
+        "middle_coverage": 0.8802083333333334,
+        "matched": 253,
+        "reverse": 0.8784722222222222,
+        "distant": 2,
+        "distant_rate": 0.006944444444444444,
+        "irregular": 0,
+        "middle_faces": 192,
+        "middle_matched": 170,
+        "middle_distant": 0
+      },
+      "backward": {
+        "faces": 288,
+        "area_cm2": 0.10342627179242671,
+        "hits": 239,
+        "coverage": 0.8298611111111112,
+        "middle_hits": 164,
+        "middle_coverage": 0.8541666666666666,
+        "matched": 236,
+        "reverse": 0.8194444444444444,
+        "distant": 3,
+        "distant_rate": 0.010416666666666666,
+        "irregular": 0,
+        "middle_faces": 192,
+        "middle_matched": 162,
+        "middle_distant": 3
+      },
+      "fused": {
+        "faces": 288,
+        "area_cm2": 0.10265715735238738,
+        "hits": 261,
+        "coverage": 0.90625,
+        "middle_hits": 177,
+        "middle_coverage": 0.921875,
+        "matched": 261,
+        "reverse": 0.90625,
+        "distant": 1,
+        "distant_rate": 0.003472222222222222,
+        "irregular": 0,
+        "middle_faces": 192,
+        "middle_matched": 178,
+        "middle_distant": 1
+      },
+      "solution": {
+        "faces": 288,
+        "area_cm2": 0.10280824808034063,
+        "hits": 268,
+        "coverage": 0.9305555555555556,
+        "middle_hits": 185,
+        "middle_coverage": 0.9635416666666666,
+        "matched": 266,
+        "reverse": 0.9236111111111112,
+        "distant": 0,
+        "distant_rate": 0.0,
+        "irregular": 0,
+        "middle_faces": 192,
+        "middle_matched": 185,
+        "middle_distant": 0
+      }
+    },
+    "measurement": {
+      "anchors_sha256": "af54c935c6e11991ddd5701a84a8d49f95d93658caaf8998b58eb1725a756a00",
+      "volume": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0",
+      "geometry_sha256": "4610a906061ff0af923910579746bf1dff675bab7909b68e9347679e3f0121aa",
+      "array_sha256": {
+        "spline": "aa46968577dc5f6443a427bc3cc04f0a914705044bbd6d02cd2a4c172291a524",
+        "forward_0_12": "2f1b5bf2a383ef24974857e13f7a0373264d8d963cd07be4ce1d7157c042f01d",
+        "backward_0_12": "1c086a12a260bbe47efa73fafbaf79ab149edfc4303bf05eea2941cba21706c6",
+        "fused": "d3b43d0a527b4fb8a938b1420d93f68db33c4d5bfa1a336255fd714814d00e3d",
+        "unmasked": "581a35f803252c919aea4034459d32fd1df7cec452e6411a3ce56ea5cc25236f",
+        "solution": "581a35f803252c919aea4034459d32fd1df7cec452e6411a3ce56ea5cc25236f",
+        "valid": "4dcea4611a335cdc1426248fff7b47c4507c30e88545fb125e7a7cbc130e1d42",
+        "risk": "8ae0f03a23822e93c50878a0a54d26911b14aff0a87fe39ec54338197bb97876"
+      },
+      "windows": [
+        {
+          "rows": [
+            0,
+            12
+          ],
+          "cols": [
+            0,
+            24
+          ],
+          "blocks": 42,
+          "ct_sha256": "ef8b1be80c26034cad6e9f23f8a6673791598272e82495298c0af05600b7921d"
+        }
+      ],
+      "elapsed_seconds": 2.3155976759990153,
+      "cpu_seconds": 0.9699999999999989
+    }
+  }
+}

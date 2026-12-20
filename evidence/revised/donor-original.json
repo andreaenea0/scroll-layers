@@ -1,0 +1,285 @@
+{
+  "scans": {
+    "PHerc0009B": {
+      "accepted": 1,
+      "added": 72,
+      "gaps": 80,
+      "known": 481136,
+      "sources": {
+        "20250919064353": {
+          "added": 72,
+          "choices": [
+            {
+              "amplitude": 1.0,
+              "bbox_rc": [
+                [
+                  71,
+                  77
+                ],
+                [
+                  265,
+                  277
+                ]
+              ],
+              "coverage": 1.0,
+              "donor": 2,
+              "donor_id": "20250919125754",
+              "eligible": 1,
+              "id": 2,
+              "inliers": 0.9,
+              "intersections": 72,
+              "max_length_ratio": 1.0164876661335598,
+              "max_rotation_deg": 10.463798487003862,
+              "max_shift": 3.897819357277013,
+              "min_length_ratio": 0.9929821499631084,
+              "peak_rc": [
+                72,
+                274
+              ],
+              "rim_coverage": 1.0,
+              "rim_median": 0.3455534630688547,
+              "rim_p90": 1.9998944801545013,
+              "status": "refined",
+              "tested": 6,
+              "vertices": 72
+            }
+          ],
+          "counts": {
+            "incomplete collar": 1,
+            "insufficient donor support": 4,
+            "large gap": 2,
+            "no compatible donor": 10,
+            "no nearby trace": 2,
+            "refined": 1
+          },
+          "known": 60668,
+          "original": "892af8b5eff135c2152a3c00f02d93e540e69ced5a48b8572bb9b604a338dd51",
+          "proposed": "058a3e13fe850677737aaa33f917fcc257b56af06e63a7c1fce677844d08ba6f"
+        },
+        "20250919123506": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 82109,
+          "original": "e371450bb1bf5169271c48f5fa06904c34043350cb893a687575fdeae8f41d8b",
+          "proposed": "e371450bb1bf5169271c48f5fa06904c34043350cb893a687575fdeae8f41d8b"
+        },
+        "20250919125302": {
+          "added": 0,
+          "choices": [],
+          "counts": {
+            "incomplete collar": 2,
+            "large gap": 5,
+            "no compatible donor": 1,
+            "no nearby trace": 17
+          },
+          "known": 51179,
+          "original": "c82b974c3cf154e33e63517fc5d9e473eef8a98b0a2451e0a964637da38d66a3",
+          "proposed": "c82b974c3cf154e33e63517fc5d9e473eef8a98b0a2451e0a964637da38d66a3"
+        },
+        "20250919125754": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 87961,
+          "original": "df2ebe40b4f323516d69e3da9a7615a31812f4a296949350fb33ec79cbfd87c6",
+          "proposed": "df2ebe40b4f323516d69e3da9a7615a31812f4a296949350fb33ec79cbfd87c6"
+        },
+        "20250919130642": {
+          "added": 0,
+          "choices": [],
+          "counts": {
+            "incomplete collar": 1,
+            "insufficient donor support": 1,
+            "large gap": 2,
+            "no compatible donor": 10,
+            "no nearby trace": 21
+          },
+          "known": 61113,
+          "original": "04ffc86a9fcf21901e731d49e9524a08d0df535cf72eac6b1ae877dbe1f8f249",
+          "proposed": "04ffc86a9fcf21901e731d49e9524a08d0df535cf72eac6b1ae877dbe1f8f249"
+        },
+        "20250919131642": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 41710,
+          "original": "fdcc016ed0e8329122f3de892de3a84cd391b43bef9df3d316d42e9169096346",
+          "proposed": "fdcc016ed0e8329122f3de892de3a84cd391b43bef9df3d316d42e9169096346"
+        },
+        "20250919132115": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 96396,
+          "original": "14c950968d72126dde422c54f37e1ab63a4223fe615b6329649996db9075c3ef",
+          "proposed": "14c950968d72126dde422c54f37e1ab63a4223fe615b6329649996db9075c3ef"
+        }
+      }
+    },
+    "PHerc0139": {
+      "accepted": 0,
+      "added": 0,
+      "gaps": 0,
+      "known": 249879,
+      "sources": {
+        "20250108000004": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 112972,
+          "original": "dc1f684906684f6b2e083763ae1cf0a17198d8ef6dfc1d9ca0a504f7accf1b0f",
+          "proposed": "dc1f684906684f6b2e083763ae1cf0a17198d8ef6dfc1d9ca0a504f7accf1b0f"
+        },
+        "20260302000001": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 45258,
+          "original": "b927c03c07f7e49583a2641468bdd8ffbc488bda6302cc1ad05e1b4a4c4d4d1a",
+          "proposed": "b927c03c07f7e49583a2641468bdd8ffbc488bda6302cc1ad05e1b4a4c4d4d1a"
+        },
+        "20260311000000": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 91649,
+          "original": "a512891cbb3386e5f6272ab5c8adcd00cc80bb00d737a89006593538b74ca8b9",
+          "proposed": "a512891cbb3386e5f6272ab5c8adcd00cc80bb00d737a89006593538b74ca8b9"
+        }
+      }
+    },
+    "PHerc0800": {
+      "accepted": 0,
+      "added": 0,
+      "gaps": 0,
+      "known": 33950,
+      "sources": {
+        "20251028213516": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 6160,
+          "original": "0824aaeecff52539d95237125894fed543cb4b22e39f541c04a094c5c97bbea5",
+          "proposed": "0824aaeecff52539d95237125894fed543cb4b22e39f541c04a094c5c97bbea5"
+        },
+        "20251028220042": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 5772,
+          "original": "2940e3a21d7c23ae73982d7dd9e95cff41ba0284395b7973d2f128bd149c9326",
+          "proposed": "2940e3a21d7c23ae73982d7dd9e95cff41ba0284395b7973d2f128bd149c9326"
+        },
+        "20251028220955": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 5600,
+          "original": "f51af92dfc582ae7eb36538d5d3f741b7403a61cc27158c807b302aabe7af6cf",
+          "proposed": "f51af92dfc582ae7eb36538d5d3f741b7403a61cc27158c807b302aabe7af6cf"
+        },
+        "20251028222030": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 8352,
+          "original": "e2e5056761b56be1390c8e8fe5125b1cd89f03d5a693965e7475cc8b2fab4f06",
+          "proposed": "e2e5056761b56be1390c8e8fe5125b1cd89f03d5a693965e7475cc8b2fab4f06"
+        },
+        "20251028225813": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 6622,
+          "original": "e20aab0a92062b4173f8e88cac50295f704dc9624f4dd9910de925977540fd27",
+          "proposed": "e20aab0a92062b4173f8e88cac50295f704dc9624f4dd9910de925977540fd27"
+        },
+        "20251029010146": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 1444,
+          "original": "5810a416540865dc852163eaf1267e083cf5034f52d274a08b843a605964699f",
+          "proposed": "5810a416540865dc852163eaf1267e083cf5034f52d274a08b843a605964699f"
+        }
+      }
+    },
+    "PHerc1447": {
+      "accepted": 0,
+      "added": 0,
+      "gaps": 88,
+      "known": 163860,
+      "sources": {
+        "20250702235910": {
+          "added": 0,
+          "choices": [],
+          "counts": {
+            "incomplete collar": 4,
+            "no compatible donor": 1,
+            "no nearby trace": 7
+          },
+          "known": 15083,
+          "original": "5da7772557392ea18d39b66eccd4ffe3ba62b225351670db83e24c62c85e2fa6",
+          "proposed": "5da7772557392ea18d39b66eccd4ffe3ba62b225351670db83e24c62c85e2fa6"
+        },
+        "20250703025628": {
+          "added": 0,
+          "choices": [],
+          "counts": {
+            "incomplete collar": 7,
+            "no nearby trace": 18
+          },
+          "known": 24997,
+          "original": "b22fc0fda50ec1c03b1b93bac44cf0608ea3621d2b92dba6a017760704fedac0",
+          "proposed": "b22fc0fda50ec1c03b1b93bac44cf0608ea3621d2b92dba6a017760704fedac0"
+        },
+        "20250703034159": {
+          "added": 0,
+          "choices": [],
+          "counts": {
+            "incomplete collar": 27,
+            "large gap": 1,
+            "no nearby trace": 14
+          },
+          "known": 28189,
+          "original": "12d5b4a2b96ae08ed80917e93e045bf9d2d35a7a33c7f398809e18b85a2d0063",
+          "proposed": "12d5b4a2b96ae08ed80917e93e045bf9d2d35a7a33c7f398809e18b85a2d0063"
+        },
+        "20251105093211": {
+          "added": 0,
+          "choices": [],
+          "counts": {
+            "incomplete collar": 3,
+            "large gap": 1,
+            "no compatible donor": 1,
+            "no nearby trace": 4
+          },
+          "known": 23557,
+          "original": "808e0647ee2d9b3198fc25145006a750e3ad953f6f839572039831896c5e3ef0",
+          "proposed": "808e0647ee2d9b3198fc25145006a750e3ad953f6f839572039831896c5e3ef0"
+        },
+        "20260928183143": {
+          "added": 0,
+          "choices": [],
+          "counts": {},
+          "known": 72034,
+          "original": "97affa26877dbfafe4a70a38f989109ae151fc3a4ed47161ba64d19b4c7edf83",
+          "proposed": "97affa26877dbfafe4a70a38f989109ae151fc3a4ed47161ba64d19b4c7edf83"
+        }
+      }
+    }
+  },
+  "sources": {
+    "bench/donor_gaps.py": "cce3159bea877e5527445d6e3972beb8f2b31f054b150ff3df8d2ce339276c01",
+    "bench/overlap_inputs.py": "5bc6fcbb0e0a22b3d8497950bd322a628fbe92355573694515f7398c63306201",
+    "bench/overlap_trial.py": "736b4fae43b96fb80ec2e51ecbe378439f082b4aa061b1f1042cfc1fbf3f7281",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/_patch.py": "491c7915104dfc9357afc7f1375bea9a730990be5e70e7ca770e206cdcee0c2f",
+    "scroll_layers/_projection.py": "9f5a18d42fb35d4cd21d993d4516e6dd53037f070e71b7508fcb1a0978cb5b64",
+    "scroll_layers/gap_donor.py": "e62ccc4ea01f58dd3a4ee739e3aed29aeafd7df91e5086bfb9c4ae2b520933db",
+    "scroll_layers/holes.py": "5e58fcae8ffc1490f84a2f2bd6cb449dd82d3ead80249ea7de174198a69742b8",
+    "scroll_layers/overlap.py": "b6fbf11233262ef52ec873abd6876b4c059f700132e16a05aae8941bb78bb36a",
+    "scroll_layers/overlap_cli.py": "36b7f90e1ee44700d415abeb8ae5099cc6ba82e6e065f5cb7dbe885c77cea07d"
+  }
+}

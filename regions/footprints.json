@@ -1,0 +1,702 @@
+{
+  "PHerc0139_20251226000000_1": {
+    "accession": "PHerc0139",
+    "bits": "f0",
+    "count": 4,
+    "origin": [
+      87,
+      9
+    ],
+    "shape": [
+      2,
+      2
+    ],
+    "source": "20251226000000-on-20250728140407-9.362um.tifxyz"
+  },
+  "PHerc0211_20261028201525_1": {
+    "accession": "PHerc0211",
+    "bits": "fc",
+    "count": 6,
+    "origin": [
+      73,
+      182
+    ],
+    "shape": [
+      3,
+      2
+    ],
+    "source": "20261028201525"
+  },
+  "PHerc0814_20250925212701_1": {
+    "accession": "PHerc0814",
+    "bits": "7fffbefbee00",
+    "count": 34,
+    "origin": [
+      36,
+      72
+    ],
+    "shape": [
+      7,
+      6
+    ],
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250925212701_2": {
+    "accession": "PHerc0814",
+    "bits": "03c1f07c1f07c1f07ffffffffffffffffe00",
+    "count": 99,
+    "origin": [
+      58,
+      208
+    ],
+    "shape": [
+      14,
+      10
+    ],
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250925212701_3": {
+    "accession": "PHerc0814",
+    "bits": "c007f87ff7ff7ff7ff3ff007",
+    "count": 67,
+    "origin": [
+      65,
+      180
+    ],
+    "shape": [
+      8,
+      12
+    ],
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250925212701_4": {
+    "accession": "PHerc0814",
+    "bits": "7cfdf3efdfbf7efdfbe7c380",
+    "count": 70,
+    "origin": [
+      77,
+      174
+    ],
+    "shape": [
+      13,
+      7
+    ],
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250925212701_5": {
+    "accession": "PHerc0814",
+    "bits": "0007000001fc04007ff1c01fff7f07ffdffffff7fffffdfffffeffffffbfffffeffffff9fffffe7fffff9fffffe7fffe79ffff807fffe0007ff00001fc00000300",
+    "count": 357,
+    "origin": [
+      90,
+      129
+    ],
+    "shape": [
+      20,
+      26
+    ],
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250925212701_6": {
+    "accession": "PHerc0814",
+    "bits": "01ffc001ffff8003ffff0007ffff000ffffe001ffffc00001ffbff00000fff00001ffe00003ffc00007ff80000fff00001ffe0",
+    "count": 196,
+    "origin": [
+      100,
+      233
+    ],
+    "shape": [
+      13,
+      31
+    ],
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250925212701_7": {
+    "accession": "PHerc0814",
+    "bits": "04fffffffffff0",
+    "count": 45,
+    "origin": [
+      129,
+      93
+    ],
+    "shape": [
+      9,
+      6
+    ],
+    "source": "20250925212701-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250929040153_1": {
+    "accession": "PHerc0814",
+    "bits": "61f7ffffffbe38",
+    "count": 43,
+    "origin": [
+      30,
+      307
+    ],
+    "shape": [
+      9,
+      6
+    ],
+    "source": "20250929040153-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250929040153_2": {
+    "accession": "PHerc0814",
+    "bits": "c0",
+    "count": 2,
+    "origin": [
+      65,
+      390
+    ],
+    "shape": [
+      1,
+      2
+    ],
+    "source": "20250929040153-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250929040153_3": {
+    "accession": "PHerc0814",
+    "bits": "0bffdf7cf300",
+    "count": 29,
+    "origin": [
+      67,
+      430
+    ],
+    "shape": [
+      7,
+      6
+    ],
+    "source": "20250929040153-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250929040153_4": {
+    "accession": "PHerc0814",
+    "bits": "3c7cf9f7efdf7e",
+    "count": 42,
+    "origin": [
+      69,
+      337
+    ],
+    "shape": [
+      8,
+      7
+    ],
+    "source": "20250929040153-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250929040153_5": {
+    "accession": "PHerc0814",
+    "bits": "7cfdfbf7efdffffe7c",
+    "count": 60,
+    "origin": [
+      116,
+      342
+    ],
+    "shape": [
+      10,
+      7
+    ],
+    "source": "20250929040153-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_1": {
+    "accession": "PHerc0814",
+    "bits": "80703e0fcfffffffffffbfc7e0f008",
+    "count": 79,
+    "origin": [
+      30,
+      695
+    ],
+    "shape": [
+      13,
+      9
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_10": {
+    "accession": "PHerc0814",
+    "bits": "5ff0",
+    "count": 10,
+    "origin": [
+      77,
+      822
+    ],
+    "shape": [
+      4,
+      3
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_11": {
+    "accession": "PHerc0814",
+    "bits": "0001f80ffffffffffffffffffffffffffffffffffffffffffffffffffe000000fc000000fc000000fc000000f8000000f800000038000000",
+    "count": 240,
+    "origin": [
+      95,
+      953
+    ],
+    "shape": [
+      14,
+      32
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_12": {
+    "accession": "PHerc0814",
+    "bits": "7e01f807f03fc0ff01fc07ff9ffe7ff9ffe7ff9ffe3ff87ff0",
+    "count": 136,
+    "origin": [
+      99,
+      266
+    ],
+    "shape": [
+      14,
+      14
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_13": {
+    "accession": "PHerc0814",
+    "bits": "0fff0000007fff8000003fffc000001fffe000000ffff0000007fff8030003fffcff00001fffff8000003fffc000000fffe0000007fff0000003fff8000001fffc7ff001fffffff800fff87ffc0000001fff0000000fff80000007ffc0000001ffe00000008000",
+    "count": 335,
+    "origin": [
+      103,
+      509
+    ],
+    "shape": [
+      20,
+      41
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_14": {
+    "accession": "PHerc0814",
+    "bits": "21f7df7df7df7dfffefbe780",
+    "count": 71,
+    "origin": [
+      108,
+      215
+    ],
+    "shape": [
+      15,
+      6
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_15": {
+    "accession": "PHerc0814",
+    "bits": "01e00fc07c07e03f01f90fcffefff7ffbff9ffcffe7ff07f8004",
+    "count": 128,
+    "origin": [
+      114,
+      722
+    ],
+    "shape": [
+      16,
+      13
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_16": {
+    "accession": "PHerc0814",
+    "bits": "3dfbfff7efdfbf",
+    "count": 48,
+    "origin": [
+      120,
+      848
+    ],
+    "shape": [
+      8,
+      7
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_17": {
+    "accession": "PHerc0814",
+    "bits": "007ff800007ffff800007ffff80000fffff80000fffff80003fffff807fffffffcfffffff7fffffffe07ffffff0007ffffff0007ffffff0003ffffff0003ffffc00003ff0000",
+    "count": 349,
+    "origin": [
+      134,
+      52
+    ],
+    "shape": [
+      14,
+      40
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_18": {
+    "accession": "PHerc0814",
+    "bits": "0011ffdffefff7ff3ff9ffcfc07e03f01f80fc0fe07e00",
+    "count": 112,
+    "origin": [
+      142,
+      879
+    ],
+    "shape": [
+      14,
+      13
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_19": {
+    "accession": "PHerc0814",
+    "bits": "00000f800007c00003e00001f00000f800007c000ffc0007fe0003ff0001ff8000ffc0007fe0003ff0001ff0000ff800070c0003800001c00000e000007800003c00001e00000f000007800003c00001e00000f000007800003c00001e00000f000007800003c00003e00001f007f8f807ff9c03ffc001ffe000ffe0007ff0007ff8003ffc001ffe0001ff0000038000",
+    "count": 320,
+    "origin": [
+      161,
+      343
+    ],
+    "shape": [
+      46,
+      25
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_2": {
+    "accession": "PHerc0814",
+    "bits": "ffffffffe0",
+    "count": 35,
+    "origin": [
+      38,
+      966
+    ],
+    "shape": [
+      7,
+      5
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_20": {
+    "accession": "PHerc0814",
+    "bits": "fdfbf7ffffdf80",
+    "count": 45,
+    "origin": [
+      170,
+      322
+    ],
+    "shape": [
+      7,
+      7
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_3": {
+    "accession": "PHerc0814",
+    "bits": "0cfbf3e7cf9f3f3e7cf9f3e78800",
+    "count": 69,
+    "origin": [
+      43,
+      1009
+    ],
+    "shape": [
+      15,
+      7
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_4": {
+    "accession": "PHerc0814",
+    "bits": "e00ffcffeffeffe7fe7fe7fe7fe7ff7ff7ff7ff7ff03f0",
+    "count": 147,
+    "origin": [
+      58,
+      231
+    ],
+    "shape": [
+      15,
+      12
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_5": {
+    "accession": "PHerc0814",
+    "bits": "0007007f7ffffffffffffffffffffffffffeff80",
+    "count": 129,
+    "origin": [
+      58,
+      762
+    ],
+    "shape": [
+      10,
+      16
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_6": {
+    "accession": "PHerc0814",
+    "bits": "1dfbf7e7cf9f80",
+    "count": 37,
+    "origin": [
+      64,
+      517
+    ],
+    "shape": [
+      7,
+      7
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_7": {
+    "accession": "PHerc0814",
+    "bits": "01effffffffffdffbfc780",
+    "count": 68,
+    "origin": [
+      67,
+      995
+    ],
+    "shape": [
+      8,
+      11
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc0814_20250930083742_9": {
+    "accession": "PHerc0814",
+    "bits": "0bbde86318e73c",
+    "count": 29,
+    "origin": [
+      71,
+      815
+    ],
+    "shape": [
+      11,
+      5
+    ],
+    "source": "20250930083742-on-20250804134230-9.362um.tifxyz"
+  },
+  "PHerc1447_20250502184201_1": {
+    "accession": "PHerc1447",
+    "bits": "3dffff",
+    "count": 21,
+    "origin": [
+      12,
+      41
+    ],
+    "shape": [
+      4,
+      6
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_10": {
+    "accession": "PHerc1447",
+    "bits": "37fff77776",
+    "count": 31,
+    "origin": [
+      82,
+      76
+    ],
+    "shape": [
+      10,
+      4
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_11": {
+    "accession": "PHerc1447",
+    "bits": "f0",
+    "count": 4,
+    "origin": [
+      88,
+      69
+    ],
+    "shape": [
+      2,
+      2
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_12": {
+    "accession": "PHerc1447",
+    "bits": "7fc0",
+    "count": 9,
+    "origin": [
+      91,
+      17
+    ],
+    "shape": [
+      3,
+      4
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_13": {
+    "accession": "PHerc1447",
+    "bits": "d990",
+    "count": 7,
+    "origin": [
+      93,
+      80
+    ],
+    "shape": [
+      4,
+      3
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_14": {
+    "accession": "PHerc1447",
+    "bits": "f0",
+    "count": 4,
+    "origin": [
+      102,
+      90
+    ],
+    "shape": [
+      2,
+      2
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_15": {
+    "accession": "PHerc1447",
+    "bits": "3ffe",
+    "count": 13,
+    "origin": [
+      133,
+      16
+    ],
+    "shape": [
+      5,
+      3
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_16": {
+    "accession": "PHerc1447",
+    "bits": "cceff0",
+    "count": 15,
+    "origin": [
+      141,
+      26
+    ],
+    "shape": [
+      5,
+      4
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_17": {
+    "accession": "PHerc1447",
+    "bits": "f0",
+    "count": 4,
+    "origin": [
+      148,
+      84
+    ],
+    "shape": [
+      2,
+      2
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_2": {
+    "accession": "PHerc1447",
+    "bits": "5ff6",
+    "count": 12,
+    "origin": [
+      21,
+      38
+    ],
+    "shape": [
+      5,
+      3
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_3": {
+    "accession": "PHerc1447",
+    "bits": "fbffde",
+    "count": 21,
+    "origin": [
+      23,
+      60
+    ],
+    "shape": [
+      4,
+      6
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_4": {
+    "accession": "PHerc1447",
+    "bits": "ffc0",
+    "count": 10,
+    "origin": [
+      24,
+      49
+    ],
+    "shape": [
+      2,
+      5
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_5": {
+    "accession": "PHerc1447",
+    "bits": "ff60",
+    "count": 10,
+    "origin": [
+      30,
+      56
+    ],
+    "shape": [
+      4,
+      3
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_6": {
+    "accession": "PHerc1447",
+    "bits": "f0",
+    "count": 4,
+    "origin": [
+      56,
+      75
+    ],
+    "shape": [
+      2,
+      2
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_7": {
+    "accession": "PHerc1447",
+    "bits": "fc",
+    "count": 6,
+    "origin": [
+      77,
+      22
+    ],
+    "shape": [
+      3,
+      2
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_8": {
+    "accession": "PHerc1447",
+    "bits": "df80",
+    "count": 8,
+    "origin": [
+      79,
+      69
+    ],
+    "shape": [
+      3,
+      3
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  },
+  "PHerc1447_20250502184201_9": {
+    "accession": "PHerc1447",
+    "bits": "cf76",
+    "count": 11,
+    "origin": [
+      81,
+      27
+    ],
+    "shape": [
+      4,
+      4
+    ],
+    "source": "20250502184201-on-20250521151220-8.64um.tifxyz"
+  }
+}

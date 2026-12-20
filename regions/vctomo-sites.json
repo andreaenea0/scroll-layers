@@ -1,0 +1,110 @@
+{
+  "PHerc0172-1": {
+    "mesh": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/segments/20251115002743-auto_grown_20251115002740308_3_flatboi/mesh/20251115002743-on-20261206143101-7.91um.tifxyz",
+    "source": "20251115002743-on-20241024131839-7.91um.tifxyz",
+    "original": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/volumes/20241024131839-7.910um-53keV-masked.zarr/0",
+    "sha256": {
+      "meta.json": "b1f9c545d4a5b4088e343eb738419b01e8b3905189fc17e5e4ce1d27e4e11d74",
+      "x.tif": "e2f0cea735062c63e4367fde97bf69f5b380de3a9cd8765e20753bdb199e6fd0",
+      "y.tif": "3859b56ad723643b5959cf6e5c313c3e44d5c3d26774e1c9662cd1c7000352b3",
+      "z.tif": "7a5a386d2b65b1d28473feb412130d99971b04e599c4999f13d3cc659473fc0a"
+    },
+    "new_grid": "95edee65446e52e5106c2836f9d56ca6f20850ad151eee7083da081ee22ef539",
+    "grid_match": false,
+    "max_input_change": 1.9346594907877077,
+    "ct": null,
+    "row": 383,
+    "col": 305,
+    "vertices": 5329
+  },
+  "PHerc0172-2": {
+    "mesh": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/segments/20251109232817-w065_20251109232817724_flatboi/mesh/20251109232817-on-20261206143101-7.91um.tifxyz",
+    "source": "20251109232817-on-20241024131839-7.91um.tifxyz",
+    "original": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/volumes/20241024131839-7.910um-53keV-masked.zarr/0",
+    "sha256": {
+      "meta.json": "8479af870080ac8b1a40db36e0d3f632e2018e8c4552c22750220e5b7e5c375b",
+      "x.tif": "999859a4edc2e4335c2867b83eaa68e6001f526200ea924d370df32fd9c7077c",
+      "y.tif": "718e120d8578b480dd6101aa334e39f84db402de86f25731162556d2fa620e42",
+      "z.tif": "0eda2c29bb5a0d494c146dec466d901e06843c59049600be5bc1335597b9148b"
+    },
+    "new_grid": "1689bbc00ac48a8b0f140b612a857edbf226a93ba1dfabdd8160d206509bcd29",
+    "grid_match": false,
+    "max_input_change": 3.440671214435169,
+    "ct": null,
+    "row": 334,
+    "col": 516,
+    "vertices": 5329
+  },
+  "PHerc0172-3": {
+    "mesh": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/segments/20251106133152-w077_20251106133152767_flatboi/mesh/20251106133152-on-20261206143101-7.91um.tifxyz",
+    "source": "20251106133152-on-20241024131839-7.91um.tifxyz",
+    "original": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/volumes/20241024131839-7.910um-53keV-masked.zarr/0",
+    "sha256": {
+      "meta.json": "f7322b9aea7ceb2081eb6e4ef06ce0618ea3ea5c4c5641a9b538fc51298326c6",
+      "x.tif": "ce48e07f18e8abbd9e04f120addb8b3e5453d91101858c53e7138e766567c6b0",
+      "y.tif": "59b20e76358ca52d44ce597014be5d5f048b853998e88bc4cc1c97be6097609c",
+      "z.tif": "e0d5d7d85d65aad26508f12737b97302abb99bd269e594a48776460a608fc623"
+    },
+    "new_grid": "8ad65516b14c0ae5ecdd1a486f54c11f46e19925129d1436dda6bf758f92e504",
+    "grid_match": false,
+    "max_input_change": 3.612703433875552,
+    "ct": null,
+    "row": 188,
+    "col": 325,
+    "vertices": 5329
+  },
+  "PHerc0172-4": {
+    "mesh": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/segments/20251107110950-w064_20251107110950052_flatboi/mesh/20251107110950-on-20261206143101-7.91um.tifxyz",
+    "source": "20251107110950-on-20241024131839-7.91um.tifxyz",
+    "original": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0172/volumes/20241024131839-7.910um-53keV-masked.zarr/0",
+    "sha256": {
+      "meta.json": "e99d6ce5bb0cde9160c210033ff58acfeb83e53d4a9769a551ec9542c3554ca4",
+      "x.tif": "8b3f5b44c3aed5bfa42e783bdbbfc0256aa54bf40db23f19f7f3f0cedc7657bc",
+      "y.tif": "9a6c69014d92da68fe94f3aec0fa097771210ad0f1e3844d13804b9ce1fb2bef",
+      "z.tif": "cae138f5eb335d416f9793469a531099d0d67eb61a9b097cf4a0e6bfff0f6beb"
+    },
+    "new_grid": "010dee0cecb9bdd4eda83564c532545fbfded77e0ad485abd0267a342ca00215",
+    "grid_match": false,
+    "max_input_change": 4.451740411033121,
+    "ct": null,
+    "row": 196,
+    "col": 310,
+    "vertices": 5329
+  },
+  "PHerc0306B-1": {
+    "mesh": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0306B/segments/20261028110559-w074own_touchup_V5Rc/mesh/20261028110559-on-20261202112005-8.64um.tifxyz",
+    "source": "20261028110559-on-20250521133212-8.64um.tifxyz",
+    "original": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0306B/volumes/20250521133212-8.640um-1.2m-116keV-masked.zarr",
+    "sha256": {
+      "meta.json": "5a447f3039aeeb370d9df316d16bd44464cf63ad6fca016c6ec66faa8a445b21",
+      "x.tif": "05f456a4312113758fe5465ea5e22d4199ca3964c64c48a0393d36da4f67e641",
+      "y.tif": "3b4452053c0ebe1df2443d692913f9af207331ea6316c6090892526927d47b99",
+      "z.tif": "3767823807b51a572b7b0bfef9d28acc0934cc718377f3b9a96ae05ac191a696"
+    },
+    "new_grid": "420b5c26143e1a3c2564d208ebd51a617f7c5bdf7b38db7a8ed17a73fd35822a",
+    "grid_match": false,
+    "max_input_change": 20.32123661983172,
+    "ct": null,
+    "row": 82,
+    "col": 251,
+    "vertices": 5329
+  },
+  "PHerc0306B-2": {
+    "mesh": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0306B/segments/20261028110559-w074own_touchup_V5Rc/mesh/20261028110559-on-20261202112005-8.64um.tifxyz",
+    "source": "20261028110559-on-20250521133212-8.64um.tifxyz",
+    "original": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0306B/volumes/20250521133212-8.640um-1.2m-116keV-masked.zarr",
+    "sha256": {
+      "meta.json": "5a447f3039aeeb370d9df316d16bd44464cf63ad6fca016c6ec66faa8a445b21",
+      "x.tif": "05f456a4312113758fe5465ea5e22d4199ca3964c64c48a0393d36da4f67e641",
+      "y.tif": "3b4452053c0ebe1df2443d692913f9af207331ea6316c6090892526927d47b99",
+      "z.tif": "3767823807b51a572b7b0bfef9d28acc0934cc718377f3b9a96ae05ac191a696"
+    },
+    "new_grid": "877176efde2ff298d3a2ff5ec758befe52b206104cf28396c91842c9870051c5",
+    "grid_match": false,
+    "max_input_change": 16.82254179388244,
+    "ct": null,
+    "row": 143,
+    "col": 138,
+    "vertices": 5329
+  }
+}

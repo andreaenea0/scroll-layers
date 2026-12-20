@@ -1,0 +1,1325 @@
+{
+  "cases": {
+    "PHerc0172-1": {
+      "methods": {
+        "straight": {
+          "faces": 1440,
+          "area_cm2": 0.20194589707941588,
+          "hits": 65,
+          "coverage": 0.09027777777777778,
+          "middle_hits": 33,
+          "middle_coverage": 0.04824561403508772,
+          "matched": 127,
+          "reverse": 0.08819444444444445,
+          "distant": 1277,
+          "distant_rate": 0.8868055555555555,
+          "irregular": 0,
+          "middle_faces": 1368,
+          "middle_matched": 64,
+          "middle_distant": 1277,
+          "reverse_full": 127,
+          "distant_full": 1277,
+          "worst_component": 1277,
+          "steps": [
+            [
+              288,
+              127,
+              125,
+              124
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "ok": {
+          "faces": 0,
+          "area_cm2": 0.0,
+          "hits": 0,
+          "coverage": 0.0,
+          "middle_hits": 0,
+          "middle_coverage": 0.0,
+          "matched": 0,
+          "reverse": null,
+          "distant": 0,
+          "distant_rate": null,
+          "irregular": 0,
+          "middle_faces": 0,
+          "middle_matched": 0,
+          "middle_distant": 0,
+          "reverse_full": 0,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        },
+        "strict": {
+          "faces": 0,
+          "area_cm2": 0.0,
+          "hits": 0,
+          "coverage": 0.0,
+          "middle_hits": 0,
+          "middle_coverage": 0.0,
+          "matched": 0,
+          "reverse": null,
+          "distant": 0,
+          "distant_rate": null,
+          "irregular": 0,
+          "middle_faces": 0,
+          "middle_matched": 0,
+          "middle_distant": 0,
+          "reverse_full": 0,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        }
+      },
+      "cpu": 1.6500000000000001,
+      "records": [
+        {
+          "degree": 0,
+          "span": 0,
+          "unseen": 18,
+          "edge_score": 15.222654986266242,
+          "faces": 0,
+          "ct": "d2fdeaf775a8cb99bd8aaedba7bc5a8e7990da6a7dac0b8c268dcd3b7b67aee5",
+          "blocks": 43
+        }
+      ],
+      "reason": "insufficient",
+      "prompt_sha256": "e32f4497b8eb4bde517633fa393da69637dd96769d9d9c916b99966a13d2cd35",
+      "geometry_sha256": "309d627027cc23bddddb2d5c71f829d434fb3b8f4c1f259eb3404c93f8c2b82c"
+    },
+    "PHerc0172-2": {
+      "methods": {
+        "straight": {
+          "faces": 1440,
+          "area_cm2": 0.18489376935093424,
+          "hits": 170,
+          "coverage": 0.2361111111111111,
+          "middle_hits": 134,
+          "middle_coverage": 0.195906432748538,
+          "matched": 341,
+          "reverse": 0.23680555555555555,
+          "distant": 905,
+          "distant_rate": 0.6284722222222222,
+          "irregular": 0,
+          "middle_faces": 1368,
+          "middle_matched": 269,
+          "middle_distant": 905,
+          "reverse_full": 341,
+          "distant_full": 905,
+          "worst_component": 477,
+          "steps": [
+            [
+              288,
+              178,
+              52,
+              52
+            ],
+            [
+              288,
+              78,
+              155,
+              148
+            ],
+            [
+              288,
+              28,
+              232,
+              152
+            ],
+            [
+              288,
+              49,
+              199,
+              123
+            ],
+            [
+              288,
+              8,
+              267,
+              267
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "ok": {
+          "faces": 42,
+          "area_cm2": 0.005276875564967304,
+          "hits": 22,
+          "coverage": 0.030555555555555555,
+          "middle_hits": 7,
+          "middle_coverage": 0.01023391812865497,
+          "matched": 31,
+          "reverse": 0.7380952380952381,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 20,
+          "middle_matched": 10,
+          "middle_distant": 0,
+          "reverse_full": 31,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              42,
+              31,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        },
+        "strict": {
+          "faces": 38,
+          "area_cm2": 0.004768406703106059,
+          "hits": 18,
+          "coverage": 0.025,
+          "middle_hits": 5,
+          "middle_coverage": 0.007309941520467836,
+          "matched": 27,
+          "reverse": 0.7105263157894737,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 18,
+          "middle_matched": 8,
+          "middle_distant": 0,
+          "reverse_full": 27,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              38,
+              27,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        }
+      },
+      "cpu": 1.4899999999999998,
+      "records": [
+        {
+          "degree": 3,
+          "span": 3,
+          "unseen": 16,
+          "edge_score": 15.577256128608356,
+          "faces": 42,
+          "ct": "f15851b961910085c77eab57315fdbcb8e6691f7d466604055e14dc5ac41c615",
+          "blocks": 40
+        }
+      ],
+      "reason": "insufficient",
+      "prompt_sha256": "ba4f692cfd505278a53c5ea2d8bcd548768bdc2dbc98981e925832f6d041e2ba",
+      "geometry_sha256": "492982a0bd2153aec90aed24fef888501da845c64aa837a03ed44182ffc8f2a8"
+    },
+    "PHerc0172-3": {
+      "methods": {
+        "straight": {
+          "faces": 1440,
+          "area_cm2": 0.200995532070948,
+          "hits": 31,
+          "coverage": 0.043055555555555555,
+          "middle_hits": 0,
+          "middle_coverage": 0.0,
+          "matched": 63,
+          "reverse": 0.04375,
+          "distant": 1345,
+          "distant_rate": 0.9340277777777778,
+          "irregular": 0,
+          "middle_faces": 1368,
+          "middle_matched": 0,
+          "middle_distant": 1345,
+          "reverse_full": 63,
+          "distant_full": 1345,
+          "worst_component": 1345,
+          "steps": [
+            [
+              288,
+              63,
+              193,
+              193
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "ok": {
+          "faces": 3,
+          "area_cm2": 0.0003940894533940097,
+          "hits": 3,
+          "coverage": 0.004166666666666667,
+          "middle_hits": 0,
+          "middle_coverage": 0.0,
+          "matched": 3,
+          "reverse": 1.0,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 0,
+          "middle_matched": 0,
+          "middle_distant": 0,
+          "reverse_full": 3,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        },
+        "strict": {
+          "faces": 3,
+          "area_cm2": 0.0003940894533940097,
+          "hits": 3,
+          "coverage": 0.004166666666666667,
+          "middle_hits": 0,
+          "middle_coverage": 0.0,
+          "matched": 3,
+          "reverse": 1.0,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 0,
+          "middle_matched": 0,
+          "middle_distant": 0,
+          "reverse_full": 3,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        }
+      },
+      "cpu": 1.5299999999999998,
+      "records": [
+        {
+          "degree": 0,
+          "span": 0,
+          "unseen": 11,
+          "edge_score": 11.037313189626087,
+          "faces": 3,
+          "ct": "adb00950fa99a14a6db976bf05f4efbfc62ab956c8d8e51855232a6f03b18e79",
+          "blocks": 39
+        }
+      ],
+      "reason": "insufficient",
+      "prompt_sha256": "b82156b1e312a8cd7d22dcb5d37c82e8c9c76b0e1d60f6287893e1c01c5ac547",
+      "geometry_sha256": "8ef85733938b935897f3c03c04a472051e8d4a96596e8e16afe1e1e2077640eb"
+    },
+    "PHerc0172-4": {
+      "methods": {
+        "straight": {
+          "faces": 1440,
+          "area_cm2": 0.2012859146938143,
+          "hits": 54,
+          "coverage": 0.075,
+          "middle_hits": 23,
+          "middle_coverage": 0.033625730994152045,
+          "matched": 96,
+          "reverse": 0.06666666666666667,
+          "distant": 1254,
+          "distant_rate": 0.8708333333333333,
+          "irregular": 0,
+          "middle_faces": 1368,
+          "middle_matched": 35,
+          "middle_distant": 1254,
+          "reverse_full": 96,
+          "distant_full": 1250,
+          "worst_component": 1192,
+          "steps": [
+            [
+              288,
+              62,
+              193,
+              193
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              3,
+              281,
+              281
+            ],
+            [
+              288,
+              28,
+              216,
+              112
+            ],
+            [
+              288,
+              3,
+              272,
+              253
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "ok": {
+          "faces": 28,
+          "area_cm2": 0.003517401819801557,
+          "hits": 19,
+          "coverage": 0.02638888888888889,
+          "middle_hits": 5,
+          "middle_coverage": 0.007309941520467836,
+          "matched": 26,
+          "reverse": 0.9285714285714286,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 8,
+          "middle_matched": 8,
+          "middle_distant": 0,
+          "reverse_full": 26,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              28,
+              26,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        },
+        "strict": {
+          "faces": 26,
+          "area_cm2": 0.003267264529190952,
+          "hits": 17,
+          "coverage": 0.02361111111111111,
+          "middle_hits": 5,
+          "middle_coverage": 0.007309941520467836,
+          "matched": 24,
+          "reverse": 0.9230769230769231,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 8,
+          "middle_matched": 8,
+          "middle_distant": 0,
+          "reverse_full": 24,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              26,
+              24,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        }
+      },
+      "cpu": 1.7800000000000002,
+      "records": [
+        {
+          "degree": 0,
+          "span": 0,
+          "unseen": 19,
+          "edge_score": 15.402580678576848,
+          "faces": 28,
+          "ct": "712ec2e7da418990490adff23670c7368a80d4108ee59a28d1ca6a983ee6dd61",
+          "blocks": 33
+        }
+      ],
+      "reason": "insufficient",
+      "prompt_sha256": "67c391654e3ebd0d2aab4cac4c0af731b06efc9a4242100078f0d3c8ae6bf0f0",
+      "geometry_sha256": "08219a21190b82ea07c47ab788a62a905af3ef2e8a5f7b3d2755ba16ee065bf1"
+    },
+    "PHerc0343P-1": {
+      "methods": {
+        "straight": {
+          "faces": 1440,
+          "area_cm2": 0.24038848139884444,
+          "hits": 127,
+          "coverage": 0.1763888888888889,
+          "middle_hits": 92,
+          "middle_coverage": 0.13450292397660818,
+          "matched": 251,
+          "reverse": 0.17430555555555555,
+          "distant": 1094,
+          "distant_rate": 0.7597222222222222,
+          "irregular": 0,
+          "middle_faces": 1368,
+          "middle_matched": 182,
+          "middle_distant": 1094,
+          "reverse_full": 251,
+          "distant_full": 1094,
+          "worst_component": 840,
+          "steps": [
+            [
+              288,
+              190,
+              64,
+              64
+            ],
+            [
+              288,
+              44,
+              205,
+              144
+            ],
+            [
+              288,
+              17,
+              249,
+              187
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "ok": {
+          "faces": 352,
+          "area_cm2": 0.054261738887826816,
+          "hits": 153,
+          "coverage": 0.2125,
+          "middle_hits": 124,
+          "middle_coverage": 0.18128654970760233,
+          "matched": 305,
+          "reverse": 0.8664772727272727,
+          "distant": 4,
+          "distant_rate": 0.011363636363636364,
+          "irregular": 0,
+          "middle_faces": 295,
+          "middle_matched": 248,
+          "middle_distant": 4,
+          "reverse_full": 305,
+          "distant_full": 4,
+          "worst_component": 3,
+          "steps": [
+            [
+              218,
+              187,
+              4,
+              3
+            ],
+            [
+              134,
+              118,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        },
+        "strict": {
+          "faces": 329,
+          "area_cm2": 0.05053872681421616,
+          "hits": 144,
+          "coverage": 0.2,
+          "middle_hits": 116,
+          "middle_coverage": 0.1695906432748538,
+          "matched": 283,
+          "reverse": 0.8601823708206687,
+          "distant": 4,
+          "distant_rate": 0.0121580547112462,
+          "irregular": 0,
+          "middle_faces": 275,
+          "middle_matched": 229,
+          "middle_distant": 4,
+          "reverse_full": 283,
+          "distant_full": 4,
+          "worst_component": 3,
+          "steps": [
+            [
+              212,
+              181,
+              4,
+              3
+            ],
+            [
+              117,
+              102,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        }
+      },
+      "cpu": 3.660000000000001,
+      "records": [
+        {
+          "degree": 26,
+          "span": 25,
+          "unseen": 0,
+          "edge_score": 12.05148381662842,
+          "faces": 218,
+          "ct": "9dfc2ed097c24f64307e33802d9c3081942d9fe7488351db1ca68136e750e6b2",
+          "blocks": 41
+        },
+        {
+          "degree": 6,
+          "span": 5,
+          "unseen": 1,
+          "edge_score": 25.235581205939447,
+          "faces": 140,
+          "ct": "a5ea36f4141d681f79417fda269feb9648cb646f707d1fa646b9b1705692f937",
+          "blocks": 40
+        }
+      ],
+      "reason": "insufficient",
+      "prompt_sha256": "fa7dedc20bb4c6b7272b95444a321437fad71eec742e20bb02ccf2f58dd24e9b",
+      "geometry_sha256": "3d8ff6a868bcad0bc24a8dbe97e8531d2c6e72c8d0330ea75fee78da106631e7"
+    },
+    "PHerc0500P2-1": {
+      "methods": {
+        "straight": {
+          "faces": 1440,
+          "area_cm2": 0.27762483595321735,
+          "hits": 124,
+          "coverage": 0.17222222222222222,
+          "middle_hits": 93,
+          "middle_coverage": 0.13596491228070176,
+          "matched": 244,
+          "reverse": 0.16944444444444445,
+          "distant": 1010,
+          "distant_rate": 0.7013888888888888,
+          "irregular": 0,
+          "middle_faces": 1368,
+          "middle_matched": 181,
+          "middle_distant": 1010,
+          "reverse_full": 249,
+          "distant_full": 1003,
+          "worst_component": 807,
+          "steps": [
+            [
+              288,
+              105,
+              115,
+              100
+            ],
+            [
+              288,
+              52,
+              184,
+              84
+            ],
+            [
+              288,
+              36,
+              211,
+              92
+            ],
+            [
+              288,
+              48,
+              217,
+              113
+            ],
+            [
+              288,
+              8,
+              276,
+              276
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "ok": {
+          "faces": 979,
+          "area_cm2": 0.17470219285476915,
+          "hits": 442,
+          "coverage": 0.6138888888888889,
+          "middle_hits": 408,
+          "middle_coverage": 0.5964912280701754,
+          "matched": 825,
+          "reverse": 0.8426966292134831,
+          "distant": 13,
+          "distant_rate": 0.013278855975485188,
+          "irregular": 0,
+          "middle_faces": 911,
+          "middle_matched": 757,
+          "middle_distant": 13,
+          "reverse_full": 839,
+          "distant_full": 6,
+          "worst_component": 4,
+          "steps": [
+            [
+              246,
+              246,
+              0,
+              0
+            ],
+            [
+              199,
+              164,
+              0,
+              0
+            ],
+            [
+              244,
+              168,
+              2,
+              2
+            ],
+            [
+              238,
+              211,
+              4,
+              4
+            ],
+            [
+              52,
+              50,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "strict": {
+          "faces": 863,
+          "area_cm2": 0.15371343700375073,
+          "hits": 386,
+          "coverage": 0.5361111111111111,
+          "middle_hits": 356,
+          "middle_coverage": 0.52046783625731,
+          "matched": 731,
+          "reverse": 0.847045191193511,
+          "distant": 6,
+          "distant_rate": 0.006952491309385863,
+          "irregular": 0,
+          "middle_faces": 803,
+          "middle_matched": 671,
+          "middle_distant": 6,
+          "reverse_full": 739,
+          "distant_full": 2,
+          "worst_component": 2,
+          "steps": [
+            [
+              238,
+              238,
+              0,
+              0
+            ],
+            [
+              199,
+              164,
+              0,
+              0
+            ],
+            [
+              244,
+              168,
+              2,
+              2
+            ],
+            [
+              182,
+              169,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        }
+      },
+      "cpu": 9.89,
+      "records": [
+        {
+          "degree": 34,
+          "span": 33,
+          "unseen": 2,
+          "edge_score": 9.40049441431216,
+          "faces": 246,
+          "ct": "ca81bd1131446d7a2806828fb84ed90dd39e873ba36df35ba281ab4666739d54",
+          "blocks": 43
+        },
+        {
+          "degree": 30,
+          "span": 36,
+          "unseen": 5,
+          "edge_score": 6.618355560553731,
+          "faces": 199,
+          "ct": "2d9c936c2a2525b6eba0109c68bc5ba38c0095593dd4d6014bac285a3ef1a25f",
+          "blocks": 34
+        },
+        {
+          "degree": 37,
+          "span": 36,
+          "unseen": 0,
+          "edge_score": 7.052992370980493,
+          "faces": 253,
+          "ct": "9b26d3d2f165f26f7e7aa0f326f5812a8ce18afae6e1176921374c108266d330",
+          "blocks": 28
+        },
+        {
+          "degree": 24,
+          "span": 34,
+          "unseen": 10,
+          "edge_score": 14.244278800645642,
+          "faces": 240,
+          "ct": "152ab57df5ca3aef849b0c81eb10884858cab0ebda4f7ef2ec476dae0b2a7161",
+          "blocks": 30
+        },
+        {
+          "degree": 3,
+          "span": 2,
+          "unseen": 3,
+          "edge_score": 20.837014231696575,
+          "faces": 63,
+          "ct": "7a9c5e5aaab0e11076d59de6f2ac0e5a2dbee5bcef439f5f01c220eff67048ed",
+          "blocks": 42
+        }
+      ],
+      "reason": "complete",
+      "prompt_sha256": "9ce250455d981879fdd54713e66557568af092f97de590d9ba0484aa5a2f3b98",
+      "geometry_sha256": "233ba872c61ec08a2e0071d29fe1fd934a82ba8ec58051c237cf74c50e0ee8eb"
+    },
+    "PHerc0500P2-2": {
+      "methods": {
+        "straight": {
+          "faces": 1440,
+          "area_cm2": 0.27054527739400236,
+          "hits": 113,
+          "coverage": 0.15694444444444444,
+          "middle_hits": 77,
+          "middle_coverage": 0.11257309941520467,
+          "matched": 224,
+          "reverse": 0.15555555555555556,
+          "distant": 1168,
+          "distant_rate": 0.8111111111111111,
+          "irregular": 0,
+          "middle_faces": 1368,
+          "middle_matched": 152,
+          "middle_distant": 1168,
+          "reverse_full": 224,
+          "distant_full": 1168,
+          "worst_component": 1168,
+          "steps": [
+            [
+              288,
+              223,
+              28,
+              19
+            ],
+            [
+              288,
+              1,
+              276,
+              276
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ],
+            [
+              288,
+              0,
+              288,
+              288
+            ]
+          ],
+          "reached_last_row": true
+        },
+        "ok": {
+          "faces": 39,
+          "area_cm2": 0.006820844573872296,
+          "hits": 25,
+          "coverage": 0.034722222222222224,
+          "middle_hits": 8,
+          "middle_coverage": 0.011695906432748537,
+          "matched": 39,
+          "reverse": 1.0,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 12,
+          "middle_matched": 12,
+          "middle_distant": 0,
+          "reverse_full": 39,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              39,
+              39,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        },
+        "strict": {
+          "faces": 29,
+          "area_cm2": 0.0050819260185106735,
+          "hits": 18,
+          "coverage": 0.025,
+          "middle_hits": 4,
+          "middle_coverage": 0.005847953216374269,
+          "matched": 29,
+          "reverse": 1.0,
+          "distant": 0,
+          "distant_rate": 0.0,
+          "irregular": 0,
+          "middle_faces": 6,
+          "middle_matched": 6,
+          "middle_distant": 0,
+          "reverse_full": 29,
+          "distant_full": 0,
+          "worst_component": 0,
+          "steps": [
+            [
+              29,
+              29,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reached_last_row": false
+        }
+      },
+      "cpu": 1.7799999999999976,
+      "records": [
+        {
+          "degree": 0,
+          "span": 0,
+          "unseen": 19,
+          "edge_score": 20.73470847010456,
+          "faces": 39,
+          "ct": "b9f823d57514a20140c4c7ab857eefde9e2e446d4f6916adc0fda824eaad15d4",
+          "blocks": 43
+        }
+      ],
+      "reason": "insufficient",
+      "prompt_sha256": "bbd26ef687d697e594320d47d73d9024a93c153a84f3e3cc613f71764da2b963",
+      "geometry_sha256": "ee85cd734551514312555dd99c184acaab74dfeb808516fa57080bdedc6f9807"
+    }
+  },
+  "summary": {
+    "straight": {
+      "hits": 684,
+      "faces": 10080,
+      "reverse_full": 1351,
+      "distant_full": 8042,
+      "irregular": 0,
+      "equal_acquisition_coverage": 0.15069444444444446,
+      "large_distant_component": 7,
+      "reached_row_40": 7,
+      "reached_without_large_component": 0
+    },
+    "ok": {
+      "hits": 664,
+      "faces": 1443,
+      "reverse_full": 1243,
+      "distant_full": 10,
+      "irregular": 0,
+      "equal_acquisition_coverage": 0.1840277777777778,
+      "large_distant_component": 0,
+      "reached_row_40": 1,
+      "reached_without_large_component": 1
+    },
+    "strict": {
+      "hits": 586,
+      "faces": 1288,
+      "reverse_full": 1105,
+      "distant_full": 6,
+      "irregular": 0,
+      "equal_acquisition_coverage": 0.16458333333333333,
+      "large_distant_component": 0,
+      "reached_row_40": 0,
+      "reached_without_large_component": 0
+    }
+  },
+  "sources": {
+    "scroll_layers/_front.py": "961f47cc2a6360712d375dba64e9568f7fc84b6e82fbf4e72e2210f25aecd495",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/_geometry.py": "3c672b3d03df41a7aa6bff2938378eb43b15e8db655aa18d1b8c34dfa2a48ecb",
+    "scroll_layers/_agreement.py": "f2cd977e1579eb43a9366fbd7b8d7d705915269ebcf6d4a92d24ab9ce0c32520",
+    "scroll_layers/trace.py": "56eaf3895866c5144aca7feb86dd9e7b2027b75a048ffde82428771a5862c508",
+    "scroll_layers/volume.py": "3e7315945afe2ac5e54c75e0a3adb38546c2d690be7f77785024d32312af354c",
+    "scroll_layers/kernels.cpp": "3c1d9005ec8d784da6e8cd5999b9ffb2ee4237b85df08c61b671a371ba453a8b",
+    "scroll_layers/_bridge.py": "87f8da209e2e171ded4e2cede34ddfa3fb8a4e92d446c08f205f227d953ea3c9",
+    "scroll_layers/_registration.py": "0d9294d633e8b604c62caa9ff9808c30bbd013a0e207bcb4a8610212f6ac27ad",
+    "scroll_layers/review.py": "c8f6e1e86ad8e7cbe2ad21c4f633a683ea1c12de19f29eeb2de4dcc94fcfa2d5",
+    "scroll_layers/span.py": "aebb267fd9bd1410cfeb10309cddc23503443fa54c13a5be0335e098c55761d4",
+    "bench/span_predict.py": "c7a062063301ab971d57eea8bb073eca05e5f355a72c4b5e2ddfb7afd05413c7",
+    "scroll_layers/fiber.py": "3596db63beebe4db6abed054732f42b9f75f6d1ae7c647d4238b3e1e2cdee1fa",
+    "regions/rollout.py": "8fb7dff032d2c1690c31eb9af637db9d6009a5d175f657873ff09e789126145b"
+  }
+}

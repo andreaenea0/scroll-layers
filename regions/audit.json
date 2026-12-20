@@ -1,0 +1,27 @@
+{
+  "0009B-secondary": {
+    "alternate_diagonal_cm2": 2.7550644,
+    "possible_contacts": 0,
+    "tested_pairs": 3552
+  },
+  "0800-small": {
+    "alternate_diagonal_cm2": 1.08039801,
+    "possible_contacts": 0,
+    "tested_pairs": 1515
+  },
+  "0841-secondary": {
+    "alternate_diagonal_cm2": 2.46294201,
+    "possible_contacts": 0,
+    "tested_pairs": 3764
+  },
+  "1203-large": {
+    "alternate_diagonal_cm2": 3.24810272,
+    "possible_contacts": 0,
+    "tested_pairs": 1152
+  },
+  "1203-small": {
+    "alternate_diagonal_cm2": 1.2713562,
+    "possible_contacts": 0,
+    "tested_pairs": 108
+  }
+}

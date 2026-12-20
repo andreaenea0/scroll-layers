@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-12-20 05:27:18 UTC",
+  "scope": "Internal record of the simulated edit study. Selection rules and geometry of the twelve test sites are already fixed. Fitting the unedited geometry has started. We have evaluated no masks, corrections or target metrics on these twelve sites.",
+  "base_plan_sha256": "ae95a6dcafb783795b8ed9e2dae02d27db92bbf42aa1ea047250a2c3f57c0507",
+  "locations": "Use all twelve compact-screen 49-landmark proposals. The selector sees only the initial valid locations, landmark positions and risk matrix. Inspect a single ordered list at budgets 4, 8 and 16 per region, reusing prefixes. Mixed alternates an uncertainty-weighted distance score with farthest placement. Uniform uses only farthest placement. Risk uses uncertainty-weighted distance at all positions. Include three independent pseudorandom orderings per region defined by fixed SHA-256 seeds. No ground-truth access until ordered requests have been saved.",
+  "correction": "Optimistic simulation. For each requested position, choose the nearest point of the registered public reference within the surrounding six by six bilinear faces. This assumes a local chart correspondence that a person may lack. Ignore moves up to two voxels. Record displacements over 32 voxels as out of range and leave them alone. Move each remaining requested position and spread the displacement using a compact radial basis solve at radius nine pitches. Freeze original guides. Check topology, native CT and attachment again. Never resurrect previously rejected vertices.",
+  "outcomes": "Primary measures at 16 requested reviews are change in matched area and change in the count of proposed faces distant by at least eight native voxels, for mixed relative to no edits, farthest and the mean of three random policies. Also show actual moves, retained edits, coverage, newly matched and newly lost reference cells, reverse agreement, longest continuous region by area, distant connected components, CPU time and budgets four and eight. An area with no proposals stays in all coverage denominators. Count none of these as independent human observations. No claim of time saved or manual performance.",
+  "files": {
+    "regions/edits.py": "c24c6106cd167cf9e7f5ba1a3dedd5feec658eb55ce3b1c114f869bc09cad0ca",
+    "scroll_layers/adjust.py": "7149e6c37d077741600753479f018e1fe96083c896e5f98dd00ac2813ee5ab0e"
+  }
+}

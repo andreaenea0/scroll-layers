@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-20 08:43:18 UTC",
+  "scope": "Internal record of the review simulation. We explored marker rankings, radii and thresholds using 439 development starts. All underlying tracer outcomes, including the PHerc0257 error in the 174-site set, are already public or available to this project. Save all marker positions on the remaining 216 and 174 sites before simulating answers. These are new tests of review locations on previously evaluated pairs of surfaces.",
+  "selection": "Choose the longer CT accept or fiber-screened grid, breaking ties in favor of CT accept. At each central face center x, approximate the nearest point of the other grid. Let d be its distance and s the absolute separation projected onto the proposed normal. Select a maximum of log(1+d/5) + 0.35 log(1+s/3). Break ties near the middle of the far edge. If the second grid has no cells use the same fallback.",
+  "review": "One ideal binary label per nonempty central area. Reject if the center of the marked face is at least 6 native voxels from the target surface. On a rejection remove vertices within 70 nominal voxels on the chart and remove unanchored faces. Never substitute predicted coordinates. Compare with the central and distal controls and five deterministic uniform choices. Vary the rejection cutoff by 2 voxels in both directions. The review label is simulated using a published reference, so no unaided tracing or human efficiency claim follows.",
+  "outcomes": "Primary counts are distant faces removed and matched faces lost from the identical candidate. Also measure coverage, active starts and reverse agreement. Report the full 174 and 216 sets separately with empty starts included. Provide the development results separately. Never score the best of multiple marker locations.",
+  "sources": {
+    "scroll_layers/spot.py": "203f7a5646c31bef94566cf9dfdc09441bfaba6681f779881fa8c05d7b073816",
+    "scroll_layers/proposals.py": "65022958ecc4d4caf13c59c76e06d52b882adba79430d4fb4e60f4a1a6512385",
+    "bench/spot_trial.py": "482daf76830e9c987078b02fa8c6b0324282d566a4caff426e1bc76a5d385a29",
+    "bench/entry.py": "e50b69910ad8c03322f455485a4d7226e85af10081ba9f044d6cb73b0605e68f",
+    "bench/metric.py": "644e32f8afb24713cd15655d3234005e690b75fb170bbfd5538972c782dab77d",
+    "bench/aggregate.py": "b107c1b38bb62568421db3ef2dddfe6507a560fd3477d1d4c2c831fa2a6c1057",
+    "bench/sources.py": "eb3988162b760002e1c5d34c31fb503566a652abde7b6300273ad51663a18d61"
+  }
+}

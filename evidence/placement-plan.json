@@ -1,0 +1,7 @@
+{
+  "experiment": "Sensitivity of guided CT tracing to errors in the landmark positions",
+  "fixed_utc": "2026-12-20 01:53:25 UTC",
+  "base": "All eight previously scored cases of the five-scroll auto-plan study. Reuse its detached curves, existing native CT and target meshes. This is a retrospective robustness test prompted by review.",
+  "arms": "Keep true reference geometry and search denominators unchanged. Original auto and its spline. Two repeat predictions with auto and its paired spline. For jitter use a deterministic plus or minus two voxel displacement along the normal computed using finite differences of the sparse guide coordinates. Signs come from the low bit of SHA-256('jitter-v1/'+name+'/'+row_index+'/'+column_index) using the final byte, positive if odd. For slip, use the same normal jitter plus a tangential shift of one nominal pitch (20 native voxels) along the interpolated lateral direction on odd-numbered guide rows (zero-based). The shift models a one-column correspondence error. Both arms include endpoints. No new reference samples or CT measurements are used to perturb guides.",
+  "scoring": "Same 4 voxel, oriented cosine 0.8, 8 voxel distant and interior rules as the second study. Report all starts, no exclusions. Average cases within scroll and then average scrolls. A rejected prompt or blank output counts as zero coverage. Include count of failures. No changes to the previously scored algorithm."
+}

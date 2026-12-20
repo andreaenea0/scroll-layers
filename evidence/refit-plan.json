@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-20 08:19:24 UTC",
+  "scope": "Internal record before scoring our CT refit on the 14 replication windows and on the 242 + 20 pool masks. All these packages are public. The baseline outcomes, donor study results, input profiles and missingness were already known. Development used the other 24 PHerc.9B windows. We did not fit a model. Repeated traces and scans preclude interpreting gaps as independent trials.",
+  "primary": "All 242 masks in the vc-inpaint-trust v0.1.0 comparison after the original authors' alignment exclusion. Use standard Inpaint at every withheld position versus refit with strict CT observation. Average absolute normal error over all 48,918 removed vertices. Use the same input frame and fixed target normals for both methods. Where refit abstains, count the supplied fill at every position.",
+  "secondary": "Report counts above 4 and 8 voxels and new crossings, per-scan results and means by gap. Show the supported and trusted input subsets, never changing those flags after correction. Use paired resampling by source trace within scan with 10,000 replicates for descriptive intervals. Report compact mode and the 20 excluded PHerc1447 gaps separately. Also report the paired 14 PHerc.9B replication masks separately from their 24 development examples.",
+  "geometry": "No second trace, hidden interior coordinates, external network weights or upstream trust masks enter the correction. Use the measured collar, supplied Inpaint fill, and CT in the same frame. PHerc.9B uses acquisition 20250820154339 level 2. PHerc0139, PHerc0800 and PHerc1447 use the acquisitions specified by bench/refit_trial.py at level zero.",
+  "visuals": "For the multi-scan comparison show the first mask of the first lexicographic run for each scan excluding the alignment-gated trace, as well as an example with the greatest increase and greatest decrease in per-hole mean absolute error across the 242. Always use identical CT windows for alternatives.",
+  "sources": {
+    "bench/overlap_inputs.py": "5bc6fcbb0e0a22b3d8497950bd322a628fbe92355573694515f7398c63306201",
+    "bench/overlap_pool.py": "4e86094984a7c4565a17d7ae768c39dd63a4d34c97a286c492d78216e113c3fd",
+    "bench/overlap_trial.py": "736b4fae43b96fb80ec2e51ecbe378439f082b4aa061b1f1042cfc1fbf3f7281",
+    "bench/refit_trial.py": "cf5f9a455b1ef6491f60ec177954cbcbb1279a730b9a5cd0124c3249fb95ca0c",
+    "scroll_layers/_geometry.py": "3c672b3d03df41a7aa6bff2938378eb43b15e8db655aa18d1b8c34dfa2a48ecb",
+    "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+    "scroll_layers/_patch.py": "491c7915104dfc9357afc7f1375bea9a730990be5e70e7ca770e206cdcee0c2f",
+    "scroll_layers/_profiles.py": "6179f37a177bb465d6204fea39d55f9de7d449df955588cf7f6aafa19359252a",
+    "scroll_layers/_projection.py": "9f5a18d42fb35d4cd21d993d4516e6dd53037f070e71b7508fcb1a0978cb5b64",
+    "scroll_layers/_tangent.py": "4f1ea5632934546da2407e607e86e17d294430775c3f8f60fc83eb8baf0fc25f",
+    "scroll_layers/enclosure.cpp": "6fd3ce36f4328ea6cd14f7556718d23118a696b8711b2a0d58a4082678308db2",
+    "scroll_layers/holes.py": "5e58fcae8ffc1490f84a2f2bd6cb449dd82d3ead80249ea7de174198a69742b8",
+    "scroll_layers/kernels.cpp": "3c1d9005ec8d784da6e8cd5999b9ffb2ee4237b85df08c61b671a371ba453a8b",
+    "scroll_layers/lattice.py": "905341d73e044e1628eaa31be49fbb030a30e23f303a95fbd05e11d454b5ed68",
+    "scroll_layers/overlap.py": "b6fbf11233262ef52ec873abd6876b4c059f700132e16a05aae8941bb78bb36a",
+    "scroll_layers/refit.py": "54ebb2335b80a30eb8d3fb47e67cec5edef32c0fb14ac62aed85cbebf4857341",
+    "scroll_layers/refit_cli.py": "a64ec36d980e559549b64ae034bfedca43cbf18dc3e99d926876e37164c0ba68",
+    "scroll_layers/scan.py": "dd230da6432a3eab6dfee875ce72ab28e56f780e1486746b5ba7eb01fd5d64c6",
+    "scroll_layers/screen.py": "36329527340a2b59f233eba4f510217fc0ad74b108d6b8291afeba9e524df4f6",
+    "scroll_layers/span.py": "aebb267fd9bd1410cfeb10309cddc23503443fa54c13a5be0335e098c55761d4",
+    "scroll_layers/transport.py": "1a2721cbd08ea65e5df12b72c048d791a9aa02b44104a4c731d7d92b19fbd948",
+    "scroll_layers/volume.py": "3e7315945afe2ac5e54c75e0a3adb38546c2d690be7f77785024d32312af354c"
+  }
+}

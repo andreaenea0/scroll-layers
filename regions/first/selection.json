@@ -1,0 +1,212 @@
+{
+  "all_guides_sha256": "a44279611462cceda1dbfe7a5b423214fb1fbd8b7f205367429a77f2c47741cc",
+  "cases": {
+    "0009B-secondary": {
+      "angular_dispersion_deg": 16.88332,
+      "area_cm2": 2.75505927,
+      "bbox_xyz": [
+        [
+          4015.728759765625,
+          3580.4111328125,
+          5582.36181640625
+        ],
+        [
+          5898.97607421875,
+          3887.43603515625,
+          7498.74658203125
+        ]
+      ],
+      "candidates_examined_by_source": {
+        "96": {
+          "20250510172639": 8280
+        }
+      },
+      "cells_per_side": 96,
+      "column": 63,
+      "grid_sha256": "ea8897eee69f6147555bc3a770b8d318c147bda4f9db4012a6baaf936bc0085d",
+      "guides_sha256": "1b1014fb2d746ee61af184cce9429d7e4339256b5dc4d5c472524faaeb13809c",
+      "hash_rank": 1,
+      "max_adjacent_turn_deg": 49.98334,
+      "min_corner_jacobian": 362.305433,
+      "rank_sha256": "0005174bf305716e77bf2a4157c795ae3d723934ede4ff67159352b78c59882a",
+      "registration": "direct",
+      "row": 125,
+      "scroll": "PHerc0009B",
+      "segment": "20250510172639",
+      "source_url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/segments/20250510172639/mesh/20250510172639-on-20250521125136-8.64um.tifxyz",
+      "volume": "20250521125136",
+      "voxel_um": 8.64
+    },
+    "0800-small": {
+      "angular_dispersion_deg": 16.98252,
+      "area_cm2": 1.08039698,
+      "bbox_xyz": [
+        [
+          2988.491943359375,
+          5712.9951171875,
+          11392.3076171875
+        ],
+        [
+          4022.626220703125,
+          6815.732421875,
+          12580.37890625
+        ]
+      ],
+      "candidates_examined_by_source": {
+        "60": {
+          "20251028220042": 0,
+          "20251028220955": 0,
+          "20251028222030": 10,
+          "20251028225813": 0,
+          "20251029010146": 0
+        }
+      },
+      "cells_per_side": 60,
+      "column": 35,
+      "grid_sha256": "9d558ea00425638b3a8b519f62c1dd4e21a73210bac0207805d878caa0e751de",
+      "guides_sha256": "79758186a63951a6297c9e4514300f38c2bcc5188396649c361be3a52ac1051a",
+      "hash_rank": 1,
+      "max_adjacent_turn_deg": 25.6,
+      "min_corner_jacobian": 381.736954,
+      "rank_sha256": "21a2c78e90b6346e05235f85a02aaa0902bb428bb58f101aa344ed4d22f2ad38",
+      "registration": "direct",
+      "row": 35,
+      "scroll": "PHerc0800",
+      "segment": "20251028222030",
+      "source_url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0800/segments/20251028222030-auto_grown_20251028222030940/mesh/20251028222030-on-20250521135224-8.64um.tifxyz",
+      "volume": "20250521135224",
+      "voxel_um": 8.64
+    },
+    "0841-secondary": {
+      "angular_dispersion_deg": 38.15245,
+      "area_cm2": 2.46301443,
+      "bbox_xyz": [
+        [
+          2697.1142578125,
+          3265.39990234375,
+          13832.328125
+        ],
+        [
+          4122.9619140625,
+          4614.79833984375,
+          15622.66015625
+        ]
+      ],
+      "candidates_examined_by_source": {
+        "84": {
+          "20260220213127-w00": 821
+        },
+        "96": {
+          "20260220213127-w00": 34
+        }
+      },
+      "cells_per_side": 84,
+      "column": 120,
+      "grid_sha256": "0a1e5e9a90247e2c04baf4c93d3a0f24590423a7639db5bcc4704835a33f0789",
+      "guides_sha256": "c72ba9296902afa3b3eb3725de7dd88bce2ac681ba2086f0fe82a546cbda515c",
+      "hash_rank": 20,
+      "max_adjacent_turn_deg": 79.46138,
+      "min_corner_jacobian": 136.924085,
+      "rank_sha256": "0526bfe9598f5659ba0f1c87b93aa50e16c85a139ad721b4c3aa41cbae6c098c",
+      "registration": "direct",
+      "row": 81,
+      "scroll": "PHerc0841",
+      "segment": "20260220213127-w00",
+      "source_url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/segments/20260220213127-w00/mesh/20260220213127-on-20250821151531-9.366um.tifxyz",
+      "volume": "20250821151531",
+      "voxel_um": 9.366
+    },
+    "1203-large": {
+      "angular_dispersion_deg": 25.02601,
+      "area_cm2": 3.24856947,
+      "bbox_xyz": [
+        [
+          2004.404541015625,
+          3667.813720703125,
+          5713.341796875
+        ],
+        [
+          4377.4677734375,
+          4139.91064453125,
+          8245.7060546875
+        ]
+      ],
+      "candidates_examined_by_source": {
+        "96": {
+          "auto_grown_20250923163219195": 0,
+          "auto_grown_20250923163227956": 0,
+          "auto_grown_20250923163230146": 0,
+          "auto_grown_20250923163231537": 0,
+          "auto_grown_20250923163331524": 0,
+          "auto_grown_20250923164241632": 0,
+          "auto_grown_20250923164608661": 0,
+          "auto_grown_20250923164615417": 0,
+          "auto_grown_20250925165041633": 0,
+          "auto_grown_20250925223153537": 0,
+          "auto_grown_20250929222256117": 0,
+          "auto_grown_20250930000321811": 12,
+          "auto_grown_20250930104534929": 0,
+          "auto_grown_20251005221856743": 0,
+          "auto_grown_20251005230118636": 84,
+          "auto_grown_20251005230830030": 0,
+          "auto_grown_20251005230830031": 0
+        }
+      },
+      "cells_per_side": 96,
+      "column": 46,
+      "grid_sha256": "20a0a80962f2939fcc293c698d78d4532cefb9b8690102e0e06334ffa90a6a16",
+      "guides_sha256": "1e224fcd4ed3344afa4ca60945b359d6ef69887eacad1dd51728d201a826f251",
+      "hash_rank": 1,
+      "max_adjacent_turn_deg": 84.49019,
+      "min_corner_jacobian": 99.075031,
+      "rank_sha256": "008214658a9fca64f16ed7e35814ba713ac7c4ca97471c0bcb3c4b67c2eb8cf4",
+      "registration": "inferred_from_raw_scale",
+      "row": 34,
+      "scroll": "PHerc1203",
+      "segment": "auto_grown_20251005230118636",
+      "source_url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1203/segments/raw/auto_grown_20251005230118636",
+      "volume": "20250820131727",
+      "voxel_um": 9.362
+    },
+    "1203-small": {
+      "angular_dispersion_deg": 28.82042,
+      "area_cm2": 1.27140909,
+      "bbox_xyz": [
+        [
+          3432.006591796875,
+          2170.72509765625,
+          6301.6884765625
+        ],
+        [
+          4807.4482421875,
+          3104.490478515625,
+          7843.49951171875
+        ]
+      ],
+      "candidates_examined_by_source": {
+        "60": {
+          "auto_grown_20250923164608661": 420,
+          "auto_grown_20250929222256117": 217
+        }
+      },
+      "cells_per_side": 60,
+      "column": 62,
+      "grid_sha256": "d643a453ab2a7f072af7b954e50238724267cfbf1d65ec7dbd30d3e046fdff38",
+      "guides_sha256": "981396532765eb872da281251f407c45d062a83000a11cef077c4ccb804095b7",
+      "hash_rank": 1,
+      "max_adjacent_turn_deg": 57.60819,
+      "min_corner_jacobian": 265.860905,
+      "rank_sha256": "00df433be805c7f4eeda354fac1984c9bc38f22b29db49e33acdff986c3f48f1",
+      "registration": "inferred_from_raw_scale",
+      "row": 68,
+      "scroll": "PHerc1203",
+      "segment": "auto_grown_20250929222256117",
+      "source_url": "https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc1203/segments/raw/auto_grown_20250929222256117",
+      "volume": "20250820131727",
+      "voxel_um": 9.362
+    }
+  },
+  "rule": "sparse-guide-geometry-01",
+  "sources_sha256": "4963c11e82b0b16e10f666161b4d109dfc3a63abfbc1f15bc583d86d6d7b998d",
+  "stress_guides_sha256": "5770bdb9826ba7c76ae133fc7292614f0ed99ac44bf15059d75e67f3f76ce1ea"
+}

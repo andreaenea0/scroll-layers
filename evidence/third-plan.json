@@ -1,0 +1,92 @@
+{
+  "scope": "Third, geographically separate study of guide-based reconstruction and continuing a rim. New accessions for this benchmark, selected after inspecting the first 13 crops. PHerc0343P may be associated with PHerc0343, so count acquisitions and avoid independence claims. No numerical model or weights will be chosen from results on these test regions. New methods and settings will be fixed separately before scoring.",
+  "recorded_utc": "2026-12-20 02:26:37 UTC",
+  "series": {
+    "PHerc0172": [
+      "20241024131839",
+      7.91
+    ],
+    "PHerc0343P": [
+      "20250521134555",
+      8.64
+    ],
+    "PHerc0500P2": [
+      "20250820143440",
+      9.362
+    ]
+  },
+  "selection": "Up to four regions per acquisition. Use up to the first twelve non-raw segments by SHA256('final-guide-v1/'+public_prefix), each with registered pitch-20 geometry on the specified native scan and at most 9,000,000 bytes per coordinate plane. Skip incompatible sources with a recorded reason. Iterate over sources once taking up to one region per source, then repeat if necessary to reach four. Prefer 72 cells, then 60, in the existing regions.regions.options hash order with name 'validation-'+accession. Use inspect with the existing minimum area of 1 cm2, 12 to 55 degrees normal dispersion, no remote neighbors within 8 voxels and all cells intact. Require separate bounding boxes with more than 320 voxels in at least one axis within each acquisition. Require Guides validation at rows every 12 columns every 3. No image or score-based selection. Regions smaller than 1 cm2 or incompatible acquisition transforms are ineligible.",
+  "prompts": "Only public curve positions, row and column indices, and native CT may enter guided prediction. The rim-only portion will start from two selected rows. Only its first step gets a rim from the original mesh. Keep full targets segregated, with a separate scoring pass and acquisition checks. Publish all accepted regions and all failures.",
+  "selected_only_from_public_geometry": {
+    "curves_sha256": "282fe7175f62f11a13b68b22a6aec5757f6eae3f9efe46fd46fc172b10b6f2bc",
+    "registration_sha256": "9f50a7192dead5166ca6c3a12343b364cb3c003542d72a17044e6fdc58f475e7",
+    "regions": 7,
+    "acquisitions": 3,
+    "reference_cm2": 9.7400642,
+    "anchors": 1176,
+    "vertices": 35695
+  },
+  "guided_protocol": {
+    "fixed_utc": "2026-12-20 03:14:34 UTC",
+    "primary": "register (automatic blend plus two symmetric CT profile alignment steps) against auto (original automatic blend), each with identical CT support, topology and connectivity tests.",
+    "controls": "Natural spline, one-way paths in both directions and their blend without masks are diagnostic, unfiltered controls. All receive the same curve positions. Include all seven areas, including any loss or abstention. Do not select among control methods after scoring.",
+    "metrics": "Coverage of all face centers from the reference at Euclidean distance <=4 voxels and normal cosine >=0.8. Report interior coverage beyond two face pitches from guide rows, reverse matches, distance >=8 voxels, irregularities, CPU time, and number of connected components. Average the seven areas within their respective acquisition first, then assign each acquisition equal weight. Report face counts as pooled counts.",
+    "review": "For each fitted surface, rank all nonempty 3 by 3 blocks using its own priority index. Count the distant and missed predicted cells in the first 20 percent of occupied tiles (ceil per region), against the expectation of the same number of uniform inspections without replacement. Also report 10 and 50 percent. No assumption that people catch the flagged errors.",
+    "limits": "These three acquisitions were held back from guided fitting choices. They give a small descriptive test with possible related accessions, insufficient for general accuracy claims. Cutout masks are tested separately. The rim-only rollout is a separate experiment, with settings to be fixed before scoring. The date is a project record, not a third-party preregistration.",
+    "files": {
+      "bench/metric.py": "644e32f8afb24713cd15655d3234005e690b75fb170bbfd5538972c782dab77d",
+      "bench/review_score.py": "2235f5e181073ebdd08c48086a1f0ae360e1c779ea07223909c708367857c09c",
+      "bench/span_predict.py": "c7a062063301ab971d57eea8bb073eca05e5f355a72c4b5e2ddfb7afd05413c7",
+      "bench/span_score.py": "03fd98173cb7ccd4e5f0e8a4f2766303ce781271726074eba547088a0ef73533",
+      "regions/regions.py": "55261f35dcbb7e8b40f920a2a39dccf1544f3381d1cb7b6a073b8b707815d20c",
+      "regions/third.py": "f55417908cbbc989e9865ad42636ffe9325c4f0902161dd44f96691d229a3d22",
+      "scroll_layers/_agreement.py": "f2cd977e1579eb43a9366fbd7b8d7d705915269ebcf6d4a92d24ab9ce0c32520",
+      "scroll_layers/_bridge.py": "87f8da209e2e171ded4e2cede34ddfa3fb8a4e92d446c08f205f227d953ea3c9",
+      "scroll_layers/_front.py": "961f47cc2a6360712d375dba64e9568f7fc84b6e82fbf4e72e2210f25aecd495",
+      "scroll_layers/_geometry.py": "3c672b3d03df41a7aa6bff2938378eb43b15e8db655aa18d1b8c34dfa2a48ecb",
+      "scroll_layers/_offset.py": "82883445e2ef712ab27136d8f97e2f7f185658d8926719d22ce1800acb7809a7",
+      "scroll_layers/_registration.py": "0d9294d633e8b604c62caa9ff9808c30bbd013a0e207bcb4a8610212f6ac27ad",
+      "scroll_layers/kernels.cpp": "3c1d9005ec8d784da6e8cd5999b9ffb2ee4237b85df08c61b671a371ba453a8b",
+      "scroll_layers/review.py": "c8f6e1e86ad8e7cbe2ad21c4f633a683ea1c12de19f29eeb2de4dcc94fcfa2d5",
+      "scroll_layers/span.py": "aebb267fd9bd1410cfeb10309cddc23503443fa54c13a5be0335e098c55761d4",
+      "scroll_layers/trace.py": "56eaf3895866c5144aca7feb86dd9e7b2027b75a048ffde82428771a5862c508",
+      "scroll_layers/volume.py": "3e7315945afe2ac5e54c75e0a3adb38546c2d690be7f77785024d32312af354c"
+    }
+  },
+  "gaps_protocol": {
+    "fixed_utc": "2026-12-20 03:42:01 UTC",
+    "task": "Fill hidden vertices at pitch 20 using a two-vertex collar and CT. Translate each of 50 real interior mask footprints, excluding the one larger than 500 vertices, once per reserved area in the prescribed hash order. Score all 350 cases (25,417 vertex positions including repeats), including failures and high-risk regions. Neighboring placements can overlap. The mask shapes come from development and do not simulate the cause of a natural gap.",
+    "selection": "The 650 development cases (13 areas times 50) were available for model and filter choice. The three new acquisitions above have not been used to choose settings. Fix translation by SHA256 of hole-shape-v1/<area>/<footprint>, first 32 bits for the row, next 32 for the column, modulo the number of placements at least four vertices from every edge.",
+    "primary": "Unfiltered adaptive (persistent two- and four-step profile corrections) against discrete bending minimization alone (bend). Secondary control ct2 (two-step profile corrections). Preserve all unmasked vertices and compare float32 results on masked vertices at the same indices. All methods use the identical masked crop, and the two CT methods use the identical image.",
+    "metrics": "Euclidean XYZ error <=4 voxels and >=8 voxels over all masked vertices. Average the per-area fractions first within acquisition and then equally over acquisitions. Pooled counts, cases with all errors <=4, any >=8, irregular faces and the median of within-case median absolute normal errors are secondary.",
+    "screen": "Report the entire unfiltered distribution and three optional all-or-nothing screens separately. Standard is the proposed default, strict and wide are sensitivity controls. All require CT support, local geometry tests and 5-voxel clearance from non-neighboring faces in the same crop. Count hits as a fraction of all missing vertices including abstentions. Report the fractions of vertices proposed, and accuracy within those vertices.",
+    "files": {
+      "scroll_layers/_patch.py": "491c7915104dfc9357afc7f1375bea9a730990be5e70e7ca770e206cdcee0c2f",
+      "scroll_layers/holes.py": "5e58fcae8ffc1490f84a2f2bd6cb449dd82d3ead80249ea7de174198a69742b8",
+      "regions/holes.py": "c67fb38e395dd16126cb95b47dce03179219c37c8ebcb173189975c3af1ef1c0",
+      "regions/footprints.json": "c29235aa1178343d9b9762883085ab7eb79f96339215ca5c81e5a51a84206b77"
+    }
+  },
+  "rim_protocol": {
+    "fixed_utc": "2026-12-20 04:26:08 UTC",
+    "task": "Continue a rim through five successive 160-voxel CT advances without target reinitialization. One pair of seven starting points per area from rows 3 and 4, every third column from the center column minus 9 through center plus 9 inclusive. The second row is the rim, the difference supplies its directions. No reference geometry is passed to the predictor after detachment.",
+    "primary": "Study the coverage of the cautiousness-unfiltered CT proposal (ok, default limit 17.5, CT support and geometric guards in place) against a straight extension from the same 14 XYZ values. Secondary mask strict uses the fiber risk ceiling 9 on the same trajectories. Stop rather than reset a failing rim. The number of solver calls is not a measure of successful continuation.",
+    "metrics": "Coverage on all 40 by 18 pitch-20 reference cells from grid row 4 to row 44 along the starting corridor. Average areas within acquisition then give the three acquisitions equal weight. For each proposal, pool reverse matches and distant cells against the entire reference crop, since a lateral departure is distinct from a normal error. The report also includes reverse and distant counts against the narrow target. A large distant region means 9 or more 4-connected cells at >=8 voxels from the full crop. Count sites reaching the last row with any accepted face, with and without large distant regions anywhere. An invalid initial rim scores zero coverage.",
+    "limits": "An experimental stress test on these seven registered regions. Algorithm chosen using separate development areas. Hidden intermediate proposals can affect later estimates. Each returned mask must remain attached to its starter. Distance to public geometry cannot establish a winding switch or a reading.",
+    "files": {
+      "regions/rollout.py": "8fb7dff032d2c1690c31eb9af637db9d6009a5d175f657873ff09e789126145b",
+      "scroll_layers/fiber.py": "3596db63beebe4db6abed054732f42b9f75f6d1ae7c647d4238b3e1e2cdee1fa"
+    }
+  },
+  "lattice_protocol": {
+    "fixed_utc": "2026-12-20 04:27:54 UTC",
+    "task": "Use 12-cell landmark spacings in both directions. Retain every fourth column in the detached 12 by 3 guides and remove the remaining marks before prediction. This leaves 330 supplied vertices (six grids of 49 and one of 36) over the same 35,695 reference vertices. Study 13 development areas separately. Landmark positions come from the reference, not from measured manual annotation work.",
+    "primary": "The released lattice method with its final mask against the unmasked tensor natural cubic through the same supplied coordinates. Exchange the two orthogonal CT estimates once, blend, take four profile iterations around fixed landmarks and check the rounded assembled mesh for support, local geometry and connection to a real landmark. No extra risk cut. Secondary controls include the unmasked candidate and the guided register study that took 1,176 prompts.",
+    "metrics": "Apply the metrics in guided_protocol on the same seven areas. Report equal-acquisition coverage, reverse matches, distance >=8 voxels, area on proposed faces, and coverage more than two pitches from marked rows. Include all abstentions in coverage. Count 3 by 3 review blocks as in guided_protocol at 10%, 20% and 50%, with uniform expectation, identifying distant predicted faces against the paired reference. Include individual cases, CPU seconds and CT digests.",
+    "limits": "These are precisely corresponding landmarks on intact regions. A sparse grid can be harder to identify by hand. This test does not measure annotation time. The primary metric averages over three acquisitions, not over seven independent scrolls. No change of algorithms, masks or thresholds on the basis of any of these results.",
+    "files": {
+      "regions/lattice.py": "99032277969af509daa4eacd05413e5383ce3bac39de06d99e5493a3b3f7c152",
+      "scroll_layers/lattice.py": "905341d73e044e1628eaa31be49fbb030a30e23f303a95fbd05e11d454b5ed68"
+    }
+  }
+}
