@@ -9,7 +9,7 @@
 
 *PHerc. 139, winding 35. The amber line crosses an air gap in the native XY slice at Z 4176. The green line follows the sheet more closely. Horizontal fibers reappear in the center of the corrected CT render. The upper right is still missing. This is the largest recovery in our [24 development regions](recto/flow/development.md), with geometric scores above the images.*
 
-**[Reproduce this recovery in Python](recto/flow/README.md#try-the-winding-35-recovery)** · Anchored profile flow uses public M7 predictions and, when needed, raw CT. It handles complete rectangular additions on the fine PHerc. 139 grid. It needs no ink labels or reference solution. [Follow-up study on 36 separate areas](recto/flow/windows.md).
+**[Reproduce this recovery in Python](recto/flow/README.md#try-the-winding-35-recovery)** · Anchored profile flow uses public M7 predictions and, when needed, raw CT. It handles complete rectangular additions on the fine PHerc. 139 grid. It needs no ink labels or reference solution. [On 30 additional areas](recto/flow/results.md) the mean score went from 71.99 to 73.88 and the missed-or-far rate from 19.43% to 15.28%. Close agreement within two voxels fell from 57.18% to 54.64%. Inspect both versions before accepting a change.
 
 **For a VC3D before and after pair**, the browser and [Node.js tools](recto/native.md) provide a separate CT-only correction for a wider range of input shapes and scans. They use calibration or a persistent shift and do not run the Python flow solver.
 
@@ -28,7 +28,7 @@ On [44 public one-sided tests](recto/carry.md) on PHerc. 139, the persistent ref
 
 The 44 trials cover 12 locations with some overlapping targets. Eighteen trials informed development. The [20 additional windows](recto/windows.md) exclude all upstream test locations. Both studies use a fine grid on the same scan. On [coarse FoldBridge traces across seven scrolls](recto/field.md#results) only 11 of 25 improved at two voxels. Inspect those proposals individually.
 
-**What about ink?** On [24 labeled regions on five other PHerc. 139 windings](recto/reading.md), Reader V4 was effectively tied before and after the persistent refit. We used those failures to develop [profile flow](recto/flow/development.md). On that development set, mean ink average precision rose from 87.64 to 89.93, with 13 gains and 11 losses. The example above accounts for most of the increase.
+**What about ink?** On [24 labeled regions on five other PHerc. 139 windings](recto/reading.md), Reader V4 was effectively tied before and after the persistent refit. We used those failures to develop [profile flow](recto/flow/development.md). On that development set, mean ink average precision rose from 87.64 to 89.93, with 13 gains and 11 losses. The example above accounts for most of the increase. In [six further annotated areas](recto/flow/results.md#secondary-outcome-on-six-additional-annotated-areas), AP rose from 77.33 to 80.11 but only two areas improved. The largest gain has visible geometric distortion.
 
 **[Try a small patch](recto/fixtures/README.md)** from a checkout. This replays the earlier calibration mode on winding 58, downloads about 64 MiB of public CT and checks the output coordinates against a published digest. The example improves from 71.02 to 96.14.
 

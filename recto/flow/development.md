@@ -1,5 +1,7 @@
 # Recovering a trace that went into air
 
+[Results for all 36 follow-up regions](results.md) · [Per-case numbers](results.json)
+
 In one of our [first 24 reader comparisons](../reading.md), many of the sample locations lay in a gap in the papyrus. Reader V4 ranked ink below background more often than chance on that crop. A small depth recalibration left the gap in place. We used this failure to develop [anchored profile flow](README.md), which can accumulate small relative shifts along the surface into a large change at its edge.
 
 **This is a development study.** We saw the scores and inspected alternative traces before choosing the method. We used no assessment mesh, ink labels or reader scores as solver inputs. The [follow-up protocol](windows.md) covers a separate set of locations.

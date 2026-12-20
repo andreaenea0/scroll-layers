@@ -1,0 +1,2118 @@
+{
+  "role": "Follow-up evaluation. The 30 spatial cases and the six annotated cases have separate endpoints.",
+  "solver_and_protocol": "1b7018af9cffbac7b64109e7f5cab497a40344f4",
+  "benchmark": "54435f432b755469c4214105037507f667dd18f9",
+  "renderer_and_network": "728f25be9a086c530cfaed82836b3da0036dc1db",
+  "weights_sha256": "d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb",
+  "geometry": "Per-case upstream score and fractions on [0,1]. within_two is an integer count out of 14400. wrong_sheet includes missed sites.",
+  "ink": "Region AP and AUROC on [0,1]. One common lookup fixed using GrowPatch. Only cases 0 to 5 have ink scores.",
+  "xyz_sha256": "C-contiguous little-endian float32 XYZ, including the empty margins of the 224 x 224 grid.",
+  "cases": [
+    {
+      "id": 0,
+      "name": "0139_w040__33_extend_side_k40_s120__L0",
+      "group": "ink",
+      "winding": "w040",
+      "seed_xyz_sha256": "684a872fff06906dd05c3b18a8827c63a72ec341b2fa183c1b922e480b91db2e",
+      "supervised": 81442,
+      "ink": 41065,
+      "matching": {
+        "unique_pixels": 68191,
+        "border_hits": 0,
+        "median": 23.185133113624723,
+        "p90": 59.750856252195106,
+        "max": 73.49258896158717
+      },
+      "G": {
+        "ap": 0.5158683161830431,
+        "auc": 0.5310498822553358,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.5516,
+          "p50": 3.922,
+          "p90": 19.442,
+          "within_1vox": 0.1224,
+          "score": 0.2754,
+          "wrong_sheet": 0.6624,
+          "within_two": 2638
+        },
+        "xyz_sha256": "315a80d20b77f107e7c133a8dcc2ce0a0452a6fddba3b098ef4b3485793a7e5d"
+      },
+      "carry": {
+        "ap": 0.49363678358273555,
+        "auc": 0.5304511918429486,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.5543,
+          "p50": 5.892,
+          "p90": 21.8,
+          "within_1vox": 0.036,
+          "score": 0.2156,
+          "wrong_sheet": 0.7079,
+          "within_two": 1316
+        },
+        "xyz_sha256": "f6f1cce2995b7a7a47f68b0b63138d5f6d52f18f22d97ad86eb6d8872697480e"
+      },
+      "flow": {
+        "ap": 0.7031426899316862,
+        "auc": 0.6590561538770677,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.7918,
+          "p50": 4.119,
+          "p90": 12.04,
+          "within_1vox": 0.0892,
+          "score": 0.4029,
+          "wrong_sheet": 0.4279,
+          "within_two": 3027
+        },
+        "xyz_sha256": "60c85be015834f222869d23eb55ce93fb9b77f1f9c0b32b58f4aabe999995de2",
+        "fit": {
+          "m7_mean": 93.93901062011719,
+          "profile": "M7",
+          "mean_abs_shift": 17.093789678569248,
+          "max_abs_shift": 43.65132930193268,
+          "outside_profile": 4090,
+          "nonpositive_face_dots": 245,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 1,
+      "name": "0139_w040__33_extend_side_k40_s120__L1",
+      "group": "ink",
+      "winding": "w040",
+      "seed_xyz_sha256": "e7e228e6644372320458561eb48c97d6113782e15679ea0ba19fcd00713acc1a",
+      "supervised": 72494,
+      "ink": 49189,
+      "matching": {
+        "unique_pixels": 71980,
+        "border_hits": 0,
+        "median": 0.9786293274632041,
+        "p90": 2.275259788288619,
+        "max": 5.031642914062683
+      },
+      "G": {
+        "ap": 0.9039471790940852,
+        "auc": 0.8471638171092205,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9985,
+          "p50": 0.775,
+          "p90": 2.416,
+          "within_1vox": 0.6075,
+          "score": 0.9612,
+          "wrong_sheet": 0.007,
+          "within_two": 12253
+        },
+        "xyz_sha256": "e92636a791c651582dade31232df3e4d4b056e2498e8ef3f304bbf4997a23922"
+      },
+      "carry": {
+        "ap": 0.9014271695376603,
+        "auc": 0.8589297940594729,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9986,
+          "p50": 1.521,
+          "p90": 3.163,
+          "within_1vox": 0.3307,
+          "score": 0.9281,
+          "wrong_sheet": 0.0014,
+          "within_two": 9323
+        },
+        "xyz_sha256": "863c0146f19a00c04c9217bc10f04d3e7196bb23feaeb89b39c73255eba8613f"
+      },
+      "flow": {
+        "ap": 0.8800947579063086,
+        "auc": 0.8217854823865716,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9986,
+          "p50": 0.809,
+          "p90": 2.531,
+          "within_1vox": 0.5849,
+          "score": 0.9647,
+          "wrong_sheet": 0.0014,
+          "within_two": 12066
+        },
+        "xyz_sha256": "9e72520315e55e955d4acdec9948f25f178f3d8367cca0c1869df8071b28d657",
+        "fit": {
+          "m7_mean": 245.34413146972656,
+          "profile": "M7",
+          "mean_abs_shift": 0.4310858466851482,
+          "max_abs_shift": 4.403084651173383,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "0139_w040__33_extend_side_k40_s120__L2",
+      "group": "ink",
+      "winding": "w040",
+      "seed_xyz_sha256": "8884892895f7620b029ac3234acb837d6366e6e70e09b9a76fe8f27106c9e6d8",
+      "supervised": 57146,
+      "ink": 31282,
+      "matching": {
+        "unique_pixels": 54711,
+        "border_hits": 0,
+        "median": 1.5609077938892468,
+        "p90": 3.6644976278158383,
+        "max": 5.93645155079472
+      },
+      "G": {
+        "ap": 0.7113419073439977,
+        "auc": 0.6147034678678949,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9989,
+          "p50": 0.788,
+          "p90": 2.327,
+          "within_1vox": 0.6084,
+          "score": 0.971,
+          "wrong_sheet": 0.0011,
+          "within_two": 12488
+        },
+        "xyz_sha256": "3e3937d83c535404d4d7b617a7fbeed9291ad0369addd19021bddc3cdce755ea"
+      },
+      "carry": {
+        "ap": 0.7047342235702679,
+        "auc": 0.6125649957394448,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9989,
+          "p50": 1.257,
+          "p90": 2.799,
+          "within_1vox": 0.3967,
+          "score": 0.9488,
+          "wrong_sheet": 0.0028,
+          "within_two": 10578
+        },
+        "xyz_sha256": "a029e737befda1a676b9bfc1506b771dba25f1e7a4db2c226d3f4151106b22c6"
+      },
+      "flow": {
+        "ap": 0.7090210662717955,
+        "auc": 0.6177656714847226,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9989,
+          "p50": 0.893,
+          "p90": 2.462,
+          "within_1vox": 0.5528,
+          "score": 0.9642,
+          "wrong_sheet": 0.0029,
+          "within_two": 12175
+        },
+        "xyz_sha256": "beb8784852c63338d159e86e98e8442df32850540292131fda11edf4b4c13687",
+        "fit": {
+          "m7_mean": 239.98011779785156,
+          "profile": "M7",
+          "mean_abs_shift": 0.6254980779393764,
+          "max_abs_shift": 3.343762990983611,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "0139_w040__33_extend_side_k40_s120__L3",
+      "group": "ink",
+      "winding": "w040",
+      "seed_xyz_sha256": "13ca2516abbeddc0f12c4ee5ed923c1865e6af70a760bc58d1ab06b8c076f4fd",
+      "supervised": 51430,
+      "ink": 27513,
+      "matching": {
+        "unique_pixels": 51192,
+        "border_hits": 0,
+        "median": 1.0981390685234547,
+        "p90": 2.2246669737237657,
+        "max": 8.32154031506381
+      },
+      "G": {
+        "ap": 0.7565228745811643,
+        "auc": 0.7266224637734909,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9958,
+          "p50": 0.8,
+          "p90": 4.034,
+          "within_1vox": 0.5948,
+          "score": 0.8957,
+          "wrong_sheet": 0.0624,
+          "within_two": 11847
+        },
+        "xyz_sha256": "2dda04ef2de368fc166a080f21d7b905ab6ef8923bff5f2a74895361f96defcf"
+      },
+      "carry": {
+        "ap": 0.7647979836537506,
+        "auc": 0.715999070806092,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9956,
+          "p50": 1.052,
+          "p90": 4.2,
+          "within_1vox": 0.479,
+          "score": 0.8802,
+          "wrong_sheet": 0.0601,
+          "within_two": 10538
+        },
+        "xyz_sha256": "2f354df8d5ddcfa4c3fc36371ba386d20ba08aad138acef532928ca5e0ef3814"
+      },
+      "flow": {
+        "ap": 0.7514283741993375,
+        "auc": 0.711502943578785,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9955,
+          "p50": 0.992,
+          "p90": 4.964,
+          "within_1vox": 0.5008,
+          "score": 0.8591,
+          "wrong_sheet": 0.0638,
+          "within_two": 10604
+        },
+        "xyz_sha256": "037667e1c71850be21dd2f4a0693211aa6dce29e3acfc17686dce310e81d16c5",
+        "fit": {
+          "m7_mean": 227.37049865722656,
+          "profile": "M7",
+          "mean_abs_shift": 0.9855096634878457,
+          "max_abs_shift": 5.64992636114212,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "0139_w040__33_extend_side_k40_s120__L4",
+      "group": "ink",
+      "winding": "w040",
+      "seed_xyz_sha256": "9aaf8d80081437ddfb54275bd9b95956f22067f2255a4e392231b2d985d9fb10",
+      "supervised": 39377,
+      "ink": 25297,
+      "matching": {
+        "unique_pixels": 38004,
+        "border_hits": 0,
+        "median": 1.6933456580434159,
+        "p90": 3.824114066366962,
+        "max": 6.166466089041611
+      },
+      "G": {
+        "ap": 0.8736363315417642,
+        "auc": 0.8081184308820306,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9922,
+          "p50": 0.895,
+          "p90": 2.975,
+          "within_1vox": 0.5439,
+          "score": 0.9319,
+          "wrong_sheet": 0.0164,
+          "within_two": 11661
+        },
+        "xyz_sha256": "c13e6e8b9fb912dca8e52868765b901d3a395f7a786ce348cbfe931f3be330fd"
+      },
+      "carry": {
+        "ap": 0.830425043373761,
+        "auc": 0.7537372141122556,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9922,
+          "p50": 1.016,
+          "p90": 2.815,
+          "within_1vox": 0.4911,
+          "score": 0.9393,
+          "wrong_sheet": 0.0098,
+          "within_two": 11099
+        },
+        "xyz_sha256": "1c311e9a799fcdb93013141f26a40118da223b8f4d51d550e1e6e13cc863fdb7"
+      },
+      "flow": {
+        "ap": 0.8505587453878956,
+        "auc": 0.7663680068850242,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9923,
+          "p50": 1.019,
+          "p90": 3.39,
+          "within_1vox": 0.4896,
+          "score": 0.9164,
+          "wrong_sheet": 0.0144,
+          "within_two": 10729
+        },
+        "xyz_sha256": "9f9087d17306c4137fa9c35f80cc6c92e2138d795e7cb16ba9551d4000cf5778",
+        "fit": {
+          "m7_mean": 230.70462036132812,
+          "profile": "M7",
+          "mean_abs_shift": 1.1033324369978696,
+          "max_abs_shift": 6.651615488675395,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "0139_w040__33_extend_side_k40_s120__L5",
+      "group": "ink",
+      "winding": "w040",
+      "seed_xyz_sha256": "226860062a6d7b0097ff8834ef62d80e4c1cfad52233c04216cbd48e49478773",
+      "supervised": 31167,
+      "ink": 10397,
+      "matching": {
+        "unique_pixels": 31028,
+        "border_hits": 0,
+        "median": 0.9880518547348497,
+        "p90": 1.5468801200160798,
+        "max": 3.0717402612219007
+      },
+      "G": {
+        "ap": 0.8784338275136647,
+        "auc": 0.9123175623463473,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9817,
+          "p50": 0.834,
+          "p90": 3.048,
+          "within_1vox": 0.5699,
+          "score": 0.9118,
+          "wrong_sheet": 0.0441,
+          "within_two": 11362
+        },
+        "xyz_sha256": "e3784b1e7c65430b3ef1da3315b3a42bbabea8ad9e3afaaf865d1be0c192405a"
+      },
+      "carry": {
+        "ap": 0.8826292697514203,
+        "auc": 0.9161058690266057,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9817,
+          "p50": 1.043,
+          "p90": 3.559,
+          "within_1vox": 0.4771,
+          "score": 0.8917,
+          "wrong_sheet": 0.0314,
+          "within_two": 10265
+        },
+        "xyz_sha256": "f4b3042d1a1e89e12ead58fb8adb2f082093a3ad317f1392fb575f066caf1050"
+      },
+      "flow": {
+        "ap": 0.9124874420989623,
+        "auc": 0.9512618566270066,
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9815,
+          "p50": 1.281,
+          "p90": 3.692,
+          "within_1vox": 0.4335,
+          "score": 0.8759,
+          "wrong_sheet": 0.029,
+          "within_two": 9030
+        },
+        "xyz_sha256": "3c1c741bd8da2341e2f9e8123afda35a04f54a3599fa76d978cf9450b475e24b",
+        "fit": {
+          "m7_mean": 217.90972900390625,
+          "profile": "M7",
+          "mean_abs_shift": 1.9574208530699588,
+          "max_abs_shift": 15.89817537872584,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "0139_w035__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w035",
+      "seed_xyz_sha256": "29e7e796cf9c6c270c809806470e1660d57d1f5cc094ba1353dbf7a6250a1487",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.984,
+          "p50": 3.994,
+          "p90": 9.348,
+          "within_1vox": 0.1083,
+          "score": 0.5054,
+          "wrong_sheet": 0.2882,
+          "within_two": 3313
+        },
+        "xyz_sha256": "5f99ab713e6860d8ae731fbdb96376f42a1f1414cca8e69b29c449ae794527e5"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9783,
+          "p50": 3.394,
+          "p90": 7.968,
+          "within_1vox": 0.1485,
+          "score": 0.5767,
+          "wrong_sheet": 0.2023,
+          "within_two": 4303
+        },
+        "xyz_sha256": "b81feb55d1d49da9d4dc89470ee0b11176544d5f7459d392115400b760b8d0cc"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9951,
+          "p50": 2.116,
+          "p90": 6.007,
+          "within_1vox": 0.2712,
+          "score": 0.7575,
+          "wrong_sheet": 0.0885,
+          "within_two": 6860
+        },
+        "xyz_sha256": "33426b28c3462103fdbabde6a83936b9f68a44f910c1d672b760a11e2219d42c",
+        "fit": {
+          "m7_mean": 147.6173553466797,
+          "profile": "M7",
+          "mean_abs_shift": 3.9780672758798543,
+          "max_abs_shift": 14.453490836286168,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "0139_w035__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w035",
+      "seed_xyz_sha256": "488e6dbeff7f84dc8ea2bbe31c1c6f3b8b8b6f2835884a3f746d6c310922cc78",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9709,
+          "p50": 5.508,
+          "p90": 15.619,
+          "within_1vox": 0.1333,
+          "score": 0.4057,
+          "wrong_sheet": 0.459,
+          "within_two": 3342
+        },
+        "xyz_sha256": "455957539d1cd2777a774dad9d50a2d241985c513e5964c5720186243e39036f"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9659,
+          "p50": 5.832,
+          "p90": 13.91,
+          "within_1vox": 0.1063,
+          "score": 0.386,
+          "wrong_sheet": 0.4788,
+          "within_two": 3013
+        },
+        "xyz_sha256": "56a232fd6b2c9dd5c50270b957105af9a1ffd37dd288d1ef0a21b6787903471f"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9779,
+          "p50": 3.787,
+          "p90": 8.94,
+          "within_1vox": 0.1235,
+          "score": 0.5349,
+          "wrong_sheet": 0.2335,
+          "within_two": 3791
+        },
+        "xyz_sha256": "55cf7908a72143b8bfd9cbecc29ae51b1652170a203b11405ec36d540cffc77c",
+        "fit": {
+          "m7_mean": 172.24240112304688,
+          "profile": "M7",
+          "mean_abs_shift": 4.9035379040804745,
+          "max_abs_shift": 23.061535399935586,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "0139_w035__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w035",
+      "seed_xyz_sha256": "c1b7383c25eee9a20e1c59320572d301b5e74a0aa08e70de7563f4f3166e82ec",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9615,
+          "p50": 2.53,
+          "p90": 7.684,
+          "within_1vox": 0.1953,
+          "score": 0.6656,
+          "wrong_sheet": 0.1741,
+          "within_two": 5506
+        },
+        "xyz_sha256": "9477649f3d914b92d046e704910fd4a47d6bd95913866fedb16269d73dc3617d"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9681,
+          "p50": 2.427,
+          "p90": 7.032,
+          "within_1vox": 0.2067,
+          "score": 0.6906,
+          "wrong_sheet": 0.1457,
+          "within_two": 5794
+        },
+        "xyz_sha256": "3f0c9f6060d8f92862a97d7defe5dd4eb087382b49f261d8b4435ab6b04e5a82"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9679,
+          "p50": 2.417,
+          "p90": 7.188,
+          "within_1vox": 0.2268,
+          "score": 0.679,
+          "wrong_sheet": 0.1528,
+          "within_two": 6023
+        },
+        "xyz_sha256": "12850e984949a1c919e59c3f51eba668e0c452cb4029847b320517abe44ea978",
+        "fit": {
+          "m7_mean": 169.5873260498047,
+          "profile": "M7",
+          "mean_abs_shift": 2.46274841606893,
+          "max_abs_shift": 25.415793740300003,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "0139_w035__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w035",
+      "seed_xyz_sha256": "2c187f377f6b2653caa63c38299041ef582661b667935aa045fbb483ebd6eeed",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9844,
+          "p50": 1.742,
+          "p90": 4.295,
+          "within_1vox": 0.2863,
+          "score": 0.846,
+          "wrong_sheet": 0.0407,
+          "within_two": 8157
+        },
+        "xyz_sha256": "ba9708e4e297bfd5a91d4eee50fb781e5339008923a199c040a9993ffbebe422"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9825,
+          "p50": 1.716,
+          "p90": 4.369,
+          "within_1vox": 0.2951,
+          "score": 0.8415,
+          "wrong_sheet": 0.0398,
+          "within_two": 8109
+        },
+        "xyz_sha256": "415172c6db6a12fbebc902956d7b6ccbf517dcce43d0fe2ed3184db17c4fc4fe"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9917,
+          "p50": 3.255,
+          "p90": 7.855,
+          "within_1vox": 0.1909,
+          "score": 0.6091,
+          "wrong_sheet": 0.1769,
+          "within_two": 4784
+        },
+        "xyz_sha256": "9e47192a2fe2fdffba82d52c59a3a054218aac87e493c47d6356963111f83d2a",
+        "fit": {
+          "m7_mean": 177.31448364257812,
+          "profile": "M7",
+          "mean_abs_shift": 3.3275274106234742,
+          "max_abs_shift": 15.776042712483479,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "0139_w035__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w035",
+      "seed_xyz_sha256": "d3cfab8af6f3fd7c0c60f3a37eaeca58669d3d80c9ff62ec92f62483d850af57",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9974,
+          "p50": 1.515,
+          "p90": 6.473,
+          "within_1vox": 0.3511,
+          "score": 0.779,
+          "wrong_sheet": 0.1008,
+          "within_two": 8628
+        },
+        "xyz_sha256": "ace571cdc0fd0066b2e48c7d72b2b5ba05fdec5411111b923b573d2473182855"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9977,
+          "p50": 1.462,
+          "p90": 6.404,
+          "within_1vox": 0.364,
+          "score": 0.7985,
+          "wrong_sheet": 0.0984,
+          "within_two": 8772
+        },
+        "xyz_sha256": "0032aa7c16fb8f399f0804301d55bd57612a8c468155909519087166973a2649"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9976,
+          "p50": 2.193,
+          "p90": 5.338,
+          "within_1vox": 0.2282,
+          "score": 0.7842,
+          "wrong_sheet": 0.0626,
+          "within_two": 6535
+        },
+        "xyz_sha256": "48d3673d17a0e9d0c9c452c19e4622f001dbf4afc8f22925987dfd182dc933b4",
+        "fit": {
+          "m7_mean": 226.74220275878906,
+          "profile": "M7",
+          "mean_abs_shift": 1.9783724497047828,
+          "max_abs_shift": 7.029992758776005,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "0139_w035__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w035",
+      "seed_xyz_sha256": "370bd27dcafa7c1639da27fb25197f663c3c1c8d2be8476cc51fcc3d0f8b6b67",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.6597,
+          "p50": 7.109,
+          "p90": 17.593,
+          "within_1vox": 0.0182,
+          "score": 0.1628,
+          "wrong_sheet": 0.6979,
+          "within_two": 655
+        },
+        "xyz_sha256": "2addc57db5e1b1843cc1d9739fcf8237cacc63584aeec89162097179fefcccfa"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.6532,
+          "p50": 6.493,
+          "p90": 18.361,
+          "within_1vox": 0.0235,
+          "score": 0.1771,
+          "wrong_sheet": 0.6713,
+          "within_two": 771
+        },
+        "xyz_sha256": "7dc3569a792b78e35fa8bc2729dd6c22aaae3cd9f54f1f246d3d21fec79a6cc5"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9613,
+          "p50": 3.33,
+          "p90": 9.374,
+          "within_1vox": 0.1478,
+          "score": 0.562,
+          "wrong_sheet": 0.2524,
+          "within_two": 4365
+        },
+        "xyz_sha256": "9c962d253cba30100c247676f22b17ed5c83df6b7ae919984313cf889ff67516",
+        "fit": {
+          "m7_mean": 37.373802185058594,
+          "profile": "raw CT",
+          "mean_abs_shift": 11.6152861562308,
+          "max_abs_shift": 28.12150335130947,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "0139_w039__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w039",
+      "seed_xyz_sha256": "31dabb6029d77f120af699d33e6ce525c028147d8e6a85e552417c59d54b59af",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9951,
+          "p50": 1.264,
+          "p90": 3.137,
+          "within_1vox": 0.4006,
+          "score": 0.9277,
+          "wrong_sheet": 0.006,
+          "within_two": 10472
+        },
+        "xyz_sha256": "dd0a072a4cb641eafd83b074087f50bb1622505afb73d07ea3526afbd1a0ff77"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9951,
+          "p50": 1.188,
+          "p90": 2.984,
+          "within_1vox": 0.4253,
+          "score": 0.9391,
+          "wrong_sheet": 0.0049,
+          "within_two": 10636
+        },
+        "xyz_sha256": "033d6d574f661629754a92cf6c5b3d32acedea8cf1a6a017ceece30f08ec1108"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.995,
+          "p50": 1.2,
+          "p90": 3.18,
+          "within_1vox": 0.4174,
+          "score": 0.9291,
+          "wrong_sheet": 0.0088,
+          "within_two": 10613
+        },
+        "xyz_sha256": "31d0d943708f5e3be0308edf51b87f5628f07b7609125514b2184734dc58180b",
+        "fit": {
+          "m7_mean": 240.4458465576172,
+          "profile": "M7",
+          "mean_abs_shift": 0.4447101695598968,
+          "max_abs_shift": 4.2439662381304855,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 13,
+      "name": "0139_w039__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w039",
+      "seed_xyz_sha256": "0d9bf81b59bfdf1cb30772e0bb39fe9b9f6feb5b653cee6edfe15254ff895bc8",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9515,
+          "p50": 3.128,
+          "p90": 9.833,
+          "within_1vox": 0.1958,
+          "score": 0.56,
+          "wrong_sheet": 0.279,
+          "within_two": 5228
+        },
+        "xyz_sha256": "3291b51218cdd04e1b4d8050c335ca990d3ba04b9560b3562c99313c7e31c91c"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9531,
+          "p50": 3.236,
+          "p90": 9.411,
+          "within_1vox": 0.1605,
+          "score": 0.5641,
+          "wrong_sheet": 0.2622,
+          "within_two": 4561
+        },
+        "xyz_sha256": "df05951a8a61b31432ebf9ad56ee8c5960e1941a918dd30676190d5c16468a84"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9477,
+          "p50": 3.484,
+          "p90": 11.623,
+          "within_1vox": 0.1324,
+          "score": 0.5263,
+          "wrong_sheet": 0.3056,
+          "within_two": 4119
+        },
+        "xyz_sha256": "723a32310891ad3ddaf780a1cad6375fec8c477b1d73d90831d4bf425bcb2716",
+        "fit": {
+          "m7_mean": 179.92913818359375,
+          "profile": "M7",
+          "mean_abs_shift": 3.1840893697993744,
+          "max_abs_shift": 25.655839485344497,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 14,
+      "name": "0139_w039__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w039",
+      "seed_xyz_sha256": "0f2b5280380444a1101f036ba7d5e8d50c7bb35d6b264b87f85f496edfca344f",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 1.236,
+          "p90": 2.736,
+          "within_1vox": 0.4135,
+          "score": 0.9521,
+          "wrong_sheet": 0.0011,
+          "within_two": 10675
+        },
+        "xyz_sha256": "ec0dca4cbf8b8c3f19ea4bbf91ca4de2d0c3cd78f1d2629dc63401b7e141f4b6"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 1.003,
+          "p90": 2.27,
+          "within_1vox": 0.4985,
+          "score": 0.9748,
+          "wrong_sheet": 0.0012,
+          "within_two": 12292
+        },
+        "xyz_sha256": "0e33aea8e4adb1aa66675d9bfa61f3b3123fd0d19bc53f0cff835a8bb03897b5"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 1.045,
+          "p90": 2.542,
+          "within_1vox": 0.4809,
+          "score": 0.9654,
+          "wrong_sheet": 0,
+          "within_two": 11547
+        },
+        "xyz_sha256": "bf3fbf64421678ad29592dace49ffdf39dc2c44f3629680847d064f3288f79ec",
+        "fit": {
+          "m7_mean": 253.89454650878906,
+          "profile": "M7",
+          "mean_abs_shift": 0.3494222300374615,
+          "max_abs_shift": 1.7650981618033874,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 15,
+      "name": "0139_w039__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w039",
+      "seed_xyz_sha256": "40d0fde849e3714224ed9d3ea3a3327a9106f302a1f19e89466e9425dc8acdcc",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 0.805,
+          "p90": 2.369,
+          "within_1vox": 0.5879,
+          "score": 0.9586,
+          "wrong_sheet": 0.0083,
+          "within_two": 12465
+        },
+        "xyz_sha256": "97339151da594650ca4b8f5e62e0b64ecd7ed716141151b1f109351ce185a6fe"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 0.717,
+          "p90": 2.128,
+          "within_1vox": 0.6411,
+          "score": 0.9727,
+          "wrong_sheet": 0,
+          "within_two": 12776
+        },
+        "xyz_sha256": "efbd8cebdc0dcda4a39532038cb512a811940d43132b591257fd9dc7c8e3e6a2"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 1.086,
+          "p90": 3.017,
+          "within_1vox": 0.4726,
+          "score": 0.9442,
+          "wrong_sheet": 0,
+          "within_two": 10521
+        },
+        "xyz_sha256": "ca2c6c4ee73c76e31cb29df76a7bfdebf9641f729d601839de1acf78f457dcb7",
+        "fit": {
+          "m7_mean": 243.4194793701172,
+          "profile": "M7",
+          "mean_abs_shift": 1.1970605262412033,
+          "max_abs_shift": 4.1522667609559205,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 16,
+      "name": "0139_w039__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w039",
+      "seed_xyz_sha256": "69ff2543882370b8983fdbac632457bd64afbbf83aa687ebf9dec79fabb00cf0",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9933,
+          "p50": 1.654,
+          "p90": 6.219,
+          "within_1vox": 0.3161,
+          "score": 0.7712,
+          "wrong_sheet": 0.0958,
+          "within_two": 8112
+        },
+        "xyz_sha256": "14ecff1fa362329bee1877d2921df922dba0be3fa15204584f6b4a9ffbaae977"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9858,
+          "p50": 2.009,
+          "p90": 5.836,
+          "within_1vox": 0.283,
+          "score": 0.7542,
+          "wrong_sheet": 0.0768,
+          "within_two": 7071
+        },
+        "xyz_sha256": "0b6a22561ce51d8e3c9cadd9eeb703d289e9367b271cfe4c4eed582c2666ea85"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9803,
+          "p50": 1.782,
+          "p90": 5.325,
+          "within_1vox": 0.298,
+          "score": 0.7905,
+          "wrong_sheet": 0.0637,
+          "within_two": 7675
+        },
+        "xyz_sha256": "782d2426602b304f9f1c77cc30bb62e50273d1117245e398e433d0c1976748f7",
+        "fit": {
+          "m7_mean": 168.98756408691406,
+          "profile": "M7",
+          "mean_abs_shift": 1.5421848520812498,
+          "max_abs_shift": 14.152420029714087,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 17,
+      "name": "0139_w039__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w039",
+      "seed_xyz_sha256": "7c6d108e9e01bc266c3e5406f1985d6c6e451092d5bec0c719d63902c80a2c98",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8186,
+          "p50": 2.359,
+          "p90": 8.273,
+          "within_1vox": 0.1715,
+          "score": 0.5641,
+          "wrong_sheet": 0.3142,
+          "within_two": 5083
+        },
+        "xyz_sha256": "ab9ca2c371d90bbf6a5e65ddc62b24ccd6eec0fb717bd76dcd49e3e21cd4514e"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8157,
+          "p50": 2.966,
+          "p90": 8.272,
+          "within_1vox": 0.1557,
+          "score": 0.51,
+          "wrong_sheet": 0.3378,
+          "within_two": 4437
+        },
+        "xyz_sha256": "a9fbb7acc65065000b9d53e7d214576d56f45f1dd5f75f886fb33688e5ea79d0"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9084,
+          "p50": 3.37,
+          "p90": 7.488,
+          "within_1vox": 0.1371,
+          "score": 0.5589,
+          "wrong_sheet": 0.223,
+          "within_two": 3889
+        },
+        "xyz_sha256": "bce963a7f91b8c6a4fb40b2e471f9bbdd195fc7a00b8766be222d0ca6edb0dcb",
+        "fit": {
+          "m7_mean": 137.27005004882812,
+          "profile": "M7",
+          "mean_abs_shift": 4.6589720904908445,
+          "max_abs_shift": 31.85041114123321,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 18,
+      "name": "0139_w040__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w040",
+      "seed_xyz_sha256": "c461074cee76b0b806e31dd54774bfe98063d9ea7f612d38e5f9b3410c40ce96",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9619,
+          "p50": 1.463,
+          "p90": 5.142,
+          "within_1vox": 0.3367,
+          "score": 0.8111,
+          "wrong_sheet": 0.0917,
+          "within_two": 8813
+        },
+        "xyz_sha256": "323def45fd36b53bd03c0f42a6c8fbe1b1d3a1b111b1dbd7bb582a76eacec984"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9601,
+          "p50": 1.332,
+          "p90": 5.447,
+          "within_1vox": 0.3783,
+          "score": 0.7957,
+          "wrong_sheet": 0.1043,
+          "within_two": 8907
+        },
+        "xyz_sha256": "3072491ba3c48e0c71e3ae119bd2c31e76a27b07dfca56c4d2c82f6661e151e4"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9615,
+          "p50": 1.359,
+          "p90": 4.74,
+          "within_1vox": 0.3772,
+          "score": 0.8258,
+          "wrong_sheet": 0.0709,
+          "within_two": 9010
+        },
+        "xyz_sha256": "8756199981dae2d42a15620338f8db558ddabaa7ebaae1c13b950fcd7feb9cdd",
+        "fit": {
+          "m7_mean": 229.6107940673828,
+          "profile": "M7",
+          "mean_abs_shift": 1.3046564228885942,
+          "max_abs_shift": 10.789841365909055,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 19,
+      "name": "0139_w040__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w040",
+      "seed_xyz_sha256": "c9f20f04370024c1c0f52a50b82157a12d59f6d78f801481b7f4054a0fe17422",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9942,
+          "p50": 0.759,
+          "p90": 1.987,
+          "within_1vox": 0.6088,
+          "score": 0.9735,
+          "wrong_sheet": 0.0062,
+          "within_two": 12905
+        },
+        "xyz_sha256": "9a28c548f6784ee176144cbacd8cd3221fcab1fabbf7b4c57f43e8b706e851c9"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9933,
+          "p50": 0.994,
+          "p90": 2.44,
+          "within_1vox": 0.499,
+          "score": 0.9517,
+          "wrong_sheet": 0.0156,
+          "within_two": 11941
+        },
+        "xyz_sha256": "a867a4b676e88bcf67a9fccc165e08b4856cee12f8836c53f47e885ae8b6d523"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.994,
+          "p50": 0.769,
+          "p90": 2.42,
+          "within_1vox": 0.5906,
+          "score": 0.9537,
+          "wrong_sheet": 0.0158,
+          "within_two": 12102
+        },
+        "xyz_sha256": "a5388a62b7a25977f3c3342b220dd34763ae33c8c81c441abf0fe595961e5d75",
+        "fit": {
+          "m7_mean": 245.07823181152344,
+          "profile": "M7",
+          "mean_abs_shift": 0.5909019402007256,
+          "max_abs_shift": 3.125541517802953,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 20,
+      "name": "0139_w040__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w040",
+      "seed_xyz_sha256": "e5b4d6b50a699fedbee7b515caa6ef7234a06cc5c95eb02b0c28006b18d489c6",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9915,
+          "p50": 0.89,
+          "p90": 3.141,
+          "within_1vox": 0.5352,
+          "score": 0.9326,
+          "wrong_sheet": 0.0101,
+          "within_two": 11101
+        },
+        "xyz_sha256": "be215f5253e26d17317be4b95e0f6e360a583a737859e6bfe0e446a651804a38"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9915,
+          "p50": 1.038,
+          "p90": 2.735,
+          "within_1vox": 0.4803,
+          "score": 0.9482,
+          "wrong_sheet": 0.0087,
+          "within_two": 11429
+        },
+        "xyz_sha256": "88adacbf131594d6e08c3bfc92a100628044292f6623b9fcfc44009f1d00a5ed"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9914,
+          "p50": 1.654,
+          "p90": 3.909,
+          "within_1vox": 0.3155,
+          "score": 0.8718,
+          "wrong_sheet": 0.0107,
+          "within_two": 8275
+        },
+        "xyz_sha256": "291a16e5a73a747ea5402459b2ab9fd449e936226e69a2e041d836fe3e3361dc",
+        "fit": {
+          "m7_mean": 233.7930450439453,
+          "profile": "M7",
+          "mean_abs_shift": 1.4384072744145375,
+          "max_abs_shift": 7.467165301715917,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 21,
+      "name": "0139_w040__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w040",
+      "seed_xyz_sha256": "36fe9e6f532eee6eb3ba26ffd189da4f9f41aa3f3c28c5871a41418e72928f1c",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9838,
+          "p50": 0.72,
+          "p90": 2.22,
+          "within_1vox": 0.6285,
+          "score": 0.9371,
+          "wrong_sheet": 0.0337,
+          "within_two": 12504
+        },
+        "xyz_sha256": "fba104f08d3fc8f53c87cd6f5082d08faa0178eaa2a36c9de3457ae080abcc1c"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9813,
+          "p50": 1.195,
+          "p90": 3.307,
+          "within_1vox": 0.4181,
+          "score": 0.9034,
+          "wrong_sheet": 0.0365,
+          "within_two": 10288
+        },
+        "xyz_sha256": "388d0110ee93e56fe5a6ba7d7ce4969b77f98e4f2e75a08d854d581fc19f0d97"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9829,
+          "p50": 0.849,
+          "p90": 2.453,
+          "within_1vox": 0.5645,
+          "score": 0.9339,
+          "wrong_sheet": 0.0344,
+          "within_two": 12073
+        },
+        "xyz_sha256": "a54322fb2cbc0168074c858175e59fae1e0dca0d5b00792ee469bf1a807c0956",
+        "fit": {
+          "m7_mean": 248.62823486328125,
+          "profile": "M7",
+          "mean_abs_shift": 0.41646332979652484,
+          "max_abs_shift": 2.809734662510603,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 22,
+      "name": "0139_w040__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w040",
+      "seed_xyz_sha256": "f3380d78d64848a63b4b651fa90c3f55163e3f45cc9e8c27a0ab0f265983a61c",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.945,
+          "p50": 0.946,
+          "p90": 6.12,
+          "within_1vox": 0.4901,
+          "score": 0.791,
+          "wrong_sheet": 0.1405,
+          "within_two": 9669
+        },
+        "xyz_sha256": "a0f4970c0b3a3970bc4eae453a792b04ee1a9bf62249932501a19c00d9baa9d9"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9452,
+          "p50": 1.022,
+          "p90": 5.941,
+          "within_1vox": 0.4645,
+          "score": 0.7972,
+          "wrong_sheet": 0.1343,
+          "within_two": 9899
+        },
+        "xyz_sha256": "14463c09fe13628b6305497da1920fe58db1e84e3d83d2837f246bc3ae05f3a0"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9697,
+          "p50": 1.288,
+          "p90": 6.185,
+          "within_1vox": 0.381,
+          "score": 0.8059,
+          "wrong_sheet": 0.1199,
+          "within_two": 9461
+        },
+        "xyz_sha256": "68e5dd5c24a11182b97e1d85044d48bb273674f5201aa705625456952e6386cc",
+        "fit": {
+          "m7_mean": 233.479248046875,
+          "profile": "M7",
+          "mean_abs_shift": 1.1648647248613981,
+          "max_abs_shift": 5.076038393867128,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 23,
+      "name": "0139_w040__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w040",
+      "seed_xyz_sha256": "e0b1dc63e2929b6b42b8577436036c42556f62617b19e0b968e443feeefe4bd7",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9819,
+          "p50": 1.26,
+          "p90": 4.733,
+          "within_1vox": 0.3962,
+          "score": 0.8547,
+          "wrong_sheet": 0.0717,
+          "within_two": 9869
+        },
+        "xyz_sha256": "dfb81c477ab3de85e0db30b5ca90347587780925b1d0b64e9c525a4a4fa9c528"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9849,
+          "p50": 1.34,
+          "p90": 4.025,
+          "within_1vox": 0.3856,
+          "score": 0.8677,
+          "wrong_sheet": 0.058,
+          "within_two": 9468
+        },
+        "xyz_sha256": "8fd695cbc2f3fa7b67a53b4f6103f15c3451aeb9ed4ea86d5bd0164d14480a60"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9915,
+          "p50": 1.151,
+          "p90": 2.962,
+          "within_1vox": 0.4387,
+          "score": 0.9189,
+          "wrong_sheet": 0.0368,
+          "within_two": 10798
+        },
+        "xyz_sha256": "16ef01702a1a2934fd8a79b0f9c6d874483d1c4a49776e67fb872a3d2531d219",
+        "fit": {
+          "m7_mean": 211.27737426757812,
+          "profile": "M7",
+          "mean_abs_shift": 1.2235982162509962,
+          "max_abs_shift": 13.477686113847948,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 24,
+      "name": "0139_w041__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w041",
+      "seed_xyz_sha256": "9772bb28eb7d083fe25c410c4c54bda734bf5452c1feeb208fe51ac6b046cabd",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8751,
+          "p50": 5.712,
+          "p90": 17.475,
+          "within_1vox": 0.1769,
+          "score": 0.3801,
+          "wrong_sheet": 0.5345,
+          "within_two": 3968
+        },
+        "xyz_sha256": "db6f0946a4119075f7397ac586e5a2cf45971d0991c49370de97f85739514f2c"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8774,
+          "p50": 4.094,
+          "p90": 14.543,
+          "within_1vox": 0.1412,
+          "score": 0.4265,
+          "wrong_sheet": 0.4683,
+          "within_two": 3561
+        },
+        "xyz_sha256": "281620e46a1adcfabb1c59eb9d69be4aa28ebdb872abf5ddd66af66288bfd8db"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9124,
+          "p50": 3.625,
+          "p90": 9.023,
+          "within_1vox": 0.1095,
+          "score": 0.5168,
+          "wrong_sheet": 0.2806,
+          "within_two": 3200
+        },
+        "xyz_sha256": "00a91ad933d884969ebb821a8331e26fda8f2007d3039c8cf0e1e27638065957",
+        "fit": {
+          "m7_mean": 126.23429107666016,
+          "profile": "M7",
+          "mean_abs_shift": 8.883931247089297,
+          "max_abs_shift": 41.470549099579436,
+          "outside_profile": 84,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 25,
+      "name": "0139_w041__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w041",
+      "seed_xyz_sha256": "86dc05d7345d08a3895acf8cb98b2033e1508bc9f2fe5f867d0bf4ad1231a5ee",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9987,
+          "p50": 0.789,
+          "p90": 3.008,
+          "within_1vox": 0.564,
+          "score": 0.9369,
+          "wrong_sheet": 0.0072,
+          "within_two": 10992
+        },
+        "xyz_sha256": "1c63bcf234a8fab6dde10fd26b1ff2b627c57ca88bb6b3ea492c3dbeeb7fefb6"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9984,
+          "p50": 1.225,
+          "p90": 4.006,
+          "within_1vox": 0.4256,
+          "score": 0.8848,
+          "wrong_sheet": 0.0151,
+          "within_two": 9657
+        },
+        "xyz_sha256": "af3f02f3ced048f909fb4ece1c5e1362341f651320711c75604de896169db77f"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9967,
+          "p50": 1.274,
+          "p90": 3.913,
+          "within_1vox": 0.3817,
+          "score": 0.8915,
+          "wrong_sheet": 0.0327,
+          "within_two": 10290
+        },
+        "xyz_sha256": "4da764cb66a1aa451d9e6ac128c4af4f08f1383c36ec10c8a1a8119deabf0965",
+        "fit": {
+          "m7_mean": 217.8856658935547,
+          "profile": "M7",
+          "mean_abs_shift": 1.4642017211790639,
+          "max_abs_shift": 10.039951953989076,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 26,
+      "name": "0139_w041__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w041",
+      "seed_xyz_sha256": "6b3a452474dd5c16f97a0f406e172e130fddb653d2f6710aa7355539f1ce2e33",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9996,
+          "p50": 0.425,
+          "p90": 1.484,
+          "within_1vox": 0.8182,
+          "score": 0.9799,
+          "wrong_sheet": 0.0022,
+          "within_two": 13426
+        },
+        "xyz_sha256": "ac66806fac798c0c82d68e059e6f70ae59ec59072d8d723df3bd3210bc8dfb17"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9997,
+          "p50": 1.182,
+          "p90": 2.228,
+          "within_1vox": 0.3947,
+          "score": 0.9806,
+          "wrong_sheet": 0.0003,
+          "within_two": 12267
+        },
+        "xyz_sha256": "a594e34794627f9d6111c69028f0aa1dabf5ce765f039262aa0960f31fe5513c"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9997,
+          "p50": 0.706,
+          "p90": 1.585,
+          "within_1vox": 0.694,
+          "score": 0.9916,
+          "wrong_sheet": 0.0003,
+          "within_two": 13664
+        },
+        "xyz_sha256": "b29a3fbee059851543d2ada39d9b4a989d1e37490c0b361cdbbfcab138f47fe8",
+        "fit": {
+          "m7_mean": 245.46385192871094,
+          "profile": "M7",
+          "mean_abs_shift": 0.6671247302430997,
+          "max_abs_shift": 4.0252452781391,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 27,
+      "name": "0139_w041__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w041",
+      "seed_xyz_sha256": "7b8417afb2b977a347eade0c5196e0f83abf18ea326514de3525934532dca077",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9997,
+          "p50": 0.353,
+          "p90": 1.033,
+          "within_1vox": 0.8938,
+          "score": 0.9948,
+          "wrong_sheet": 0.0003,
+          "within_two": 14002
+        },
+        "xyz_sha256": "a32cdb75bad961a116c4cc6f68198736a7ec68e71c65beed57b746b058d98518"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9997,
+          "p50": 1.233,
+          "p90": 2.033,
+          "within_1vox": 0.355,
+          "score": 0.9912,
+          "wrong_sheet": 0.0003,
+          "within_two": 12839
+        },
+        "xyz_sha256": "ec227ed2b504826f2f7d0de2106886d749c750cdd615600ca7dcbb1d4f775eb0"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9997,
+          "p50": 0.326,
+          "p90": 0.862,
+          "within_1vox": 0.9361,
+          "score": 0.9993,
+          "wrong_sheet": 0.0003,
+          "within_two": 14295
+        },
+        "xyz_sha256": "849cc263e949bca3f6887da089e0c5d653b6237b3c62a98b1a22ea9893103c9c",
+        "fit": {
+          "m7_mean": 253.86111450195312,
+          "profile": "M7",
+          "mean_abs_shift": 0.384941433186475,
+          "max_abs_shift": 2.003152521558858,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 28,
+      "name": "0139_w041__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w041",
+      "seed_xyz_sha256": "b8c73779f097a08baf57cb8c160f22e5b8b1ecc081aefd4947aed8ff6457fa47",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8577,
+          "p50": 9.177,
+          "p90": 18.536,
+          "within_1vox": 0.0143,
+          "score": 0.1248,
+          "wrong_sheet": 0.733,
+          "within_two": 518
+        },
+        "xyz_sha256": "49a2b3a83c2ede3ae37fd6b30da1975ad114f737e6395641ee2399a1cacb662b"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.854,
+          "p50": 7.271,
+          "p90": 16.786,
+          "within_1vox": 0.0315,
+          "score": 0.2295,
+          "wrong_sheet": 0.6155,
+          "within_two": 1071
+        },
+        "xyz_sha256": "0c3808e35da26bf4250a433c2559dcc28fc153fe2e26500a0abc7b3ac75fb4a9"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.7986,
+          "p50": 9.497,
+          "p90": 20.742,
+          "within_1vox": 0.0174,
+          "score": 0.1322,
+          "wrong_sheet": 0.7549,
+          "within_two": 533
+        },
+        "xyz_sha256": "315afe141561959da8199e152e91ca975c41a71e40c05824c3120bd7e6156a2e",
+        "fit": {
+          "m7_mean": 170.55052185058594,
+          "profile": "M7",
+          "mean_abs_shift": 2.523091692513625,
+          "max_abs_shift": 13.632285932914135,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 29,
+      "name": "0139_w041__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w041",
+      "seed_xyz_sha256": "6a0d8eadb1c68e03da788d4ea141e4074a3eb51415940de1d2063679c5e03a21",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9447,
+          "p50": 3.48,
+          "p90": 10.392,
+          "within_1vox": 0.1524,
+          "score": 0.5313,
+          "wrong_sheet": 0.2908,
+          "within_two": 4156
+        },
+        "xyz_sha256": "e221503c8505fd63c2d0667e77f580156178e5ea4c7abb495d99459c0d3577a3"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9255,
+          "p50": 3.384,
+          "p90": 9.146,
+          "within_1vox": 0.147,
+          "score": 0.5413,
+          "wrong_sheet": 0.2659,
+          "within_two": 4168
+        },
+        "xyz_sha256": "e3ad1889074019ea8a600bb4cdf27427c98ed6c79664edb6dd134cab90263ab2"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8769,
+          "p50": 3.191,
+          "p90": 9.17,
+          "within_1vox": 0.1267,
+          "score": 0.5271,
+          "wrong_sheet": 0.2986,
+          "within_two": 3952
+        },
+        "xyz_sha256": "e2d8070db28d0f3ca69b692defd4e2e56540e27f729a90bc3433188ca6d85309",
+        "fit": {
+          "m7_mean": 128.86912536621094,
+          "profile": "M7",
+          "mean_abs_shift": 5.373854594176873,
+          "max_abs_shift": 22.189887603072105,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 30,
+      "name": "0139_w044__34_extend_side_k40_s120__L0",
+      "group": "spatial",
+      "winding": "w044",
+      "seed_xyz_sha256": "fa1cc592a5cf8691d85c3ce49e2e795288e54db51b1e5192978fc72fdf71a4a9",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8177,
+          "p50": 1.33,
+          "p90": 10.398,
+          "within_1vox": 0.3544,
+          "score": 0.606,
+          "wrong_sheet": 0.316,
+          "within_two": 7008
+        },
+        "xyz_sha256": "d6943d54702785a6bc2de9f6975c63147faa139461dafa0a1ac5d05de1445626"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.831,
+          "p50": 1.213,
+          "p90": 11.302,
+          "within_1vox": 0.37,
+          "score": 0.6285,
+          "wrong_sheet": 0.3056,
+          "within_two": 7596
+        },
+        "xyz_sha256": "864b6645bc2e41b5c442ac31396c073a42113092c8d9e9b65648ba48031f8d4a"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.929,
+          "p50": 1.535,
+          "p90": 15.476,
+          "within_1vox": 0.3558,
+          "score": 0.6554,
+          "wrong_sheet": 0.27,
+          "within_two": 7729
+        },
+        "xyz_sha256": "f6c232d62a4116772cdd2c95d5ba6b41f8ad8f082b6e341ae8e1f24e3bc72b5e",
+        "fit": {
+          "m7_mean": 198.686279296875,
+          "profile": "M7",
+          "mean_abs_shift": 3.3492673497948893,
+          "max_abs_shift": 23.898398125642053,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 31,
+      "name": "0139_w044__34_extend_side_k40_s120__L1",
+      "group": "spatial",
+      "winding": "w044",
+      "seed_xyz_sha256": "f7653a03c70b9327c7050fed8292c9be5dda19471b71451a1ae4a0869311f1dd",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.7913,
+          "p50": 8.453,
+          "p90": 15.306,
+          "within_1vox": 0.0437,
+          "score": 0.1861,
+          "wrong_sheet": 0.729,
+          "within_two": 1314
+        },
+        "xyz_sha256": "0bb80172205dbfc0fbafc8568470b9d3676d93f8edd2a660adc497c0f331a4d2"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.7803,
+          "p50": 8.578,
+          "p90": 14.408,
+          "within_1vox": 0.0513,
+          "score": 0.1913,
+          "wrong_sheet": 0.7207,
+          "within_two": 1350
+        },
+        "xyz_sha256": "11a7180c62dc8a2d393132bf208caa3a0438ad6fcebe158f7fc23aa79c867b72"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.8148,
+          "p50": 8.172,
+          "p90": 14.282,
+          "within_1vox": 0.0688,
+          "score": 0.2316,
+          "wrong_sheet": 0.6692,
+          "within_two": 1913
+        },
+        "xyz_sha256": "224224a33bbbcdddb4e6cad3a7a79a82da9104fff636083e830893260b1400c5",
+        "fit": {
+          "m7_mean": 158.86306762695312,
+          "profile": "M7",
+          "mean_abs_shift": 2.3237202010801514,
+          "max_abs_shift": 10.640658954357352,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 32,
+      "name": "0139_w044__34_extend_side_k40_s120__L2",
+      "group": "spatial",
+      "winding": "w044",
+      "seed_xyz_sha256": "07b8caab3df0dc82e8f2e33636401a081c11418764238b0ec2b0e10862122cd5",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 0.583,
+          "p90": 1.998,
+          "within_1vox": 0.7158,
+          "score": 0.9751,
+          "wrong_sheet": 0,
+          "within_two": 12963
+        },
+        "xyz_sha256": "130d4e7b0810a2f08db550c156a29b05dcfe6d537e30609d11cd8ea6607d635c"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 0.945,
+          "p90": 2.044,
+          "within_1vox": 0.5265,
+          "score": 0.9838,
+          "wrong_sheet": 0,
+          "within_two": 12858
+        },
+        "xyz_sha256": "f5ad9cfe3257324b9d1802231baa86aa936155fb059acc20e9cd0d15fad91623"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 1.476,
+          "p90": 3.615,
+          "within_1vox": 0.3308,
+          "score": 0.8996,
+          "wrong_sheet": 0.001,
+          "within_two": 8993
+        },
+        "xyz_sha256": "13d24cd0c55030c5ed0ddd32f2faea3e0171b6ada86c891999df4f79c457c942",
+        "fit": {
+          "m7_mean": 228.27806091308594,
+          "profile": "M7",
+          "mean_abs_shift": 1.4534008387009199,
+          "max_abs_shift": 4.729274056944053,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 33,
+      "name": "0139_w044__34_extend_side_k40_s120__L3",
+      "group": "spatial",
+      "winding": "w044",
+      "seed_xyz_sha256": "3c2198d8a50ea69330727c08a42039637d98703c6ebe80a2f9cbb8d2217ceb11",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.984,
+          "p50": 3.561,
+          "p90": 15.1,
+          "within_1vox": 0.2613,
+          "score": 0.5197,
+          "wrong_sheet": 0.3881,
+          "within_two": 5482
+        },
+        "xyz_sha256": "5bed7d283e505e70f6344df419fbdb5a3b8a3fb661cdb0628df3adff4bc47af4"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9654,
+          "p50": 3.448,
+          "p90": 13.549,
+          "within_1vox": 0.2323,
+          "score": 0.5221,
+          "wrong_sheet": 0.3831,
+          "within_two": 5460
+        },
+        "xyz_sha256": "59b0dfd95e2a13c813142b50f4e4a62d977578a214ec16a6d053d79157b12ef0"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9868,
+          "p50": 5.108,
+          "p90": 12.465,
+          "within_1vox": 0.0855,
+          "score": 0.3967,
+          "wrong_sheet": 0.4122,
+          "within_two": 2116
+        },
+        "xyz_sha256": "f0ee6afd92db7096699dae134819669721f28379e834536fbf01796a92e924ee",
+        "fit": {
+          "m7_mean": 173.5087890625,
+          "profile": "M7",
+          "mean_abs_shift": 2.219146677544557,
+          "max_abs_shift": 8.570008018107638,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 34,
+      "name": "0139_w044__34_extend_side_k40_s120__L4",
+      "group": "spatial",
+      "winding": "w044",
+      "seed_xyz_sha256": "77806bce150287ff0ab763f09a3f6d93c9d1fa6011bd67a2350660a05a592695",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 0.334,
+          "p90": 1.022,
+          "within_1vox": 0.8959,
+          "score": 0.9972,
+          "wrong_sheet": 0,
+          "within_two": 14067
+        },
+        "xyz_sha256": "226c5b8c4021ea54aaede37ea34a6605efa13eb871cc2241651d0275f6946aeb"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 0.374,
+          "p90": 1.073,
+          "within_1vox": 0.8842,
+          "score": 0.9961,
+          "wrong_sheet": 0,
+          "within_two": 14081
+        },
+        "xyz_sha256": "b8d9b63173a1c3b6b79a9a1db070a22a1ecbbc3ea573e56fd7b1d6b14f11a521"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 1,
+          "p50": 0.372,
+          "p90": 1.027,
+          "within_1vox": 0.8934,
+          "score": 0.9974,
+          "wrong_sheet": 0,
+          "within_two": 14138
+        },
+        "xyz_sha256": "871e7fe94e76f04e3078a8a0f90f1a3cb7ed308a82e49109c48721088f555df5",
+        "fit": {
+          "m7_mean": 250.45831298828125,
+          "profile": "M7",
+          "mean_abs_shift": 0.4226242477015953,
+          "max_abs_shift": 2.160022252268633,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    },
+    {
+      "id": 35,
+      "name": "0139_w044__34_extend_side_k40_s120__L5",
+      "group": "spatial",
+      "winding": "w044",
+      "seed_xyz_sha256": "e05be44c707120675806d1733f1700c378c4b38a1b2ef22c81775bce5f8114af",
+      "G": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9957,
+          "p50": 0.598,
+          "p90": 2.176,
+          "within_1vox": 0.6626,
+          "score": 0.9679,
+          "wrong_sheet": 0.0083,
+          "within_two": 12644
+        },
+        "xyz_sha256": "b3eb1b6347168b2d096f1610ef13174977d5272dc0d5d7cc80e50572434a9537"
+      },
+      "carry": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9957,
+          "p50": 0.553,
+          "p90": 1.866,
+          "within_1vox": 0.7312,
+          "score": 0.9695,
+          "wrong_sheet": 0.0078,
+          "within_two": 13052
+        },
+        "xyz_sha256": "668aeea200a0edaf9823023a112c435382e1624911bea25971d2487477efcd05"
+      },
+      "flow": {
+        "geometry": {
+          "cells": 14400,
+          "coverage": 0.9957,
+          "p50": 0.68,
+          "p90": 2.069,
+          "within_1vox": 0.6422,
+          "score": 0.9726,
+          "wrong_sheet": 0.0071,
+          "within_two": 12781
+        },
+        "xyz_sha256": "77ee237315a88f34a456f30d5e82b77c03f74d0515475a8a257ea9687ee68c8f",
+        "fit": {
+          "m7_mean": 243.0944061279297,
+          "profile": "M7",
+          "mean_abs_shift": 0.5530067743553166,
+          "max_abs_shift": 3.4954776876509315,
+          "outside_profile": 0,
+          "nonpositive_face_dots": 0,
+          "approved": 4800,
+          "adjusted": 14400
+        }
+      }
+    }
+  ]
+}

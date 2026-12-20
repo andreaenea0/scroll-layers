@@ -1,5 +1,7 @@
 # Recover a drifting trace with anchored profile flow
 
+[Results for all 36 follow-up regions](results.md) · [Per-case numbers](results.json)
+
 The edge of a surface may start on the right sheet and end tens of voxels away. This solver uses the change in depth profiles from one grid point to the next to estimate how far the proposed trace has drifted. It fits one continuous displacement field with the approved vertices fixed.
 
 **Scope.** This version is for complete rectangular growth steps on PHerc. 139, scan 20250728140407, on a fine grid with about 5.07 voxels between vertices. It needs the public M7 surface prediction and sometimes the raw CT. The [browser and Node versions](../native.md) use a different CT correction, support a wider range of input shapes and do not require M7.

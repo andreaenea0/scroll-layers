@@ -1,5 +1,7 @@
 # Follow-up evaluation of anchored profile flow
 
+[Results for all 36 follow-up regions](results.md) · [Per-case numbers](results.json)
+
 This protocol and the [solver](solve.py) are being released before running GrowPatch on these [36 new input strips](windows.json). The approved input hashes have been checked. The [first 24 regions](../reading.md) were used in development, including the decision to use raw CT for very low M7 support.
 
 ## Two separate questions
