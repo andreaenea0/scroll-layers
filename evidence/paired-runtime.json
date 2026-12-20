@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-20 09:36:51 UTC",
+  "scope": "Internal record after all 141 predictions and before any held-out scoring. On PHerc0500P2-20250611171745-1 only, the native subprocess exceeded 180 seconds. We allowed up to 710 seconds on a local cache of the same official M7 geometry. This produced a complete grid in 204.13 seconds. The volume URL, measured pilot controls, native command, numerical settings and all other predictions are unchanged. No trial is omitted.",
+  "initial_plan": "a5a8783f71979681c8a53603b9ab1ae928aad37f883539e3d53978237b7448a1",
+  "all_sites": "56570c593632050360b7943558f848fb2c0e096adc75bce5b6600e0802ab84f8",
+  "digest_rule": "SHA256 of compact JSON of sorted start IDs to native, biharmonic, CT, donor and combined ordered SHA256 digests of row-major little-endian float32 XYZ arrays.",
+  "native_retry": "376f33e2ce5d98fdd0dec5a719fe89b0a2c93b55f4fc3e137443934ee988dfa3",
+  "first_source": "df650b21b072a2b17c0f0264a5f6d60c6752a1fd00ad4bd570d2ec72f3357342",
+  "shipped_source": "1c9867501b6dd5120b2c5c68d4018a5874adea1f9c098099bfa738b0e301836d",
+  "change": "The sole source change in bench/paired_trial.py replaces timeout=180 with timeout=710 for the native command. Reverting that literal restores the planned source. Re-run all 141 sites using the new time allowance and compare every geometry digest to the first pass. The original measurements remain primary. If any coordinates differ, report the discrepancy separately."
+}

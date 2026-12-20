@@ -2,6 +2,8 @@
 
 Use `refit` when you have an original TIFXYZ, a provisional fill of the missing positions and the matching CT. The command adjusts the fill along the local surface normal and places a review marker at the largest movement in each changed gap. No second trace or model weights are needed for the correction. The standard Inpaint output used as an input in these tests comes from Villa.
 
+See the [native VC3D comparison](paired.md) for a separate experiment on PHerc0500P2 and PHerc0814. It includes a geometry-only control, all abstentions and the largest regression.
+
 ## Start with PHerc0800
 
 From the [installed checkout](../README.md#try-it-on-real-ct), allow a download of the public numerical package and a local cache of CT blocks.

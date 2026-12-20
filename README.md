@@ -112,6 +112,8 @@ On **14 additional PHerc.9B gaps** with a second trace available, the mean absol
 
 [Matched native CT and XY sections](evidence/PHerc0009B-transfer.png) · [Transfer method, comparison sources and limitations](docs/transfer.md) · [Repairs without a second trace](docs/holes.md)
 
+A [native VC3D comparison on PHerc0500P2 and PHerc0814](docs/paired.md) covers another 141 artificial gaps. The combined correction lowered mean error from 5.479 to 3.175 voxels and improved 119 gaps, with one regression. A smooth baseline reached 2.433 voxels but introduced 753 new errors over eight voxels against 30 for the correction. An exploratory rerun starting from the smooth baseline reached 1.406. [See the same gaps in CT, with both controls](evidence/paired-first.png).
+
 ## Reuse
 
-The original software is [MIT licensed](LICENSE). The scans, evaluation data, numerical derivatives and figures have [separate attribution and noncommercial terms](DATA_SOURCES.md). This is an independent contribution to the [Vesuvius Challenge](https://scrollprize.org/). Thanks to the scan and annotation teams, the developers of Villa, ATLAS-15k and VC3D, CanadaApollo6, Alex Thimonier and daskaersan for the public inputs and comparisons.
+The original software is [MIT licensed](LICENSE). The scans, evaluation data, numerical derivatives and figures have [separate attribution and noncommercial terms](DATA_SOURCES.md). This is an independent contribution to the [Vesuvius Challenge](https://scrollprize.org/). Thanks to the scan and annotation teams, the developers of Villa, ATLAS-15k and VC3D, CanadaApollo6, Alex Thimonier, daskaersan and EconLearn for the public inputs and comparisons.

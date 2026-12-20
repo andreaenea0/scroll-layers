@@ -2,6 +2,8 @@
 
 When two people or two runs traced the same sheet, one trace may cross a gap left by the other. The `transfer` command uses this overlap to adjust an existing TIFXYZ fill or propose a patch directly. It keeps all measured source vertices exactly fixed. It needs the **original with the holes** and another trace in precisely the same scan, level and XYZ frame. Its solver runs on a CPU without CT, model weights or registration software. It cannot establish that two traces belong to the same winding.
 
+See the [native VC3D comparison](paired.md) for a separate experiment on PHerc0500P2 and PHerc0814. It includes a geometry-only control, all abstentions and the largest regression.
+
 ## Use it
 
 ```bash

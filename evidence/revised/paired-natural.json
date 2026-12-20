@@ -1,0 +1,3426 @@
+{
+  "counts": {
+    "PHerc0009B": {
+      "accepted": 0,
+      "active": 0,
+      "gained": 0,
+      "gaps": 0,
+      "known": 270728,
+      "new_faces": 0,
+      "targets": 4
+    },
+    "PHerc0500P2": {
+      "accepted": 83,
+      "active": 17,
+      "gained": 374,
+      "gaps": 900,
+      "known": 387408,
+      "new_faces": 814,
+      "targets": 19
+    },
+    "PHerc0814": {
+      "accepted": 2,
+      "active": 2,
+      "gained": 119,
+      "gaps": 117,
+      "known": 406915,
+      "new_faces": 156,
+      "targets": 7
+    }
+  },
+  "manifest": "d9d823d5e21493af0be03b21340046dd9cadcba300824382da18021ba7e38a56",
+  "records": {
+    "PHerc0009B/20250511200236": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0009B/20250510172639",
+      "gained": 0,
+      "gaps": 0,
+      "known": 38085,
+      "new_faces": 0,
+      "output": "61c1610422806e14030786da5a7f103f94fa4e4137dcb072cf8be12f035633a7",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0009B/20250919124917-auto_grown_20250919054917419_inp_hr": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0009B/20250919135433-auto_grown_20250919065433578_inp_hr",
+      "gained": 0,
+      "gaps": 0,
+      "known": 51876,
+      "new_faces": 0,
+      "output": "5bd6c1fe40da7d5624590513102c97925197170c4a6c9fe2a88be084c03776dc",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0009B/20250919131352-auto_grown_20250919061352722_inp_hr": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0009B/20250919132115-auto_grown_20250919062115592_inp_hr",
+      "gained": 0,
+      "gaps": 0,
+      "known": 84371,
+      "new_faces": 0,
+      "output": "70b203f849970216606247606e1243fd575f54bd34419b4c88dbafcf494b2a2d",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0009B/20250919132115-auto_grown_20250919062115592_inp_hr": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0009B/20250919131352-auto_grown_20250919061352722_inp_hr",
+      "gained": 0,
+      "gaps": 0,
+      "known": 96396,
+      "new_faces": 0,
+      "output": "8ff8bbfa09738dadc5529a7b760c65642776f9e02e90d03d3cc0c09d06a6e501",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0500P2/20250609204953-z_dbg_gen_00612": {
+      "accepted": 1,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 40,
+        "inconsistent normals": 1,
+        "insufficient donor support": 3,
+        "large gap": 2,
+        "negligible change": 1,
+        "no nearby trace": 3,
+        "partial overlap": 9,
+        "refined": 1,
+        "rim disagreement": 1
+      },
+      "donor": "PHerc0500P2/20250716055230-z_dbg_gen_00377_inp_hr",
+      "gained": 36,
+      "gaps": 61,
+      "known": 15317,
+      "new_faces": 49,
+      "output": "392fe8dcebc8a447a499a6e9e438b7115ca1afe155450a0d71887e5a7ccb684e",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              96,
+              102
+            ],
+            [
+              100,
+              106
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 26,
+          "inliers": 1.0,
+          "intersections": 36,
+          "max_length_ratio": 1.005699190215505,
+          "max_rotation_deg": 6.6691571140668255,
+          "max_shift": 3.8173846412902184,
+          "min_length_ratio": 0.9936333597131471,
+          "peak_rc": [
+            98,
+            102
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.09250451709485447,
+          "rim_p90": 0.1954744124731812,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 36
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611132918-z_dbg_gen_00302_inp_hr": {
+      "accepted": 7,
+      "active": 1,
+      "decisions": {
+        "discontinuous projection": 1,
+        "incomplete collar": 9,
+        "insufficient donor support": 7,
+        "no nearby trace": 1,
+        "partial overlap": 22,
+        "refined": 7,
+        "rim disagreement": 10
+      },
+      "donor": "PHerc0500P2/20250716055231-z_dbg_gen_00473_inp_hr",
+      "gained": 30,
+      "gaps": 57,
+      "known": 24519,
+      "new_faces": 67,
+      "output": "ea3fdf43f26081a0588805ba21ba65fdb9b88faea3b8461bb122016296dfaf51",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              78,
+              80
+            ],
+            [
+              102,
+              104
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 13,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0000398356606897,
+          "max_rotation_deg": 0.4990884434812505,
+          "max_shift": 0.09952826095715978,
+          "min_length_ratio": 0.9999019038614728,
+          "peak_rc": [
+            78,
+            103
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.7569737299253583,
+          "rim_p90": 1.3022429679484253,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              78,
+              79
+            ],
+            [
+              108,
+              109
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 14,
+          "inliers": 1.0,
+          "intersections": 1,
+          "max_length_ratio": 1.0019088547034343,
+          "max_rotation_deg": 3.1412351226405613,
+          "max_shift": 0.7666324779326786,
+          "min_length_ratio": 1.0011520310993702,
+          "peak_rc": [
+            78,
+            108
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.4627710046932537,
+          "rim_p90": 0.904282035342803,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 1
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              90,
+              92
+            ],
+            [
+              47,
+              49
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 15,
+          "inliers": 1.0,
+          "intersections": 3,
+          "max_length_ratio": 1.0024679849378184,
+          "max_rotation_deg": 4.3121463072273025,
+          "max_shift": 0.9651129420430989,
+          "min_length_ratio": 0.9999200329180933,
+          "peak_rc": [
+            91,
+            47
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3847237862269976,
+          "rim_p90": 0.46082620397298885,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              155,
+              157
+            ],
+            [
+              115,
+              118
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 34,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.0042899618341918,
+          "max_rotation_deg": 5.279697675390113,
+          "max_shift": 1.1425523608310644,
+          "min_length_ratio": 1.0002600342801269,
+          "peak_rc": [
+            156,
+            116
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.28058096386105624,
+          "rim_p90": 1.220920857955072,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              178,
+              180
+            ],
+            [
+              60,
+              62
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 41,
+          "inliers": 0.9166666666666666,
+          "intersections": 4,
+          "max_length_ratio": 1.0043879890348821,
+          "max_rotation_deg": 3.1002416974824567,
+          "max_shift": 0.6078741836628657,
+          "min_length_ratio": 0.9988490257852887,
+          "peak_rc": [
+            179,
+            60
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.7566279433975015,
+          "rim_p90": 1.3664216010046255,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              195,
+              197
+            ],
+            [
+              35,
+              38
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 48,
+          "inliers": 1.0,
+          "intersections": 6,
+          "max_length_ratio": 1.0048073069113124,
+          "max_rotation_deg": 4.606693804998793,
+          "max_shift": 1.171256092670435,
+          "min_length_ratio": 0.9961562093184281,
+          "peak_rc": [
+            195,
+            36
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3414038298848238,
+          "rim_p90": 0.5485684107038535,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 6
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              195,
+              198
+            ],
+            [
+              88,
+              91
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 49,
+          "inliers": 1.0,
+          "intersections": 7,
+          "max_length_ratio": 1.0070792446876247,
+          "max_rotation_deg": 6.962077500942101,
+          "max_shift": 1.9073009915925154,
+          "min_length_ratio": 0.9902383898571369,
+          "peak_rc": [
+            196,
+            89
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3005015397995665,
+          "rim_p90": 0.6221749849584235,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 7
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611133823-z_dbg_gen_00130_inp_hr": {
+      "accepted": 6,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 3,
+        "insufficient donor support": 2,
+        "negligible change": 1,
+        "partial overlap": 8,
+        "refined": 6,
+        "rim disagreement": 1
+      },
+      "donor": "PHerc0500P2/20250716055236-z_dbg_gen_00356_inp_hr",
+      "gained": 27,
+      "gaps": 21,
+      "known": 13539,
+      "new_faces": 59,
+      "output": "c58d7cb0852d65c0dea0593f3998b68adcd20c4ea68157b160cccda3c506cfbc",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              38,
+              40
+            ],
+            [
+              21,
+              23
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 3,
+          "inliers": 0.9166666666666666,
+          "intersections": 4,
+          "max_length_ratio": 1.004358266989126,
+          "max_rotation_deg": 5.104358475279129,
+          "max_shift": 1.2250615795383681,
+          "min_length_ratio": 0.9986623204714647,
+          "peak_rc": [
+            38,
+            22
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.1707258847388575,
+          "rim_p90": 0.7096102094142387,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              117,
+              119
+            ],
+            [
+              27,
+              29
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 7,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0142528050986592,
+          "max_rotation_deg": 11.57469271544293,
+          "max_shift": 2.876307666934897,
+          "min_length_ratio": 1.0000654709379,
+          "peak_rc": [
+            117,
+            28
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.06689190687657492,
+          "rim_p90": 0.6365697877223488,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              134,
+              136
+            ],
+            [
+              18,
+              21
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 9,
+          "inliers": 1.0,
+          "intersections": 6,
+          "max_length_ratio": 1.0008241509834885,
+          "max_rotation_deg": 2.597723412548219,
+          "max_shift": 0.5970184812800176,
+          "min_length_ratio": 0.9992533760670818,
+          "peak_rc": [
+            134,
+            18
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.12380325268888578,
+          "rim_p90": 0.5693446555103971,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 6
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              188,
+              190
+            ],
+            [
+              43,
+              45
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 14,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0006481024906715,
+          "max_rotation_deg": 3.143857197202133,
+          "max_shift": 0.5812388536963717,
+          "min_length_ratio": 0.9997043049820701,
+          "peak_rc": [
+            189,
+            44
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.27209519283075334,
+          "rim_p90": 0.9363666341662105,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              203,
+              205
+            ],
+            [
+              35,
+              37
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 15,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.003811629705501,
+          "max_rotation_deg": 4.6899899642453065,
+          "max_shift": 1.1836766632549227,
+          "min_length_ratio": 0.9963405928887469,
+          "peak_rc": [
+            203,
+            35
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.23201148236399008,
+          "rim_p90": 0.7413887650270758,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              233,
+              235
+            ],
+            [
+              50,
+              53
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 19,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.0005556409379142,
+          "max_rotation_deg": 1.4177280724621755,
+          "max_shift": 0.29252552838063833,
+          "min_length_ratio": 0.9999182069206743,
+          "peak_rc": [
+            233,
+            51
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.06844312344166362,
+          "rim_p90": 0.1037458324429534,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611134135-z_dbg_gen_00331_inp_hr": {
+      "accepted": 4,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 12,
+        "insufficient donor support": 5,
+        "partial overlap": 27,
+        "refined": 4,
+        "rim disagreement": 3
+      },
+      "donor": "PHerc0500P2/20250716055236-z_dbg_gen_00356_inp_hr",
+      "gained": 11,
+      "gaps": 51,
+      "known": 24067,
+      "new_faces": 29,
+      "output": "bd7acaa59fc327400819ff08f908b7a6360e977f0e7386fec12c85e08d52e2ba",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              70,
+              71
+            ],
+            [
+              93,
+              96
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 6,
+          "inliers": 0.9166666666666666,
+          "intersections": 3,
+          "max_length_ratio": 1.00000349581211,
+          "max_rotation_deg": 0.5188905092067608,
+          "max_shift": 0.12783297311830727,
+          "min_length_ratio": 0.999871017838683,
+          "peak_rc": [
+            70,
+            95
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.6839326182530934,
+          "rim_p90": 1.4053829665329092,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              79,
+              81
+            ],
+            [
+              102,
+              104
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 8,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0010919736082802,
+          "max_rotation_deg": 2.8619506131083026,
+          "max_shift": 0.7000444960075991,
+          "min_length_ratio": 0.9975050226845787,
+          "peak_rc": [
+            79,
+            102
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2312085698490971,
+          "rim_p90": 0.6877256935214683,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              84,
+              86
+            ],
+            [
+              105,
+              106
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 10,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0002254380738156,
+          "max_rotation_deg": 0.6037039820809127,
+          "max_shift": 0.14274133198638156,
+          "min_length_ratio": 0.9999156704624146,
+          "peak_rc": [
+            85,
+            105
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.4647024484740956,
+          "rim_p90": 1.16919462830571,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              187,
+              188
+            ],
+            [
+              114,
+              116
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 41,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0004844701700133,
+          "max_rotation_deg": 2.848035473431856,
+          "max_shift": 0.6856392583520685,
+          "min_length_ratio": 0.9995993865949739,
+          "peak_rc": [
+            187,
+            114
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.1720772390902119,
+          "rim_p90": 1.3661412213696091,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611153340-z_dbg_gen_00275": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {
+        "discontinuous projection": 1,
+        "incomplete collar": 24,
+        "insufficient donor support": 3,
+        "partial overlap": 4
+      },
+      "donor": "PHerc0500P2/20250716055230-z_dbg_gen_00377_inp_hr",
+      "gained": 0,
+      "gaps": 32,
+      "known": 8932,
+      "new_faces": 0,
+      "output": "cdab2071ac9d447a13453640e2b1c180a3e5cf11f29925852f6c8a451dc86d36",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611153346-z_dbg_gen_00286_inp_hr": {
+      "accepted": 4,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 8,
+        "inconsistent normals": 1,
+        "insufficient donor support": 2,
+        "no nearby trace": 3,
+        "partial overlap": 11,
+        "refined": 4,
+        "rim disagreement": 11
+      },
+      "donor": "PHerc0500P2/20250611171318-z_dbg_gen_00440_inp_hr",
+      "gained": 24,
+      "gaps": 40,
+      "known": 22135,
+      "new_faces": 49,
+      "output": "25925339d29dd1a7885251fb11ebacff45d6763f1fe9da75e42ea435a015e84d",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              91,
+              94
+            ],
+            [
+              119,
+              122
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 21,
+          "inliers": 0.9375,
+          "intersections": 8,
+          "max_length_ratio": 1.0054940675799857,
+          "max_rotation_deg": 4.317471966096606,
+          "max_shift": 0.8634777018175631,
+          "min_length_ratio": 0.9978539169958932,
+          "peak_rc": [
+            92,
+            119
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.7857008666499556,
+          "rim_p90": 1.3683604002540153,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 8
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              128,
+              132
+            ],
+            [
+              15,
+              19
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 27,
+          "inliers": 1.0,
+          "intersections": 10,
+          "max_length_ratio": 1.0041095732436036,
+          "max_rotation_deg": 6.391025047038981,
+          "max_shift": 1.5656151533768963,
+          "min_length_ratio": 0.9992554708677392,
+          "peak_rc": [
+            130,
+            17
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.42427291001848433,
+          "rim_p90": 0.853993965957362,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 10
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              129,
+              131
+            ],
+            [
+              92,
+              94
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 28,
+          "inliers": 0.9166666666666666,
+          "intersections": 4,
+          "max_length_ratio": 1.0133559766340634,
+          "max_rotation_deg": 5.2744763957231,
+          "max_shift": 1.3139375579620582,
+          "min_length_ratio": 0.9970726958414379,
+          "peak_rc": [
+            129,
+            92
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.47541258104189843,
+          "rim_p90": 1.8722826343966106,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              176,
+              178
+            ],
+            [
+              108,
+              109
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 40,
+          "inliers": 0.9,
+          "intersections": 2,
+          "max_length_ratio": 1.0012803168223579,
+          "max_rotation_deg": 2.2902613666759155,
+          "max_shift": 0.41877640028901564,
+          "min_length_ratio": 0.9989680885035145,
+          "peak_rc": [
+            177,
+            108
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5284903382922019,
+          "rim_p90": 1.200084542872497,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611153347-z_dbg_gen_00105_inp_hr": {
+      "accepted": 3,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 7,
+        "inconsistent normals": 1,
+        "insufficient donor support": 4,
+        "negligible change": 1,
+        "no nearby trace": 2,
+        "partial overlap": 10,
+        "refined": 3,
+        "rim disagreement": 5
+      },
+      "donor": "PHerc0500P2/20250611171318-z_dbg_gen_00440_inp_hr",
+      "gained": 10,
+      "gaps": 33,
+      "known": 13081,
+      "new_faces": 26,
+      "output": "f94ea0893830e5a0659aeda0c9b28e6e6e6ffdc899a964f318bec8ce07851d6e",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              90,
+              92
+            ],
+            [
+              60,
+              62
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 18,
+          "inliers": 1.0,
+          "intersections": 3,
+          "max_length_ratio": 1.0040366784210892,
+          "max_rotation_deg": 3.129464280826061,
+          "max_shift": 0.770441949347674,
+          "min_length_ratio": 0.9998827793785132,
+          "peak_rc": [
+            91,
+            61
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.6080183508437202,
+          "rim_p90": 1.1655959224104173,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              113,
+              114
+            ],
+            [
+              68,
+              70
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 22,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0004291358250388,
+          "max_rotation_deg": 1.0319092564684886,
+          "max_shift": 0.1910100456312271,
+          "min_length_ratio": 0.9998517996952708,
+          "peak_rc": [
+            113,
+            69
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.6211933906215145,
+          "rim_p90": 1.1522540716292373,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              184,
+              187
+            ],
+            [
+              58,
+              61
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 32,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.0034881610087618,
+          "max_rotation_deg": 4.044988572893812,
+          "max_shift": 0.9485014414718526,
+          "min_length_ratio": 0.9994026209997172,
+          "peak_rc": [
+            186,
+            58
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.6158136990310603,
+          "rim_p90": 1.4067843043786141,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611161023-z_dbg_gen_00205_inp_hr": {
+      "accepted": 4,
+      "active": 1,
+      "decisions": {
+        "discontinuous projection": 1,
+        "incomplete collar": 1,
+        "insufficient donor support": 3,
+        "partial overlap": 8,
+        "refined": 4,
+        "rim disagreement": 4
+      },
+      "donor": "PHerc0500P2/20250716055236-z_dbg_gen_00356_inp_hr",
+      "gained": 12,
+      "gaps": 21,
+      "known": 10679,
+      "new_faces": 30,
+      "output": "47d154f787d05a0072831b93366aff1e0f9ef3ea8ace3e4d80c267d385e14f24",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              108,
+              110
+            ],
+            [
+              11,
+              14
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 6,
+          "inliers": 0.9285714285714286,
+          "intersections": 5,
+          "max_length_ratio": 1.0172500305431158,
+          "max_rotation_deg": 14.038402305684192,
+          "max_shift": 3.3880252803897433,
+          "min_length_ratio": 0.9987820357399473,
+          "peak_rc": [
+            108,
+            12
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.1935447349596371,
+          "rim_p90": 1.5586304845092214,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              178,
+              180
+            ],
+            [
+              29,
+              31
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 16,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.005922011435294,
+          "max_rotation_deg": 7.458052454721857,
+          "max_shift": 1.6242408859190394,
+          "min_length_ratio": 0.9998221831939978,
+          "peak_rc": [
+            178,
+            30
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.23301052280246845,
+          "rim_p90": 0.4699660190253654,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              194,
+              195
+            ],
+            [
+              21,
+              23
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 17,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0025369631697962,
+          "max_rotation_deg": 3.4253721329345286,
+          "max_shift": 0.8444568445986832,
+          "min_length_ratio": 1.0000230394218286,
+          "peak_rc": [
+            194,
+            22
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.28109154951167603,
+          "rim_p90": 0.6505851463392077,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              250,
+              251
+            ],
+            [
+              29,
+              30
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 21,
+          "inliers": 1.0,
+          "intersections": 1,
+          "max_length_ratio": 1.0001710149547824,
+          "max_rotation_deg": 0.3040175014764343,
+          "max_shift": 0.0729518986915699,
+          "min_length_ratio": 0.9999964788383012,
+          "peak_rc": [
+            250,
+            29
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.30351710621134276,
+          "rim_p90": 1.1106695706308984,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 1
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611170257-z_dbg_gen_00308_inp_hr": {
+      "accepted": 10,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 31,
+        "insufficient donor support": 8,
+        "negligible change": 3,
+        "no nearby trace": 6,
+        "partial overlap": 17,
+        "refined": 10,
+        "rim disagreement": 7
+      },
+      "donor": "PHerc0500P2/20250611132918-z_dbg_gen_00302_inp_hr",
+      "gained": 59,
+      "gaps": 82,
+      "known": 33148,
+      "new_faces": 122,
+      "output": "b7b02ee4f7421ba667ab4fb86c6c1fcdd2b65545128257c81d7ef07a17520c94",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              36,
+              38
+            ],
+            [
+              74,
+              76
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 3,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0054430556159732,
+          "max_rotation_deg": 3.9188567657227447,
+          "max_shift": 0.9428894104405716,
+          "min_length_ratio": 1.0002676577551484,
+          "peak_rc": [
+            36,
+            74
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.31099864118147696,
+          "rim_p90": 1.3803051950398544,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              81,
+              84
+            ],
+            [
+              41,
+              45
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 18,
+          "inliers": 1.0,
+          "intersections": 8,
+          "max_length_ratio": 1.0060026633826167,
+          "max_rotation_deg": 7.206772729412328,
+          "max_shift": 1.234619363909613,
+          "min_length_ratio": 0.9954450338798086,
+          "peak_rc": [
+            83,
+            43
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5336376430471652,
+          "rim_p90": 1.0487242692504175,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 8
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              117,
+              119
+            ],
+            [
+              55,
+              58
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 25,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.003158863849091,
+          "max_rotation_deg": 7.854801702691073,
+          "max_shift": 1.674797178201551,
+          "min_length_ratio": 0.9952583759219517,
+          "peak_rc": [
+            117,
+            57
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5722453556369564,
+          "rim_p90": 1.3875807900462367,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              119,
+              122
+            ],
+            [
+              83,
+              85
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 26,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.0024094806428272,
+          "max_rotation_deg": 3.6799933888526977,
+          "max_shift": 0.8627777011904328,
+          "min_length_ratio": 0.9998288411386967,
+          "peak_rc": [
+            120,
+            83
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3416948615091043,
+          "rim_p90": 1.3511161159561411,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              136,
+              139
+            ],
+            [
+              76,
+              78
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 32,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0009602180036121,
+          "max_rotation_deg": 3.661350455292431,
+          "max_shift": 0.5950614850548742,
+          "min_length_ratio": 0.9997469119337318,
+          "peak_rc": [
+            138,
+            76
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.11312623138214227,
+          "rim_p90": 0.804103335679901,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              142,
+              144
+            ],
+            [
+              76,
+              78
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 33,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.000105875383437,
+          "max_rotation_deg": 0.6179914408303663,
+          "max_shift": 0.1329892609103991,
+          "min_length_ratio": 0.9999881618774161,
+          "peak_rc": [
+            143,
+            76
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.33079597257581694,
+          "rim_p90": 0.9029076066830152,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              149,
+              153
+            ],
+            [
+              46,
+              51
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 36,
+          "inliers": 1.0,
+          "intersections": 17,
+          "max_length_ratio": 1.0068565517371022,
+          "max_rotation_deg": 8.430196864180761,
+          "max_shift": 2.734625420683638,
+          "min_length_ratio": 0.9967849442730626,
+          "peak_rc": [
+            150,
+            48
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.13674593152502126,
+          "rim_p90": 0.4330708325092184,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 17
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              178,
+              180
+            ],
+            [
+              39,
+              41
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 48,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0069262783542956,
+          "max_rotation_deg": 7.037214291584055,
+          "max_shift": 1.0661483564597003,
+          "min_length_ratio": 0.9978068248443841,
+          "peak_rc": [
+            178,
+            39
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.44315345892741825,
+          "rim_p90": 1.0889891174223227,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              233,
+              235
+            ],
+            [
+              12,
+              14
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 65,
+          "inliers": 1.0,
+          "intersections": 3,
+          "max_length_ratio": 1.0055099136143328,
+          "max_rotation_deg": 7.100092387660891,
+          "max_shift": 0.7523912342531635,
+          "min_length_ratio": 0.999333298540028,
+          "peak_rc": [
+            234,
+            12
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3664299480254041,
+          "rim_p90": 1.2549808983685333,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              258,
+              261
+            ],
+            [
+              142,
+              144
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 77,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.0047979172430466,
+          "max_rotation_deg": 3.230950810697397,
+          "max_shift": 0.6251070407758345,
+          "min_length_ratio": 0.9967163240172728,
+          "peak_rc": [
+            259,
+            143
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.39575701512764994,
+          "rim_p90": 1.2606721824398845,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611171318-z_dbg_gen_00440_inp_hr": {
+      "accepted": 3,
+      "active": 1,
+      "decisions": {
+        "discontinuous projection": 4,
+        "incomplete collar": 20,
+        "insufficient donor support": 5,
+        "irregular original fill": 4,
+        "no nearby trace": 5,
+        "partial overlap": 6,
+        "refined": 3,
+        "rim disagreement": 7
+      },
+      "donor": "PHerc0500P2/20250611153346-z_dbg_gen_00286_inp_hr",
+      "gained": 10,
+      "gaps": 54,
+      "known": 13652,
+      "new_faces": 25,
+      "output": "04cae122a421ac367c455cb636ddffbef21bfef2e5b040bfabc7be9dd7432128",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              42,
+              43
+            ],
+            [
+              83,
+              85
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 17,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.005585223784993,
+          "max_rotation_deg": 7.290916972029184,
+          "max_shift": 2.4121960334809742,
+          "min_length_ratio": 0.9985947735132644,
+          "peak_rc": [
+            42,
+            84
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.38798505633614233,
+          "rim_p90": 0.6952862029212509,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              94,
+              96
+            ],
+            [
+              76,
+              78
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 32,
+          "inliers": 1.0,
+          "intersections": 3,
+          "max_length_ratio": 1.0130496395521293,
+          "max_rotation_deg": 8.125367970774759,
+          "max_shift": 2.2820139872868688,
+          "min_length_ratio": 0.9987072864290206,
+          "peak_rc": [
+            95,
+            77
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.19125827139076518,
+          "rim_p90": 0.260007181052247,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              140,
+              142
+            ],
+            [
+              99,
+              102
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 49,
+          "inliers": 0.9285714285714286,
+          "intersections": 5,
+          "max_length_ratio": 1.0476216048664937,
+          "max_rotation_deg": 14.270649568928922,
+          "max_shift": 5.215390294612703,
+          "min_length_ratio": 1.0006334906153425,
+          "peak_rc": [
+            140,
+            100
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.38405704276905456,
+          "rim_p90": 1.394963532510632,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611171745-z_dbg_gen_00225_inp_hr": {
+      "accepted": 2,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 12,
+        "insufficient donor support": 3,
+        "negligible change": 1,
+        "partial overlap": 19,
+        "refined": 2,
+        "rim disagreement": 3
+      },
+      "donor": "PHerc0500P2/20250716055229-z_dbg_gen_00371_inp_hr",
+      "gained": 10,
+      "gaps": 40,
+      "known": 14103,
+      "new_faces": 21,
+      "output": "ac783c646ba0f1e18f297f0c42b1468d33646ff8da828c900a1cef4871711139",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              57,
+              59
+            ],
+            [
+              70,
+              72
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 8,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0036165174521594,
+          "max_rotation_deg": 3.857139674419593,
+          "max_shift": 1.0428219238257828,
+          "min_length_ratio": 1.000635359304427,
+          "peak_rc": [
+            58,
+            71
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2769826592214518,
+          "rim_p90": 0.5667651759578225,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              129,
+              131
+            ],
+            [
+              44,
+              47
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 26,
+          "inliers": 1.0,
+          "intersections": 6,
+          "max_length_ratio": 1.0027796136025937,
+          "max_rotation_deg": 5.278697625635942,
+          "max_shift": 1.3202922413191573,
+          "min_length_ratio": 0.9953976433004209,
+          "peak_rc": [
+            129,
+            45
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.20115420255785943,
+          "rim_p90": 0.28758072692486614,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 6
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611172135-z_dbg_gen_00346_inp_hr": {
+      "accepted": 4,
+      "active": 1,
+      "decisions": {
+        "discontinuous projection": 1,
+        "incomplete collar": 11,
+        "insufficient donor support": 6,
+        "partial overlap": 10,
+        "refined": 4,
+        "rim disagreement": 15
+      },
+      "donor": "PHerc0500P2/20250716055232-z_dbg_gen_00505_inp_hr",
+      "gained": 10,
+      "gaps": 47,
+      "known": 24663,
+      "new_faces": 27,
+      "output": "9cba5dd8c4ea3226fdd931a34a3c7cae81c650f7f38df95e032db494502682c5",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              119,
+              120
+            ],
+            [
+              43,
+              44
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 14,
+          "inliers": 1.0,
+          "intersections": 1,
+          "max_length_ratio": 1.000108750082577,
+          "max_rotation_deg": 0.7058523206237388,
+          "max_shift": 0.16515680210161995,
+          "min_length_ratio": 1.0000613004123495,
+          "peak_rc": [
+            119,
+            43
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.39659080088375576,
+          "rim_p90": 1.3464027364834779,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 1
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              125,
+              128
+            ],
+            [
+              40,
+              42
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 18,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.0079189562266389,
+          "max_rotation_deg": 6.315586416771322,
+          "max_shift": 0.9891551530297019,
+          "min_length_ratio": 0.9991780775168003,
+          "peak_rc": [
+            127,
+            40
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5977909666680787,
+          "rim_p90": 1.2245989034369256,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              156,
+              157
+            ],
+            [
+              52,
+              54
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 22,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0003032070448028,
+          "max_rotation_deg": 0.8888869309691956,
+          "max_shift": 0.209957708289575,
+          "min_length_ratio": 0.9999278810936245,
+          "peak_rc": [
+            156,
+            53
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5278998483547016,
+          "rim_p90": 1.6169333773014198,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              182,
+              184
+            ],
+            [
+              65,
+              66
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 34,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0032908560943972,
+          "max_rotation_deg": 3.073363270510507,
+          "max_shift": 0.7267281948370674,
+          "min_length_ratio": 1.000652553831393,
+          "peak_rc": [
+            183,
+            65
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.38075400792954206,
+          "rim_p90": 1.1165729221774754,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250611173014-z_dbg_gen_00506_inp_hr": {
+      "accepted": 5,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 27,
+        "insufficient donor support": 7,
+        "negligible change": 2,
+        "no nearby trace": 3,
+        "partial overlap": 26,
+        "refined": 5,
+        "rim disagreement": 7
+      },
+      "donor": "PHerc0500P2/20250716055230-z_dbg_gen_00377_inp_hr",
+      "gained": 15,
+      "gaps": 77,
+      "known": 24782,
+      "new_faces": 38,
+      "output": "e24158baaa439a718dc388ad0e39b9091974481828b1b6c451a12cbedb3b5247",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              22,
+              23
+            ],
+            [
+              148,
+              151
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 2,
+          "inliers": 1.0,
+          "intersections": 3,
+          "max_length_ratio": 1.0001554706889868,
+          "max_rotation_deg": 2.2913809946514454,
+          "max_shift": 0.5954083323001063,
+          "min_length_ratio": 0.9988807893622835,
+          "peak_rc": [
+            22,
+            149
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.0746770288273052,
+          "rim_p90": 0.26574783705051924,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              31,
+              32
+            ],
+            [
+              148,
+              150
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 3,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0001650907989812,
+          "max_rotation_deg": 0.7407425124705311,
+          "max_shift": 0.1768765551225753,
+          "min_length_ratio": 0.9999939464118308,
+          "peak_rc": [
+            31,
+            148
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2875273218364224,
+          "rim_p90": 0.9447821040037496,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              41,
+              42
+            ],
+            [
+              130,
+              132
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 7,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0004057211054878,
+          "max_rotation_deg": 1.7563869766816913,
+          "max_shift": 0.27618631435777735,
+          "min_length_ratio": 0.9990532364050481,
+          "peak_rc": [
+            41,
+            130
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2934524649959046,
+          "rim_p90": 0.5238934949129237,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              200,
+              202
+            ],
+            [
+              196,
+              198
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 47,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0000890029794316,
+          "max_rotation_deg": 0.6526791690039866,
+          "max_shift": 0.1426644260031486,
+          "min_length_ratio": 0.9997991646884287,
+          "peak_rc": [
+            201,
+            196
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.20421773943148983,
+          "rim_p90": 1.0058910739277183,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              202,
+              204
+            ],
+            [
+              135,
+              137
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 49,
+          "inliers": 0.9166666666666666,
+          "intersections": 4,
+          "max_length_ratio": 1.0018405680776603,
+          "max_rotation_deg": 3.6529647409039003,
+          "max_shift": 0.8630215785073789,
+          "min_length_ratio": 0.9962248016163037,
+          "peak_rc": [
+            202,
+            136
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.6974094113564996,
+          "rim_p90": 1.7911153791442405,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250716055229-z_dbg_gen_00371_inp_hr": {
+      "accepted": 6,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 5,
+        "insufficient donor support": 5,
+        "negligible change": 1,
+        "partial overlap": 23,
+        "refined": 6,
+        "rim disagreement": 8
+      },
+      "donor": "PHerc0500P2/20250611171745-z_dbg_gen_00225_inp_hr",
+      "gained": 30,
+      "gaps": 48,
+      "known": 15797,
+      "new_faces": 63,
+      "output": "4447f71b99bb3d7ce528de6d109260bf61944a6b769ecc936399677216f71bb2",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              27,
+              28
+            ],
+            [
+              57,
+              59
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 2,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0003325787866055,
+          "max_rotation_deg": 0.9285599073769238,
+          "max_shift": 0.22872452276131913,
+          "min_length_ratio": 0.9997435339167049,
+          "peak_rc": [
+            27,
+            57
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.07647431757080389,
+          "rim_p90": 0.19945590304735067,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              94,
+              97
+            ],
+            [
+              81,
+              83
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 17,
+          "inliers": 1.0,
+          "intersections": 6,
+          "max_length_ratio": 1.0096214305380151,
+          "max_rotation_deg": 8.069050015648024,
+          "max_shift": 1.987874632141582,
+          "min_length_ratio": 0.9979734417599658,
+          "peak_rc": [
+            96,
+            82
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.32221350382854475,
+          "rim_p90": 0.9554826637663787,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 6
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              119,
+              122
+            ],
+            [
+              84,
+              87
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 20,
+          "inliers": 0.9375,
+          "intersections": 8,
+          "max_length_ratio": 1.0047836359086786,
+          "max_rotation_deg": 4.442659748301079,
+          "max_shift": 1.000912547972124,
+          "min_length_ratio": 0.9996685429125725,
+          "peak_rc": [
+            121,
+            84
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5467644752924801,
+          "rim_p90": 1.8345116604486214,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 8
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              126,
+              131
+            ],
+            [
+              49,
+              51
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 22,
+          "inliers": 1.0,
+          "intersections": 10,
+          "max_length_ratio": 1.0001537963144569,
+          "max_rotation_deg": 0.8099698207723666,
+          "max_shift": 0.1941451089444813,
+          "min_length_ratio": 0.9997948020777271,
+          "peak_rc": [
+            126,
+            50
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.22588246802148168,
+          "rim_p90": 0.8602620954499404,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 10
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              209,
+              210
+            ],
+            [
+              40,
+              42
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 40,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.000112981383612,
+          "max_rotation_deg": 0.49237881624584356,
+          "max_shift": 0.11871687778523927,
+          "min_length_ratio": 0.9994791090622728,
+          "peak_rc": [
+            209,
+            41
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2628013886367367,
+          "rim_p90": 0.536908328281134,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              216,
+              217
+            ],
+            [
+              34,
+              36
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 43,
+          "inliers": 0.9,
+          "intersections": 2,
+          "max_length_ratio": 1.019204443288613,
+          "max_rotation_deg": 6.523363756261477,
+          "max_shift": 1.644035473028395,
+          "min_length_ratio": 0.9996461597274255,
+          "peak_rc": [
+            216,
+            34
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.7452469268238366,
+          "rim_p90": 1.6628563624792736,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250716055230-z_dbg_gen_00377_inp_hr": {
+      "accepted": 2,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 26,
+        "insufficient donor support": 4,
+        "negligible change": 1,
+        "no nearby trace": 2,
+        "partial overlap": 30,
+        "refined": 2,
+        "rim disagreement": 9
+      },
+      "donor": "PHerc0500P2/20250611173014-z_dbg_gen_00506_inp_hr",
+      "gained": 4,
+      "gaps": 74,
+      "known": 29172,
+      "new_faces": 12,
+      "output": "e4900c6fe3691d35951471ac045fcae6242d12ad45612d63eeccbd1151603150",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              102,
+              104
+            ],
+            [
+              87,
+              89
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 16,
+          "inliers": 1.0,
+          "intersections": 3,
+          "max_length_ratio": 1.0007108172261745,
+          "max_rotation_deg": 1.7375521023513407,
+          "max_shift": 0.4051755672076385,
+          "min_length_ratio": 0.9999986169172954,
+          "peak_rc": [
+            103,
+            88
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.4512120485167779,
+          "rim_p90": 0.8856516755051942,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              113,
+              114
+            ],
+            [
+              53,
+              54
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 19,
+          "inliers": 1.0,
+          "intersections": 1,
+          "max_length_ratio": 1.0006016427049926,
+          "max_rotation_deg": 0.8604383758776497,
+          "max_shift": 0.20410404477594898,
+          "min_length_ratio": 1.0000725664127403,
+          "peak_rc": [
+            113,
+            53
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.13636841595809177,
+          "rim_p90": 0.3340818030993332,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 1
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250716055231-z_dbg_gen_00473_inp_hr": {
+      "accepted": 10,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 14,
+        "insufficient donor support": 5,
+        "no nearby trace": 6,
+        "partial overlap": 23,
+        "refined": 10,
+        "rim disagreement": 5
+      },
+      "donor": "PHerc0500P2/20250611132918-z_dbg_gen_00302_inp_hr",
+      "gained": 39,
+      "gaps": 63,
+      "known": 26219,
+      "new_faces": 89,
+      "output": "fe7d57b1a13e8bc6d892ba05361d1af9e596cc0dcdf70ac7aad8aed18d2d4c52",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              64,
+              65
+            ],
+            [
+              82,
+              83
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 11,
+          "inliers": 1.0,
+          "intersections": 1,
+          "max_length_ratio": 1.0004069661921917,
+          "max_rotation_deg": 1.364122216477865,
+          "max_shift": 0.3049448589211827,
+          "min_length_ratio": 1.0002855014672567,
+          "peak_rc": [
+            64,
+            82
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.26511605697984986,
+          "rim_p90": 1.1159103348117352,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 1
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              93,
+              94
+            ],
+            [
+              60,
+              62
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 18,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.000726697095262,
+          "max_rotation_deg": 1.9529324749097623,
+          "max_shift": 0.4648601785529561,
+          "min_length_ratio": 1.000287230560497,
+          "peak_rc": [
+            93,
+            60
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.287436965957013,
+          "rim_p90": 0.9658747656342231,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              123,
+              126
+            ],
+            [
+              88,
+              91
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 23,
+          "inliers": 1.0,
+          "intersections": 7,
+          "max_length_ratio": 1.0016344552344865,
+          "max_rotation_deg": 4.500001609384533,
+          "max_shift": 1.1201795512417925,
+          "min_length_ratio": 0.9993237171151311,
+          "peak_rc": [
+            125,
+            88
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.0733542362574125,
+          "rim_p90": 0.6719390991186756,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 7
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              138,
+              140
+            ],
+            [
+              63,
+              66
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 27,
+          "inliers": 0.9285714285714286,
+          "intersections": 5,
+          "max_length_ratio": 1.0002527656562645,
+          "max_rotation_deg": 0.6063912670500247,
+          "max_shift": 0.09019220200598607,
+          "min_length_ratio": 0.9997280874368937,
+          "peak_rc": [
+            138,
+            65
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2189756315531653,
+          "rim_p90": 0.806976637988774,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              165,
+              166
+            ],
+            [
+              55,
+              57
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 36,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.008812849509212,
+          "max_rotation_deg": 6.183215328658622,
+          "max_shift": 1.3572636134697542,
+          "min_length_ratio": 0.9992889855907593,
+          "peak_rc": [
+            165,
+            55
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.4698064529905418,
+          "rim_p90": 0.8114686544434407,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              189,
+              190
+            ],
+            [
+              74,
+              76
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 42,
+          "inliers": 0.9,
+          "intersections": 2,
+          "max_length_ratio": 1.0010680651978265,
+          "max_rotation_deg": 1.712505388551554,
+          "max_shift": 0.3946472979297589,
+          "min_length_ratio": 1.0000570070439072,
+          "peak_rc": [
+            189,
+            74
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2364859945579061,
+          "rim_p90": 1.6084763059039666,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              218,
+              220
+            ],
+            [
+              126,
+              128
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 52,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0031717897719257,
+          "max_rotation_deg": 5.836855529142302,
+          "max_shift": 1.3877079618818382,
+          "min_length_ratio": 0.99873802060523,
+          "peak_rc": [
+            219,
+            126
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.19633114564067128,
+          "rim_p90": 1.2601537549486308,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              220,
+              222
+            ],
+            [
+              145,
+              147
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 53,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.0040848736362382,
+          "max_rotation_deg": 4.615857316403236,
+          "max_shift": 1.1169276969103359,
+          "min_length_ratio": 0.9974289557227163,
+          "peak_rc": [
+            221,
+            146
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.23200795189775508,
+          "rim_p90": 1.0228008547727996,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              246,
+              248
+            ],
+            [
+              156,
+              159
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 61,
+          "inliers": 1.0,
+          "intersections": 6,
+          "max_length_ratio": 1.0036076122500242,
+          "max_rotation_deg": 3.219359625897716,
+          "max_shift": 0.9300420469731014,
+          "min_length_ratio": 0.9989808483571493,
+          "peak_rc": [
+            247,
+            157
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.7780402997999881,
+          "rim_p90": 1.7049568536924316,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 6
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              258,
+              260
+            ],
+            [
+              139,
+              142
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 63,
+          "inliers": 1.0,
+          "intersections": 6,
+          "max_length_ratio": 1.0061115459717107,
+          "max_rotation_deg": 7.0559736900395755,
+          "max_shift": 1.7105780271771616,
+          "min_length_ratio": 0.9962770903294691,
+          "peak_rc": [
+            259,
+            141
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3107439631720531,
+          "rim_p90": 1.3899629770115383,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 6
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250716055232-z_dbg_gen_00505_inp_hr": {
+      "accepted": 4,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 8,
+        "insufficient donor support": 7,
+        "negligible change": 1,
+        "partial overlap": 11,
+        "refined": 4,
+        "rim disagreement": 17
+      },
+      "donor": "PHerc0500P2/20250611172135-z_dbg_gen_00346_inp_hr",
+      "gained": 10,
+      "gaps": 48,
+      "known": 24250,
+      "new_faces": 27,
+      "output": "eeb35dc47dee112b57c89b6eae612f77af72a019d44f746b3e3969cb9723a597",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              51,
+              52
+            ],
+            [
+              79,
+              81
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 4,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0010717339870783,
+          "max_rotation_deg": 1.8087026843082035,
+          "max_shift": 0.44117860916264495,
+          "min_length_ratio": 0.9991319325354799,
+          "peak_rc": [
+            51,
+            79
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3926320848210058,
+          "rim_p90": 1.4038667765377815,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              57,
+              59
+            ],
+            [
+              35,
+              36
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 6,
+          "inliers": 1.0,
+          "intersections": 2,
+          "max_length_ratio": 1.0001820461677486,
+          "max_rotation_deg": 0.8668047151611278,
+          "max_shift": 0.1451122360103538,
+          "min_length_ratio": 0.999983013714811,
+          "peak_rc": [
+            57,
+            35
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.473244707874418,
+          "rim_p90": 1.2439658193036587,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              81,
+              83
+            ],
+            [
+              93,
+              94
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 9,
+          "inliers": 0.9,
+          "intersections": 2,
+          "max_length_ratio": 1.0018132468398393,
+          "max_rotation_deg": 1.0748526963538518,
+          "max_shift": 0.2647403402628495,
+          "min_length_ratio": 0.9996753249793406,
+          "peak_rc": [
+            82,
+            93
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.567486235769568,
+          "rim_p90": 1.8943589559322278,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 2
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              230,
+              232
+            ],
+            [
+              106,
+              108
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 47,
+          "inliers": 1.0,
+          "intersections": 4,
+          "max_length_ratio": 1.00558721354411,
+          "max_rotation_deg": 3.894304255645016,
+          "max_shift": 0.997785261471141,
+          "min_length_ratio": 0.9962861102027709,
+          "peak_rc": [
+            231,
+            107
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.4329690582542538,
+          "rim_p90": 1.0794439154859123,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250716055236-z_dbg_gen_00356_inp_hr": {
+      "accepted": 8,
+      "active": 1,
+      "decisions": {
+        "incomplete collar": 7,
+        "insufficient donor support": 3,
+        "negligible change": 1,
+        "partial overlap": 26,
+        "refined": 8,
+        "rim disagreement": 6
+      },
+      "donor": "PHerc0500P2/20250611134135-z_dbg_gen_00331_inp_hr",
+      "gained": 37,
+      "gaps": 51,
+      "known": 23924,
+      "new_faces": 81,
+      "output": "3970bd64231a47bbe919ffa2c0151ff34d3e3328cacf2ccbcb5dc5216de8936b",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              42,
+              45
+            ],
+            [
+              84,
+              87
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 4,
+          "inliers": 1.0,
+          "intersections": 8,
+          "max_length_ratio": 1.0008721869215318,
+          "max_rotation_deg": 1.991684543503422,
+          "max_shift": 0.5371796718024808,
+          "min_length_ratio": 0.9995231768862485,
+          "peak_rc": [
+            43,
+            84
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.29481366028665484,
+          "rim_p90": 0.7663901937011286,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 8
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              58,
+              61
+            ],
+            [
+              62,
+              64
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 7,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.000577299569199,
+          "max_rotation_deg": 1.7098817766557886,
+          "max_shift": 0.4193704399907031,
+          "min_length_ratio": 0.9990944858284263,
+          "peak_rc": [
+            60,
+            62
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.45839498634263154,
+          "rim_p90": 1.4474429710166106,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              99,
+              101
+            ],
+            [
+              48,
+              51
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 14,
+          "inliers": 1.0,
+          "intersections": 5,
+          "max_length_ratio": 1.0003092059509793,
+          "max_rotation_deg": 0.8429213150354589,
+          "max_shift": 0.23678752290437324,
+          "min_length_ratio": 0.9999869841893374,
+          "peak_rc": [
+            99,
+            49
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.26761126319735384,
+          "rim_p90": 0.9338086681624315,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              105,
+              107
+            ],
+            [
+              72,
+              75
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 16,
+          "inliers": 0.9285714285714286,
+          "intersections": 5,
+          "max_length_ratio": 1.0041433876906953,
+          "max_rotation_deg": 5.652306991566508,
+          "max_shift": 1.2970214496789614,
+          "min_length_ratio": 0.9998077869938241,
+          "peak_rc": [
+            106,
+            73
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2298545137194341,
+          "rim_p90": 1.607524942111562,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 5
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              167,
+              169
+            ],
+            [
+              117,
+              119
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 29,
+          "inliers": 0.9166666666666666,
+          "intersections": 4,
+          "max_length_ratio": 1.0012302154919202,
+          "max_rotation_deg": 2.7936145180968084,
+          "max_shift": 0.6652285492172101,
+          "min_length_ratio": 0.9999999455325306,
+          "peak_rc": [
+            168,
+            118
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5490865250853815,
+          "rim_p90": 1.7742884785763147,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 4
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              195,
+              198
+            ],
+            [
+              14,
+              16
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 40,
+          "inliers": 0.9285714285714286,
+          "intersections": 6,
+          "max_length_ratio": 1.0017690720682553,
+          "max_rotation_deg": 2.850234336120705,
+          "max_shift": 0.7061340925801534,
+          "min_length_ratio": 0.9992020035883196,
+          "peak_rc": [
+            196,
+            14
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.5941391263337266,
+          "rim_p90": 1.1811687067636087,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 6
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              195,
+              198
+            ],
+            [
+              48,
+              49
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 42,
+          "inliers": 0.9166666666666666,
+          "intersections": 3,
+          "max_length_ratio": 1.002824272435137,
+          "max_rotation_deg": 5.776927165016913,
+          "max_shift": 1.3515669541478492,
+          "min_length_ratio": 0.9984162680832079,
+          "peak_rc": [
+            196,
+            48
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2967265013752429,
+          "rim_p90": 1.5402432825203514,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 3
+        },
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              259,
+              260
+            ],
+            [
+              135,
+              136
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 51,
+          "inliers": 1.0,
+          "intersections": 1,
+          "max_length_ratio": 1.0003453340025936,
+          "max_rotation_deg": 0.3636352219660133,
+          "max_shift": 0.0865619685573308,
+          "min_length_ratio": 1.000010256070741,
+          "peak_rc": [
+            259,
+            135
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.3927255063998604,
+          "rim_p90": 1.0854965004300687,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 1
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0500P2/20250825181934-3": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0500P2/20250716055230-z_dbg_gen_00377_inp_hr",
+      "gained": 0,
+      "gaps": 0,
+      "known": 25429,
+      "new_faces": 0,
+      "output": "74726040cd7a7de3221131d53567c529e8d93458aa0a00af007e555e4120ace1",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0814/20250925182632-auto_grown_20250925182632715": {
+      "accepted": 1,
+      "active": 1,
+      "decisions": {
+        "discontinuous projection": 4,
+        "incomplete collar": 3,
+        "insufficient donor support": 1,
+        "large gap": 3,
+        "no nearby trace": 1,
+        "partial overlap": 5,
+        "refined": 1,
+        "rim disagreement": 3
+      },
+      "donor": "PHerc0814/20250928235953-auto_grown_20250928235953722",
+      "gained": 76,
+      "gaps": 21,
+      "known": 94978,
+      "new_faces": 98,
+      "output": "8efb0621bc57e7f2359a142e51cd11438cc88e37856f259f3e37a6d76049a463",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              51,
+              64
+            ],
+            [
+              677,
+              685
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 4,
+          "inliers": 1.0,
+          "intersections": 76,
+          "max_length_ratio": 1.1058141655905729,
+          "max_rotation_deg": 17.88595114018731,
+          "max_shift": 9.026749886424406,
+          "min_length_ratio": 0.9924490769933705,
+          "peak_rc": [
+            57,
+            681
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.343171225367508,
+          "rim_p90": 0.8807809093322875,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 76
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0814/20250925204843-auto_grown_20250925204843950": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {
+        "discontinuous projection": 5,
+        "incomplete collar": 4,
+        "inconsistent normals": 1,
+        "insufficient donor support": 2,
+        "large gap": 8,
+        "no nearby trace": 4,
+        "partial overlap": 8,
+        "rim disagreement": 8
+      },
+      "donor": "PHerc0814/20250926165636-auto_trace_20250926165636789",
+      "gained": 0,
+      "gaps": 40,
+      "known": 133796,
+      "new_faces": 0,
+      "output": "91b7f27a2c2822d0106526821d1cd265c86bb0f000d736631ec6d7d34032f999",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0814/20250925222237-auto_grown_20250925222237459": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {
+        "discontinuous projection": 1,
+        "insufficient donor support": 3,
+        "large gap": 3,
+        "no nearby trace": 2,
+        "partial overlap": 3
+      },
+      "donor": "PHerc0814/20251001060526-auto_grown_20251001060526760",
+      "gained": 0,
+      "gaps": 12,
+      "known": 51343,
+      "new_faces": 0,
+      "output": "cf108c293e7ec84b38bea775592d74b0a8c0c78207263a051d4cceed7421f3a1",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0814/20250926165636-auto_trace_20250926165636789": {
+      "accepted": 1,
+      "active": 1,
+      "decisions": {
+        "discontinuous projection": 12,
+        "incomplete collar": 4,
+        "insufficient donor support": 3,
+        "large gap": 6,
+        "no nearby trace": 8,
+        "partial overlap": 8,
+        "refined": 1,
+        "rim disagreement": 2
+      },
+      "donor": "PHerc0814/20250925204843-auto_grown_20250925204843950",
+      "gained": 43,
+      "gaps": 44,
+      "known": 124177,
+      "new_faces": 58,
+      "output": "c97f07af61c74dc7b0afadd5c9a35598edaa83deae1016dc288c3d003a742876",
+      "proposals": [
+        {
+          "amplitude": 1.0,
+          "bbox_rc": [
+            [
+              94,
+              101
+            ],
+            [
+              659,
+              666
+            ]
+          ],
+          "coverage": 1.0,
+          "donor": 0,
+          "eligible": 1,
+          "id": 10,
+          "inliers": 0.90625,
+          "intersections": 43,
+          "max_length_ratio": 1.0250116710532413,
+          "max_rotation_deg": 6.709147718574117,
+          "max_shift": 2.3441565224633365,
+          "min_length_ratio": 0.9927790850689225,
+          "peak_rc": [
+            95,
+            664
+          ],
+          "rim_coverage": 1.0,
+          "rim_median": 0.2243477235482092,
+          "rim_p90": 1.4605571929995909,
+          "status": "refined",
+          "tested": 1,
+          "vertices": 43
+        }
+      ],
+      "targets": 1
+    },
+    "PHerc0814/20260226110425-auto_grown_20260226110425097_abf": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0814/20250925182632-auto_grown_20250925182632715",
+      "gained": 0,
+      "gaps": 0,
+      "known": 868,
+      "new_faces": 0,
+      "output": "61ef0424a8fd344485304550b0e9b2aea4e35ab6fb9551494ff3d4cba0c9e907",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0814/20260226113324-auto_grown_20260226113324624_abf": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0814/20250925182632-auto_grown_20250925182632715",
+      "gained": 0,
+      "gaps": 0,
+      "known": 883,
+      "new_faces": 0,
+      "output": "909490968a4220b03e612fdb2b9a15c2e5d2c6ea55c81045d8866b2ff9690cf3",
+      "proposals": [],
+      "targets": 1
+    },
+    "PHerc0814/20260226121302-auto_grown_20260226121302716_abf": {
+      "accepted": 0,
+      "active": 0,
+      "decisions": {},
+      "donor": "PHerc0814/20250926051122-auto_grown_20250926051122829",
+      "gained": 0,
+      "gaps": 0,
+      "known": 870,
+      "new_faces": 0,
+      "output": "489f43f805e78ee32695db08c82fdb50e3e8278e262a0abc2a2c6a8c6a863b94",
+      "proposals": [],
+      "targets": 1
+    }
+  },
+  "sources": {
+    "bench/paired_inputs.py": "47a94544ad18156efec7ec3d6fa6fb481fa3424fa27c4c388c05547f4f3c5506",
+    "bench/paired_natural.py": "68217a712b3d6be81b839acf53abf10cef4a3501c3469764b17c9f68a40b5f35",
+    "scroll_layers/_patch.py": "491c7915104dfc9357afc7f1375bea9a730990be5e70e7ca770e206cdcee0c2f",
+    "scroll_layers/_projection.py": "9f5a18d42fb35d4cd21d993d4516e6dd53037f070e71b7508fcb1a0978cb5b64",
+    "scroll_layers/gap_donor.py": "e62ccc4ea01f58dd3a4ee739e3aed29aeafd7df91e5086bfb9c4ae2b520933db",
+    "scroll_layers/holes.py": "5e58fcae8ffc1490f84a2f2bd6cb449dd82d3ead80249ea7de174198a69742b8",
+    "scroll_layers/overlap.py": "b6fbf11233262ef52ec873abd6876b4c059f700132e16a05aae8941bb78bb36a",
+    "scroll_layers/tifxyz.py": "28d220b55987be6c4b02e84ecba0378fddaafea6116b411b3d9ece3dc4475ac9"
+  }
+}
