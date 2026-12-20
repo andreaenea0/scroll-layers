@@ -6,7 +6,7 @@
 
 [Run the five-slab example or the full experiment](recto/winding/unroll.md) · [Measurements and file digests](recto/winding/unroll.json)
 
-On PHerc. 139 the largest connected grid spans **8.998 turns** and contains **219.71 cm²** of proposed surface. The command needs no hand marks or input meshes. It writes a TIFXYZ segment for VC3D in acquisition `20250728140407`. The area includes known material and a disputed branch. It measures the size of the proposal.
+On PHerc. 139 the largest connected grid spans **8.998 turns** and contains **219.71 cm²** of proposed surface. The command needs no hand marks or input meshes. It writes a TIFXYZ segment for VC3D in acquisition `20250728140407`. The area includes known material and a disputed branch. In a [comparison against 38 registered meshes and 1,178 ATLAS patches](recto/winding/clearance.md), 40.26 cm² stays more than four voxels away. The largest separated patch measures 14.19 cm². [Inspect contrast against four displaced controls in three scans](recto/winding/clearance.md#matched-ct-controls).
 
 ```sh
 python -m pip install -r recto/flow/requirements.txt

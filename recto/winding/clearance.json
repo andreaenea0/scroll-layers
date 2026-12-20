@@ -1,0 +1,150 @@
+{
+  "registered": 38,
+  "atlas": 1178,
+  "cm2": [
+    {
+      "threshold": 4,
+      "cells": 11163705,
+      "area": 40.25533,
+      "components": 10794,
+      "largest": 3877653,
+      "largest_area": 14.19315
+    },
+    {
+      "threshold": 6,
+      "cells": 9479627,
+      "area": 34.40248,
+      "components": 6570,
+      "largest": 3610690,
+      "largest_area": 13.26587
+    },
+    {
+      "threshold": 8,
+      "cells": 7944141,
+      "area": 28.9887,
+      "components": 6157,
+      "largest": 3243649,
+      "largest_area": 11.98922
+    },
+    {
+      "threshold": 12,
+      "cells": 4873687,
+      "area": 18.00533,
+      "components": 4671,
+      "largest": 1761067,
+      "largest_area": 6.7284
+    }
+  ],
+  "density": {
+    "sampled": 242524,
+    "shift_voxels": [
+      -6,
+      -3,
+      0,
+      3,
+      6
+    ],
+    "raw": {
+      "valid": 242504,
+      "mean_contrast": [
+        -14.245,
+        11.245,
+        37.891,
+        8.944,
+        -29.201
+      ],
+      "positive": [
+        78995,
+        134671,
+        186350,
+        136408,
+        68622
+      ],
+      "common": 242504,
+      "joint_positive": [
+        78995,
+        134671,
+        186350,
+        136408,
+        68622
+      ],
+      "joint_above_15": [
+        44786,
+        104318,
+        164973,
+        113085,
+        46073
+      ],
+      "joint_best_at_center": 101203,
+      "joint_unique_best_at_center": 101199
+    },
+    "jan": {
+      "valid": 242517,
+      "mean_contrast": [
+        -11.006,
+        12.641,
+        33.811,
+        5.625,
+        -27.241
+      ],
+      "positive": [
+        82202,
+        138642,
+        184931,
+        131860,
+        68450
+      ],
+      "common": 242497,
+      "joint_positive": [
+        64952,
+        124481,
+        177892,
+        124305,
+        58946
+      ],
+      "joint_above_15": [
+        38837,
+        95941,
+        154471,
+        100215,
+        37520
+      ],
+      "joint_best_at_center": 86631,
+      "joint_unique_best_at_center": 86628
+    },
+    "apr": {
+      "valid": 139298,
+      "mean_contrast": [
+        -10.803,
+        26.925,
+        47.095,
+        3.084,
+        -39.541
+      ],
+      "positive": [
+        48597,
+        93790,
+        110726,
+        71378,
+        32751
+      ],
+      "common": 139286,
+      "joint_positive": [
+        29757,
+        73078,
+        101917,
+        62612,
+        25248
+      ],
+      "joint_above_15": [
+        18294,
+        57424,
+        89226,
+        50188,
+        16154
+      ],
+      "joint_best_at_center": 44561,
+      "joint_unique_best_at_center": 44561
+    }
+  }
+}

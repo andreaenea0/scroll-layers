@@ -4,6 +4,8 @@ The largest connected result spans **8.998 turns** and contains **219.71 cm²** 
 
 **What the area means.** It sums the triangles in one connected grid after filtering. There are holes, and multiple paths can run through a contact between layers. The grid overlaps published surfaces. Its area measures the size of the proposal. We have neither verified a complete continuous physical sheet nor measured 219.71 cm² of new coverage. This is a geometric result with no text interpretation.
 
+[Check clearance from 38 meshes and 1,178 patches](clearance.md) · [Test the largest separated patch in three CT acquisitions](clearance.md#matched-ct-controls)
+
 ## Run it
 
 From the repository root on Linux with Python 3.10+ and a C++17 compiler, use a fresh output directory. Reserve several GB of RAM. A first run can spend most of its time fetching M7 blocks. The reconstruction needs no raw CT, reference meshes, hand marks, neural training or GPU.
