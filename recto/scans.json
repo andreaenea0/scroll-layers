@@ -1,0 +1,72 @@
+{
+  "139": {
+    "name": "PHerc0139",
+    "volume": "PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr/0/",
+    "step": [
+      2,
+      2,
+      4
+    ],
+    "voxel_um": 9.362
+  },
+  "211": {
+    "name": "PHerc0211",
+    "volume": "PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr/0/",
+    "step": [
+      4,
+      2,
+      2
+    ],
+    "voxel_um": 9.362
+  },
+  "343": {
+    "name": "PHerc0343",
+    "volume": "PHerc0343/volumes/20250521140437-8.640um-1.2m-116keV-masked.zarr/0/",
+    "step": [
+      2,
+      2,
+      4
+    ],
+    "voxel_um": 8.64
+  },
+  "800": {
+    "name": "PHerc0800",
+    "volume": "PHerc0800/volumes/20250521135224-8.640um-1.2m-116keV-masked.zarr/0/",
+    "step": [
+      2,
+      2,
+      4
+    ],
+    "voxel_um": 8.64
+  },
+  "814": {
+    "name": "PHerc0814",
+    "volume": "PHerc0814/volumes/20250804134230-9.362um-1.2m-113keV-masked.zarr/0/",
+    "step": [
+      2,
+      2,
+      4
+    ],
+    "voxel_um": 9.362
+  },
+  "1447": {
+    "name": "PHerc1447",
+    "volume": "PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr/0/",
+    "step": [
+      2,
+      2,
+      4
+    ],
+    "voxel_um": 8.64
+  },
+  "306B": {
+    "name": "PHerc0306B",
+    "volume": "PHerc0306B/volumes/20250521133212-8.640um-1.2m-116keV-masked.zarr/0/",
+    "step": [
+      2,
+      2,
+      4
+    ],
+    "voxel_um": 8.64
+  }
+}

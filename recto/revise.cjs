@@ -5,7 +5,7 @@
 const fs = require("node:fs/promises")
 const path = require("node:path")
 const {randomUUID} = require("node:crypto")
-const {cases} = require("./cases.json")
+const scans = require("./scans.json")
 const {emptyChannel,decodeChannel,decodeMask} = require("./tiff.cjs")
 const {openVolume} = require("./extend.cjs")
 const {digest} = require("./example.cjs")
@@ -98,12 +98,12 @@ async function main(args) {
   const mode = opt === "--calibrate" ? true : "carry"
   if (opt === "--calibrate" || opt === "--carry") args = args.slice(0,-1)
   const [id,approved,grown,direction,folder,flag,cache] = args
-  if (!Object.hasOwn(cases,id) || !folder || !["right","left","down","up"].includes(direction) ||
+  if (!Object.hasOwn(scans,id) || !folder || !["right","left","down","up"].includes(direction) ||
       args.length > 7 || !(flag === "--fetch" || (flag === "--offline" && cache))) {
-    throw new Error("Usage: node recto/revise.cjs 139|211 BEFORE AFTER right|left|up|down " +
+    throw new Error("Usage: node recto/revise.cjs "+Object.keys(scans).join("|")+" BEFORE AFTER right|left|up|down " +
                     "NEW_DIR (--fetch [CACHE] | --offline CACHE) [--carry | --calibrate]")
   }
-  const info = cases[id]
+  const info = scans[id]
   const before = await read(approved,info), after = await read(grown,info)
   if (before.factor !== after.factor ||
       before.meta.scale.some((s,i) => Math.abs(s-after.meta.scale[i]) > 1e-6)) {

@@ -1,0 +1,267 @@
+{
+  "solver": "881cc04b647ea64b4d121aefd7c4fffceffb7709",
+  "benchmark": "54435f432b755469c4214105037507f667dd18f9",
+  "app": "728f25be9a086c530cfaed82836b3da0036dc1db",
+  "seed": 20261220,
+  "window": 32,
+  "supplied": 12,
+  "direction": "right",
+  "steps": 20,
+  "grid_pitch_vox": 20,
+  "mode": "foldbridge",
+  "preset": "m7",
+  "rounds": 2,
+  "threads": 1,
+  "primary": "Fraction of all 640 target positions per window covered within two native voxels of the reference in the normal direction, then average the 25 paired results. Compare fixed --carry to the exact same FoldBridge prediction. A missed window contributes zero. The public mesh is a reference for agreement, not necessarily human-corrected ground truth.",
+  "scans": {
+    "139": {
+      "name": "PHerc0139",
+      "reference": "PHerc0139/segments/20251226000000-w055_2025122611/mesh/20251226000000-on-20250728140407-9.362um.tifxyz",
+      "m7": "PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+      "windows": [
+        {
+          "id": "139_0",
+          "origin": [
+            174,
+            22
+          ],
+          "approved_xyz_sha256": "f0fd0f418148a0b1a0dee84b9e9a8a57d0457bbcaf3509969d3301b8cbf6f04e"
+        },
+        {
+          "id": "139_1",
+          "origin": [
+            129,
+            60
+          ],
+          "approved_xyz_sha256": "793f1fab357a12b602e232cc86f051e3d03ab5b9b7c124b899779e017d2536c2"
+        },
+        {
+          "id": "139_2",
+          "origin": [
+            332,
+            271
+          ],
+          "approved_xyz_sha256": "7d0fb5542cff616e0bb19c5f11b4f7ad8d575678ac28a6d228aaa07918cd856b"
+        },
+        {
+          "id": "139_3",
+          "origin": [
+            217,
+            349
+          ],
+          "approved_xyz_sha256": "c6b0c268586a7e3a47111104e16df1996f5b1d2d27243314796fdb63d0db93da"
+        }
+      ]
+    },
+    "211": {
+      "name": "PHerc0211",
+      "reference": "PHerc0211/segments/20261028201525-crop1711-lines123-v9/mesh/20261028201525-on-20250821151803-9.362um.tifxyz",
+      "m7": "PHerc0211/representations/predictions/surfaces/20250821151803-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+      "windows": [
+        {
+          "id": "211_0",
+          "origin": [
+            27,
+            12
+          ],
+          "approved_xyz_sha256": "948018119bddf824d006f569e0c1f908e1d3dbfdd806aa270ce452443db03b3d"
+        },
+        {
+          "id": "211_1",
+          "origin": [
+            33,
+            191
+          ],
+          "approved_xyz_sha256": "b83c9f21b5c8523753267e465505a8b23ad85ca1e25303dea0a2dd1309fc2171"
+        },
+        {
+          "id": "211_2",
+          "origin": [
+            44,
+            52
+          ],
+          "approved_xyz_sha256": "7c9bf87efcc685c8cec1680d1c89a98951bcee5d232e369da2cf5da59410cecf"
+        },
+        {
+          "id": "211_3",
+          "origin": [
+            22,
+            142
+          ],
+          "approved_xyz_sha256": "e203bbf5ce654ab8df7c2fd9d58d0ec21732f55aa7a9fd6469b617d6e76243f2"
+        }
+      ]
+    },
+    "343": {
+      "name": "PHerc0343",
+      "reference": "PHerc0343/segments/20261007213123-concat_w047-w048_R5B2_z9500-11000/mesh/20261007213123-on-20250521140437-8.64um.tifxyz",
+      "m7": "PHerc0343/representations/predictions/surfaces/20250521140437-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+      "windows": [
+        {
+          "id": "343_0",
+          "origin": [
+            50,
+            14
+          ],
+          "approved_xyz_sha256": "293ba5357e86c12c333c55082956ab42e315f51b93f5fa7d80da5b135b9d0e8b"
+        },
+        {
+          "id": "343_1",
+          "origin": [
+            41,
+            163
+          ],
+          "approved_xyz_sha256": "9103cf30433a54e5acfc83f3fdc02a415d7c20ac5137dd4e3d44d27a1a6700ed"
+        },
+        {
+          "id": "343_2",
+          "origin": [
+            33,
+            239
+          ],
+          "approved_xyz_sha256": "74898c0ed44e999c0ead139f6a95eb8202c20dcef03f4daff12495924719f416"
+        },
+        {
+          "id": "343_3",
+          "origin": [
+            40,
+            278
+          ],
+          "approved_xyz_sha256": "7780db10397883e7b0146162973f486436cddfdd171f0c5b2171470900f6835f"
+        }
+      ]
+    },
+    "800": {
+      "name": "PHerc0800",
+      "reference": "PHerc0800/segments/20251028213516-auto_grown_20251028213516907/mesh/20251028213516-on-20250521135224-8.64um.tifxyz",
+      "m7": "PHerc0800/representations/predictions/surfaces/20250521135224-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+      "windows": [
+        {
+          "id": "800_0",
+          "origin": [
+            31,
+            43
+          ],
+          "approved_xyz_sha256": "a56bb31f768e280adc847ca36c8f110c88e323018827a2644128db6afd14f22a"
+        }
+      ]
+    },
+    "814": {
+      "name": "PHerc0814",
+      "reference": "PHerc0814/segments/20260226000000-46527_2um_try2/mesh/20260226000000-on-20250804134230-9.362um.tifxyz",
+      "m7": "PHerc0814/representations/predictions/surfaces/20250804134230-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+      "windows": [
+        {
+          "id": "814_0",
+          "origin": [
+            31,
+            78
+          ],
+          "approved_xyz_sha256": "cd15c1f14d64c577334b41ca6dfe0640a2deec890b84b3ff7b2f482b3bcbe1b6"
+        },
+        {
+          "id": "814_1",
+          "origin": [
+            27,
+            37
+          ],
+          "approved_xyz_sha256": "f3ba2aefe1335b0fc253ae3c56c2e8d4de570767a77c43750eb0beac7bf42612"
+        },
+        {
+          "id": "814_2",
+          "origin": [
+            59,
+            24
+          ],
+          "approved_xyz_sha256": "8a8dad2950a4a4794fdbfa0a2dbbbca146dddb9f6f44b3d7d01b64052ff8746c"
+        },
+        {
+          "id": "814_3",
+          "origin": [
+            18,
+            114
+          ],
+          "approved_xyz_sha256": "62d6b97355e6e00cad5ece2c4318ed8981b96ff940ea74c2a9bbc091b85c82be"
+        }
+      ]
+    },
+    "1447": {
+      "name": "PHerc1447",
+      "reference": "PHerc1447/segments/20260928183144-w060/mesh/20260928183144-on-20250521151220-8.64um.tifxyz",
+      "m7": "PHerc1447/representations/predictions/surfaces/20250521151220-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+      "windows": [
+        {
+          "id": "1447_0",
+          "origin": [
+            98,
+            17
+          ],
+          "approved_xyz_sha256": "72f07a7fa6b8fb30afb5fcbfceeea3290683c76de0f8757057a757eb2e9c1c65"
+        },
+        {
+          "id": "1447_1",
+          "origin": [
+            122,
+            277
+          ],
+          "approved_xyz_sha256": "5c4fa0cae243fbe5309add199594f3a625828f4c4337cae31233343ef25eab67"
+        },
+        {
+          "id": "1447_2",
+          "origin": [
+            162,
+            75
+          ],
+          "approved_xyz_sha256": "1a36d2785761faa4fa1caf6e27e1a650ba459370f4847902e9f59566168981bc"
+        },
+        {
+          "id": "1447_3",
+          "origin": [
+            81,
+            206
+          ],
+          "approved_xyz_sha256": "9829218845d7997b1319cbe1e7c5db53413c95ba737299ce7607d9ceba1873cf"
+        }
+      ]
+    },
+    "306B": {
+      "name": "PHerc0306B",
+      "reference": "PHerc0306B/segments/20261028110559-w074own_touchup_V5Rc/mesh/20261028110559-on-20250521133212-8.64um.tifxyz",
+      "m7": "PHerc0306B/representations/predictions/surfaces/20250521133212-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+      "windows": [
+        {
+          "id": "306B_0",
+          "origin": [
+            96,
+            15
+          ],
+          "approved_xyz_sha256": "807b6d52429a9c7cc7e58a3dcff0007349e1e298f296f58565649f95e142d23b"
+        },
+        {
+          "id": "306B_1",
+          "origin": [
+            183,
+            96
+          ],
+          "approved_xyz_sha256": "602876caa9303b951b621a2f23f640f6b04861cdfcfa9a907f31d882554339e8"
+        },
+        {
+          "id": "306B_2",
+          "origin": [
+            183,
+            186
+          ],
+          "approved_xyz_sha256": "47cac4d7ce68d505812111d7a2922c9aec29def4b16887e72621f75bcd30c206"
+        },
+        {
+          "id": "306B_3",
+          "origin": [
+            120,
+            240
+          ],
+          "approved_xyz_sha256": "a46026aeaf6538513a09557f4c911bc07c29cf4144c4af02c911c03889689d55"
+        }
+      ]
+    }
+  }
+}

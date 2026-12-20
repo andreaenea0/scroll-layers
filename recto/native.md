@@ -2,7 +2,7 @@
 
 [revise.cjs](revise.cjs) takes two snapshots of the same surface, before and after extending a single edge. It finds the original grid even when the canvas grew. The command adjusts only connected, newly added points in the chosen direction. It writes a new TIFXYZ with its own UUID and leaves both input directories and the object store untouched.
 
-Use Node.js 20+ from the root of this checkout. Only a public CT volume or a local cache is needed for the correction. The example uses PHerc. 139. The command also accepts the 9.362 µm PHerc. 211 scan. The [44-case results](carry.md) apply specifically to the fine-grid PHerc. 139 GrowPatch experiment.
+Use Node.js 20+ from the root of this checkout. Only a public CT volume or a local cache is needed for the correction. The example uses PHerc. 139. Choose the matching CT from [seven supported scans](field.md). For fine-grid FoldBridge walks see [the separate 13-case comparison](foldbridge.md). The [44-case results](carry.md) apply specifically to the fine-grid PHerc. 139 GrowPatch experiment.
 
 ## Try it with real inputs
 
@@ -47,7 +47,7 @@ node recto/revise.cjs 139 snapshots/before.tifxyz snapshots/foldbridge.tifxyz \
 
 ## Supported inputs
 
-- Use two TIFXYZ snapshots at the **same grid spacing** in one native volume. PHerc. 139 is `20250728140407` and PHerc. 211 is `20250821151803`. Check the volume yourself for files without volume IDs.
+- Use two TIFXYZ snapshots at the **same grid spacing** in one native volume. The [scan table](field.md) lists the volume ID for each key. Check the volume yourself for files without volume IDs.
 - The second snapshot may pad the first. Approved and protected coordinates must still match exactly. Cropping, regridding or reoptimizing the old surface requires a different comparison. For GrowPatch use a proposal on the same grid as the approved input, such as the benchmark's `grown/surface`.
 - Use little-endian uncompressed single-channel float32 strips in `x.tif`, `y.tif` and `z.tif`. Coordinates are positive or all −1. The `scale` pair in `meta.json` should describe a pitch near 5, 10, 15 or 20 native voxels on both axes. A coarse proposal is sampled internally at roughly 5-voxel steps inside the same visible faces. Only existing new nodes are written back.
 - Optional `mask.tif` and `growth_exclusions.tif` use uncompressed 8-bit strips on the same grid or an integer multiple. A visible position requires mask 255 everywhere in its footprint and exclusion value zero. Protected coordinates remain fixed. Other TIFF channels from the proposal are copied as-is, so recompute derived attributes that depend on XYZ. Non-TIFF caches are omitted.

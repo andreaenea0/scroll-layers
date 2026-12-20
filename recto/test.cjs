@@ -33,6 +33,12 @@ function patch(direction) {
 }
 
 async function nativeChecks() {
+  const scans = require("./scans.json")
+  const {cases} = require("./cases.json")
+  for (const [id,c] of Object.entries(cases)) {
+    assert.equal(scans[id].volume,c.volume)
+    assert.deepEqual(scans[id].step,c.step)
+  }
   const shape = (w,h) => ({w,h,state:new Uint8Array(w*h),points:new Float32Array(w*h*3).fill(-1)})
   const sample = (x,y,z) => 105+47*Math.cos((z-.05*y)/2)
   const grid = {sample,prepare:async()=>{},stats:()=>({outside:0}),native(){return this}}
