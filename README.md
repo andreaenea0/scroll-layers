@@ -23,6 +23,12 @@ Open `review-814/candidate.tifxyz` in acquisition `20250804134230` and load `rev
 
 [Earlier fine-grid results](docs/dense.md) · [Six trials with paired CT views](docs/dense.md#what-changes-in-the-ct)
 
+## Which face reaches w035 at the PHerc. 139 gap?
+
+[Trace X542 in both native CT frames](recto/winding/x542.md) · [Paired sections](evidence/x542-paired.png) · [Results and controls](evidence/x542.json)
+
+One point in the lower split gives an editable 1.77 mm² surface without winding labels. At the far end, the outer wall is closest to w035 at all 831 samples where the reference meshes separate. The opposite wall has zero such matches. Including overlapping ends reduces the outer-wall count to 3,397 of 4,047. This gives a trace to inspect at [Villa #2167](https://github.com/ScrollPrize/villa/issues/2167). The winding identity at X542 remains open.
+
 ## A candidate sheet between w045 and w047 of PHerc. 139
 
 [Download the review mesh](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-review.zip) · [Download the stricter subset](https://raw.githubusercontent.com/andreaenea0/scroll-layers/main/recto/winding/ph139-45-47-supported.zip) · [Reconstruct it](recto/winding/README.md) · [Inspect eight CT comparisons](recto/winding/panels.md)
