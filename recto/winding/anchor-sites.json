@@ -1,0 +1,330 @@
+{
+  "aligned": {
+    "29": "pherc0139-w016",
+    "30": "pherc0139-w017",
+    "43": "pherc0139-w043",
+    "45": "pherc0139-w029"
+  },
+  "plane_sha256": {
+    "pherc0139-w016_supervision_mask": "a7054a6f6f5694efec3c0edc94efe1d0bfb5e10c3e0c1efcec4464cfc2a08b85",
+    "pherc0139-w016_inklabels": "cdc26f0b659018b8d7216a8778e2dca9606529d5148b3a2b09de69ffd5d3d26a",
+    "pherc0139-w017_supervision_mask": "515ab9fa65fd4ff33a8f2b37953eaafb1b6555e3739de7455d51569a8eda648a",
+    "pherc0139-w017_inklabels": "71c70e059119e3cf352e050279c9d5adc18269f641d450d75170b21101637be2",
+    "pherc0139-w029_supervision_mask": "2cac883cd8139920ffe8377f51c0dc4eae468e6f10f285b2ab3d9ff5af852f70",
+    "pherc0139-w029_inklabels": "2b7b090631432a96aff4f23db944f6819719b5ddbb35ff333eb9e0c4c2634f42",
+    "pherc0139-w043_supervision_mask": "14330cdd2f80c80746a20601b7d626e13ed50bf6b69ba09fd806d6cbdbe1a063",
+    "pherc0139-w043_inklabels": "d3efff2b4aa7401322807d07d2942f36c93f8a8a405191c899bc0eaa5504105a"
+  },
+  "sites": [
+    {
+      "site": 30,
+      "winding": 35,
+      "row": 1088,
+      "col": 672,
+      "supervised": 60182,
+      "ink": 29729,
+      "block": 3840,
+      "labels": "native"
+    },
+    {
+      "site": 31,
+      "winding": 35,
+      "row": 960,
+      "col": 1760,
+      "supervised": 33420,
+      "ink": 18041,
+      "block": 3648,
+      "labels": "native"
+    },
+    {
+      "site": 32,
+      "winding": 35,
+      "row": 2336,
+      "col": 2912,
+      "supervised": 25685,
+      "ink": 5420,
+      "block": 4800,
+      "labels": "native"
+    },
+    {
+      "site": 33,
+      "winding": 40,
+      "row": 3744,
+      "col": 2304,
+      "supervised": 68509,
+      "ink": 38469,
+      "block": 5952,
+      "labels": "native"
+    },
+    {
+      "site": 34,
+      "winding": 40,
+      "row": 3776,
+      "col": 7584,
+      "supervised": 64725,
+      "ink": 29289,
+      "block": 5952,
+      "labels": "native"
+    },
+    {
+      "site": 35,
+      "winding": 40,
+      "row": 832,
+      "col": 6656,
+      "supervised": 53385,
+      "ink": 14658,
+      "block": 3072,
+      "labels": "native"
+    },
+    {
+      "site": 36,
+      "winding": 40,
+      "row": 2400,
+      "col": 1664,
+      "supervised": 45175,
+      "ink": 25119,
+      "block": 4800,
+      "labels": "native"
+    },
+    {
+      "site": 37,
+      "winding": 40,
+      "row": 1056,
+      "col": 2368,
+      "supervised": 20994,
+      "ink": 8551,
+      "block": 3264,
+      "labels": "native"
+    },
+    {
+      "site": 38,
+      "winding": 41,
+      "row": 2112,
+      "col": 1472,
+      "supervised": 76308,
+      "ink": 34552,
+      "block": 4416,
+      "labels": "native"
+    },
+    {
+      "site": 39,
+      "winding": 44,
+      "row": 4032,
+      "col": 3072,
+      "supervised": 90775,
+      "ink": 40181,
+      "block": 6336,
+      "labels": "native"
+    },
+    {
+      "site": 40,
+      "winding": 44,
+      "row": 4608,
+      "col": 2688,
+      "supervised": 88585,
+      "ink": 32750,
+      "block": 6912,
+      "labels": "native"
+    },
+    {
+      "site": 41,
+      "winding": 44,
+      "row": 4512,
+      "col": 4480,
+      "supervised": 24477,
+      "ink": 13180,
+      "block": 6720,
+      "labels": "native"
+    },
+    {
+      "site": 42,
+      "winding": 29,
+      "row": 5152,
+      "col": 2304,
+      "supervised": 102400,
+      "ink": 20537,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 43,
+      "winding": 29,
+      "row": 5184,
+      "col": 2688,
+      "supervised": 102400,
+      "ink": 26833,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 44,
+      "winding": 29,
+      "row": 5248,
+      "col": 3488,
+      "supervised": 101681,
+      "ink": 32624,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 45,
+      "winding": 29,
+      "row": 5184,
+      "col": 3072,
+      "supervised": 27665,
+      "ink": 7375,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 46,
+      "winding": 30,
+      "row": 2688,
+      "col": 3296,
+      "supervised": 102400,
+      "ink": 42667,
+      "block": 4224,
+      "labels": "aligned"
+    },
+    {
+      "site": 47,
+      "winding": 30,
+      "row": 2976,
+      "col": 4160,
+      "supervised": 102400,
+      "ink": 30043,
+      "block": 4416,
+      "labels": "aligned"
+    },
+    {
+      "site": 48,
+      "winding": 30,
+      "row": 3040,
+      "col": 4544,
+      "supervised": 96920,
+      "ink": 33992,
+      "block": 4416,
+      "labels": "aligned"
+    },
+    {
+      "site": 49,
+      "winding": 30,
+      "row": 3776,
+      "col": 3168,
+      "supervised": 83694,
+      "ink": 23299,
+      "block": 5376,
+      "labels": "aligned"
+    },
+    {
+      "site": 50,
+      "winding": 30,
+      "row": 2592,
+      "col": 4608,
+      "supervised": 66206,
+      "ink": 35146,
+      "block": 4032,
+      "labels": "aligned"
+    },
+    {
+      "site": 51,
+      "winding": 30,
+      "row": 2304,
+      "col": 3264,
+      "supervised": 50805,
+      "ink": 2360,
+      "block": 3840,
+      "labels": "aligned"
+    },
+    {
+      "site": 52,
+      "winding": 45,
+      "row": 3904,
+      "col": 2816,
+      "supervised": 100876,
+      "ink": 35939,
+      "block": 6336,
+      "labels": "aligned"
+    },
+    {
+      "site": 53,
+      "winding": 45,
+      "row": 672,
+      "col": 3968,
+      "supervised": 95078,
+      "ink": 26511,
+      "block": 3264,
+      "labels": "aligned"
+    },
+    {
+      "site": 54,
+      "winding": 45,
+      "row": 4320,
+      "col": 3008,
+      "supervised": 86801,
+      "ink": 31347,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 55,
+      "winding": 45,
+      "row": 4384,
+      "col": 2624,
+      "supervised": 72371,
+      "ink": 20468,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 56,
+      "winding": 43,
+      "row": 3712,
+      "col": 6048,
+      "supervised": 90273,
+      "ink": 37459,
+      "block": 6144,
+      "labels": "aligned"
+    },
+    {
+      "site": 57,
+      "winding": 43,
+      "row": 4416,
+      "col": 2144,
+      "supervised": 71420,
+      "ink": 40495,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 58,
+      "winding": 43,
+      "row": 3744,
+      "col": 5664,
+      "supervised": 70760,
+      "ink": 29279,
+      "block": 6144,
+      "labels": "aligned"
+    },
+    {
+      "site": 59,
+      "winding": 43,
+      "row": 4480,
+      "col": 2624,
+      "supervised": 59593,
+      "ink": 29503,
+      "block": 6720,
+      "labels": "aligned"
+    },
+    {
+      "site": 60,
+      "winding": 43,
+      "row": 4864,
+      "col": 5920,
+      "supervised": 57013,
+      "ink": 24344,
+      "block": 7296,
+      "labels": "aligned"
+    }
+  ]
+}

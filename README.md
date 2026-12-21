@@ -2,6 +2,19 @@
 
 **Trace multiple turns from public surface predictions on a CPU.** You can also repair a hole, work between known windings or check a candidate against other scans. The tools write proposals separately from the original segments.
 
+## From one XYZ point to a review surface and CT layers
+
+[Try one coordinate on PHerc. 139](recto/winding/anchor.md) · [Reader V4 evaluation](recto/winding/anchor-plan.md)
+
+```sh
+python3 -m pip install -r recto/flow/requirements.txt
+python3 -m recto.winding.anchor point --xyz 4187 2743 4471 --survey survey --build --fetch cache --layers
+```
+
+Open `point/review.tifxyz` in VC3D on volume `20250728140407`. The point chooses a connected surface from M7 across three adjacent height blocks. The same run samples 17 raw CT layers for a reader. On a first run allow several GB of downloads. The survey is reusable.
+
+On 30 familiar annotated regions this found a surface at **27 locations**. With the same coverage, a smooth sampling surface raised mean Reader V4 average precision from **64.95% to 76.94%**. The comparison uses one known landmark per region. We report the three declines and two losses in the [development results](recto/winding/anchor.md#development-results).
+
 ## Make a review mesh from M7 alone
 
 [Run a small example](recto/winding/unroll.md) · [Grow the full grid](recto/winding/extended.md) · [Inspect a disputed contact](recto/winding/contact.md)
