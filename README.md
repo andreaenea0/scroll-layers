@@ -21,7 +21,7 @@ The offset probes have no separate labels. The methods use different readers and
 
 ### From an ink peak to a surface
 
-**No starting point?** [Ink Hunt](recto/winding/ink-hunt.md) ranks candidate sheets directly from a CT crop. It writes up to three TIFXYZ grids for inspection. [Open the CT, ink and editable surfaces together in VC3D](recto/winding/ink-store.md). On the PHerc. 841 example the full run from a raw Zarr crop to the first open project took 200 seconds with one CPU reader thread.
+**No starting point?** [Ink Hunt](recto/winding/ink-hunt.md) ranks candidate sheets directly from a CT crop. It writes up to three TIFXYZ grids for inspection. [Open the CT, ink and editable surfaces together in VC3D](recto/winding/ink-store.md). On the PHerc. 841 example the full run from a raw Zarr crop to the first open project took 200 seconds with one CPU reader thread. [Return a corrected sheet to the original scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) with one command.
 
 [Ink Trace](recto/winding/ink-trace.md) turns a point in the CT or an Ink Cube peak into a connected TIFXYZ for VC3D. On [55 crops](recto/winding/ink-trace-results.md), starting on the known sheet, 75.16% of the other reference positions fell within four voxels. Taking the original Ink Cube level through the point gave 67.62%. Check the starting point in XY. A four-voxel shift can halve the near-hit rate.
 

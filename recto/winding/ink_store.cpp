@@ -1,4 +1,4 @@
-// Build a brand-new local VC3D surface store from XYZ grids on standard input.
+// Create a new VC3D surface store or read one current surface in read-only mode.
 // Requires the public Villa object-store headers and a matching vc_core.
 #include "vc_object_store/objects/SurfaceCreate.hpp"
 #include <algorithm>
@@ -14,9 +14,68 @@
 
 using Json = nlohmann::json;
 
+// Read a single saved snapshot without opening the user's store for writing.
+// Only the coordinate binding, identifiers and grid are needed for the return trip.
+int inspect(const char* path, std::string object) {
+    using namespace vc::objects;
+    OpenOptions options;
+    options.readOnly = true;
+    auto store = ObjectStore::open(path, options);
+    auto txn = store.read();
+    Json rows = Json::array();
+    if (object.empty()) {
+        for (const auto& rec : store.objectsByKind(txn, "surface")) {
+            rows.push_back({{"name", rec.name}, {"uuid", rec.uuid}});
+        }
+        std::cout << rows.dump() << '\n';
+        return 0;
+    }
+    const auto rev = store.currentObjectRevision(txn, object);
+    if (!rev || rev->deleted || rev->record.retired || !rev->geometryRevision ||
+        rev->record.kind != "surface" || !rev->record.surface)
+        throw std::runtime_error("Select a live surface with stored points");
+    const auto& record = rev->record;
+    const auto& surface = *record.surface;
+    const Json meta = Json::parse(record.meta);
+    const auto geo = store.readGeometryData(txn, *rev->geometryRevision, 64*1024*1024);
+    if (geo.kind != "surface" || geo.coordinateSystem != "source_xyz")
+        throw std::runtime_error("Expected source XYZ for one surface");
+    const GeometryArray *xyz=nullptr, *mask=nullptr;
+    Json ignored = Json::array();
+    const auto h = surface.gridHeight, w = surface.gridWidth;
+    for (const auto& item : geo.arrays) {
+        if (item.name == "points") {
+            if (item.dtype != "<f4" || item.shape != std::vector<int64_t>{h,w,3})
+                throw std::runtime_error("Expected H x W x 3 float points");
+            xyz=&item;
+        } else if (item.name == "mask") {
+            if (item.dtype != "|u1" || (item.shape != std::vector<int64_t>{h,w}
+                && item.shape != std::vector<int64_t>{h,w,1}))
+                throw std::runtime_error("Check the surface mask format");
+            mask=&item;
+        } else {
+            ignored.push_back(item.name);
+        }
+    }
+    if (!xyz) throw std::runtime_error("No XYZ array");
+    const Json header = {{"name",record.name},{"uuid",object},{"revision",rev->uuid},
+                         {"geometry",*rev->geometryRevision},{"scale",Json::parse(geo.attributes).at("scale")},
+                         {"rows",h},{"cols",w},{"has_mask",mask!=nullptr},
+                         {"coordinates",meta.at("coordinates")},{"ignored",ignored}};
+    std::cout << header.dump() << '\n';
+    for (const auto* a : {xyz,mask}) {
+        if (a) std::cout.write(reinterpret_cast<const char*>(a->bytes.data()),a->bytes.size());
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) try {
     using namespace vc::objects;
     static_assert(std::endian::native == std::endian::little && sizeof(float) == 4);
+    if (argc == 3 && std::string(argv[1]) == "--list") return inspect(argv[2], "");
+    if (argc == 4 && std::string(argv[1]) == "--read") return inspect(argv[2], argv[3]);
+    const bool native = argc == 3 && std::string(argv[1]) == "--native";
+    if (native) { --argc; ++argv; }
     if (argc != 2 || std::filesystem::exists(argv[1]))
         throw std::invalid_argument("Provide a new .vcobj file");
     std::string line;
@@ -31,11 +90,14 @@ int main(int argc, char **argv) try {
         auto txn = store.write();
         for (const auto& entry : info) {
             const int rows = entry.at("rows"), cols = entry.at("cols");
-            if (rows < 2 || rows > 512 || cols < 2 || cols > 512)
+            if (rows < 2 || rows > 2048 || cols < 2 || cols > 2048)
                 throw std::runtime_error("Check grid size");
+            const auto upper = native ? entry.at("shape_xyz").get<std::array<int,3>>()
+                                      : std::array<int,3>{256,256,256};
+            const Json scale = native ? entry.at("scale") : Json::array({0.5, 0.5});
             GeometryData geo;
             geo.kind = "surface";
-            geo.attributes = Json{{"scale", {0.5, 0.5}}}.dump();
+            geo.attributes = Json{{"scale",scale}}.dump();
             GeometryArray points{"points", "<f4", {rows,cols,3}, {}};
             points.bytes.resize(rows * cols * 3 * sizeof(float));
             std::cin.read(reinterpret_cast<char*>(points.bytes.data()), points.bytes.size());
@@ -44,12 +106,13 @@ int main(int argc, char **argv) try {
                 float xyz[3];
                 std::memcpy(xyz, points.bytes.data()+i, sizeof(xyz));
                 if (xyz[0] == -1 && xyz[1] == -1 && xyz[2] == -1) continue;
-                for (auto v : xyz)
-                    if (!(v >= 0 && v <= 255))
-                        throw std::runtime_error("Expected crop-local XYZ");
+                for (int k = 0; k < 3; ++k)
+                    if (!(xyz[k] >= 0 && xyz[k] <= upper[k] - 1))
+                        throw std::runtime_error("Expected XYZ inside the selected scan");
             }
             geo.arrays.push_back(std::move(points));
-            SurfaceProvenance source{"scroll-layers", Json::object(), {}};
+            SurfaceProvenance source{"scroll-layers",
+                                     native ? entry.at("return_record") : Json::object(), {}};
             createSurface(store, txn, entry.at("uuid").get<std::string>(),
                           entry.at("name").get<std::string>(), {"ink-review"},
                           Json{{"volume_uuid", entry.at("volume").get<std::string>()}, {"scale_factor", 1.0}},
@@ -61,6 +124,6 @@ int main(int argc, char **argv) try {
     std::cout << info.size() << " surfaces created\n";
     return 0;
 } catch(const std::exception& e) {
-    std::cerr << "Surface import failed " << e.what() << "\n";
+    std::cerr << "Surface store error " << e.what() << "\n";
     return 1;
 }
