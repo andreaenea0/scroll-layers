@@ -51,7 +51,7 @@ def profile(stack, anchor):
     return u
 
 
-def continue_rows(image, initial, predictor):
+def continue_rows(image, initial, predictor, *, observe=None):
     """Continue a 25-row estimate in 20-voxel steps with a 2-voxel row pitch.
 
     image contains a wide CT slab, including a 34-voxel margin beyond each
@@ -94,6 +94,8 @@ def continue_rows(image, initial, predictor):
             if np.shape(y) != (25, c) or not np.isfinite(y).all():
                 raise ValueError("Invalid prediction")
             nxt = y + shift
+            if observe is not None:
+                observe(k, direction, nxt)
             for j in range(1, 13):
                 filled[k + direction * j] = nxt[12 + direction * j]
     return np.clip(filled, -limit, limit)
