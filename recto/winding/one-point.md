@@ -1,5 +1,7 @@
 # One point on a labelled CT cube
 
+[Results on both One Point groups](one-point-results.md)
+
 Does [Ink Trace](ink-trace.md) reach the annotated sheet as it moves away from one known point? We use Zeel Patel's [One Point](https://github.com/Kapersky1337/one-point/tree/ba6eef2164b5d771637525a1cb017091282730b9) experiment with complete cells. These are voxelized surface annotations. They are separate from our [ink-labelled transfer set](ink-trace-results.md). This comparison plan precedes the data runs. The reference methods' scores are known and we have run synthetic intersection checks.
 
 ## Fixed comparison

@@ -2,7 +2,7 @@
 
 On [HTC682’s three native panels](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/CHECKS.md#native-ink-measurement), **axis-free Ink Cube scored 0.60895 average precision at the reference surface, compared with 0.53120 for Ink in 3D contrast**. The increase was 7.78 percentage points, giving each scroll equal weight. On labelled ink, the center outscored the mean of the two sides 88.07% of the time, up from 77.91%. Both measures improved on PHerc. 500P2 and 841. Both declined on PHerc. 9B.
 
-[Predict on a local cube](ink-panels.md#run-on-a-cube) · [Test fixed before scoring](https://github.com/andreaenea0/scroll-layers/blob/22bae2a660dfb692a6968c45b5ba15d8b17318c6/recto/winding/ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Reproduce the test](ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Full precision CSV](ink-panels.csv)
+[Predict on a local cube](ink-panels.md#run-on-a-cube) · [Test fixed before scoring](https://github.com/andreaenea0/scroll-layers/blob/22bae2a660dfb692a6968c45b5ba15d8b17318c6/recto/winding/ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Reproduce the test](ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Full precision CSV](ink-panels.csv) · [Render all three side by side](panel-board.md)
 
 ## Equal weight per scroll
 

@@ -25,13 +25,13 @@ On [526,496 labelled cells across three scrolls](recto/winding/ink-panels-result
 | Average precision on the reference surface | 0.53120 | **0.60895** |
 | Positives above the mean of both ±12-voxel probes | 77.91% | **88.07%** |
 
-The offset probes have no separate labels. The methods use different readers and tiling. [Protocol](recto/winding/ink-panels.md) · [Per-scroll results and local comparisons](recto/winding/ink-panels-results.md#all-regions-including-the-loss)
+The offset probes have no separate labels. The methods use different readers and tiling. [Protocol](recto/winding/ink-panels.md) · [Per-scroll results and local comparisons](recto/winding/ink-panels-results.md#all-regions-including-the-loss) · [Render the full comparisons locally](recto/winding/panel-board.md)
 
 ### From an ink peak to a surface
 
 **No starting point?** [Ink Hunt](recto/winding/ink-hunt.md) ranks candidate sheets directly from a CT crop. It writes up to three TIFXYZ grids for inspection. Across [55 selected contexts](recto/winding/ink-hunt-results.md), they came within four voxels of 45.56% of the labelled ink positions against 34.01% for the strongest control. On [12 CubeInk contexts on PHerc. 139](recto/winding/ink-hunt-139-results.md) the method lost the primary comparison, 44.25% vs 45.69%. [Open the CT, ink and editable surfaces together in VC3D](recto/winding/ink-store.md). On the PHerc. 841 example the full run from a raw Zarr crop to the first open project took 200 seconds with one CPU reader thread. [Return a corrected sheet to the original scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) with one command.
 
-[Ink Trace](recto/winding/ink-trace.md) turns a point in the CT or an Ink Cube peak into a connected TIFXYZ for VC3D. On [55 crops](recto/winding/ink-trace-results.md), starting on the known sheet, 75.16% of the other reference positions fell within four voxels. Taking the original Ink Cube level through the point gave 67.62%. Check the starting point in XY. A four-voxel shift can halve the near-hit rate.
+[Ink Trace](recto/winding/ink-trace.md) turns a point in the CT or an Ink Cube peak into a connected TIFXYZ for VC3D. On [55 crops](recto/winding/ink-trace-results.md), starting on the known sheet, 75.16% of the other reference positions fell within four voxels. Taking the original Ink Cube level through the point gave 67.62%. Check the starting point in XY. A four-voxel shift can halve the near-hit rate. [Test against One Point](recto/winding/one-point-results.md) for a separate comparison that also checks edge lengths.
 
 **Already have a page?** [Scout](recto/winding/scout.md) ranks places outside visited boxes for inspection, using opposed ink maps. It returns a list of nonoverlapping windows and optional VC3D points. Its PHerc. 846B test is in progress.
 

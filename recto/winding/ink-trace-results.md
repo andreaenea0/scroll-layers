@@ -4,6 +4,8 @@ From a correct point in a raw CT crop, [Ink Trace](ink-trace.md) improved both m
 
 [All counts by crop, seed, method and ink status](ink-trace.csv) · [Evaluation code](ink_trace_test.py) · [Input credits](../../DATA_SOURCES.md)
 
+[Separate One Point test](one-point-results.md). On 55 eligible cubes in Zeel Patel’s two groups, Ink Trace recovered 521 more complete cells within two voxels than joint on identical input. Joint recovered 146 more after requiring short edges.
+
 ## Transfer on 55 crops
 
 | Method | Supported | Within 2 | Within 4 | Over 8 | Over 16 |
