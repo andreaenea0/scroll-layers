@@ -57,6 +57,27 @@ python3 -m recto.winding.ribbon_test cache332
 
 All sections together request about 428 MB of CT byte ranges. Use a fresh cache and allow 1 GB of working space. The source digest combines the axis file bytes and the 51 binary SHA-256 digests in sorted order. Code uses NumPy 2.3.5, SciPy 1.16.3 and OpenCV 5.1.0 in our tests. Only OpenCV is needed for the optical-flow control in addition to the scientific Python dependencies.
 
+## When both sheets are marked again after contact
+
+Use four marks to test the **interior** for a different workflow. This supplies endpoint observations that are unavailable in the two-mark task. The [four-mark solver](ribbon_span.py) uses a symmetric motion cost, a guide transported from both ends, CT evidence on both flanks, and a soft gap of six samples at mid-trace. It conditions on both pairs of marks. For an existing 9 × 145 × 129 strip in ascending radial order:
+
+```python
+from recto.winding.ribbon_span import track_span
+
+paths = track_span(strip, start, end)  # two profile indices at each end
+```
+
+[Four-mark test](ribbon_span_test.py) on the same frozen sites. Its design used sections 16–20 only. The two-mark confirmation run finished before this addition. We have not examined those scores or the four-mark predictions on the confirmation set when setting this test.
+
+- Count rows with **both layers within two voxels** over the central 33 rows, excluding all four marks. Compare against (i) a linear blend of two two-mark predictions made from opposite ends and (ii) that blend with the same soft narrowing schedule. Require more joint hits in the center and fewer individual errors over six in the entire interior than both controls. Include straight interpolation, the guide, a run with no time prior and sensitivity to assumed centers of 0.4 and 0.6.
+- Count all 143 interior rows, sum both orientations by site for wins and losses and report every section. Perturbing the assumed contact position can move a trace to the wrong side. Both orientations of one case use the same physical marks and very similar data.
+- On development the two-pass blend recovered 733/1,980 central rows, the tapered blend 977, the guide 1,072, and the full solution 1,192. The no-center version recovered only 628 rows. The site selection gives the center location in this experiment.
+
+```sh
+python3 -m recto.winding.ribbon_span_test cache332 --development
+python3 -m recto.winding.ribbon_span_test cache332
+```
+
 ## Credit
 
 The Vesuvius Challenge team supplied the scoring lines and hand-placed umbilicus. The [PHerc. 332 CT](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0332/volumes/20251211183505-2.399um-0.2m-78keV-masked.zarr/2/.zarray) is from the Vesuvius Challenge Open Data bucket, CC BY-NC 4.0. Sampling uses trilinear interpolation. The source license for the reference lines is separate. No reference geometry, CT, fitted paths, text or ink labels are bundled.
