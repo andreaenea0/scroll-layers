@@ -13,7 +13,9 @@ python -m pip install -r recto/flow/requirements.txt
 python -m recto.winding.unroll pilot --build --fetch ../cache --slabs 2 --tifxyz
 ```
 
-The smaller example gives 56.37 cm². Run from the repository root on Linux with Python 3.10+ and a C++17 compiler. [Check how the trace handles sheet contacts](recto/winding/unroll.md#how-to-inspect-a-point) · [Planned ink signal test on the extended chart](recto/winding/chart-reader-plan.md)
+The smaller example gives 56.37 cm². Run from the repository root on Linux with Python 3.10+ and a C++17 compiler. [Check how the trace handles sheet contacts](recto/winding/unroll.md#how-to-inspect-a-point) · [Reader V4 scores and limitations](recto/winding/chart-reader.md)
+
+On the extended chart a single known location per test window sufficed to choose a turn at **15 of 30** sites. On those 15, Reader V4 averaged **60.91% AP** on previously labeled ink, against **41.13% and 42.15%** at offsets of ±12 voxels. [The earlier two-neighbor method](recto/stack/layer-results.md) covers more sites and scores higher on common ones.
 
 ## Move a TIFXYZ onto its CT face
 

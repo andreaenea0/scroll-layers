@@ -15,6 +15,7 @@ from recto.winding.polar import directions
 from recto.winding.solver import frame
 
 CHART = "dd4b14df3dbc923524ccca05d85a8539e7774a64ef53646c63f8396b934e1b10"
+REPLAY = "2f428ae9daaf24ac917eb101bb72ebc33330b3782ca0b15e479fe612f17c3382"
 
 
 def load(path):
@@ -24,7 +25,7 @@ def load(path):
         start = int(rec["start"])
         ctr = rec["ctr"]
     if (
-        hashlib.sha256(memoryview(x)).hexdigest() != CHART
+        hashlib.sha256(memoryview(x)).hexdigest() not in (CHART, REPLAY)
         or z0 != 1344
         or start != -12126
         or not np.array_equal(ctr, [3100, 3450])
