@@ -4,6 +4,8 @@
 
 With five marks on each of two slices spaced 416 voxels apart, Folio reduced mean interior distance from **57.42 to 11.67 voxels** relative to the CT edge loft. It won the four-voxel comparison in **14 of 14** eligible bands against both controls. **Most positions still miss at four voxels.** Nine grids also have local orientation warnings. Ten guide clicks on these strongly deformed bands are insufficient for unattended use.
 
+[Follow-up with a shared depth field](strata-1203.md). The ten-mark method struggled to transfer. With 45 marks per transfer band, the common-coordinate fit reached 69.91% within four voxels.
+
 ## At least 40 voxels from both ends
 
 All 452,429 valid reference samples, including the outputs with orientation warnings. The common distance is to the corresponding interval of the surface at the same Z. Each count includes smaller distances.

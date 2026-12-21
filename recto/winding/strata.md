@@ -2,6 +2,8 @@
 
 [Strata](strata.py) uses a common depth coordinate for all the sheets in a box. Give it a grid of marks at the same X,Z sites, one column of Y coordinates per proposed sheet. It produces a TIFXYZ for each sheet, plus a report on whether each pair keeps a **strict order**. This is for patches that can be represented as graphs Y(X,Z). It cannot represent a fold that doubles back on the same ray.
 
+[PHerc. 1203 results](strata-1203.md). With ten marks Strata trails Folio in transfer. With 45 it reaches 69.91% within four voxels against 47.81% for direct interpolation.
+
 ## Local use
 
 Use the [Folio environment](folio.md#use-on-a-local-scan) and a native uint8 ZYX array or Zarr scan. Each CSV row is `X,Z,Y1,Y2,...` with no header. The X,Z sites must form a rectangular grid. Use increasing or unordered integer sites, unique pairs and spacings divisible by four. The first Z must be divisible by four and the Z span by eight. Use a new folder for the output.
