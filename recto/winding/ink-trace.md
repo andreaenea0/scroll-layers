@@ -10,7 +10,7 @@ python3 -m recto.winding.ink_trace review candidate.tifxyz --peak 1 --volume-id 
 python3 -m recto.winding.ink_trace scan.zarr patch.tifxyz --xyz 3584 4160 14336
 ```
 
-[Implementation](ink_trace.py) · [Evaluation](ink_trace_test.py) · [Data and credits](../../DATA_SOURCES.md)
+[Implementation](ink_trace.py) · [Evaluation](ink_trace_test.py) · [Results on 55 crops](ink-trace-results.md) · [Data and credits](../../DATA_SOURCES.md)
 
 Use NumPy, SciPy, tifffile and Zarr 3 from the [requirements](ink-requirements.txt). The second command illustrates the center of the example context. Choose your own point on material in the CT. Pass a uint8 ZYX array as a NumPy file or Zarr, or a Zarr group with array `0`. Use a new output directory. A full scan supplies a 256³ crop around the point, shifted inward when near a boundary. With a single NumPy crop the origin is zero.
 
