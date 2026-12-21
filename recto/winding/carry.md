@@ -9,6 +9,8 @@ python3 -m recto.winding.carry cache/211/local.zarr trial211single/one.csv revie
 
 The [example](#development-case) creates the scan and CSV. For another scroll use a native uint8 ZYX array (NPY or local Zarr), a **new** output directory and ordered X,Y,Z rows separated by commas without a header. Supply at least four marks. Mark bends densely. Give inclusive Z limits divisible by four, including the guide Z on that lattice. Keep 32 voxels of CT beyond each end. Give the XY box as X0 Y0 X1 Y1 with the upper bounds excluded, both extents divisible by four. Keep room for motion on all sides. Supply the original volume ID for review.
 
+[Results on both scrolls](carry-results.md) · [Where long transport failed](carry-results.md#transfer-across-14-bands-of-pherc-1203)
+
 ## How it works
 
 - [Trace the guide](folio.py) between adjacent marks using the CT and resample it at about four-voxel pitch. Estimate a [3D structure tensor](folio_field.py) in the surrounding volume.
