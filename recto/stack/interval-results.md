@@ -15,6 +15,21 @@ Each row below gives the result of the original [Scroll Between](https://github.
 | combined | all | 1,738,378 | 3.4238 → 3.3360 | 963,534 → 985,650 | 204,589 → 195,948 | 17/22 |
 | combined | supported | 1,201,851 | 2.5149 → 2.4174 | 781,430 → 812,736 | 81,583 → 78,887 | 17/22 |
 
+### Where the gain comes from
+
+On follow-up rays accepted by the upstream mask, Intervals brings **16,266 more** intersections within two voxels and reduces the count above eight by **2,108**. On the other 411,781 rays the trade-off changes. Subtracting the supported rows from the all-ray totals gives the following post hoc breakdown.
+
+| Rejected by the upstream mask | Scroll Between | Intervals |
+|---|---:|---:|
+| Within two voxels | 134,846 | 125,860 |
+| Within four | 215,698 | 213,764 |
+| More than eight | 103,788 | 98,863 |
+| Pooled MAE in voxels | 6.0638 | 6.0620 |
+
+The excluded rays account for 4,925 of the 7,033 fewer large misses, but **lose 8,986** close hits. Their pooled error barely changes. The MAE here weights individual intersections equally. The main table weights targets equally. Both summaries can be reconstructed from the CSV using the counts and per-row MAE.
+
+The transfer test on PHerc. 1447 is mixed. On its 46,777 supported intersections, Intervals adds 91 hits within two voxels while adding 215 errors over eight. MAE increases from 3.3521 to 3.3833 voxels. Both PHerc. 139 targets in 52–55 have higher all-ray MAE.
+
 ## Each follow-up target
 
 | Scroll | Bracket | Target | Rays | Between MAE | Intervals MAE | Change in count above 8 |
