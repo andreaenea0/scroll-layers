@@ -2,7 +2,7 @@
 
 After an edit or a second tracing, how much of a fresh ink prediction can we recover using the old maps alone? **Ink Shift** takes two surface geometries and a stack of saved prediction maps on the first. It returns a preview in the second chart, the signed distance sampled and a coverage mask. It needs no new CT sampling, checkpoint or GPU. The two surfaces must refer to the same scan in native coordinates. A score carried across two different sheets could look convincing. Inspect the geometry separately.
 
-[Geometry and prediction code](ink_shift.mjs) · [Synthetic checks](test_ink_shift.mjs)
+[Results and local TIFF command](ink-shift-results.md) · [Geometry and prediction code](ink_shift.mjs) · [Synthetic checks](test_ink_shift.mjs)
 
 ## Interface
 

@@ -33,6 +33,8 @@ The offset probes have no separate labels. The methods use different readers and
 
 [Ink Trace](recto/winding/ink-trace.md) turns a point in the CT or an Ink Cube peak into a connected TIFXYZ for VC3D. On [55 crops](recto/winding/ink-trace-results.md), starting on the known sheet, 75.16% of the other reference positions fell within four voxels. Taking the original Ink Cube level through the point gave 67.62%. Check the starting point in XY. A four-voxel shift can halve the near-hit rate. [Test against One Point](recto/winding/one-point-results.md) for a separate comparison that also checks edge lengths.
 
+**Changed the surface?** [Transfer a saved ink map](recto/winding/ink-shift-results.md) into a different TIFXYZ chart without running the reader again. On the shared part of two PHerc. 306B reconstructions, the preview correlated at 0.940 with a fresh prediction by the same model. The correction using multiple depths performed worse.
+
 **Already have a page?** [Scout](recto/winding/scout.md) ranks places outside visited boxes for inspection, using opposed ink maps. It returns a list of nonoverlapping windows and optional VC3D points. Its PHerc. 846B test is in progress.
 
 ### When the scroll axis is available

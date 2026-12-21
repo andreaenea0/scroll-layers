@@ -1,0 +1,25 @@
+{
+  "source": "segments/w040.tifxyz",
+  "target": "segments/rebuild_Wa_p002.tifxyz",
+  "volume": "20250521133212",
+  "resample": "pitch",
+  "axis": [
+    4674,
+    4664
+  ],
+  "input": {
+    "x": 3776,
+    "y": 1792,
+    "w": 2880,
+    "h": 1920
+  },
+  "output": {
+    "x": 0,
+    "y": 0,
+    "w": 2570,
+    "h": 1511
+  },
+  "maps": [
+    "predictions/w040-letters/readerv3_d+0.tif"
+  ]
+}
