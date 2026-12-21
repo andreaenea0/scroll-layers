@@ -148,11 +148,37 @@ def mend(xyz, valid, read, *, exclude=None, only=None):
     return revised, keep, reports
 
 
-def publish(dest, grid, ok, original, reports, scan, voxel_um=None):
+def growth_exclusions(src, known):
+    """Protect both hidden stored points and erased cells with only a marker."""
+    exclude = np.zeros(known.shape, dtype=bool)
+    marker = Path(src) / "growth_exclusions.tif"
+    if marker.exists() or marker.is_symlink():
+        with tifffile.TiffFile(marker) as tif:
+            if len(tif.pages) != 1:
+                raise ValueError("Expected one growth exclusion plane")
+            plane = tif.pages[0]
+            if plane.dtype != np.uint8 or plane.shape != known.shape:
+                raise ValueError("Expected one uint8 growth exclusion per grid vertex")
+            exclude |= plane.asarray() != 0
+        if np.any(exclude & known):
+            raise ValueError("A visible vertex has a growth exclusion. Resolve the saved edit.")
+    if (Path(src) / "mask.tif").is_file():
+        values = [tifffile.imread(Path(src) / f"{axis}.tif") for axis in "xyz"]
+        exclude |= (
+            np.logical_and.reduce([np.isfinite(v) & (v >= 0) for v in values])
+            & (values[2] > 0)
+            & ~known
+        )
+    return exclude
+
+
+def publish(dest, grid, ok, original, reports, scan, voxel_um=None, *, exclude=None):
     dest = Path(dest)
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(dest)
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if exclude is not None and (exclude.shape != ok.shape or np.any(exclude & ok)):
+        raise ValueError("The candidate overlaps a growth exclusion or has a different grid")
     added = ok & ~original
     queue = sorted((r for r in reports if r["status"] == "proposed"), key=lambda r: -r["shift"])
     info = dict(
@@ -192,6 +218,15 @@ def publish(dest, grid, ok, original, reports, scan, voxel_um=None):
                 photometric="minisblack",
                 metadata=None,
             )
+            if exclude is not None and exclude.any():
+                # write_tifxyz stores -1 for hidden vertices. Keep their edit
+                # intent explicit for the next export, even after XYZ is gone.
+                marker = path / "growth_exclusions.tif"
+                tifffile.imwrite(
+                    marker, exclude.astype("u1") * 255, photometric="minisblack", metadata=None
+                )
+                if not np.array_equal(growth_exclusions(path, ok), exclude):
+                    raise ValueError("Growth exclusions changed during export")
             (result / "check.vcobj").write_text(
                 json.dumps(markers(queue, 100), indent=2) + "\n", encoding="utf-8"
             )
@@ -242,18 +277,10 @@ def main():
         parser.error("Only native pitch-20 surfaces are supported")
     if not known.any():
         parser.error("No observed vertices")
-    # A user mask can intentionally exclude valid coordinates. Preserve such edits.
-    exclude = None
-    if (src / "mask.tif").is_file():
-        values = [tifffile.imread(src / f"{axis}.tif") for axis in "xyz"]
-        exclude = (
-            np.logical_and.reduce([np.isfinite(v) & (v >= 0) for v in values])
-            & (values[2] > 0)
-            & ~known
-        )
+    exclude = growth_exclusions(src, known)
     read, data = reader(scan, cache, online, args.m7)
     p, m, records = mend(xyz, known, read, exclude=exclude, only=args.only)
-    info = publish(args.output, p, m, known, records, scan, meta.get("voxel_size_um"))
+    info = publish(args.output, p, m, known, records, scan, meta.get("voxel_size_um"), exclude=exclude)
     print(f"{info['proposed']} of {info['gaps']} gaps proposed, {info['inferred']} new vertices")
     print(f"Review {args.output / 'review.json'}")
     if info["proposed"]:

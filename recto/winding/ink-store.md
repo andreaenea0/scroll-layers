@@ -49,7 +49,7 @@ We ran the official viewer with `--offscreen` through the same [project launcher
 
 ## Return a saved edit to the original scan
 
-After inspecting the candidates, save the surface edits in VC3D and close the local project. For example, to keep **the second proposal** from the three-grid run on PHerc. 841, point [ink_return](ink_return.py) at the project folder and the original **native level-zero scan**. The writer needs the new `--read` mode. If you compiled the previous version, run the build once in an empty directory such as `cache/store2` and use that path below.
+After inspecting the candidates, save the surface edits in VC3D and close the local project. For example, to keep **the second proposal** from the three-grid run on PHerc. 841, point [ink_return](ink_return.py) at the project folder and the original **native level-zero scan**. Use reader **protocol 2** for this return. The earlier helper did not recognize the canonical `valid` array or `growth_exclusions`. If you built it before this update, [build again](#build-once) in a new directory such as `cache/store2` and use that writer below. Re-export previously edited masks from the original saved review.
 
 ```sh
 python3 -m recto.winding.ink_return hunt-project scan.zarr corrected \
@@ -61,9 +61,19 @@ Omit `--rank` for a single grid. Use `--surface UUID` for a renamed surface. The
 
 1. The command checks all 16,777,216 CT values against the original scan at the recorded origin. It checks the local grid's volume binding and reads its **current saved geometry** via the [read-only object store](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/vc_object_store/include/vc_object_store/objects/ObjectStore.hpp).
 2. The output is a **new folder** with one native `surfaces.vcobj` for a fresh VC3D project and one equivalent `surface.tifxyz` for import into a project on the original scan. Use one of the two. The local project and any existing full-scan project remain unchanged.
-3. The tool translates valid XYZ only, retains the grid scale and writes missing vertices as the triple −1. It reopens the new store to check the binding, mask, scale and every coordinate. `return.json` records the source revision, CT digest, crop offset, new ID, valid vertex count and maximum float32 rounding error.
+3. The tool translates stored XYZ, retains the grid scale and keeps the visible geometry separate from hidden edits. It reopens the new store to check the binding, mask, scale and every coordinate. `return.json` records the source revision, CT digest, crop offset, new ID, valid vertex count and maximum float32 rounding error.
 
-This exports one geometry snapshot. Extra channels, relationships, review decisions and history stay in the local project. It assumes a translation from a 256³ crop and rejects out-of-crop vertices. There is no registration, rotation, scaling or merging with a pre-existing segment.
+This exports one geometry snapshot with validity and growth exclusions. Unrelated channels, relationships, review decisions and history stay in the local project. It assumes a translation from a 256³ crop and rejects out-of-crop vertices. There is no registration, rotation, scaling or merging with a pre-existing segment.
+
+### Preserve intentional holes
+
+VC3D can retain a masked vertex's coordinates, or erase the XYZ and leave an exclusion. The [store's validity array](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/vc_object_store/src/geometry/ArrayLayout.hpp#L52-L60) is named `valid`. The [edit code](https://github.com/ScrollPrize/villa/blob/adbc99aab32a9b3c960b4da54c25d2ccc8247433/volume-cartographer/apps/VC3D/segmentation/SurfaceGridEdit.cpp#L156-L186) can also set `growth_exclusions` independently of XYZ.
+
+- The new store keeps hidden coordinates behind validity, translated by the same origin. Masked stored vertices also receive an exclusion marker if one is missing. In the TIFXYZ, their XYZ is −1 to keep them invisible to simple XYZ readers. The new store is the copy to use if the hidden coordinates are needed. The TIFF copy writes validity as `mask.tif` and exclusion markers as `growth_exclusions.tif` when present.
+- Ordinary padding with absent XYZ gets no exclusion. A conflict between an explicitly visible point and an exclusion stops the return. The helper accepts grid-sized single-byte validity and growth markers. It checks visibility, stored geometry and the exclusion plane after reopening the new object store.
+- In a second controlled test on the same PHerc. 841 proposal, we put three 3 × 5 holes in the grid. One had hidden coordinates, one was erased with markers, one was ordinary missing material. Of 20,848 originally visible vertices, 20,803 remained visible. **All 30 exclusions survived and the other 15 holes remained unmarked** in both formats. The VC3D store retained all 15 hidden locations. The source digest stayed unchanged, the largest translation discrepancy was zero and the official Linux viewer activated the returned surface for editing. This was a constructed test using an actual CT proposal and the object-store API.
+
+[The pitch-20 repair tool](../../docs/mend.md) now checks the same exclusion marker, including cells with no XYZ. Its input pitch differs from these fine review grids.
 
 ### Saved-edit test on PHerc. 841
 

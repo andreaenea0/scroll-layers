@@ -28,7 +28,7 @@ python -m recto.flow.mend input.tifxyz proposed --scan PHerc0814-20250804134230 
 - Replace the scroll and date with the **actual coordinate frame of your mesh**. Matching scale alone cannot establish that the frames coincide.
 - To use a complete local native M7 Zarr, replace `--fetch ../cache` with `--m7 /path/to/m7.zarr`. The directory must contain `0/.zarray`. With a local volume the program treats absent chunks as zero, so a partially downloaded Zarr can give misleading results.
 - To recheck a single region on the same input, add `--only 4` using the ID in `review.json`. Use a new destination each time.
-- The program writes XYZ, a validity mask and new mesh metadata. It leaves source files alone and does not transfer unrelated channels. If every gap is deferred, only the report is written. Explicitly masked measured vertices remain excluded.
+- The program writes XYZ, a validity mask and new mesh metadata. It leaves source files alone and does not transfer unrelated channels. If every gap is deferred, only the report is written. Explicitly masked measured vertices and erased vertices marked in `growth_exclusions.tif` remain excluded. If any excluded cell touches the interior of a connected gap, the entire gap is deferred. Masks and markers are checked separately. A new candidate preserves exclusion markers for later repairs, including when a masked coordinate has been replaced by −1. Keep the original file if you need to restore hidden coordinates.
 
 ## How it works
 

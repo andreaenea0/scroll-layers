@@ -19,31 +19,50 @@ def command(app, writer):
     return [lib / "ld-linux-x86-64.so.2", "--library-path", lib, writer.resolve(strict=True)]
 
 
-def read_grid(cmd, store, ident):
+def read_grid(cmd, store, ident, *, channels=False):
     data = subprocess.run(
         [*cmd, "--read", store, ident], check=True, stdout=subprocess.PIPE, timeout=60
     ).stdout
     head, raw = data.split(b"\n", 1)
     info = json.loads(head)
+    if info.get("protocol") != 2:
+        raise ValueError("Rebuild ink-store before exporting edited masks")
     h, w = info["rows"], info["cols"]
     if (
         info["uuid"] != ident
         or not (2 <= h <= 2048 and 2 <= w <= 2048)
-        or len(raw) != h * w * (12 + info["has_mask"])
+        or len(raw) != h * w * (12 + info["has_mask"] + info["has_exclusions"])
     ):
         raise ValueError("Check saved surface shape and ID")
     scale = np.array(info["scale"], dtype=float)
     if scale.shape != (2,) or not np.isfinite(scale).all() or scale.min() <= 0:
         raise ValueError("Check saved scale")
     xyz = np.frombuffer(raw, "<f4", count=h * w * 3).reshape(h, w, 3)
-    ok = (xyz != -1).any(-1)
+    stored = (xyz != -1).any(-1)
+    ok = stored.copy()
+    offset = h * w * 12
     if info["has_mask"]:
-        mask = np.frombuffer(raw, "u1", offset=h * w * 12).reshape(h, w)
+        mask = np.frombuffer(raw, "u1", count=h * w, offset=offset).reshape(h, w)
         ok &= mask > 0
+        offset += h * w
+    exclude = np.zeros((h, w), "u1")
+    if info["has_exclusions"]:
+        exclude[:] = np.frombuffer(raw, "u1", count=h * w, offset=offset).reshape(h, w)
+        if info["has_mask"] and np.any(ok & (exclude != 0)):
+            raise ValueError(
+                "A visible vertex is also marked as excluded. Resolve the saved edit first."
+            )
+        ok &= exclude == 0
+    # Masked, stored coordinates are intentional holes even on versions
+    # predating the dedicated marker. Do not mark the ordinary empty padding.
+    hidden = stored & ~ok
+    exclude[hidden & (exclude == 0)] = 255
+    if channels:
+        return info, xyz, ok, stored, exclude
     return info, xyz, ok
 
 
-def select(cmd, store, rank=None, surface=None):
+def select(cmd, store, rank=None, surface=None, *, channels=False):
     raw = subprocess.run(
         [*cmd, "--list", store], check=True, stdout=subprocess.PIPE, timeout=45
     ).stdout
@@ -56,7 +75,7 @@ def select(cmd, store, rank=None, surface=None):
         raise ValueError(
             "Choose exactly one current grid by --rank or --surface UUID. Matches " + str(entries)
         )
-    return read_grid(cmd, store, entries[0]["uuid"])
+    return read_grid(cmd, store, entries[0]["uuid"], channels=channels)
 
 
 def bind(project, scan, volume):
@@ -99,17 +118,27 @@ def return_surface(project, scan, output, *, app, writer, volume=None, rank=None
         raise FileExistsError(output)
     cmd = command(app, writer)
     offset, digest, base, volume, shape = bind(project, scan, volume)
-    info, xyz, ok = select(cmd, project / "surfaces.vcobj", rank, surface)
+    info, xyz, ok, stored, exclude = select(
+        cmd, project / "surfaces.vcobj", rank, surface, channels=True
+    )
     binding = info["coordinates"]
     if binding.get("volume_uuid") != base or binding.get("scale_factor") != 1:
         raise ValueError("Select a surface bound to the local CT, at scale 1")
-    if not np.all((xyz[ok] >= 0) & (xyz[ok] <= 255)):
-        raise ValueError("A valid vertex fell outside the 256-cubed review")
+    if not np.all((xyz[stored] >= 0) & (xyz[stored] <= 255)):
+        raise ValueError("A stored vertex fell outside the 256-cubed review")
     faces = ok[1:, 1:] & ok[:-1, 1:] & ok[1:, :-1] & ok[:-1, :-1]
     if not faces.any():
         raise ValueError("There are no complete cells left")
     native = np.where(ok[..., None], xyz + offset, -1).astype("<f4")
-    delta = float(np.max(np.abs(native[ok] - offset - xyz[ok])))
+    # Keep recoverable hidden coordinates behind validity in VC3D. A plain
+    # XYZ reader should also see holes, so the TIFF planes use -1 there.
+    points = np.where(stored[..., None], xyz + offset, -1).astype("<f4")
+    with_valid = bool(info["has_mask"] or np.any(stored & ~ok))
+    with_exclusions = bool(info["has_exclusions"] or np.any(exclude))
+    auxiliary = (ok.astype("u1").tobytes() if with_valid else b"") + (
+        exclude.tobytes() if with_exclusions else b""
+    )
+    delta = float(np.max(np.abs(points[stored] - offset - xyz[stored])))
     record = dict(
         local_surface=info["uuid"],
         local_revision=info["revision"],
@@ -118,6 +147,9 @@ def return_surface(project, scan, output, *, app, writer, volume=None, rank=None
         raw_sha256=digest,
         local_volume=base,
         other_channels_omitted=info["ignored"],
+        hidden_coordinates=int((stored & ~ok).sum()),
+        growth_exclusions=int(np.count_nonzero(exclude)),
+        validity_channel=with_valid,
         vertices=int(ok.sum()),
         faces=int(faces.sum()),
         max_rounding_voxels=delta,
@@ -144,28 +176,38 @@ def return_surface(project, scan, output, *, app, writer, volume=None, rank=None
         shape_xyz=shape,
         scale=info["scale"],
         return_record=record,
+        with_valid=with_valid,
+        with_growth_exclusions=with_exclusions,
     )
     output.mkdir(parents=True, exist_ok=False)
     db = output / "surfaces.vcobj"
     subprocess.run(
         [*cmd, "--native", db],
-        input=(json.dumps([entry]) + "\n").encode() + native.tobytes(),
+        input=(json.dumps([entry]) + "\n").encode() + points.tobytes() + auxiliary,
         check=True,
         stdout=subprocess.PIPE,
         timeout=60,
     )
-    final, back, keep = read_grid(cmd, db, target)
+    final, back, keep, present, exclusions = read_grid(cmd, db, target, channels=True)
     if (
         final["coordinates"] != binding
         or final["scale"] != info["scale"]
         or not np.array_equal(keep, ok)
-        or not np.array_equal(back, native)
+        or not np.array_equal(back, points)
+        or final["has_mask"] != with_valid
+        or final["has_exclusions"] != with_exclusions
+        or not np.array_equal(stored, present)
+        or not np.array_equal(exclusions, exclude)
     ):
         raise RuntimeError("The new store did not pass the read-back check")
     dest = output / "surface.tifxyz"
     dest.mkdir()
     for k, c in enumerate("xyz"):
         tifffile.imwrite(dest / (c + ".tif"), native[..., k], metadata=None)
+    if with_valid or with_exclusions:
+        tifffile.imwrite(dest / "mask.tif", ok.astype("u1") * 255, metadata=None)
+    if with_exclusions:
+        tifffile.imwrite(dest / "growth_exclusions.tif", exclude, metadata=None)
     (dest / "meta.json").write_text(json.dumps(grid, indent=2, allow_nan=False) + "\n")
     result = dict(uuid=target, volume=volume, **record)
     (output / "return.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")

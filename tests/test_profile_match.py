@@ -8,9 +8,9 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import tifffile
 
-from recto.flow.mend import mend, publish
+from recto.flow.mend import growth_exclusions, mend, publish
 from scroll_layers.profile_match import propose
-from scroll_layers.tifxyz import read_tifxyz
+from scroll_layers.tifxyz import read_tifxyz, write_tifxyz
 
 
 def fixture(pitch=20):
@@ -59,6 +59,43 @@ class ProfileTest(unittest.TestCase):
         np.testing.assert_array_equal(p[:2], g[:2])
         with self.assertRaises(ValueError):
             propose(g, m, samples)
+
+    def test_growth_exclusions_survive_two_repairs(self):
+        y, x = np.indices((19, 40))
+        grid = np.stack([100 + 20 * x, 100 + 20 * y, 150 + 0 * y], -1).astype("f4")
+        known = np.ones(x.shape, dtype=bool)
+        erased = np.s_[7:10, 5:10]
+        hidden = np.s_[7:10, 17:22]
+        gap = np.s_[7:10, 29:34]
+        known[erased] = known[hidden] = known[gap] = False
+        with TemporaryDirectory() as tmp:
+            src = Path(tmp) / "before.tifxyz"
+            write_tifxyz(src, grid, known, pitch=(20., 20.))
+            for i, c in enumerate("xyz"):
+                a = tifffile.imread(src / f"{c}.tif")
+                a[hidden] = grid[..., i][hidden]
+                tifffile.imwrite(src / f"{c}.tif", a, metadata=None)
+            marker = np.zeros(x.shape, dtype="u1")
+            marker[erased] = 255
+            tifffile.imwrite(src / "growth_exclusions.tif", marker, metadata=None)
+            q, v, _ = read_tifxyz(src)
+            excluded = growth_exclusions(src, v)
+            self.assertEqual(int(excluded.sum()), 30)
+            p, ok, reports = mend(q, v, samples, exclude=excluded)
+            self.assertTrue(ok[gap].all())
+            self.assertFalse(ok[hidden].any() or ok[erased].any())
+            self.assertEqual([r["status"] for r in reports].count("explicit mask"), 2)
+            result = Path(tmp) / "result"
+            publish(result, p, ok, v, reports, "fixture", exclude=excluded)
+            dest = result / "candidate.tifxyz"
+            back, kept, _ = read_tifxyz(dest)
+            again = growth_exclusions(dest, kept)
+            np.testing.assert_array_equal(again, excluded)
+            _, final, _ = mend(back, kept, samples, exclude=again)
+            np.testing.assert_array_equal(final, ok)
+            tifffile.imwrite(src / "growth_exclusions.tif", marker[:-1], metadata=None)
+            with self.assertRaises(ValueError):
+                growth_exclusions(src, v)
 
     def test_disk_round_trip(self):
         g, m = fixture()

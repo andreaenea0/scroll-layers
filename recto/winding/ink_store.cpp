@@ -40,7 +40,7 @@ int inspect(const char* path, std::string object) {
     const auto geo = store.readGeometryData(txn, *rev->geometryRevision, 64*1024*1024);
     if (geo.kind != "surface" || geo.coordinateSystem != "source_xyz")
         throw std::runtime_error("Expected source XYZ for one surface");
-    const GeometryArray *xyz=nullptr, *mask=nullptr;
+    const GeometryArray *xyz=nullptr, *mask=nullptr, *excluded=nullptr;
     Json ignored = Json::array();
     const auto h = surface.gridHeight, w = surface.gridWidth;
     for (const auto& item : geo.arrays) {
@@ -48,11 +48,13 @@ int inspect(const char* path, std::string object) {
             if (item.dtype != "<f4" || item.shape != std::vector<int64_t>{h,w,3})
                 throw std::runtime_error("Expected H x W x 3 float points");
             xyz=&item;
-        } else if (item.name == "mask") {
+        } else if (item.name == "valid" || item.name == "mask" || item.name == "growth_exclusions") {
             if (item.dtype != "|u1" || (item.shape != std::vector<int64_t>{h,w}
                 && item.shape != std::vector<int64_t>{h,w,1}))
                 throw std::runtime_error("Check the surface mask format");
-            mask=&item;
+            auto& channel = item.name == "growth_exclusions" ? excluded : mask;
+            if (channel) throw std::runtime_error("Ambiguous surface mask");
+            channel=&item;
         } else {
             ignored.push_back(item.name);
         }
@@ -61,9 +63,10 @@ int inspect(const char* path, std::string object) {
     const Json header = {{"name",record.name},{"uuid",object},{"revision",rev->uuid},
                          {"geometry",*rev->geometryRevision},{"scale",Json::parse(geo.attributes).at("scale")},
                          {"rows",h},{"cols",w},{"has_mask",mask!=nullptr},
+                         {"has_exclusions",excluded!=nullptr},{"protocol",2},
                          {"coordinates",meta.at("coordinates")},{"ignored",ignored}};
     std::cout << header.dump() << '\n';
-    for (const auto* a : {xyz,mask}) {
+    for (const auto* a : {xyz,mask,excluded}) {
         if (a) std::cout.write(reinterpret_cast<const char*>(a->bytes.data()),a->bytes.size());
     }
     return 0;
@@ -111,6 +114,16 @@ int main(int argc, char **argv) try {
                         throw std::runtime_error("Expected XYZ inside the selected scan");
             }
             geo.arrays.push_back(std::move(points));
+            // Store validity is a grid named valid. Growth exclusions are
+            // separate, even where an edit left no XYZ samples to translate.
+            for (const auto* channel : {"valid", "growth_exclusions"}) {
+                if (!entry.value(std::string("with_")+channel, false)) continue;
+                GeometryArray plane{channel, "|u1", {rows,cols}, {}};
+                plane.bytes.resize(rows * cols);
+                std::cin.read(reinterpret_cast<char*>(plane.bytes.data()), plane.bytes.size());
+                if (!std::cin) throw std::runtime_error("Incomplete surface channel");
+                geo.arrays.push_back(std::move(plane));
+            }
             SurfaceProvenance source{"scroll-layers",
                                      native ? entry.at("return_record") : Json::object(), {}};
             createSurface(store, txn, entry.at("uuid").get<std::string>(),
