@@ -1,0 +1,143 @@
+"""Generate dense 3D ink scores from one 256³ uint8 crop, on CPU."""
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+from scipy import ndimage as ndi
+
+from .ink_field import Leaves
+
+
+class InkCube:
+    """Lazy voxel field. One result per integer voxel, independent of query order.
+
+    reader(block) maps float32 raw intensities [H,W,17] to [H,W] probabilities.
+    Only geometry computed from this crop selects the pixels rendered together.
+    """
+
+    def __init__(self, cube, radial, reader):
+        self.leaves = Leaves(cube, radial)
+        self.reader = reader
+        self.cache = {}
+        self.calls = 0
+        self.model_seconds = 0.0
+
+    def sheet(self, k):
+        if k not in self.cache:
+            candidate = self.leaves.slab(4.0 * k)
+            if candidate is None:
+                self.cache[k] = None
+            else:
+                region, block, valid = candidate
+                t0 = time.perf_counter()
+                score = self.reader(block)
+                self.model_seconds += time.perf_counter() - t0
+                self.calls += 1
+                if score.shape != valid.shape or not np.isfinite(score).all():
+                    raise ValueError("Invalid reader response")
+                shift = np.array([r.start for r in region])
+                self.cache[k] = (shift, score * valid)
+        return self.cache[k]
+
+    def voxels(self, loc):
+        """Evaluate integer zyx voxel locations inside this crop."""
+        if (
+            loc.ndim != 2
+            or loc.shape[1] != 3
+            or loc.dtype.kind not in "ui"
+            or (loc < 0).any()
+            or (loc >= 256).any()
+        ):
+            raise ValueError("Expected N×3 integer voxel coordinates in [0,256)")
+        rc, depth = self.leaves.coords(loc)
+        g = depth / 4.0
+        base = np.floor(g).astype(int)
+        frac = g - base
+        order = np.argsort(base, kind="stable")
+        begin = np.flatnonzero(np.diff(base[order], prepend=-np.inf))
+        val = np.zeros((len(loc), 2), dtype="f4")
+        for lo, hi in zip(begin, np.r_[begin[1:], len(order)]):
+            idx = order[lo:hi]
+            k = int(base[idx[0]])
+            for side in (0, 1):
+                tile = self.sheet(k + side)
+                if tile is None:
+                    continue
+                origin, image = tile
+                val[idx, side] = ndi.map_coordinates(
+                    image, (rc[idx] - origin).T, order=1, mode="constant"
+                )
+        return (val[:, 0] * (1 - frac) + val[:, 1] * frac).astype("f4")
+
+    def at(self, x):
+        """Trilinearly evaluate the dense output. Only needed sheets are rendered."""
+        x = np.clip(np.asarray(x, dtype=float), 0.0, 255.0)
+        if x.ndim != 2 or x.shape[1] != 3 or not np.isfinite(x).all():
+            raise ValueError("Expected N×3 finite locations")
+        a = np.floor(x).astype("i4")
+        corners = np.indices((2, 2, 2)).reshape(3, -1).T
+        points = np.minimum(255, a[:, None, :] + corners[None, :, :])
+        delta = x[:, None, :] - a[:, None, :]
+        weights = np.where(corners[None, :, :], delta, 1.0 - delta).prod(-1)
+        addr = (points @ np.array([65536, 256, 1])).ravel()
+        ids, jj = np.unique(addr, return_inverse=True)
+        loc = np.column_stack([ids // 65536, ids // 256 % 256, ids % 256])
+        v = self.voxels(loc)
+        return np.sum(weights * v[jj.ravel()].reshape(len(x), 8), axis=1).astype("f4")
+
+    def dense(self):
+        """Predict all voxels, including the boundary. Output is float32 in z,y,x order."""
+        slab = np.indices((8, 256, 256), dtype="i4").reshape(3, -1).T
+        output = np.empty((256, 256, 256), dtype="f4")
+        for z in range(0, 256, 8):
+            output[z : z + 8] = self.voxels(slab).reshape(8, 256, 256)
+            slab[:, 0] += 8
+        return output
+
+
+def main():
+    from .ink_argus import reader
+
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("cube", type=Path, help="256³ uint8 .npy in z,y,x order")
+    p.add_argument("output", type=Path, help="New float32 .npy of the same shape")
+    p.add_argument(
+        "--radial",
+        nargs=2,
+        type=float,
+        metavar=("DY", "DX"),
+        required=True,
+        help="Crop center minus umbilicus in y,x",
+    )
+    p.add_argument(
+        "--weights", type=Path, required=True, help="Path to the pinned Argus v3 checkpoint"
+    )
+    p.add_argument("--fetch-weights", action="store_true")
+    p.add_argument("--threads", type=int, default=2)
+    a = p.parse_args()
+    if a.output.exists():
+        p.error("Use a new output file")
+    raw = np.load(a.cube, allow_pickle=False)
+    read = reader(a.weights, fetch=a.fetch_weights, threads=a.threads)
+    start = time.perf_counter()
+    field = InkCube(raw, (0.0, *a.radial), read)
+    scores = field.dense()
+    with a.output.open("xb") as h:
+        np.save(h, scores, allow_pickle=False)
+    print(
+        json.dumps(
+            {
+                "seconds": round(time.perf_counter() - start, 3),
+                "reader_calls": field.calls,
+                "reader_seconds": round(field.model_seconds, 3),
+                "voxels": scores.size,
+            }
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
