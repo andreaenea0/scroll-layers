@@ -50,7 +50,9 @@ Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447
 
 [Relay](recto/winding/relay.md) takes a short guide in [Scroll Trace](https://github.com/RadmehrVafadar/scroll-trace/tree/38d6f8e437cdcd8978516e0b15588d3759ad276e) and advances Spatial v5 in overlapping steps without asking for more marks. It returns one TIFXYZ. This costs four additional local predictions.
 
-On Scroll 1, [all 13 test regions](recto/winding/relay-results.md) gained hits on the requested sheet and lost hits on neighbors at distances **26–64 voxels** from the guide. On the same 931,400 eligible rays, a single wide v5 call hit **36,466** other-sheet labels and Relay hit **14,385** (−60.6%). Target hits rose from 89.31% to 91.19%. Unlabelled predictions increased. This extends the published 24-voxel test in one Z band.
+On Scroll 1, [13 regions](recto/winding/relay-results.md) and [19 more at eight other heights](recto/winding/relay-check-results.md) gave the same result in **all 32 regions**. At distances of 26–64 voxels, Relay hit the target more often and neighboring sheets less often. Across 2,023 guides and 2,228,561 eligible positions, other-sheet hits fell from 97,590 to **39,410** (−59.6%). Target hits rose from 90.35% to **92.77%**.
+
+[Get a VC3D review point](recto/winding/relay-check.md) with no extra predictions. On the 19-region transfer test the first 20% of traces in the queue contained **66.8% of the remaining other-sheet hits** across the full width. Sorting by depth jumps found 42.9%. The marker alone often misses the exact position.
 
 ### Where two layers almost merge
 

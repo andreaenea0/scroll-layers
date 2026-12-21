@@ -16,6 +16,8 @@ python3 -m recto.winding.relay_check scan.zarr guide.json trace64
 
 Every complete trace has a suggested point even if nothing is wrong. Scores are relative. A smooth common mistake can evade both windows. The tool leaves every mesh vertex in place. Check the original CT before accepting or extending it.
 
+[**Transfer results on all 1,192 guides**](relay-check-results.md) · [Per-region counts](relay-check.csv)
+
 ## Method
 
 The [observer](relay_check.py) saves all five predictions in common depth coordinates. Each ray gets the maximum distance between the retained height and any overlapping prediction. Preserve the network's probabilities for a neighboring sheet at the proposed depth, within two and within six voxels, and for a second plausible target peak at least five voxels away. Multiply the smoothed disagreement and competition terms. Carry their running maximum outward, with a small lateral Gaussian diffusion at each step. Weight by distance from the guide and the local support for both identities.
