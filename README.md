@@ -1,10 +1,63 @@
 # Scroll Layers
 
-**Trace multiple turns from public surface predictions on a CPU.** You can also repair a hole, work between known windings or check a candidate against other scans. The tools write proposals separately from the original segments.
+**Start at one point on a papyrus sheet. Get a surface to inspect in VC3D and 17 CT planes for an ink reader.** The tracer follows the Vesuvius Challenge M7 surface predictions on a CPU. It writes a new TIFXYZ segment and leaves the original data untouched.
 
-**Start from a single point on a scroll.** The [disk tool](recto/winding/disk.md) downloads a small M7 cube and writes a TIFXYZ. On 30 further locations from [Vesuvius Seed Surface](https://github.com/guge1930702070-ui/vesuvius-seed-surface), it covers more points within two voxels (56.35% vs 47.43% per window), while also accepting more large errors. Inspect the patch before extending it.
+[Five-scroll Reader V4 test](recto/winding/disk-reader-results.md) · [Real CT comparisons](recto/winding/fan-panels.md) · [Download an existing VC3D example](examples/PHerc0211.zip) · [Other starting points](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 
-In a [separate test of 104 existing ink strokes](recto/winding/strokes-results.md), starting on nearby unmarked papyrus, the fraction of positions reached within two voxels rose from **42.68% to 55.35%** per stroke. Most of the gain comes from extra coverage. The counts over eight through 24 voxels also rose from 70 to 339.
+## Try one point
+
+Run in the repository root with Python 3.12 and a C++17 compiler on Linux. This PHerc. 139 example fetches only the nearby public scan and prediction blocks.
+
+```sh
+python3 -m pip install -r recto/flow/requirements.txt
+python3 -m recto.winding.disk_point demo --xyz 4187 2743 4471 --fetch cache --build --layers \
+  --surface PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr/0
+```
+
+Open `demo/review.tifxyz` as a separate segment on volume `20250728140407`. Step through the XY slices at the edges of the patch. A continuous-looking trace can switch layers near a contact. For the reader, use `demo/layers.npy` and `demo/valid.npy`. Omit `--layers` to skip CT downloads. [Other scrolls and coordinates](recto/winding/disk.md) · [Sampling convention](recto/winding/disk-reader-plan.md)
+
+## Does the extra surface help a reader?
+
+We started at the same non-ink XYZ in [Vesuvius Seed Surface](https://github.com/guge1930702070-ui/vesuvius-seed-surface) and Scroll Layers Disk. We used the same public M7 input, raw CT, frozen Reader V4 and labels. Across 104 windows on **five scrolls**, Disk supplied predictions at 9,137 of 9,437 ink positions, up from 6,355. The [primary score fixed before evaluation](recto/winding/disk-reader-plan.md) gives missed ink zero credit.
+
+| Mean per window | Seed Surface | Disk | Disk wins / ties / losses |
+|---|---:|---:|---:|
+| AP with zero credit for missed ink | 38.19% | **50.28%** | 70 / 3 / 31 |
+| Standard AP, missing scores tied last | 44.99% | **51.09%** | 59 / 3 / 42 |
+| AP on common predictions, 75 eligible windows | 59.25% | **60.69%** | 40 / 0 / 35 |
+
+Most of the gain comes from extra coverage. Among 48,466 evaluations of ink and non-ink positions, the number of mesh intersections within two voxels rose from 21,326 to 27,829. Large errors also increased from 283 to 1,518 (over eight through 24 voxels). The windows overlap and were selected around known ink. [All 104 results and failure cases](recto/winding/disk-reader-results.md) · [Geometry check on the same strokes](recto/winding/strokes-results.md)
+
+## Start without landmarks, or repair an existing mesh
+
+| Input | Tool and evidence |
+|---|---|
+| A PHerc. 139 M7 volume | [Grow a connected 306.54 cm² proposal](recto/winding/extended.md). Inspect the [disputed connection](recto/winding/contact.md) before trusting the turn count. |
+| A PHerc. 1447 volume | [Extract multiple sheets](recto/winding/fan.md). With 80 outputs each, best-grid coverage within two voxels averages 52.49% vs 37.24% for HoloLock across 16 ATLAS patches. |
+| Two known surfaces | [Recover up to three in between](recto/stack/interval-results.md#try-a-review-patch). Lower MAE on 10 of 14 follow-up targets against Scroll Between, using the same rays. |
+| A hole in a TIFXYZ | [Repair the gap](docs/mend.md) and [compare to VC3D Inpaint on 141 masks](docs/profile-results.md). |
+| A point on PHerc. 139 | [Trace a larger sector](recto/winding/sector.md) and check CT sampling on 61 sites. |
+
+## Inspect the material
+
+PHerc. 1447, ATLAS 392, the highest-coverage case for our moving fan. Left to right, each view shows the reference, Scroll Layers and HoloLock 0.5.1 on native CT. The next row shows the same area in XY. Missing samples appear black.
+
+![Reference fibers, moving fan and HoloLock in the same frame](evidence/fan-392-surface.png)
+
+| Reference | Scroll Layers | HoloLock |
+|---|---|---|
+| ![Reference section](evidence/fan-392-xy0.png) | ![Moving fan in XY](evidence/fan-392-xy1.png) | ![HoloLock in XY](evidence/fan-392-xy2.png) |
+
+**Where HoloLock wins.** At ATLAS 389 the same comparison gives 42.94% to Scroll Layers and 47.27% to HoloLock. For these figures the best grid is chosen with knowledge of the reference. [All 16 patches, both losses and XY sections](recto/winding/fan-panels.md) · [Effect of changing the export limit](recto/winding/fan-results.md) · [PHerc. 139 comparison led by HerculeX Trace](recto/winding/sweep-results.md)
+
+![Reference, moving fan and HoloLock at the losing site](evidence/fan-389-surface.png)
+
+| Reference | Scroll Layers | HoloLock |
+|---|---|---|
+| ![Reference section](evidence/fan-389-xy0.png) | ![Moving fan in XY](evidence/fan-389-xy1.png) | ![HoloLock in XY](evidence/fan-389-xy2.png) |
+
+<details>
+<summary>More unwrapping methods, CT comparisons and edge tracing</summary>
 
 ## From one XYZ point to a review surface and CT layers
 
@@ -197,6 +250,8 @@ Unzip and open `review.html` to compare two fits at five locations. It runs offl
 
 *PHerc0211, detail from a 5.52 cm² region. Five guide rows supplied 490 of 16,060 positions. The CT fit recovered 14,166 of 15,714 reference cells (90.15%) against 8,236 (52.41%) for cubic interpolation. Of the 15,339 proposed cells, 327 were at least eight voxels away. This is a development example with landmarks sampled from the published mesh.* [Full surface, matched views on other scrolls and reproduction](docs/spans.md) · [Data credits](DATA_SOURCES.md)
 
+</details>
+
 ## Choose a starting point
 
 | What you have | What to run | What to inspect |
@@ -212,6 +267,9 @@ Unzip and open `review.html` to compare two fits at five locations. It runs offl
 | A CT accept prediction as well as a fiber-checked trace | [`choose`](docs/choice.md) or [`check-edge`](docs/spot.md) | One intact proposal, optionally with a VC3D marker for inspection. |
 
 Keep a separate review workspace. A smooth surface can cross to the next winding. Preserve the source and verify the continuation in CT before merging or tracing further. For native interchange see [point collections](docs/points.md) and [VC object stores](docs/vc3d.md). The optional CT accept comparison requires upstream code and weights.
+
+<details>
+<summary>Worked examples, interactive editing and earlier repair tests</summary>
 
 ## Try it on real CT
 
@@ -310,6 +368,8 @@ On **14 additional PHerc.9B gaps** with a second trace available, the mean absol
 [Matched native CT and XY sections](evidence/PHerc0009B-transfer.png) · [Transfer method, comparison sources and limitations](docs/transfer.md) · [Repairs without a second trace](docs/holes.md)
 
 A [native VC3D comparison on PHerc0500P2 and PHerc0814](docs/paired.md) covers another 141 artificial gaps. The combined correction lowered mean error from 5.479 to 3.175 voxels and improved 119 gaps, with one regression. A smooth baseline reached 2.433 voxels but introduced 753 new errors over eight voxels against 30 for the correction. An exploratory rerun starting from the smooth baseline reached 1.406. [See the same gaps in CT, with both controls](evidence/paired-first.png).
+
+</details>
 
 ## Reuse
 
