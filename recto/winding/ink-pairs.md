@@ -1,5 +1,7 @@
 # Which winding carries the ink?
 
+[Which winding scored higher? See all center, band and switch results](ink-rank-results.md) · [Per-tile measurements](ink-rank.csv)
+
 Two surfaces can both show high reader scores when only one surface is labelled as ink. Ordinary point AUC mixes many different locations. An off-surface probe can land on real ink. Here we test a more specific decision. Given two almost superimposed locations with separate annotations and exactly one marked as ink, does the voxel field favor the correct one?
 
 This is a fixed evaluation plan for the [original Ink Cube](https://github.com/andreaenea0/scroll-layers/tree/bc7490420bf862246499c45a780e8ea6e2ee2755/recto/winding). We inspected public masks, geometry, label counts and distances and tested the scorer with constant, correct and inverted synthetic answers before evaluation. The [first six tiles](ink-1447.md) have already been scored. The new comparison excludes those tiles on both sides. Input CT crops can still overlap earlier crops. This is a new selection on the same scan.

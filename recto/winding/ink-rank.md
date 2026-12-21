@@ -1,5 +1,7 @@
 # Rank the reader response within each estimated sheet
 
+[Which winding scored higher? See all center, band and switch results](ink-rank-results.md) · [Per-tile measurements](ink-rank.csv)
+
 **A common cutoff can favor one winding even if the reader responds to ink on both.** On the [first two-winding test](https://github.com/andreaenea0/scroll-layers/blob/1170241b3c4112226617999592e5c3e58a9a04fb/recto/winding/ink-pairs.md), the original field chose correctly on 95.63% of columns with ink only on w058 and 51.62% with ink only on w060. At a local change of side the score difference usually moved the right way, but only 90 of 560 pairs of choices were both right.
 
 ## Method and development results
