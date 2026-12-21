@@ -2,7 +2,7 @@
 
 [Papyrus Repair](https://github.com/salasana7/papyrus-repair/tree/bae01dea0e894d54e7e5ff9cf4f21455c4dad67d) supplies an unusually useful comparison. It has Reader V3 logits from the same 24 artificial gaps with harmonic interpolation, VC3D inpainting, a repair guided by M7 and the intact public surface. We can test a change in **how to prioritize areas** with exactly the same Reader outputs for every comparison.
 
-[Code](ink_context.mjs) · [Evaluation](ink_context_test.mjs)
+[All eight comparisons](ink-context-results.md) · [Code](ink_context.mjs) · [Evaluation](ink_context_test.mjs)
 
 A short response may be isolated noise, part of a coherent stroke, or the edge of a weak patch of ink. We replace the score used for triage with an average over a wider neighborhood. Apply a separable box mean of radius 27 pixels in both axes three times, reflecting at the edges. This has a one-dimensional standard deviation of about 27.5 pixels, or 0.238 mm here. The field extends across the gap boundary into intact material. The width is fixed in pixels for this experiment. **Retain the original high-resolution scores for reading.** Spatial averaging can join strokes, make shapes disappear and relocate peaks. It cannot provide transcription evidence or repair geometry.
 
