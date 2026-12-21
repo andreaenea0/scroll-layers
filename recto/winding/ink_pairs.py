@@ -29,7 +29,7 @@ def lattice(root, k, step):
     return p[ok], n[ok], (ink[r, c] >= 128)[ok], used[ok], r[ok], c[ok]
 
 
-def columns(root):
+def columns(root, *, complement=False):
     """Match geometry before looking at ink. Each endpoint can appear only once."""
     a, na, ya, ua, ra, ca = lattice(root, 58, 4)
     b, nb, yb, ub, rb, cb = lattice(root, 60, 2)
@@ -40,8 +40,8 @@ def columns(root):
     ok = cKDTree(a).query(b[j])[1] == i
     v = (b[j].astype(float) - a[i]) / d[i, None]
     ok &= (np.abs((na[i] * v).sum(1)) >= 0.94) & (np.abs((nb[j] * v).sum(1)) >= 0.94)
-    # Omit whole tiles, including unsampled pixels in the original benchmark.
-    ok &= ~(ua[i] | ub[j])
+    # Partition by whole tiles, including unsampled pixels in the original benchmark.
+    ok &= (ua[i] | ub[j]) == complement
     i, j = i[ok], j[ok]
     if len(j) != len(np.unique(j)):
         raise AssertionError("Reused point")
