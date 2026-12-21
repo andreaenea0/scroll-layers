@@ -1,6 +1,6 @@
 # Follow a local sheet from one XYZ point
 
-[Trace a site](anchor.py) · [Block connections](seams.py) · [Reader test](anchor-plan.md) · [Results on the original sites](anchor-original.json) · [Credits and data terms](../../DATA_SOURCES.md)
+[Trace a site](anchor.py) · [Block connections](seams.py) · [Separate test results](anchor-results.md) · [Results on the original sites](anchor-original.json) · [Credits and data terms](../../DATA_SOURCES.md)
 
 Click on a sheet in PHerc. 139, record its XYZ coordinates in acquisition **20250728140407** at 9.362 µm, and use that one point to select a surface. The command produces a local TIFXYZ to inspect in VC3D. It can also sample a 17-layer CT stack at the same location. No other marks or nearby meshes are required.
 
@@ -43,4 +43,4 @@ On the three-block estimator above, geometric selection succeeds at **27 of 30**
 
 Mean AUROC is 65.21% before and 75.50% after. AP declines at sites 6 and 19. Site 29 ties at 33.36% with AUROC 13.50%, a severe failure with incomplete coverage. The [two-flank estimator](../stack/layer-results.md) uses more input geometry and also accepts 27, with a different set of omissions. Its original 79.42% mean AP on that set remains higher. No score here establishes new writing or continuous readable area.
 
-The [next test](anchor-plan.md) uses separate windows. The raw survey, local orientation and smoothing rules stay fixed.
+The [separate 31-window test](anchor-results.md) keeps the survey method, local orientation and smoothing rules fixed. It gains 8.62 AP points on 28 accepted windows.

@@ -13,7 +13,7 @@ python3 -m recto.winding.anchor point --xyz 4187 2743 4471 --survey survey --bui
 
 Open `point/review.tifxyz` in VC3D on volume `20250728140407`. The point chooses a connected surface from M7 across three adjacent height blocks. The same run samples 17 raw CT layers for a reader. On a first run allow several GB of downloads. The survey is reusable.
 
-On 30 familiar annotated regions this found a surface at **27 locations**. With the same coverage, a smooth sampling surface raised mean Reader V4 average precision from **64.95% to 76.94%**. The comparison uses one known landmark per region. We report the three declines and two losses in the [development results](recto/winding/anchor.md#development-results).
+In a [test specified before scoring 31 separate windows](recto/winding/anchor-results.md), the point-based tracer returned a surface at **28 of 31** sites. With identical support, smooth sampling raised mean Reader V4 average precision from **61.52% to 70.15%**, winning 24 of 28 pairs. Sampling on the entire registered mesh reached 81.16%. These are known labels on PHerc. 139. [Earlier development results](recto/winding/anchor.md#development-results).
 
 ## Make a review mesh from M7 alone
 
