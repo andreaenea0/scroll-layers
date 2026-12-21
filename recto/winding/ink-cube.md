@@ -4,6 +4,8 @@ Give the predictor one **256 × 256 × 256 uint8** crop. With [the axis-free opt
 
 [Generate the review](#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Open VC3D](#open-a-new-vc3d-project-with-the-score-already-attached) · [Overlay on the full scan](#show-the-score-over-the-original-ct-in-vc3d) · [Results on all 60,213 points](ink-841.md) · [Depth and transfer test](ink-profiles.md)
 
+[**Search a larger or smaller box in a local scan**](ink-region.md) to blend multiple crops directly into one VC3D overlay.
+
 ## Quick check on PHerc. 841
 
 Use a fresh Python 3.12 environment. Install the pinned [Villa](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db/vesuvius) sources on the Python path. Run from the Scroll Layers root on Linux. We tested on CPU with two PyTorch threads and bfloat16 autocast. On CPUs without native bfloat16 this can be slow.

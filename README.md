@@ -8,6 +8,8 @@
 
 Give [Ink Cube](recto/winding/ink-panels.md#run-on-a-cube) one **256³ uint8 scan crop**. It creates its own local surfaces, evaluates them from both sides with a frozen ink reader and returns a score at each native voxel. Use `--axis-free` when you have no scroll axis, mesh or guide. [Open a prediction over the original CT in VC3D](recto/winding/ink-cube.md#open-a-new-vc3d-project-with-the-score-already-attached).
 
+[Search any box in a local Zarr scan](recto/winding/ink-region.md) to blend neighboring crops and put the scores directly over the CT in VC3D. A large job can resume from cached tiles.
+
 On [526,496 labelled cells across three scrolls](recto/winding/ink-panels-results.md), both raw-cube methods saw only CT. Ink Cube improved the two measures below on PHerc. 500P2 and 841 and lost on 9B.
 
 | Equal weight per scroll | [Ink in 3D contrast](https://github.com/HTC682/ink-in-3d/tree/e6c80d47f83d19d056ad8aad7da31a146c3afa03) | Ink Cube |
