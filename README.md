@@ -6,7 +6,7 @@
 
 [Run a small example](recto/winding/unroll.md) · [Grow the full grid](recto/winding/extended.md) · [Inspect a disputed contact](recto/winding/contact.md)
 
-On PHerc. 139 one connected grid spans **8.998 turns** and contains **306.54 cm²** of proposed surface. It grows from M7 without hand marks or input meshes. It writes TIFXYZ for VC3D in acquisition `20250728140407`. The span is angular extent across the grid. Physical continuity through the [disputed branch](recto/winding/contact.md#remove-the-uncertain-part) is uncertain.
+On PHerc. 139 one connected grid spans **8.998 turns** and contains **306.54 cm²** of proposed surface. It grows from M7 without hand marks or input meshes. It writes TIFXYZ for VC3D in acquisition `20250728140407`. The span is angular extent across the grid. The longest run at a fixed height covers [2.947 turns without gaps](recto/winding/bands.md). Physical continuity through the [disputed branch](recto/winding/contact.md#remove-the-uncertain-part) is uncertain.
 
 **Find places to review.** Of that area, 94.51 cm² stays more than four voxels from 2,975 comparison grids. The largest separated patch exports as a single **9.99 cm²** segment. [Inspect it in two CT scans and corresponding cross-sections](recto/winding/extended.md#inspect-the-separated-patch). This measures distance from the comparison set. It does not establish new coverage.
 

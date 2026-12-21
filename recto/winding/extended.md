@@ -1,6 +1,6 @@
 # A larger connected grid and a smaller patch to inspect
 
-PHerc. 139 · acquisition `20250728140407` · 9.362 µm · [measurements and digests](extended.json) · [where the trace may switch sheets](contact.md)
+PHerc. 139 · acquisition `20250728140407` · 9.362 µm · [measurements and digests](extended.json) · [uninterrupted turns in three scans](bands.md) · [where the trace may switch sheets](contact.md)
 
 To trace multiple components from a single block, see the [cylindrical sweep and its matched comparison with Trace](sweep-plan.md).
 
