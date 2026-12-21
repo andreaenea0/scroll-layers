@@ -19,6 +19,7 @@ class InkCube:
     """
 
     def __init__(self, cube, radial, reader):
+        self.both = radial is None
         self.leaves = Leaves(cube, radial)
         self.reader = reader
         self.cache = {}
@@ -27,15 +28,24 @@ class InkCube:
 
     def sheet(self, k):
         if k not in self.cache:
-            candidate = self.leaves.slab(4.0 * k)
+            candidate = self.leaves.slab(4.0 * k, both=self.both)
             if candidate is None:
                 self.cache[k] = None
             else:
                 region, block, valid = candidate
                 t0 = time.perf_counter()
-                score = self.reader(block)
+                if self.both:
+                    # Opposite normals exchange the left and right columns. Sample
+                    # the same physical center despite the half-step reader offset.
+                    forward = self.reader(np.ascontiguousarray(block[..., 1:]))
+                    reverse = self.reader(np.ascontiguousarray(block[:, ::-1, 16::-1]))
+                    if forward.shape != valid.shape or reverse.shape != valid.shape:
+                        raise ValueError("Invalid reader shape")
+                    score = 0.5 * (forward + reverse[:, ::-1])
+                else:
+                    score = self.reader(block)
                 self.model_seconds += time.perf_counter() - t0
-                self.calls += 1
+                self.calls += 2 if self.both else 1
                 if score.shape != valid.shape or not np.isfinite(score).all():
                     raise ValueError("Invalid reader response")
                 shift = np.array([r.start for r in region])
@@ -104,12 +114,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cube", type=Path, help="256³ uint8 .npy in z,y,x order")
     p.add_argument("output", type=Path, help="New float32 .npy of the same shape")
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--axis-free", action="store_true", help="Average both sides using CT alone")
+    mode.add_argument(
         "--radial",
         nargs=2,
         type=float,
         metavar=("DY", "DX"),
-        required=True,
         help="Crop center minus umbilicus in y,x",
     )
     p.add_argument(
@@ -123,7 +134,7 @@ def main():
     raw = np.load(a.cube, allow_pickle=False)
     read = reader(a.weights, fetch=a.fetch_weights, threads=a.threads)
     start = time.perf_counter()
-    field = InkCube(raw, (0.0, *a.radial), read)
+    field = InkCube(raw, None if a.axis_free else (0.0, *a.radial), read)
     scores = field.dense()
     with a.output.open("xb") as h:
         np.save(h, scores, allow_pickle=False)

@@ -51,16 +51,22 @@ def principal(cube, radial, pre=0.95, blur=6.0):
     weights = confident**2 * (1 - np.exp(-vals[..., 2] / 48.0))
     M = np.einsum("abci,abcj,abc->ij", n, n, weights)
     mean = np.linalg.eigh(M)[1][:, -1]
-    if np.dot(mean, radial) < 0:
-        mean = -mean
-    if np.abs(mean @ radial) < 0.22:
-        mean = unit(0.34 * radial + mean)
+    if radial is None:
+        # Deterministic coordinate frame only. Neither sign is assumed to be recto.
+        if mean[np.argmax(np.abs(mean))] < 0:
+            mean = -mean
+    else:
+        if np.dot(mean, radial) < 0:
+            mean = -mean
+        if np.abs(mean @ radial) < 0.22:
+            mean = unit(0.34 * radial + mean)
     n = np.where((n @ mean < 0)[..., None], -n, n)
     # Tilt toward the center radial direction only on low-coherence blocks.
     w = np.clip(weights * 2.7, 0.0, 1.0)[..., None]
     n = unit(w * n + (1.0 - w) * mean)
     e = unit(mean)
-    col = unit(np.cross(e, [1.0, 0.0, 0.0]))
+    up = [0.0, 1.0, 0.0] if radial is None and abs(e[0]) > 0.99 else [1.0, 0.0, 0.0]
+    col = unit(np.cross(e, up))
     row = unit(np.cross(col, e))
     return np.stack([row, col, e]).astype("f4"), n
 
@@ -104,15 +110,17 @@ class Leaves:
     def __init__(self, cube, radial):
         if cube.shape != (256, 256, 256) or cube.dtype != np.uint8:
             raise ValueError("Expected uint8 (256,256,256) in z,y,x order")
-        radial = np.asarray(radial, dtype=float)
-        if (
-            radial.shape != (3,)
-            or not np.isfinite(radial).all()
-            or abs(radial[0]) > 1.0e-9
-            or np.linalg.norm(radial) < 1.0e-6
-        ):
-            raise ValueError("Use (0, y - axis_y, x - axis_x) at the crop center")
-        ax, n = principal(cube, unit(radial))
+        if radial is not None:
+            radial = np.asarray(radial, dtype=float)
+            if (
+                radial.shape != (3,)
+                or not np.isfinite(radial).all()
+                or abs(radial[0]) > 1.0e-9
+                or np.linalg.norm(radial) < 1.0e-6
+            ):
+                raise ValueError("Use (0, y - axis_y, x - axis_x) at the crop center")
+            radial = unit(radial)
+        ax, n = principal(cube, radial)
         phi = depth(n)
         self.cube = cube
         self.ax = ax
@@ -178,8 +186,8 @@ class Leaves:
         )
         return p, n, valid
 
-    def slab(self, level, sigma=1.0, offset=0):
-        """Render 17 half-step planes. The window depends only on the crop."""
+    def slab(self, level, sigma=1.0, offset=0, *, both=False):
+        """Sample 17 planes, or their symmetric 18-plane union for both orientations."""
         surf = self.surface(level, sigma)
         if surf is None:
             return
@@ -198,11 +206,12 @@ class Leaves:
         top, bottom = bbox(rows, h)
         left, right = bbox(cols, w)
         use = np.s_[top:bottom, left:right]
-        block = np.zeros((bottom - top, right - left, 17), dtype="f4")
+        offsets = np.arange(8.5 if both else 7.5, -9, -1) + offset
+        block = np.zeros((bottom - top, right - left, len(offsets)), dtype="f4")
         q = p[ok].T
         d = n[ok].T
-        z = np.empty((17, len(rows)), dtype="f4")
-        for i, k in enumerate(np.arange(7.5, -9, -1) + offset):
+        z = np.empty((len(offsets), len(rows)), dtype="f4")
+        for i, k in enumerate(offsets):
             z[i] = ndi.map_coordinates(
                 self.cube, q + d * k, order=1, mode="constant", output=np.float32
             )

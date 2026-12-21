@@ -33,6 +33,21 @@ class TestInk(unittest.TestCase):
             self.assertTrue((tent(q[ix] - start) > 0).all())
         self.assertEqual(count.tolist(), [8, 1, 2])
 
+    def test_two_sides(self):
+        # A depth ramp identifies a one-plane offset. The magnitude of a row
+        # of pins also varies across columns, so forgetting to undo the flip fails.
+        z, y, x = np.ogrid[:256, :256, :256]
+        raw = np.broadcast_to((35 + x // 2 + y // 8).astype("u1"), (256,) * 3)
+        field = InkCube(raw, None, lambda a: a[..., 0] / 255.0)
+        origin, got = field.sheet(0)
+        region, front, valid = field.leaves.slab(0)
+        _, back, _ = field.leaves.slab(0, offset=1.0)
+        expected = 0.5 * (front[..., 0] / 255.0 + back[..., -1] / 255.0)
+        np.testing.assert_array_equal(origin, [r.start for r in region])
+        np.testing.assert_allclose(got, expected * valid, atol=1e-7)
+        self.assertEqual(field.calls, 2)
+        self.assertGreater(float(got.max()), 0.3)
+
     def test_slab(self):
         # A periodic stack of planes normal to x. The test reader returns
         # a single plane, allowing an independent check of offset and sign.

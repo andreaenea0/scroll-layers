@@ -147,12 +147,16 @@ def load_volume(args):
         cache = args.fetch or args.offline
         pos = np.array([14208, 4032, 3456])
         v = volume("PHerc0841", "20250821151531", cache, bool(args.fetch))
+        if args.axis_free:
+            return readcube(v, pos), pos, 9.366, None
         line = axis(cache / "benchmark841", bool(args.fetch))
         return readcube(v, pos), pos, 9.366, tilt(pos, line)
     if args.fetch or args.offline:
         raise ValueError("Local inputs use local weights. Cache options are for the demo.")
-    if args.pitch is None or args.radial is None or args.origin is None:
-        raise ValueError("Supply --origin Z Y X, --pitch MICRONS and --radial DY DX")
+    if args.pitch is None or (args.radial is None and not args.axis_free) or args.origin is None:
+        raise ValueError(
+            "Supply --origin Z Y X, --pitch MICRONS and either --radial DY DX or --axis-free"
+        )
     pos = np.array(args.origin)
     if np.any(pos < 0) or not np.isfinite(args.pitch) or args.pitch <= 0:
         raise ValueError("Check voxel size and origin")
@@ -165,7 +169,7 @@ def load_volume(args):
         raw = a[tuple(slice(int(k), int(k) + 256) for k in pos)]
     else:
         raw = np.load(args.cube, allow_pickle=False)
-    return raw, pos, args.pitch, np.array([0.0, *args.radial])
+    return raw, pos, args.pitch, None if args.axis_free else np.array([0.0, *args.radial])
 
 
 def main():
@@ -186,7 +190,9 @@ def main():
         "--origin", type=int, nargs=3, metavar=("Z", "Y", "X"), help="Native index of local 0,0,0"
     )
     parser.add_argument("--pitch", type=float, help="Isotropic native pitch in micrometers")
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--axis-free", action="store_true", help="Infer both orientations from CT")
+    mode.add_argument(
         "--radial", nargs=2, type=float, metavar=("DY", "DX"), help="Crop center minus axis center"
     )
     parser.add_argument("--weights", type=Path, required=True)
@@ -207,7 +213,8 @@ def main():
     details = dict(
         origin_zyx=pos.tolist(),
         voxel_um=pitch,
-        radial_zyx=radial.tolist(),
+        radial_zyx=None if radial is None else radial.tolist(),
+        axis_free=args.axis_free,
         review_points=count,
         reader_calls=field.calls,
         seconds=round(sec, 3),

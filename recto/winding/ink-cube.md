@@ -1,6 +1,6 @@
 # From a raw CT cube to 3D ink scores
 
-Give the predictor one **256 × 256 × 256 uint8** crop and the displacement from the scroll axis at its center. It returns one float32 score per voxel in the same frame. It needs no seed, surface model, previous result, ink label or registered segment. The orientation hint is the only external spatial input. At 9.366 μm the crop spans 2.398 mm.
+Give the predictor one **256 × 256 × 256 uint8** crop. With [the axis-free option](ink-panels.md), that is the only input. The original, faster mode also takes the displacement from the scroll axis at the center. It returns one float32 score per voxel in the same frame. It needs no seed, surface model, previous result, ink label or registered segment. At 9.366 μm the crop spans 2.398 mm.
 
 [Generate the review](#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Open VC3D](#open-a-new-vc3d-project-with-the-score-already-attached) · [Overlay on the full scan](#show-the-score-over-the-original-ct-in-vc3d) · [Results on all 60,213 points](ink-841.md) · [Depth and transfer test](ink-profiles.md)
 
