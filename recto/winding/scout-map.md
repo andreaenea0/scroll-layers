@@ -1,5 +1,7 @@
 # Scout on one public ink map
 
+[Results on PHerc. 343](scout-map-results.md)
+
 Can a reader start from a **saved ink prediction** and choose review windows that land on more published sites than simply opening the brightest areas? This is a separate check from the [two-direction Argus experiment](scout-343.md). It works with a single Reader V3 map from [Rapido Focus](https://github.com/nerln/rapido/blob/cb52f40cc8d666db0f8efe3a3fde43d17b756fa5/mesh/FOCUS.md) on PHerc. 343. No guide points, opposed prediction or new model run are required.
 
 ## Make a queue
