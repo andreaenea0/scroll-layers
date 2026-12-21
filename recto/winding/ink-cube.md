@@ -9,14 +9,14 @@ Use a fresh Python 3.12 environment. Install the pinned [Villa](https://github.c
 ```sh
 python3 -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
 python3 -m pip install -r recto/winding/ink-requirements.txt
-git clone --filter=blob:none --no-checkout https://github.com/ScrollPrize/villa.git villa-reader
-git -C villa-reader sparse-checkout set vesuvius/src
-git -C villa-reader checkout 728f25be9a086c530cfaed82836b3da0036dc1db
-export PYTHONPATH="$PWD/villa-reader/vesuvius/src${PYTHONPATH:+:$PYTHONPATH}"
+python3 -m recto.winding.ink_setup villa-reader
+export PYTHONPATH="$PWD/villa-reader${PYTHONPATH:+:$PYTHONPATH}"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 python3 -m unittest recto.winding.test_ink_cube
 python3 -m recto.winding.ink_841 check --fetch cache --weights cache/argus-v3.pth --check-dense
 ```
+
+The [setup command](ink_setup.py) fetches 38 public Python files directly from Villa and checks each digest. Use a fresh environment without another installed copy of the `vesuvius` package. The minimal source tree skips the top-level data manager and its unrelated dependencies. After setup the source tree can be used offline.
 
 The check fetches the pinned model (~273 MB), umbilicus, public w00 reference files and CT chunks. It reconstructs a full development cube at z,y,x = (14208, 4032, 3456) and checks 33,734 trilinear queries against the lazy computation to tolerance 10⁻⁶. Scores cover all 16,777,216 voxels, including the boundary. The check writes a numerical report. Use a new output directory each time.
 

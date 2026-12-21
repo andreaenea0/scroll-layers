@@ -2,7 +2,7 @@
 
 **Start at one point on a papyrus sheet. Get a surface to inspect in VC3D and 17 CT planes for an ink reader.** The tracer follows the Vesuvius Challenge M7 surface predictions on a CPU. It writes a new TIFXYZ segment and leaves the original data untouched.
 
-[Five-scroll Reader V4 test](recto/winding/disk-reader-results.md) · [Real CT comparisons](recto/winding/fan-panels.md) · [Download an existing VC3D example](examples/PHerc0211.zip) · [Other starting points](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+[3D ink from raw CT](recto/winding/ink-cube.md) · [Five-scroll Reader V4 test](recto/winding/disk-reader-results.md) · [Real CT comparisons](recto/winding/fan-panels.md) · [Download an existing VC3D example](examples/PHerc0211.zip) · [Other starting points](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 
 ## Try one point
 
@@ -32,6 +32,7 @@ Most of the gain comes from extra coverage. Among 48,466 evaluations of ink and 
 
 | Input | Tool and evidence |
 |---|---|
+| A 256³ uint8 crop and the direction away from the scroll axis | [Predict 3D ink on CPU](recto/winding/ink-cube.md) with no input surface. [Check localization on two scrolls](recto/winding/ink-profiles.md). |
 | A solid TIFXYZ from any tracer | [Flatten at physical scale](recto/winding/rectify.md) and map every sample back to the original triangles. [111 ATLAS tests on 28 scrolls](recto/winding/atlas-fit.md) against stock libigl SLIM. |
 | A PHerc. 139 M7 volume, without a seed | [Extract rectangles](recto/winding/windows.md) with no holes. Three examples exceed 1 cm² each. [Locate weak joins on two scans in VC3D](recto/winding/windows.md#check-every-joint). |
 | A PHerc. 139 M7 volume | [Grow a connected 306.54 cm² proposal](recto/winding/extended.md). Inspect the [disputed connection](recto/winding/contact.md) before trusting the turn count. |
