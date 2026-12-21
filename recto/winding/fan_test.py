@@ -51,7 +51,7 @@ def counts(d, low, high):
     )
 
 
-def assess(targets, meshes):
+def assess(targets, meshes, registered=3):
     ids = list(targets)
     ends = np.cumsum([len(targets[k][0]) for k in ids])
     groups = [slice(i, j) for i, j in zip([0, *ends[:-1]], ends)]
@@ -93,7 +93,7 @@ def assess(targets, meshes):
             r[f"best{limit}"] = best
         per[key] = r
     result = {}
-    for label, selected in [("registered", ids[:3]), ("atlas", ids[3:])]:
+    for label, selected in [("registered", ids[:registered]), ("atlas", ids[registered:])]:
         fields = ["within1", "within2", "within4", "within8", "multiple4", "single2", "single4"]
         pooled = {k: sum(per[j][k] for j in selected) for k in ["n", *fields]}
         macro = {k: sum(per[j][k] / per[j]["n"] for j in selected) / len(selected) for k in fields}

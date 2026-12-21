@@ -2,6 +2,8 @@
 
 PHerc. 139 · acquisition `20250728140407` · 9.362 µm · [measurements and digests](extended.json) · [where the trace may switch sheets](contact.md)
 
+To trace multiple components from a single block, see the [cylindrical sweep and its matched comparison with Trace](sweep-plan.md).
+
 The [M7-only tracer](unroll.md) now runs to loss of support at both ends of this seed. The resulting **306.54 cm²** grid overlaps much of the public record. To find useful review targets we removed more and more known geometry, including the outputs of other tracers. **94.51 cm²** survives the four-voxel clearance test against 2,975 grids. A single connected **9.99 cm²** patch can be extracted and opened as a separate TIFXYZ. The scans below show what a reviewer gets there.
 
 An offset face of an already known sheet can pass this test. So can an incorrect trace. Some rival outputs have a much smaller field of view. There is no claim of previously unseen papyrus, a complete physical winding or readable text.
