@@ -2,7 +2,7 @@
 
 Mark a short stretch of one layer in the CT. A single prediction over a wide area can jump across a neighboring layer far from the guide. **Relay** moves a short prediction window along the surface. Every 20 voxels the previous trace supplies a new local guide, with no extra clicks. The grid for the final TIFXYZ stays fixed.
 
-[Window code](relay.py) · [Spatial v5 adapter](relay_spatial.py) · [Two tests](relay_test.py)
+[**Results on all 831 guides**](relay-results.md) · [Window code](relay.py) · [Spatial v5 adapter](relay_spatial.py) · [Two tests](relay_test.py)
 
 ## Run
 

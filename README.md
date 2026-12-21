@@ -46,6 +46,12 @@ We checked [all 207,417 pairs in OneSheet Duet](recto/winding/ink-duet-results.m
 
 Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447. These scrolls were studied earlier. Adjacent samples share strokes. The test does not establish a new reading. [Frozen plan](https://github.com/andreaenea0/scroll-layers/blob/8e8dadc43d9b806d4768fdde70316933630d696b/recto/winding/ink-duet.md) · [Run with Duet's own scorer](recto/winding/ink-duet.md#run) · [Local changes of side](recto/winding/ink-rank-results.md)
 
+## Extend four marks on raw CT
+
+[Relay](recto/winding/relay.md) takes a short guide in [Scroll Trace](https://github.com/RadmehrVafadar/scroll-trace/tree/38d6f8e437cdcd8978516e0b15588d3759ad276e) and advances Spatial v5 in overlapping steps without asking for more marks. It returns one TIFXYZ. This costs four additional local predictions.
+
+On Scroll 1, [all 13 test regions](recto/winding/relay-results.md) gained hits on the requested sheet and lost hits on neighbors at distances **26–64 voxels** from the guide. On the same 931,400 eligible rays, a single wide v5 call hit **36,466** other-sheet labels and Relay hit **14,385** (−60.6%). Target hits rose from 89.31% to 91.19%. Unlabelled predictions increased. This extends the published 24-voxel test in one Z band.
+
 ## Try one point
 
 The Disk tracer follows M7 surface predictions from one landmark. It returns a new TIFXYZ segment and 17 CT planes for an ink reader. Run in the repository root with Python 3.12 and a C++17 compiler on Linux. This PHerc. 139 example fetches only the nearby public scan and prediction blocks.
