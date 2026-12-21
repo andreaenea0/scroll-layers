@@ -86,8 +86,18 @@ def main():
     parser.add_argument("--surface", required=True, help="Public M7 key ending in .zarr/0")
     parser.add_argument("--xyz", nargs=3, metavar=("X", "Y", "Z"), type=float, required=True)
     parser.add_argument("--build", action="store_true")
+    parser.add_argument(
+        "--layers",
+        action="store_true",
+        help="Sample 17 planes on the disk from the corresponding CT",
+    )
+    parser.add_argument(
+        "--raw", help="Override acquisition's public masked raw CT key ending in .zarr/0"
+    )
     inputs(parser)
     args = parser.parse_args()
+    if args.raw and not args.layers:
+        parser.error("--raw requires --layers")
     match = KEY.fullmatch(args.surface)
     if not match:
         parser.error("Use a level-zero Vesuvius open M7 bucket key")
@@ -103,6 +113,21 @@ def main():
     if not ok.any():
         parser.error("No connected patch near seed")
     xyz = grid(seed, axes, z, ok)
+    if args.layers:
+        from . import disk_ct
+
+        ct = disk_ct.volume(
+            match.group(1),
+            match.group(2),
+            args.fetch or args.offline,
+            args.fetch is not None,
+            args.raw,
+        )
+        if ct.shape != v.shape:
+            parser.error("Mismatched CT and M7 volumes")
+        data = disk_ct.render(ct, xyz, seed, axes)
+        if not data[1].any():
+            parser.error("No valid CT samples")
     args.out.mkdir(parents=True)
     digest = export(args.out / "review.tifxyz", xyz, match.group(2))
     np.savez_compressed(
@@ -122,6 +147,9 @@ def main():
         carried_before_integration=int(((support > 1) & ok).sum()),
         trace_disagreement_over_5=int(((abs(z - tracked) > 5) & ok).sum()),
     )
+    if args.layers:
+        disk_ct.save(args.out, data)
+        record.update(valid_pixels=int(data[1].sum()), raw=ct.keys["raw"] + "/0")
     result = json.dumps(record, indent=2, allow_nan=False)
     (args.out / "result.json").write_text(result + "\n")
     print(result)
