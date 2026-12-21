@@ -148,11 +148,14 @@ def move(scan, grid, pins, vol):
     return grid + u[..., None] * d
 
 
-def phase(scan, p, pins):
+def phase(scan, p, pins, at=None):
     """Match the side of the contrast edge observed at the marked coordinates."""
     prof, n = scan.profiles(p)
     mask = np.zeros(p.shape[:2], "f")
-    mask[0, pins] = mask[-1, pins] = 1.0
+    if at is None:
+        mask[0, pins] = mask[-1, pins] = 1.0
+    else:
+        mask[at, pins] = 1.0
     dist = ndi.distance_transform_edt(mask == 0)
     w = ndi.gaussian_filter(mask, 1.8)
     ref = np.einsum("ijk,ij->k", prof, w) / w.sum()
