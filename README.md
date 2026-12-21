@@ -4,6 +4,8 @@
 
 **Start from a single point on a scroll.** The [disk tool](recto/winding/disk.md) downloads a small M7 cube and writes a TIFXYZ. On 30 further locations from [Vesuvius Seed Surface](https://github.com/guge1930702070-ui/vesuvius-seed-surface), it covers more points within two voxels (56.35% vs 47.43% per window), while also accepting more large errors. Inspect the patch before extending it.
 
+In a [separate test of 104 existing ink strokes](recto/winding/strokes-results.md), starting on nearby unmarked papyrus, the fraction of positions reached within two voxels rose from **42.68% to 55.35%** per stroke. Most of the gain comes from extra coverage. The counts over eight through 24 voxels also rose from 70 to 339.
+
 ## From one XYZ point to a review surface and CT layers
 
 For PHerc. 139 [extract a small sector](recto/winding/sector.md) directly. No survey is needed.

@@ -36,6 +36,7 @@ Both groups improve on the pre-specified endpoint, which weights windows equally
 | Supported and within 2 | 1,504 | 1,796 |
 | Supported and within 4 | 1,875 | 2,427 |
 | Supported with error over 6 | 175 | 494 |
+| Within two on the same 2,173 points | 1,504 | 1,492 |
 | MAE on the same 2,173 points | 2.199 | 2.180 |
 | MAE on each method’s own support | 2.199 | 5.974 |
 | Dense MAE ignoring masks | 6.733 | 6.670 |
@@ -45,5 +46,7 @@ Both groups improve on the pre-specified endpoint, which weights windows equally
 MAE is mean absolute depth error in native voxels. On the 21 further sites, dense MAE was 8.473 versus 8.395. On the nine additional sites it was 2.523 versus 2.497. Common-support MAE in the latter group got slightly worse, from 2.236 to 2.275. Our dense result improves by only 15 hits within two over all 30 windows.
 
 **Some charts are unsafe to extend.** On PHerc. 1447 locations `20260928183143_80` and `20260928183144_81`, the peer accepts zero and one reference positions. We accept 92 and 140, of which 72 and 95 are wrong by over six. Both dense estimators have mean errors above 45 there. A local height graph cannot express multiple depths at a single projected coordinate. Treat this command as a way to make candidate patches for inspection.
+
+The two-voxel count on common support is 1,209 versus 1,198 for the 21 and 295 versus 294 for the nine. These counts come from `within_shared` in the original comparison JSON. Thus the peer has 12 more close estimates on that subset. For a different geometric reference, see the [104-stroke study](strokes-results.md).
 
 The CSV uses counts per window. Fields prefixed `seed` are the original one-point fused output. `disk4_hits` subsamples our grid by two along each axis. A blank common MAE means the masks have no common positions. Results can overlap spatially within a scroll. The reference meshes and M7 may share upstream data.
