@@ -2,7 +2,7 @@
 
 A smooth surface can move to another layer. Given an initial Point Patch and an independent path from the same seed, [the mark tool](point_marks.mjs) proposes a location for inspection. A person can put a point on the correct sheet, skip it or stop. The goal is to spend attention on places where it changes the choice of surface.
 
-[Original one-mark comparison](point-128-results.md) · [Evaluation code](point_128_test.mjs)
+[Results on all eight cubes](point-marks-results.md) · [Original one-mark comparison](point-128-results.md) · [Evaluation code](point_128_test.mjs)
 
 ## Method
 
