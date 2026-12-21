@@ -2,6 +2,8 @@
 
 Give the predictor one **256 × 256 × 256 uint8** crop and the displacement from the scroll axis at its center. It returns one float32 score per voxel in the same frame. It needs no seed, surface model, previous result, ink label or registered segment. The orientation hint is the only external spatial input. At 9.366 μm the crop spans 2.398 mm.
 
+[Results on all 60,213 points](ink-841.md) · [Depth and transfer test](ink-profiles.md)
+
 ## Quick check on PHerc. 841
 
 Use a fresh Python 3.12 environment. Install the pinned [Villa](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db/vesuvius) sources on the Python path. Run from the Scroll Layers root on Linux. We tested on CPU with two PyTorch threads and bfloat16 autocast. On CPUs without native bfloat16 this can be slow.

@@ -1,12 +1,23 @@
 # Scroll Layers
 
-**Start at one point on a papyrus sheet. Get a surface to inspect in VC3D and 17 CT planes for an ink reader.** The tracer follows the Vesuvius Challenge M7 surface predictions on a CPU. It writes a new TIFXYZ segment and leaves the original data untouched.
+**Find ink directly in a raw 3D scan, trace a sheet from one point or repair a damaged mesh.** These CPU tools work with Vesuvius Challenge public data and VC3D.
 
-[3D ink from raw CT](recto/winding/ink-cube.md) · [Five-scroll Reader V4 test](recto/winding/disk-reader-results.md) · [Real CT comparisons](recto/winding/fan-panels.md) · [Download an existing VC3D example](examples/PHerc0211.zip) · [Other starting points](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+[Try 3D ink](recto/winding/ink-cube.md) · [Trace one sheet](#try-one-point) · [Real CT comparisons](recto/winding/fan-panels.md) · [VC3D example](examples/PHerc0211.zip) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+
+## 3D ink without an input surface
+
+Ink Cube predicts one score per voxel from a 256³ CT crop and a direction from the scroll axis. It constructs its own local surfaces within that crop. On **60,213 PHerc. 841 validation positions** using the [public PR #2877 protocol](https://github.com/ScrollPrize/villa/pull/2877), it improved both AUCs on every segment relative to the published [Bridge scores](https://github.com/ericnyt/vesuvius-3d-recto-stos/blob/c322b77e830dde5fef8e264a37d8a7601706ea9f/eval/pr2877_pherc0841_exact.json). Both use the same frozen Argus v3 reader.
+
+| Mean per segment | Bridge | Ink Cube |
+|---|---:|---:|
+| AUC at the annotated point | 0.75032 | **0.88113** |
+| AUC for max within ±4 voxels | 0.81166 | **0.87518** |
+
+We developed on w00 and scored the two other segments after freezing the method. Some contrast persists away from the annotated sheet. Treat this as a way to find candidate regions. [All tiles, limitations and depth profiles](recto/winding/ink-841.md) · [Reproduce a dense cube](recto/winding/ink-cube.md#quick-check-on-pherc-841)
 
 ## Try one point
 
-Run in the repository root with Python 3.12 and a C++17 compiler on Linux. This PHerc. 139 example fetches only the nearby public scan and prediction blocks.
+The Disk tracer follows M7 surface predictions from one landmark. It returns a new TIFXYZ segment and 17 CT planes for an ink reader. Run in the repository root with Python 3.12 and a C++17 compiler on Linux. This PHerc. 139 example fetches only the nearby public scan and prediction blocks.
 
 ```sh
 python3 -m pip install -r recto/flow/requirements.txt
