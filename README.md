@@ -2,6 +2,8 @@
 
 **Trace multiple turns from public surface predictions on a CPU.** You can also repair a hole, work between known windings or check a candidate against other scans. The tools write proposals separately from the original segments.
 
+**Start from a single point on a scroll.** The [disk tool](recto/winding/disk.md) downloads a small M7 cube and writes a TIFXYZ. On 30 further locations from [Vesuvius Seed Surface](https://github.com/guge1930702070-ui/vesuvius-seed-surface), it covers more points within two voxels (56.35% vs 47.43% per window), while also accepting more large errors. Inspect the patch before extending it.
+
 ## From one XYZ point to a review surface and CT layers
 
 [Try one coordinate on PHerc. 139](recto/winding/anchor.md) · [Reader V4 evaluation](recto/winding/anchor-plan.md)
