@@ -2,7 +2,7 @@
 
 Two adjacent windings look like one broad band for a short distance. Mark them once each while they are still separated. **Ribbon** traces them through the narrowing and out the other side. Review the two point collections in VC3D, especially after the split. Both proposals can move together onto a different pair.
 
-[Tracker](ribbon.py) · [Local volume to XYZ](ribbon_trace.py) · [Sampling](ribbon_cases.py) · [Comparisons](ribbon_test.py)
+[**Results on 256 sites**](ribbon-results.md) · [Tracker](ribbon.py) · [Local volume to XYZ](ribbon_trace.py) · [Sampling](ribbon_cases.py) · [Comparisons](ribbon_test.py)
 
 ## On a local volume
 
@@ -67,7 +67,16 @@ from recto.winding.ribbon_span import track_span
 paths = track_span(strip, start, end)  # two profile indices at each end
 ```
 
-[Four-mark test](ribbon_span_test.py) on the same frozen sites. Its design used sections 16–20 only. The two-mark confirmation run finished before this addition. We have not examined those scores or the four-mark predictions on the confirmation set when setting this test.
+Run the example in both-end mode, or supply two pairs of XYZ marks in the same order. For your own scan, the orientation of the profile interpolates between the lines joining each pair and its midpoint travels between their centers. The travel distance determines the number of steps. For the cached case the two marks at the far end come directly from the reference. Both sets of marks are excluded from scoring.
+
+```sh
+python3 -m recto.winding.ribbon_trace cache332 review-four --case 16 0 0 --both-ends --scale 4
+python3 -m recto.winding.ribbon_trace scan.npy proposed-four \
+    --inner 93 48 100 --outer 110 48 100 \
+    --end-inner 96 192 100 --end-outer 111 192 100
+```
+
+The [four-mark test](ribbon_span_test.py) uses the same fixed sites. Design used sections 16–20 only. The two-mark confirmation run finished before this addition. We fixed the four-mark protocol before reading either set of confirmation scores.
 
 - Count rows with **both layers within two voxels** over the central 33 rows, excluding all four marks. Compare against (i) a linear blend of two two-mark predictions made from opposite ends and (ii) that blend with the same soft narrowing schedule. Require more joint hits in the center and fewer individual errors over six in the entire interior than both controls. Include straight interpolation, the guide, a run with no time prior and sensitivity to assumed centers of 0.4 and 0.6.
 - Count all 143 interior rows, sum both orientations by site for wins and losses and report every section. Perturbing the assumed contact position can move a trace to the wrong side. Both orientations of one case use the same physical marks and very similar data.

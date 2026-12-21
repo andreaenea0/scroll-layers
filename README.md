@@ -52,6 +52,10 @@ Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447
 
 On Scroll 1, [all 13 test regions](recto/winding/relay-results.md) gained hits on the requested sheet and lost hits on neighbors at distances **26–64 voxels** from the guide. On the same 931,400 eligible rays, a single wide v5 call hit **36,466** other-sheet labels and Relay hit **14,385** (−60.6%). Target hits rose from 89.31% to 91.19%. Unlabelled predictions increased. This extends the published 24-voxel test in one Z band.
 
+### Where two layers almost merge
+
+[Follow the two layers together](recto/winding/ribbon.md) from two entry marks. On [256 compressed sites of PHerc. 332](recto/winding/ribbon-results.md), both exits were within two voxels in 188/512 directional trials versus 105 for the initial guide. With two more marks after the contact, the four-mark solver recovered both layers in 63.13% of central rows versus 46.32% for blended one-way traces. Wrong-side warnings rose from 59 to 307. The latter occurred on seven sites. The test assumes a known contact location. Review both point collections against CT before continuing.
+
 ## Try one point
 
 The Disk tracer follows M7 surface predictions from one landmark. It returns a new TIFXYZ segment and 17 CT planes for an ink reader. Run in the repository root with Python 3.12 and a C++17 compiler on Linux. This PHerc. 139 example fetches only the nearby public scan and prediction blocks.

@@ -7,7 +7,8 @@ import tempfile
 import unittest
 import numpy as np
 from .ribbon import track_ct
-from .ribbon_trace import coordinates, export, straight
+from .ribbon_span import track_span
+from .ribbon_trace import between, coordinates, export, straight
 
 
 class RibbonTest(unittest.TestCase):
@@ -25,6 +26,20 @@ class RibbonTest(unittest.TestCase):
             straight(ct, a, b, [1, 0, 0], (100, 200, 300), 40, 23)
         with self.assertRaises(ValueError):
             straight(ct, a, b, [0, 1, 0], (100, 200, 300), 80, 23)
+
+    def test_four(self):
+        ct = np.full((17, 62, 81), 42, np.uint8)
+        ct[:, :, 30:34] = 121
+        ct[:, :, 46:50] = 111
+        first = np.array([[32, 4, 8], [48, 4, 8]])
+        last = np.array([[31, 55, 8], [48, 55, 9]])
+        s, a, b, g = between(ct, first, last, radius=30)
+        t = track_span(s, a, b)
+        np.testing.assert_allclose(coordinates(g, t)[[0, -1]], [first, last])
+        np.testing.assert_allclose(t, track_span(s[:, ::-1], b, a)[::-1], atol=2e-5)
+        np.testing.assert_allclose(t, track_span(s, a[::-1], b[::-1])[:, ::-1])
+        with self.assertRaises(ValueError):
+            between(ct, first, last[::-1], radius=30)
 
     def test_order_and_export(self):
         ct = np.full((17, 62, 81), 42, np.uint8)
