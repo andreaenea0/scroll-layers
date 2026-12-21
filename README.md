@@ -36,7 +36,7 @@ python -m recto.stack.refit source.tifxyz review --scroll 139 --fetch cache
 | ![Original surface](evidence/refit-58-input-surface.png) | ![HoloLock surface](evidence/refit-58-hololock-surface.png) | ![Refitted surface](evidence/refit-58-refit-surface.png) |
 | ![Original in section](evidence/refit-58-input-xy.png) | ![HoloLock in section](evidence/refit-58-hololock-xy.png) | ![Refitted in section](evidence/refit-58-refit-xy.png) |
 
-Across 19 matched crops, **13,746 of 16,060** originally covered rays land within two voxels of an ATLAS-15k reference after refitting, compared with **11,410** on the input and **10,022** after HoloLock's default single-segment refinement. At four voxels the unchanged input leads by 44. [Check selection and limitations](recto/stack/refit.md#matched-crops).
+Across 19 matched crops, **13,746 of 16,060** originally covered rays land within two voxels of an ATLAS-15k reference after refitting, compared with **11,410** on the input, **10,022** with HoloLock's default single-segment refinement and **11,000** with [more local smoothing](recto/stack/refit.md#a-shorter-smoothing-distance-in-hololock). At four voxels the unchanged input leads by 44. [Check selection and limitations](recto/stack/refit.md#matched-crops).
 
 ## Inspect the gap at PHerc. 139, Z 3410
 

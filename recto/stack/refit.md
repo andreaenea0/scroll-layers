@@ -4,14 +4,14 @@
 
 Start with one existing segment and its 8-bit CT. The command writes a second segment you can inspect alongside it in VC3D. No M7 download, alignment to flanking meshes, model weights or GPU are required for refinement.
 
-On 19 crops of Jay Carter's public Interleaf meshes, the original grid placed **11,410 of 16,060** test intersections within two voxels of an ATLAS-15k reference. With the same grid spacing and the same CT, HoloLock 0.5.1 placed **10,022** and Scroll Layers placed **13,746**. At four voxels the unmodified grid leads by 44. These are geometric measurements on selected regions. A contact can look locally convincing and still lead to the wrong sheet.
+On 19 crops of Jay Carter's public Interleaf meshes, the original grid placed **11,410 of 16,060** test intersections within two voxels of an ATLAS-15k reference. With the same grid spacing and the same CT, HoloLock 0.5.1 placed **10,022** at its default settings and **11,000** with [more local smoothing](#a-shorter-smoothing-distance-in-hololock). Scroll Layers placed **13,746**. At four voxels the unmodified grid leads by 44. These are geometric measurements on selected regions. A contact can look locally convincing and still lead to the wrong sheet.
 
 ## Try it on your mesh
 
 Run from the repository root with Python 3.10+ and a fresh output directory.
 
 ```sh
-python3 -m pip install -r recto/flow/requirements.txt imagecodecs
+python3 -m pip install -r recto/flow/requirements.txt imagecodecs pillow
 python3 -m recto.stack.refit source.tifxyz review --npy ct.npy --origin 3840 2304 3072
 ```
 
@@ -63,6 +63,18 @@ All columns count hits among 16,060 originally covered rays. Missing intersectio
 | PHerc. 1447 · 60–62 | 6 | 6,162 | 4,094 | 3,705 | 4,869 |
 
 At two voxels Scroll Layers improves on each comparator in 18 of 19 crops. The two exceptions differ. On the two-ray crop HoloLock gets both and Scroll Layers gets one. On the four-ray crop the unchanged input gets all four and Scroll Layers gets three. All other crops contain at least 338 rays. Neither refiner triggered our orientation and distortion check against the original grid in these 19 crops.
+
+### A shorter smoothing distance in HoloLock
+
+HoloLock's [default face displacement smoothing](https://github.com/HassamGani/hololock/blob/d869f6392206efa13490831710f83812fcf1c75e/src/hololock/refine.py#L250-L251) has σ = 12 **grid cells**, or roughly 120–123 native voxels at these spacings. That is a wide neighborhood for a 384-voxel crop. We therefore tried one alternative after the main test. We used σ = 0.68 grid cells across every crop, matching the nominal spatial scale of the profile smoothing above. HoloLock applies it to shifts, whereas Scroll Layers applies it to intensities before selecting the shift. Other settings stayed fixed. The CT digests, case counts, origins and results of all three non-HoloLock methods were identical on replay.
+
+| Output | Available | ≤1 voxel | ≤2 voxels | ≤4 voxels |
+|---|---:|---:|---:|---:|
+| HoloLock, σ = 12 | 16,050 | 5,462 | 10,022 | 15,052 |
+| HoloLock, σ = 0.68 | 16,050 | 4,678 | 11,000 | 15,355 |
+| Scroll Layers, original spacing | 16,054 | 10,079 | 13,746 | 15,536 |
+
+The shorter setting gains 978 hits at two voxels and loses 784 at one. At two voxels Scroll Layers reaches **85.59%** versus **68.49%**, winning 16 and losing three of 19. The losses include a two-ray crop and the same PHerc. 1447 region in two separate gap tests at XYZ origin (3072, 2688, 11520). HoloLock reaches 1,758 versus 1,712 of 2,038 and 1,422 versus 1,362 of 1,672 there. Cases can be spatially dependent. At four voxels the unmodified input still leads overall. We did not optimize either method per crop. [Counts for all 19 comparisons](refit-sigma.json), matched to [the original cases](refit.json) by gap and index.
 
 **Selection matters.** We started with the four 384³ boxes per gap from Interleaf. We added up to five nonoverlapping same-sized boxes per gap by descending count of eligible [ATLAS rays](exports.md#intersection-accuracy) covered by the original grid in aligned spatial bins. We kept vertices at least 16 voxels inside the crop, limited targets to the inner 320³ and required a crossing on the cropped input. Thirteen of 32 boxes had zero test rays and remain in the JSON. These 19 boxes include three from the original selection. Neither refinement saw ATLAS. The selection uses reference availability, the methods can share upstream data, and these gaps include development regions. Nearby counts are correlated. Treat this as a reproducible exploratory comparison.
 
@@ -121,6 +133,7 @@ c++ -O3 -std=c++17 -fPIC -shared recto/stack/atlas.cpp -o recto/stack/atlas.so
 c++ -O3 -std=c++17 -fPIC -shared recto/winding/crossing.cpp -o recto/winding/crossing.so
 python3 -m recto.stack.refit_test Interleaf-Meshes.zip comparison --fetch cache --atlas atlas
 python3 -m recto.stack.refit_views Interleaf-Meshes.zip plots --fetch cache
+python3 -m recto.stack.refit_test Interleaf-Meshes.zip shorter --fetch cache --atlas atlas --cached --crops-only --snap-sigma 0.68
 ```
 
 [refit.json](refit.json) combines the four per-gap files in `comparison` under `intervals` and `plots/views.json` under `views`. The two entries in `flags` count flagged cells in HoloLock and the original-density refit, in that order. The images use the Vesuvius Challenge acquisitions and the Interleaf proposals credited in [Data sources](../../DATA_SOURCES.md).

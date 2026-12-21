@@ -116,7 +116,7 @@ def example(path, v, out):
     return dict(origin=lo.tolist(), ct_sha256=hashlib.sha256(ct).hexdigest())
 
 
-def solutions(v, lo, q, spacing):
+def solutions(v, lo, q, spacing, snap_sigma=12.0):
     from hololock.refine import refine_tifxyz_directory
 
     ct = volume(v, lo[::-1], lo[::-1] + 384)
@@ -124,7 +124,9 @@ def solutions(v, lo, q, spacing):
         path = Path(temp)
         src = path / "raw.tifxyz"
         save(src, q, spacing, v.plan["volume"])
-        refine_tifxyz_directory(src, ct, lo_xyz=lo, out_dir=path / "fit")
+        refine_tifxyz_directory(
+            src, ct, lo_xyz=lo, out_dir=path / "fit", snap_smooth_sigma=snap_sigma
+        )
         files = list((path / "fit" / "tifxyz").glob("*/x.tif"))
         if len(files) != 1:
             raise ValueError("Check HoloLock outputs")
@@ -137,8 +139,8 @@ def solutions(v, lo, q, spacing):
     return ct, hx, u, w
 
 
-def trial(v, lo, q, t, spacing):
-    ct, hx, u, w = solutions(v, lo, q, spacing)
+def trial(v, lo, q, t, spacing, snap_sigma=12.0):
+    ct, hx, u, w = solutions(v, lo, q, spacing, snap_sigma)
     result = dict(
         origin=lo.tolist(),
         vertices=int(inside(q).sum()),
@@ -153,16 +155,20 @@ def trial(v, lo, q, t, spacing):
     return result
 
 
-def interval(v, a, b, path, ref):
+def interval(v, a, b, path, ref, snap_sigma=12.0, crops_only=False):
     q = released(path, v, a, b)
     rois = boxes(path, v.number, a, b)
     spacing = scale(path, v.number, a, b)
     result = dict(spacing=spacing, boxes=[], full={})
+    if snap_sigma != 12.0:
+        result["snap_smooth_sigma"] = snap_sigma
     for m, lo, cropped, t in selected(v, q, rois, ref):
         entry = dict(index=m, origin=lo.tolist(), n=len(t["t"]))
         if len(t["t"]):
-            entry.update(trial(v, lo, cropped, t, spacing))
+            entry.update(trial(v, lo, cropped, t, spacing, snap_sigma))
         result["boxes"].append(entry)
+    if crops_only:
+        return result
     p, d, t, z = [ref[k] for k in ("p", "d", "t", "depth")]
     orig = crossings(p, d, t, q)
     selected_rays = np.isfinite(orig)
@@ -179,6 +185,11 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--fetch", type=Path, required=True)
+    parser.add_argument(
+        "--snap-sigma", type=float, default=12.0, help="HoloLock snap smoothing in grid cells"
+    )
+    parser.add_argument("--crops-only", action="store_true")
+    parser.add_argument("--cached", action="store_true", help="Use cached inputs only")
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument(
         "--example", action="store_true", help="Save the input crop of the first case"
@@ -187,11 +198,17 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True)
     if args.example:
-        print(json.dumps(example(args.archive, Scan(139, args.fetch, online=True), args.out)))
+        print(
+            json.dumps(
+                example(args.archive, Scan(139, args.fetch, online=not args.cached), args.out)
+            )
+        )
         return
     for n, a, b in CASES:
-        v = Scan(n, args.fetch, online=True)
-        record = interval(v, a, b, args.archive, references(v, a, b, args.atlas))
+        v = Scan(n, args.fetch, online=not args.cached)
+        record = interval(
+            v, a, b, args.archive, references(v, a, b, args.atlas), args.snap_sigma, args.crops_only
+        )
         dest = args.out / f"{n}-{a}-{b}.json"
         dest.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         print(dest, flush=True)

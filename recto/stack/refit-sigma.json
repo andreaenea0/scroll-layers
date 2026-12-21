@@ -1,0 +1,283 @@
+{
+  "input": "refit.json",
+  "variable": "snap_smooth_sigma",
+  "value": 0.68,
+  "default": 12,
+  "unit": "input grid cells",
+  "counts": [
+    "available",
+    "within1",
+    "within2",
+    "within4"
+  ],
+  "sum": {
+    "input": [
+      16060,
+      6473,
+      11410,
+      15580
+    ],
+    "hololock": [
+      16050,
+      5462,
+      10022,
+      15052
+    ],
+    "local": [
+      16050,
+      4678,
+      11000,
+      15355
+    ],
+    "refit": [
+      16054,
+      10079,
+      13746,
+      15536
+    ],
+    "double": [
+      16057,
+      10337,
+      13901,
+      15483
+    ]
+  },
+  "intervals": {
+    "139-46-47": [
+      {
+        "index": 0,
+        "n": 338,
+        "hololock": {
+          "available": 338,
+          "within1": 90,
+          "within2": 230,
+          "within4": 337,
+          "median": 1.58441
+        },
+        "flags": 0
+      },
+      {
+        "index": 4,
+        "n": 984,
+        "hololock": {
+          "available": 984,
+          "within1": 386,
+          "within2": 794,
+          "within4": 965,
+          "median": 1.205
+        },
+        "flags": 0
+      },
+      {
+        "index": 5,
+        "n": 610,
+        "hololock": {
+          "available": 610,
+          "within1": 170,
+          "within2": 565,
+          "within4": 598,
+          "median": 1.28158
+        },
+        "flags": 0
+      },
+      {
+        "index": 6,
+        "n": 2,
+        "hololock": {
+          "available": 2,
+          "within1": 1,
+          "within2": 2,
+          "within4": 2,
+          "median": 1.15137
+        },
+        "flags": 0
+      },
+      {
+        "index": 7,
+        "n": 683,
+        "hololock": {
+          "available": 683,
+          "within1": 131,
+          "within2": 457,
+          "within4": 658,
+          "median": 1.70195
+        },
+        "flags": 0
+      },
+      {
+        "index": 8,
+        "n": 419,
+        "hololock": {
+          "available": 419,
+          "within1": 141,
+          "within2": 338,
+          "within4": 411,
+          "median": 1.31615
+        },
+        "flags": 0
+      }
+    ],
+    "139-49-51": [
+      {
+        "index": 4,
+        "n": 4,
+        "hololock": {
+          "available": 4,
+          "within1": 0,
+          "within2": 2,
+          "within4": 4,
+          "median": 1.94855
+        },
+        "flags": 0
+      }
+    ],
+    "1447-58-60": [
+      {
+        "index": 2,
+        "n": 1155,
+        "hololock": {
+          "available": 1155,
+          "within1": 243,
+          "within2": 823,
+          "within4": 1142,
+          "median": 1.65695
+        },
+        "flags": 0
+      },
+      {
+        "index": 4,
+        "n": 2038,
+        "hololock": {
+          "available": 2035,
+          "within1": 965,
+          "within2": 1758,
+          "within4": 2012,
+          "median": 1.0483
+        },
+        "flags": 0
+      },
+      {
+        "index": 5,
+        "n": 1638,
+        "hololock": {
+          "available": 1635,
+          "within1": 313,
+          "within2": 1043,
+          "within4": 1595,
+          "median": 1.6968
+        },
+        "flags": 0
+      },
+      {
+        "index": 6,
+        "n": 740,
+        "hololock": {
+          "available": 737,
+          "within1": 69,
+          "within2": 208,
+          "within4": 690,
+          "median": 2.5721
+        },
+        "flags": 0
+      },
+      {
+        "index": 7,
+        "n": 684,
+        "hololock": {
+          "available": 684,
+          "within1": 128,
+          "within2": 586,
+          "within4": 682,
+          "median": 1.46006
+        },
+        "flags": 0
+      },
+      {
+        "index": 8,
+        "n": 603,
+        "hololock": {
+          "available": 602,
+          "within1": 29,
+          "within2": 174,
+          "within4": 525,
+          "median": 2.5788
+        },
+        "flags": 0
+      }
+    ],
+    "1447-60-62": [
+      {
+        "index": 0,
+        "n": 654,
+        "hololock": {
+          "available": 654,
+          "within1": 153,
+          "within2": 361,
+          "within4": 609,
+          "median": 1.85878
+        },
+        "flags": 0
+      },
+      {
+        "index": 4,
+        "n": 2155,
+        "hololock": {
+          "available": 2155,
+          "within1": 514,
+          "within2": 1301,
+          "within4": 1986,
+          "median": 1.71513
+        },
+        "flags": 0
+      },
+      {
+        "index": 5,
+        "n": 1672,
+        "hololock": {
+          "available": 1672,
+          "within1": 908,
+          "within2": 1422,
+          "within4": 1653,
+          "median": 0.91703
+        },
+        "flags": 0
+      },
+      {
+        "index": 6,
+        "n": 665,
+        "hololock": {
+          "available": 665,
+          "within1": 248,
+          "within2": 462,
+          "within4": 623,
+          "median": 1.38106
+        },
+        "flags": 0
+      },
+      {
+        "index": 7,
+        "n": 615,
+        "hololock": {
+          "available": 615,
+          "within1": 136,
+          "within2": 342,
+          "within4": 530,
+          "median": 1.8151
+        },
+        "flags": 0
+      },
+      {
+        "index": 8,
+        "n": 401,
+        "hololock": {
+          "available": 401,
+          "within1": 53,
+          "within2": 132,
+          "within4": 333,
+          "median": 2.76575
+        },
+        "flags": 0
+      }
+    ]
+  }
+}
