@@ -2,6 +2,8 @@
 
 A reader has a flattened page, two opposed ink predictions and boxes around places already inspected. **Scout** proposes disjoint windows elsewhere and exports their centers to the original scan for review in VC3D. A window is a place to look. A high score is not a transcription or a probability of finding a letter.
 
+[Try a search without guides and export windows for Rapido Focus on PHerc. 343](scout-343.md)
+
 ## Use your own data
 
 Make a local NPZ with three aligned arrays in the same orientation as your mesh canvas. The two ink maps are uint8, from 0 to 255. Use a valid mask for places where both predictions have support. Supply visited regions as half-open `y0,x0,y1,x1` rows, no header.

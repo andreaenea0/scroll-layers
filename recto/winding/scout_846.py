@@ -27,11 +27,11 @@ def split(path):
     }
 
 
-def strict(page, a, b):
+def strict(page, a, b, pitch_um=9.362):
     # Use the actual external triage implementation on both whole directions.
     from flfn.triage import triage
 
-    res = triage(a, b, 9.362, model="argus-v3")
+    res = triage(a, b, pitch_um, model="argus-v3")
     points = []
     for row in res["shape_list"]:
         if row["strict"]:

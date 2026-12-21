@@ -186,6 +186,19 @@ def maps(path):
         return data["forward"], data["reverse"], data["valid"].astype(bool)
 
 
+def focus_arguments(centers, side, patch):
+    """One list of X,Y,W,H integer window arguments in the unflipped mesh frame."""
+    if patch is None or max(abs(patch.sx - 0.05), abs(patch.sy - 0.05)) > 1.0e-8 or side > 1536:
+        raise ValueError("Rapido Focus requires 20 pixels per mesh cell and sides <= 1536")
+    lines = []
+    for y, x in centers:
+        left, top = int(x) - side // 2, int(y) - side // 2
+        if left < 0 or top < 0 or left + side > patch.shape[1] or top + side > patch.shape[0]:
+            raise ValueError("Window clipped by boundary")
+        lines.append(f"--window {left} {top} {side} {side}")
+    return lines
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("maps", type=Path, help="NPZ, uint8 forward and reverse, Boolean valid")
@@ -196,6 +209,11 @@ def main():
     )
     p.add_argument("--side", type=int, default=384)
     p.add_argument("--limit", type=int, default=20)
+    p.add_argument(
+        "--focus",
+        action="store_true",
+        help="Also emit window arguments for Rapido Focus at 20 pixels per mesh cell",
+    )
     a = p.parse_args()
     if a.limit < 1:
         p.error("Supply positive limit")
@@ -211,7 +229,12 @@ def main():
             raise ValueError("Check scale and orientation")
         if any(patch.geometry((y, x, 1, 1)) is None for y, x in pts):
             raise ValueError("Center outside valid mesh. Check alignment and input mask")
+    options = focus_arguments(pts, a.side, patch) if a.focus else []
     write_queue(a.output, pts, values, a.side, patch)
+    if a.focus:
+        with (a.output / "focus.txt").open("x") as stream:
+            for line in options:
+                print(line, file=stream)
     print(
         json.dumps(
             dict(windows=len(pts), remaining_pixels=page.area, reverse_was_stronger=page.flip)
