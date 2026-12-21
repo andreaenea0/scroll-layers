@@ -21,7 +21,12 @@ On the extended chart a single known location per test window sufficed to choose
 
 ## Trace a volume without a starting mesh
 
-On PHerc. 1447 the [moving fan example](recto/winding/fan.md) produces 80 review grids totaling 49.42 cm² from the public M7 prediction. **20 grids exceed 1 cm²** by the [HoloLock area convention](recto/winding/fan.md#size-and-continuity). [How we test each surface against ATLAS and the registered windings](recto/winding/fan-plan.md)
+On PHerc. 1447 the [moving fan example](recto/winding/fan.md) produces 80 review grids totaling 49.42 cm² from the public M7 prediction. **20 grids exceed 1 cm²** by the [HoloLock area convention](recto/winding/fan.md#size-and-continuity).
+On a [test defined before scoring](recto/winding/fan-plan.md), one exported grid covers on average **52.49% vs 37.24%** of each ATLAS patch within two voxels. Scroll Layers leads our HoloLock 0.5.1 rerun on 14 of 16 patches and all three registered windings. The lead narrows when we [limit the total area or compare all 1,600 grids](recto/winding/fan-results.md#how-much-does-the-export-rule-matter).
+
+**ATLAS 392** from left to right shows CT on the reference, Scroll Layers and HoloLock. Black includes gaps and masked regions. [Inspect the same XY sections, the two losses and the other patches](recto/winding/fan-results.md).
+
+![Reference, Scroll Layers and HoloLock on one CT crop](evidence/fan-392-surface.png)
 
 ## Move a TIFXYZ onto its CT face
 

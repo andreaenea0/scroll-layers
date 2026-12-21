@@ -1,0 +1,2479 @@
+{
+  "protocol": "015805820da3aaa41a2c616919549e3238f49445",
+  "crop": {
+    "source": "PHerc1447/representations/predictions/surfaces/20250521151220-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+    "m7_sha256": "337e04e12f90b73306c43115a37321cf5c2ec4dc7939dfa7ed2578a74684720b",
+    "origin": [
+      2208,
+      2560,
+      12752
+    ],
+    "shape": [
+      1536,
+      1024,
+      1024
+    ],
+    "nodes": 26731568,
+    "proposals": 1704,
+    "top80": {
+      "components": 80,
+      "vertices": 23401862,
+      "cells": 23090707,
+      "area_cm2": 49.423103,
+      "corner_cm2": 49.181208,
+      "largest_corner_cm2": 1.464696,
+      "over_half": 42,
+      "over_one": 20,
+      "z72": 60,
+      "z99": 38
+    },
+    "top1600": {
+      "components": 1600,
+      "vertices": 25751291,
+      "cells": 25247243,
+      "area_cm2": 54.524662,
+      "corner_cm2": 54.255472,
+      "largest_corner_cm2": 1.464696,
+      "over_half": 42,
+      "over_one": 20,
+      "z72": 60,
+      "z99": 38
+    },
+    "seconds_before_export": 35.83
+  },
+  "control": {
+    "top80": {
+      "components": 80,
+      "vertices": 4934768,
+      "cells": 4733369,
+      "area_cm2": 31.89959,
+      "corner_cm2": 31.901286,
+      "largest_corner_cm2": 1.084744,
+      "over_half": 25,
+      "over_one": 1,
+      "z72": 42,
+      "z99": 16,
+      "intrinsic": 80,
+      "cpu_wall_flatten": 168.991
+    },
+    "top1600": {
+      "components": 1600,
+      "vertices": 7974311,
+      "cells": 7472658,
+      "area_cm2": 50.15456,
+      "corner_cm2": 50.158183,
+      "largest_corner_cm2": 1.084744,
+      "over_half": 25,
+      "over_one": 1,
+      "z72": 44,
+      "z99": 16,
+      "intrinsic": 1600,
+      "cpu_wall_flatten": 312.379
+    },
+    "tile_seconds": 1849.693
+  },
+  "comparison": [
+    {
+      "f": "fan-raw",
+      "h": "holo-raw",
+      "c": "atlas",
+      "macro_single2": [
+        0.5248795034027395,
+        0.37236625431619585
+      ],
+      "pooled_single2": [
+        363215,
+        252619
+      ],
+      "positions": 668363,
+      "wins_ties_losses": [
+        14,
+        0,
+        2
+      ]
+    },
+    {
+      "f": "fan-raw",
+      "h": "holo-raw",
+      "c": "registered",
+      "macro_single2": [
+        0.3123671931422269,
+        0.28020039956483545
+      ],
+      "pooled_single2": [
+        5350,
+        4800
+      ],
+      "positions": 17063,
+      "wins_ties_losses": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "f": "fan-refit",
+      "h": "holo-refit",
+      "c": "atlas",
+      "macro_single2": [
+        0.5430280328550767,
+        0.394903833821771
+      ],
+      "pooled_single2": [
+        377377,
+        268462
+      ],
+      "positions": 668363,
+      "wins_ties_losses": [
+        12,
+        0,
+        4
+      ]
+    },
+    {
+      "f": "fan-refit",
+      "h": "holo-refit",
+      "c": "registered",
+      "macro_single2": [
+        0.24713370452660333,
+        0.23580541564575944
+      ],
+      "pooled_single2": [
+        4225,
+        4031
+      ],
+      "positions": 17063,
+      "wins_ties_losses": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "f": "capped",
+      "h": "holo-raw",
+      "c": "atlas",
+      "macro_single2": [
+        0.4370341798631397,
+        0.37236625431619585
+      ],
+      "pooled_single2": [
+        306051,
+        252619
+      ],
+      "positions": 668363,
+      "wins_ties_losses": [
+        13,
+        0,
+        3
+      ]
+    },
+    {
+      "f": "capped",
+      "h": "holo-raw",
+      "c": "registered",
+      "macro_single2": [
+        0.3123671931422269,
+        0.28020039956483545
+      ],
+      "pooled_single2": [
+        5350,
+        4800
+      ],
+      "positions": 17063,
+      "wins_ties_losses": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "f": "all-fan",
+      "h": "all-holo",
+      "c": "atlas",
+      "macro_single2": [
+        0.5248795034027395,
+        0.46066441260491525
+      ],
+      "pooled_single2": [
+        363215,
+        311741
+      ],
+      "positions": 668363,
+      "wins_ties_losses": [
+        13,
+        0,
+        3
+      ]
+    },
+    {
+      "f": "all-fan",
+      "h": "all-holo",
+      "c": "registered",
+      "macro_single2": [
+        0.3123671931422269,
+        0.28020039956483545
+      ],
+      "pooled_single2": [
+        5350,
+        4800
+      ],
+      "positions": 17063,
+      "wins_ties_losses": [
+        3,
+        0,
+        0
+      ]
+    }
+  ],
+  "fixed": {
+    "fan-raw": {
+      "summary": {
+        "registered": {
+          "pooled": {
+            "n": 17063,
+            "within1": 3013,
+            "within2": 5691,
+            "within4": 8333,
+            "within8": 10547,
+            "multiple4": 6,
+            "single2": 5350,
+            "single4": 7581
+          },
+          "mean": {
+            "within1": 0.1762484219295589,
+            "within2": 0.3326897049407447,
+            "within4": 0.48777435781857764,
+            "within8": 0.6184309713419911,
+            "multiple4": 0.0003592107590538296,
+            "single2": 0.3123671931422269,
+            "single4": 0.4428866009543797
+          }
+        },
+        "atlas": {
+          "pooled": {
+            "n": 668363,
+            "within1": 242107,
+            "within2": 398111,
+            "within4": 496809,
+            "within8": 546043,
+            "multiple4": 106,
+            "single2": 363215,
+            "single4": 447494
+          },
+          "mean": {
+            "within1": 0.3565552837153006,
+            "within2": 0.5848864615047411,
+            "within4": 0.7293846111346252,
+            "within8": 0.8037117595601443,
+            "multiple4": 0.00015892275640539744,
+            "single2": 0.5248795034027395,
+            "single4": 0.6466197663073362
+          }
+        }
+      },
+      "targets": {
+        "w058": {
+          "n": 5922,
+          "within1": 1184,
+          "within2": 2131,
+          "within4": 3024,
+          "within8": 3615,
+          "multiple4": 0,
+          "single2": 2074,
+          "best2": "fan-0020.tifxyz",
+          "single4": 2893,
+          "best4": "fan-0020.tifxyz"
+        },
+        "w060": {
+          "n": 5694,
+          "within1": 875,
+          "within2": 1927,
+          "within4": 2760,
+          "within8": 3487,
+          "multiple4": 3,
+          "single2": 1827,
+          "best2": "fan-0016.tifxyz",
+          "single4": 2576,
+          "best4": "fan-0016.tifxyz"
+        },
+        "w062": {
+          "n": 5447,
+          "within1": 954,
+          "within2": 1633,
+          "within4": 2549,
+          "within8": 3445,
+          "multiple4": 3,
+          "single2": 1449,
+          "best2": "fan-0023.tifxyz",
+          "single4": 2112,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-386": {
+          "n": 38476,
+          "within1": 15643,
+          "within2": 24352,
+          "within4": 29189,
+          "within8": 31394,
+          "multiple4": 0,
+          "single2": 22178,
+          "best2": "fan-0018.tifxyz",
+          "single4": 26335,
+          "best4": "fan-0018.tifxyz"
+        },
+        "atlas-15-389": {
+          "n": 33409,
+          "within1": 8326,
+          "within2": 14775,
+          "within4": 19260,
+          "within8": 22048,
+          "multiple4": 7,
+          "single2": 14346,
+          "best2": "fan-0039.tifxyz",
+          "single4": 18540,
+          "best4": "fan-0039.tifxyz"
+        },
+        "atlas-15-391": {
+          "n": 38060,
+          "within1": 16572,
+          "within2": 25263,
+          "within4": 29211,
+          "within8": 31181,
+          "multiple4": 0,
+          "single2": 22926,
+          "best2": "fan-0015.tifxyz",
+          "single4": 26019,
+          "best4": "fan-0015.tifxyz"
+        },
+        "atlas-15-392": {
+          "n": 39411,
+          "within1": 23630,
+          "within2": 35394,
+          "within4": 38027,
+          "within8": 38550,
+          "multiple4": 1,
+          "single2": 35394,
+          "best2": "fan-0008.tifxyz",
+          "single4": 38019,
+          "best4": "fan-0008.tifxyz"
+        },
+        "atlas-15-393": {
+          "n": 50774,
+          "within1": 19193,
+          "within2": 33318,
+          "within4": 41607,
+          "within8": 43137,
+          "multiple4": 0,
+          "single2": 29304,
+          "best2": "fan-0031.tifxyz",
+          "single4": 35108,
+          "best4": "fan-0031.tifxyz"
+        },
+        "atlas-15-395": {
+          "n": 56892,
+          "within1": 22361,
+          "within2": 36210,
+          "within4": 42874,
+          "within8": 45763,
+          "multiple4": 0,
+          "single2": 36195,
+          "best2": "fan-0013.tifxyz",
+          "single4": 42592,
+          "best4": "fan-0013.tifxyz"
+        },
+        "atlas-15-397": {
+          "n": 34460,
+          "within1": 7483,
+          "within2": 12401,
+          "within4": 16799,
+          "within8": 23886,
+          "multiple4": 36,
+          "single2": 8362,
+          "best2": "fan-0023.tifxyz",
+          "single4": 10648,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-398": {
+          "n": 36652,
+          "within1": 14358,
+          "within2": 23061,
+          "within4": 29410,
+          "within8": 33666,
+          "multiple4": 1,
+          "single2": 17517,
+          "best2": "fan-0046.tifxyz",
+          "single4": 20931,
+          "best4": "fan-0046.tifxyz"
+        },
+        "atlas-15-411": {
+          "n": 50112,
+          "within1": 25961,
+          "within2": 41260,
+          "within4": 46324,
+          "within8": 47706,
+          "multiple4": 34,
+          "single2": 41092,
+          "best2": "fan-0022.tifxyz",
+          "single4": 46003,
+          "best4": "fan-0022.tifxyz"
+        },
+        "atlas-15-415": {
+          "n": 49014,
+          "within1": 10904,
+          "within2": 18054,
+          "within4": 23608,
+          "within8": 28787,
+          "multiple4": 0,
+          "single2": 13936,
+          "best2": "fan-0010.tifxyz",
+          "single4": 18066,
+          "best4": "fan-0010.tifxyz"
+        },
+        "atlas-15-436": {
+          "n": 20700,
+          "within1": 4972,
+          "within2": 7628,
+          "within4": 9540,
+          "within8": 10341,
+          "multiple4": 0,
+          "single2": 3902,
+          "best2": "fan-0020.tifxyz",
+          "single4": 5452,
+          "best4": "fan-0020.tifxyz"
+        },
+        "atlas-15-442": {
+          "n": 51584,
+          "within1": 15828,
+          "within2": 27313,
+          "within4": 38840,
+          "within8": 45125,
+          "multiple4": 20,
+          "single2": 26693,
+          "best2": "fan-0017.tifxyz",
+          "single4": 37864,
+          "best4": "fan-0017.tifxyz"
+        },
+        "atlas-15-443": {
+          "n": 37068,
+          "within1": 12291,
+          "within2": 21808,
+          "within4": 26793,
+          "within8": 28590,
+          "multiple4": 2,
+          "single2": 15627,
+          "best2": "fan-0007.tifxyz",
+          "single4": 19067,
+          "best4": "fan-0007.tifxyz"
+        },
+        "atlas-15-510": {
+          "n": 47616,
+          "within1": 14515,
+          "within2": 24974,
+          "within4": 36836,
+          "within8": 41546,
+          "multiple4": 0,
+          "single2": 24974,
+          "best2": "fan-0009.tifxyz",
+          "single4": 36836,
+          "best4": "fan-0009.tifxyz"
+        },
+        "atlas-15-526": {
+          "n": 40935,
+          "within1": 11032,
+          "within2": 20540,
+          "within4": 29632,
+          "within8": 33208,
+          "multiple4": 0,
+          "single2": 20540,
+          "best2": "fan-0003.tifxyz",
+          "single4": 29632,
+          "best4": "fan-0003.tifxyz"
+        },
+        "atlas-15-532": {
+          "n": 43200,
+          "within1": 19038,
+          "within2": 31760,
+          "within4": 38859,
+          "within8": 41115,
+          "multiple4": 5,
+          "single2": 30229,
+          "best2": "fan-0012.tifxyz",
+          "single4": 36382,
+          "best4": "fan-0012.tifxyz"
+        }
+      },
+      "sha256": "d20bf7c02a9e64a0fb327a58d6ddf7a745d565beb3e0e6caaa67baaa02e189be"
+    },
+    "holo-raw": {
+      "summary": {
+        "registered": {
+          "pooled": {
+            "n": 17063,
+            "within1": 2583,
+            "within2": 5096,
+            "within4": 7284,
+            "within8": 9228,
+            "multiple4": 4,
+            "single2": 4800,
+            "single4": 6617
+          },
+          "mean": {
+            "within1": 0.1508819308652919,
+            "within2": 0.29780751713098164,
+            "within4": 0.4267793278856246,
+            "within8": 0.5415401162387957,
+            "multiple4": 0.00023947383936921978,
+            "single2": 0.28020039956483545,
+            "single4": 0.38691129895291865
+          }
+        },
+        "atlas": {
+          "pooled": {
+            "n": 668363,
+            "within1": 177872,
+            "within2": 262710,
+            "within4": 311577,
+            "within8": 342333,
+            "multiple4": 89,
+            "single2": 252619,
+            "single4": 297738
+          },
+          "mean": {
+            "within1": 0.2612228099100336,
+            "within2": 0.38570027602983953,
+            "within4": 0.4585707902672186,
+            "within8": 0.5073023773441098,
+            "multiple4": 0.00013183350483873493,
+            "single2": 0.37236625431619585,
+            "single4": 0.43991459958472423
+          }
+        }
+      },
+      "targets": {
+        "w058": {
+          "n": 5922,
+          "within1": 1025,
+          "within2": 1860,
+          "within4": 2449,
+          "within8": 2889,
+          "multiple4": 0,
+          "single2": 1833,
+          "best2": "PHerc1447_008_w+44",
+          "single4": 2394,
+          "best4": "PHerc1447_008_w+44"
+        },
+        "w060": {
+          "n": 5694,
+          "within1": 812,
+          "within2": 1852,
+          "within4": 2618,
+          "within8": 3388,
+          "multiple4": 2,
+          "single2": 1711,
+          "best2": "PHerc1447_002_w+46",
+          "single4": 2362,
+          "best4": "PHerc1447_002_w+46"
+        },
+        "w062": {
+          "n": 5447,
+          "within1": 746,
+          "within2": 1384,
+          "within4": 2217,
+          "within8": 2951,
+          "multiple4": 2,
+          "single2": 1256,
+          "best2": "PHerc1447_009_w+48",
+          "single4": 1861,
+          "best4": "PHerc1447_009_w+48"
+        },
+        "atlas-15-386": {
+          "n": 38476,
+          "within1": 13940,
+          "within2": 21142,
+          "within4": 24933,
+          "within8": 26976,
+          "multiple4": 39,
+          "single2": 20465,
+          "best2": "PHerc1447_006_w+47",
+          "single4": 23608,
+          "best4": "PHerc1447_006_w+47"
+        },
+        "atlas-15-389": {
+          "n": 33409,
+          "within1": 9785,
+          "within2": 16068,
+          "within4": 20758,
+          "within8": 23250,
+          "multiple4": 0,
+          "single2": 15791,
+          "best2": "PHerc1447_026_w+54",
+          "single4": 20277,
+          "best4": "PHerc1447_026_w+54"
+        },
+        "atlas-15-391": {
+          "n": 38060,
+          "within1": 19879,
+          "within2": 27936,
+          "within4": 31841,
+          "within8": 33075,
+          "multiple4": 7,
+          "single2": 27936,
+          "best2": "PHerc1447_001_w+45",
+          "single4": 31830,
+          "best4": "PHerc1447_001_w+45"
+        },
+        "atlas-15-392": {
+          "n": 39411,
+          "within1": 24312,
+          "within2": 31037,
+          "within4": 32680,
+          "within8": 33005,
+          "multiple4": 0,
+          "single2": 31037,
+          "best2": "PHerc1447_000_w+43",
+          "single4": 32679,
+          "best4": "PHerc1447_000_w+43"
+        },
+        "atlas-15-393": {
+          "n": 50774,
+          "within1": 16725,
+          "within2": 26651,
+          "within4": 32000,
+          "within8": 33102,
+          "multiple4": 0,
+          "single2": 26640,
+          "best2": "PHerc1447_027_w+51",
+          "single4": 31837,
+          "best4": "PHerc1447_027_w+51"
+        },
+        "atlas-15-395": {
+          "n": 56892,
+          "within1": 753,
+          "within2": 1084,
+          "within4": 1326,
+          "within8": 3295,
+          "multiple4": 0,
+          "single2": 1084,
+          "best2": "PHerc1447_021_w+42",
+          "single4": 1316,
+          "best4": "PHerc1447_021_w+42"
+        },
+        "atlas-15-397": {
+          "n": 34460,
+          "within1": 4691,
+          "within2": 6939,
+          "within4": 9443,
+          "within8": 14066,
+          "multiple4": 8,
+          "single2": 6929,
+          "best2": "PHerc1447_009_w+48",
+          "single4": 9236,
+          "best4": "PHerc1447_009_w+48"
+        },
+        "atlas-15-398": {
+          "n": 36652,
+          "within1": 0,
+          "within2": 0,
+          "within4": 83,
+          "within8": 1749,
+          "multiple4": 0,
+          "single2": 0,
+          "best2": "PHerc1447_000_w+43",
+          "single4": 83,
+          "best4": "PHerc1447_080_w+40"
+        },
+        "atlas-15-411": {
+          "n": 50112,
+          "within1": 27421,
+          "within2": 39489,
+          "within4": 42682,
+          "within8": 43970,
+          "multiple4": 2,
+          "single2": 39451,
+          "best2": "PHerc1447_019_w+50",
+          "single4": 42493,
+          "best4": "PHerc1447_019_w+50"
+        },
+        "atlas-15-415": {
+          "n": 49014,
+          "within1": 11018,
+          "within2": 17623,
+          "within4": 21422,
+          "within8": 24555,
+          "multiple4": 0,
+          "single2": 8882,
+          "best2": "PHerc1447_013_w+40",
+          "single4": 10770,
+          "best4": "PHerc1447_013_w+40"
+        },
+        "atlas-15-436": {
+          "n": 20700,
+          "within1": 10,
+          "within2": 22,
+          "within4": 81,
+          "within8": 1322,
+          "multiple4": 0,
+          "single2": 22,
+          "best2": "PHerc1447_008_w+44",
+          "single4": 81,
+          "best4": "PHerc1447_008_w+44"
+        },
+        "atlas-15-442": {
+          "n": 51584,
+          "within1": 5219,
+          "within2": 7581,
+          "within4": 10014,
+          "within8": 11467,
+          "multiple4": 33,
+          "single2": 7581,
+          "best2": "PHerc1447_020_w+34",
+          "single4": 10004,
+          "best4": "PHerc1447_020_w+34"
+        },
+        "atlas-15-443": {
+          "n": 37068,
+          "within1": 6927,
+          "within2": 11015,
+          "within4": 13805,
+          "within8": 15337,
+          "multiple4": 0,
+          "single2": 11003,
+          "best2": "PHerc1447_073_w+36",
+          "single4": 13709,
+          "best4": "PHerc1447_073_w+36"
+        },
+        "atlas-15-510": {
+          "n": 47616,
+          "within1": 12558,
+          "within2": 17974,
+          "within4": 22365,
+          "within8": 23007,
+          "multiple4": 0,
+          "single2": 17974,
+          "best2": "PHerc1447_024_w+26",
+          "single4": 22365,
+          "best4": "PHerc1447_024_w+26"
+        },
+        "atlas-15-526": {
+          "n": 40935,
+          "within1": 9319,
+          "within2": 16109,
+          "within4": 22437,
+          "within8": 25310,
+          "multiple4": 0,
+          "single2": 16102,
+          "best2": "PHerc1447_018_w+28",
+          "single4": 22428,
+          "best4": "PHerc1447_018_w+28"
+        },
+        "atlas-15-532": {
+          "n": 43200,
+          "within1": 15315,
+          "within2": 22040,
+          "within4": 25707,
+          "within8": 28847,
+          "multiple4": 0,
+          "single2": 21722,
+          "best2": "PHerc1447_023_w+27",
+          "single4": 25022,
+          "best4": "PHerc1447_023_w+27"
+        }
+      },
+      "sha256": "3e112ec9562c15abfc020c515b724534e108769b1a4f8402c7bb95772414f966"
+    },
+    "fan-refit": {
+      "summary": {
+        "registered": {
+          "pooled": {
+            "n": 17063,
+            "within1": 2423,
+            "within2": 4495,
+            "within4": 7217,
+            "within8": 9369,
+            "multiple4": 15,
+            "single2": 4225,
+            "single4": 6573
+          },
+          "mean": {
+            "within1": 0.14187265892447276,
+            "within2": 0.2632259655184845,
+            "within4": 0.4228265707548034,
+            "within8": 0.5493485089454452,
+            "multiple4": 0.0009032110540260644,
+            "single2": 0.24713370452660333,
+            "single4": 0.3843956431990982
+          }
+        },
+        "atlas": {
+          "pooled": {
+            "n": 668363,
+            "within1": 338307,
+            "within2": 412938,
+            "within4": 438510,
+            "within8": 470567,
+            "multiple4": 341,
+            "single2": 377377,
+            "single4": 396770
+          },
+          "mean": {
+            "within1": 0.4941932884258906,
+            "within2": 0.603513294726798,
+            "within4": 0.6418805895715475,
+            "within8": 0.6913805374899507,
+            "multiple4": 0.000525665540725516,
+            "single2": 0.5430280328550767,
+            "single4": 0.5714735463332674
+          }
+        }
+      },
+      "targets": {
+        "w058": {
+          "n": 5922,
+          "within1": 870,
+          "within2": 1606,
+          "within4": 2512,
+          "within8": 3174,
+          "multiple4": 3,
+          "single2": 1561,
+          "best2": "fan-0020.tifxyz",
+          "single4": 2405,
+          "best4": "fan-0020.tifxyz"
+        },
+        "w060": {
+          "n": 5694,
+          "within1": 804,
+          "within2": 1494,
+          "within4": 2446,
+          "within8": 3170,
+          "multiple4": 0,
+          "single2": 1415,
+          "best2": "fan-0016.tifxyz",
+          "single4": 2275,
+          "best4": "fan-0016.tifxyz"
+        },
+        "w062": {
+          "n": 5447,
+          "within1": 749,
+          "within2": 1395,
+          "within4": 2259,
+          "within8": 3025,
+          "multiple4": 12,
+          "single2": 1249,
+          "best2": "fan-0023.tifxyz",
+          "single4": 1893,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-386": {
+          "n": 38476,
+          "within1": 16015,
+          "within2": 21300,
+          "within4": 23346,
+          "within8": 25490,
+          "multiple4": 3,
+          "single2": 19307,
+          "best2": "fan-0018.tifxyz",
+          "single4": 21100,
+          "best4": "fan-0018.tifxyz"
+        },
+        "atlas-15-389": {
+          "n": 33409,
+          "within1": 12746,
+          "within2": 15679,
+          "within4": 16824,
+          "within8": 18527,
+          "multiple4": 53,
+          "single2": 15133,
+          "best2": "fan-0039.tifxyz",
+          "single4": 16182,
+          "best4": "fan-0039.tifxyz"
+        },
+        "atlas-15-391": {
+          "n": 38060,
+          "within1": 17924,
+          "within2": 22822,
+          "within4": 24634,
+          "within8": 27353,
+          "multiple4": 0,
+          "single2": 20685,
+          "best2": "fan-0015.tifxyz",
+          "single4": 22098,
+          "best4": "fan-0015.tifxyz"
+        },
+        "atlas-15-392": {
+          "n": 39411,
+          "within1": 30010,
+          "within2": 34471,
+          "within4": 35349,
+          "within8": 35655,
+          "multiple4": 2,
+          "single2": 34454,
+          "best2": "fan-0008.tifxyz",
+          "single4": 35303,
+          "best4": "fan-0008.tifxyz"
+        },
+        "atlas-15-393": {
+          "n": 50774,
+          "within1": 26006,
+          "within2": 34094,
+          "within4": 36972,
+          "within8": 38446,
+          "multiple4": 0,
+          "single2": 29444,
+          "best2": "fan-0031.tifxyz",
+          "single4": 31404,
+          "best4": "fan-0031.tifxyz"
+        },
+        "atlas-15-395": {
+          "n": 56892,
+          "within1": 29013,
+          "within2": 36228,
+          "within4": 37871,
+          "within8": 39508,
+          "multiple4": 10,
+          "single2": 36166,
+          "best2": "fan-0013.tifxyz",
+          "single4": 37750,
+          "best4": "fan-0013.tifxyz"
+        },
+        "atlas-15-397": {
+          "n": 34460,
+          "within1": 7196,
+          "within2": 10499,
+          "within4": 12896,
+          "within8": 17582,
+          "multiple4": 27,
+          "single2": 6535,
+          "best2": "fan-0023.tifxyz",
+          "single4": 7696,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-398": {
+          "n": 36652,
+          "within1": 21320,
+          "within2": 24685,
+          "within4": 25822,
+          "within8": 28532,
+          "multiple4": 42,
+          "single2": 18641,
+          "best2": "fan-0046.tifxyz",
+          "single4": 19250,
+          "best4": "fan-0046.tifxyz"
+        },
+        "atlas-15-411": {
+          "n": 50112,
+          "within1": 33849,
+          "within2": 40621,
+          "within4": 42425,
+          "within8": 43462,
+          "multiple4": 71,
+          "single2": 40425,
+          "best2": "fan-0022.tifxyz",
+          "single4": 42057,
+          "best4": "fan-0022.tifxyz"
+        },
+        "atlas-15-415": {
+          "n": 49014,
+          "within1": 12753,
+          "within2": 17337,
+          "within4": 19803,
+          "within8": 23523,
+          "multiple4": 0,
+          "single2": 12996,
+          "best2": "fan-0010.tifxyz",
+          "single4": 14491,
+          "best4": "fan-0010.tifxyz"
+        },
+        "atlas-15-436": {
+          "n": 20700,
+          "within1": 6602,
+          "within2": 8227,
+          "within4": 8787,
+          "within8": 9293,
+          "multiple4": 10,
+          "single2": 4733,
+          "best2": "fan-0020.tifxyz",
+          "single4": 4936,
+          "best4": "fan-0020.tifxyz"
+        },
+        "atlas-15-442": {
+          "n": 51584,
+          "within1": 27763,
+          "within2": 32972,
+          "within4": 34537,
+          "within8": 37012,
+          "multiple4": 60,
+          "single2": 32377,
+          "best2": "fan-0017.tifxyz",
+          "single4": 33823,
+          "best4": "fan-0017.tifxyz"
+        },
+        "atlas-15-443": {
+          "n": 37068,
+          "within1": 17451,
+          "within2": 21136,
+          "within4": 22459,
+          "within8": 24306,
+          "multiple4": 18,
+          "single2": 14996,
+          "best2": "fan-0007.tifxyz",
+          "single4": 15856,
+          "best4": "fan-0007.tifxyz"
+        },
+        "atlas-15-510": {
+          "n": 47616,
+          "within1": 31379,
+          "within2": 36290,
+          "within4": 37235,
+          "within8": 37728,
+          "multiple4": 0,
+          "single2": 36290,
+          "best2": "fan-0009.tifxyz",
+          "single4": 37235,
+          "best4": "fan-0009.tifxyz"
+        },
+        "atlas-15-526": {
+          "n": 40935,
+          "within1": 18811,
+          "within2": 23152,
+          "within4": 24978,
+          "within8": 27081,
+          "multiple4": 0,
+          "single2": 23152,
+          "best2": "fan-0003.tifxyz",
+          "single4": 24978,
+          "best4": "fan-0003.tifxyz"
+        },
+        "atlas-15-532": {
+          "n": 43200,
+          "within1": 29469,
+          "within2": 33425,
+          "within4": 34572,
+          "within8": 37069,
+          "multiple4": 45,
+          "single2": 32043,
+          "best2": "fan-0012.tifxyz",
+          "single4": 32611,
+          "best4": "fan-0012.tifxyz"
+        }
+      },
+      "sha256": "9690d75497b7731a37cf401dcf463a3b2967e4834eb310b922a76cc4fe9f5543"
+    },
+    "holo-refit": {
+      "summary": {
+        "registered": {
+          "pooled": {
+            "n": 17063,
+            "within1": 2313,
+            "within2": 4310,
+            "within4": 6941,
+            "within8": 8959,
+            "multiple4": 18,
+            "single2": 4031,
+            "single4": 6292
+          },
+          "mean": {
+            "within1": 0.13537888589276711,
+            "within2": 0.25243631660903915,
+            "within4": 0.40691497745391453,
+            "within8": 0.5256922675712051,
+            "multiple4": 0.0010841437389637186,
+            "single2": 0.23580541564575944,
+            "single4": 0.3681435638208401
+          }
+        },
+        "atlas": {
+          "pooled": {
+            "n": 668363,
+            "within1": 229316,
+            "within2": 278969,
+            "within4": 299518,
+            "within8": 330078,
+            "multiple4": 280,
+            "single2": 268462,
+            "single4": 286164
+          },
+          "mean": {
+            "within1": 0.3354654319192282,
+            "within2": 0.40908281387731665,
+            "within4": 0.4404661911045349,
+            "within8": 0.48834351515647245,
+            "multiple4": 0.0004343364835437479,
+            "single2": 0.394903833821771,
+            "single4": 0.42213671158094845
+          }
+        }
+      },
+      "targets": {
+        "w058": {
+          "n": 5922,
+          "within1": 834,
+          "within2": 1495,
+          "within4": 2284,
+          "within8": 2811,
+          "multiple4": 3,
+          "single2": 1467,
+          "best2": "PHerc1447_008_w+44",
+          "single4": 2230,
+          "best4": "PHerc1447_008_w+44"
+        },
+        "w060": {
+          "n": 5694,
+          "within1": 781,
+          "within2": 1499,
+          "within4": 2499,
+          "within8": 3301,
+          "multiple4": 1,
+          "single2": 1384,
+          "best2": "PHerc1447_002_w+46",
+          "single4": 2243,
+          "best4": "PHerc1447_002_w+46"
+        },
+        "w062": {
+          "n": 5447,
+          "within1": 698,
+          "within2": 1316,
+          "within4": 2158,
+          "within8": 2847,
+          "multiple4": 14,
+          "single2": 1180,
+          "best2": "PHerc1447_009_w+48",
+          "single4": 1819,
+          "best4": "PHerc1447_009_w+48"
+        },
+        "atlas-15-386": {
+          "n": 38476,
+          "within1": 15640,
+          "within2": 20881,
+          "within4": 23280,
+          "within8": 25920,
+          "multiple4": 17,
+          "single2": 20014,
+          "best2": "PHerc1447_006_w+47",
+          "single4": 22049,
+          "best4": "PHerc1447_006_w+47"
+        },
+        "atlas-15-389": {
+          "n": 33409,
+          "within1": 14333,
+          "within2": 17827,
+          "within4": 19711,
+          "within8": 21871,
+          "multiple4": 58,
+          "single2": 17294,
+          "best2": "PHerc1447_026_w+54",
+          "single4": 19089,
+          "best4": "PHerc1447_026_w+54"
+        },
+        "atlas-15-391": {
+          "n": 38060,
+          "within1": 21198,
+          "within2": 27411,
+          "within4": 30120,
+          "within8": 31883,
+          "multiple4": 19,
+          "single2": 27401,
+          "best2": "PHerc1447_001_w+45",
+          "single4": 30075,
+          "best4": "PHerc1447_001_w+45"
+        },
+        "atlas-15-392": {
+          "n": 39411,
+          "within1": 27432,
+          "within2": 31219,
+          "within4": 32110,
+          "within8": 32521,
+          "multiple4": 1,
+          "single2": 31219,
+          "best2": "PHerc1447_000_w+43",
+          "single4": 32101,
+          "best4": "PHerc1447_000_w+43"
+        },
+        "atlas-15-393": {
+          "n": 50774,
+          "within1": 22696,
+          "within2": 28616,
+          "within4": 30510,
+          "within8": 32052,
+          "multiple4": 0,
+          "single2": 28545,
+          "best2": "PHerc1447_027_w+51",
+          "single4": 30332,
+          "best4": "PHerc1447_027_w+51"
+        },
+        "atlas-15-395": {
+          "n": 56892,
+          "within1": 904,
+          "within2": 1147,
+          "within4": 1354,
+          "within8": 2663,
+          "multiple4": 0,
+          "single2": 1109,
+          "best2": "PHerc1447_021_w+42",
+          "single4": 1250,
+          "best4": "PHerc1447_021_w+42"
+        },
+        "atlas-15-397": {
+          "n": 34460,
+          "within1": 4674,
+          "within2": 6973,
+          "within4": 8996,
+          "within8": 12539,
+          "multiple4": 8,
+          "single2": 6913,
+          "best2": "PHerc1447_009_w+48",
+          "single4": 8607,
+          "best4": "PHerc1447_009_w+48"
+        },
+        "atlas-15-398": {
+          "n": 36652,
+          "within1": 5,
+          "within2": 58,
+          "within4": 136,
+          "within8": 1471,
+          "multiple4": 0,
+          "single2": 58,
+          "best2": "PHerc1447_080_w+40",
+          "single4": 136,
+          "best4": "PHerc1447_080_w+40"
+        },
+        "atlas-15-411": {
+          "n": 50112,
+          "within1": 34387,
+          "within2": 40376,
+          "within4": 41979,
+          "within8": 42938,
+          "multiple4": 35,
+          "single2": 40254,
+          "best2": "PHerc1447_019_w+50",
+          "single4": 41658,
+          "best4": "PHerc1447_019_w+50"
+        },
+        "atlas-15-415": {
+          "n": 49014,
+          "within1": 13364,
+          "within2": 17561,
+          "within4": 19572,
+          "within8": 23006,
+          "multiple4": 5,
+          "single2": 9218,
+          "best2": "PHerc1447_080_w+40",
+          "single4": 10236,
+          "best4": "PHerc1447_080_w+40"
+        },
+        "atlas-15-436": {
+          "n": 20700,
+          "within1": 19,
+          "within2": 96,
+          "within4": 131,
+          "within8": 1105,
+          "multiple4": 0,
+          "single2": 59,
+          "best2": "PHerc1447_008_w+44",
+          "single4": 80,
+          "best4": "PHerc1447_008_w+44"
+        },
+        "atlas-15-442": {
+          "n": 51584,
+          "within1": 8058,
+          "within2": 9291,
+          "within4": 9673,
+          "within8": 11369,
+          "multiple4": 29,
+          "single2": 9234,
+          "best2": "PHerc1447_020_w+34",
+          "single4": 9596,
+          "best4": "PHerc1447_020_w+34"
+        },
+        "atlas-15-443": {
+          "n": 37068,
+          "within1": 10839,
+          "within2": 12353,
+          "within4": 12967,
+          "within8": 15109,
+          "multiple4": 23,
+          "single2": 12299,
+          "best2": "PHerc1447_073_w+36",
+          "single4": 12752,
+          "best4": "PHerc1447_073_w+36"
+        },
+        "atlas-15-510": {
+          "n": 47616,
+          "within1": 18296,
+          "within2": 21520,
+          "within4": 22330,
+          "within8": 22654,
+          "multiple4": 0,
+          "single2": 21520,
+          "best2": "PHerc1447_024_w+26",
+          "single4": 22330,
+          "best4": "PHerc1447_024_w+26"
+        },
+        "atlas-15-526": {
+          "n": 40935,
+          "within1": 15808,
+          "within2": 19403,
+          "within4": 21347,
+          "within8": 23846,
+          "multiple4": 50,
+          "single2": 19392,
+          "best2": "PHerc1447_018_w+28",
+          "single4": 21327,
+          "best4": "PHerc1447_018_w+28"
+        },
+        "atlas-15-532": {
+          "n": 43200,
+          "within1": 21663,
+          "within2": 24237,
+          "within4": 25302,
+          "within8": 29131,
+          "multiple4": 35,
+          "single2": 23933,
+          "best2": "PHerc1447_023_w+27",
+          "single4": 24546,
+          "best4": "PHerc1447_023_w+27"
+        }
+      },
+      "sha256": "6fbc70edf9f11c56f257ec10a763d474155bfd5bd6de6e573d9ef4db83f0b171"
+    }
+  },
+  "later": {
+    "all-holo": {
+      "area_cm2": 50.15456009207389,
+      "grids": 1600,
+      "cells": 7472658,
+      "summary": {
+        "registered": {
+          "pooled": {
+            "n": 17063,
+            "within1": 3077,
+            "within2": 6010,
+            "within4": 9086,
+            "within8": 12390,
+            "multiple4": 14,
+            "single2": 4800,
+            "single4": 6617
+          },
+          "mean": {
+            "within1": 0.17989092621584937,
+            "within2": 0.3514019522941405,
+            "within4": 0.53206436718901,
+            "within8": 0.7266572759777007,
+            "multiple4": 0.0008363053204103045,
+            "single2": 0.28020039956483545,
+            "single4": 0.38691129895291865
+          }
+        },
+        "atlas": {
+          "pooled": {
+            "n": 668363,
+            "within1": 265054,
+            "within2": 391368,
+            "within4": 467605,
+            "within8": 509648,
+            "multiple4": 338,
+            "single2": 311741,
+            "single4": 361667
+          },
+          "mean": {
+            "within1": 0.3957569527244458,
+            "within2": 0.584306652281882,
+            "within4": 0.6997031315228182,
+            "within8": 0.7642125911385954,
+            "multiple4": 0.0005197017960200493,
+            "single2": 0.46066441260491525,
+            "single4": 0.5362181721733016
+          }
+        }
+      },
+      "targets": {
+        "w058": {
+          "n": 5922,
+          "within1": 1209,
+          "within2": 2205,
+          "within4": 3180,
+          "within8": 4113,
+          "multiple4": 2,
+          "single2": 1833,
+          "best2": "PHerc1447_008_w+44",
+          "single4": 2394,
+          "best4": "PHerc1447_008_w+44"
+        },
+        "w060": {
+          "n": 5694,
+          "within1": 932,
+          "within2": 2095,
+          "within4": 3146,
+          "within8": 4283,
+          "multiple4": 4,
+          "single2": 1711,
+          "best2": "PHerc1447_002_w+46",
+          "single4": 2362,
+          "best4": "PHerc1447_002_w+46"
+        },
+        "w062": {
+          "n": 5447,
+          "within1": 936,
+          "within2": 1710,
+          "within4": 2760,
+          "within8": 3994,
+          "multiple4": 8,
+          "single2": 1256,
+          "best2": "PHerc1447_009_w+48",
+          "single4": 1861,
+          "best4": "PHerc1447_009_w+48"
+        },
+        "atlas-15-386": {
+          "n": 38476,
+          "within1": 14344,
+          "within2": 21799,
+          "within4": 25664,
+          "within8": 27907,
+          "multiple4": 39,
+          "single2": 20465,
+          "best2": "PHerc1447_006_w+47",
+          "single4": 23608,
+          "best4": "PHerc1447_006_w+47"
+        },
+        "atlas-15-389": {
+          "n": 33409,
+          "within1": 9915,
+          "within2": 16324,
+          "within4": 21275,
+          "within8": 24321,
+          "multiple4": 12,
+          "single2": 15791,
+          "best2": "PHerc1447_026_w+54",
+          "single4": 20277,
+          "best4": "PHerc1447_026_w+54"
+        },
+        "atlas-15-391": {
+          "n": 38060,
+          "within1": 19889,
+          "within2": 27964,
+          "within4": 31935,
+          "within8": 33517,
+          "multiple4": 32,
+          "single2": 27936,
+          "best2": "PHerc1447_001_w+45",
+          "single4": 31830,
+          "best4": "PHerc1447_001_w+45"
+        },
+        "atlas-15-392": {
+          "n": 39411,
+          "within1": 24449,
+          "within2": 31481,
+          "within4": 33399,
+          "within8": 33812,
+          "multiple4": 0,
+          "single2": 31037,
+          "best2": "PHerc1447_000_w+43",
+          "single4": 32679,
+          "best4": "PHerc1447_000_w+43"
+        },
+        "atlas-15-393": {
+          "n": 50774,
+          "within1": 18396,
+          "within2": 30669,
+          "within4": 37309,
+          "within8": 38768,
+          "multiple4": 0,
+          "single2": 26640,
+          "best2": "PHerc1447_027_w+51",
+          "single4": 31837,
+          "best4": "PHerc1447_027_w+51"
+        },
+        "atlas-15-395": {
+          "n": 56892,
+          "within1": 26818,
+          "within2": 37224,
+          "within4": 42049,
+          "within8": 44739,
+          "multiple4": 2,
+          "single2": 33181,
+          "best2": "PHerc1447_089_w+42",
+          "single4": 35895,
+          "best4": "PHerc1447_089_w+42"
+        },
+        "atlas-15-397": {
+          "n": 34460,
+          "within1": 7147,
+          "within2": 11467,
+          "within4": 15420,
+          "within8": 20584,
+          "multiple4": 30,
+          "single2": 6929,
+          "best2": "PHerc1447_009_w+48",
+          "single4": 9236,
+          "best4": "PHerc1447_009_w+48"
+        },
+        "atlas-15-398": {
+          "n": 36652,
+          "within1": 15527,
+          "within2": 20605,
+          "within4": 23780,
+          "within8": 27925,
+          "multiple4": 18,
+          "single2": 15363,
+          "best2": "PHerc1447_085_w+41",
+          "single4": 16782,
+          "best4": "PHerc1447_085_w+41"
+        },
+        "atlas-15-411": {
+          "n": 50112,
+          "within1": 27450,
+          "within2": 39567,
+          "within4": 42807,
+          "within8": 44126,
+          "multiple4": 15,
+          "single2": 39451,
+          "best2": "PHerc1447_019_w+50",
+          "single4": 42493,
+          "best4": "PHerc1447_019_w+50"
+        },
+        "atlas-15-415": {
+          "n": 49014,
+          "within1": 13028,
+          "within2": 20504,
+          "within4": 25132,
+          "within8": 29585,
+          "multiple4": 0,
+          "single2": 8882,
+          "best2": "PHerc1447_013_w+40",
+          "single4": 10770,
+          "best4": "PHerc1447_013_w+40"
+        },
+        "atlas-15-436": {
+          "n": 20700,
+          "within1": 8956,
+          "within2": 13026,
+          "within4": 15890,
+          "within8": 16907,
+          "multiple4": 0,
+          "single2": 7053,
+          "best2": "PHerc1447_143_w+44",
+          "single4": 8109,
+          "best4": "PHerc1447_143_w+44"
+        },
+        "atlas-15-442": {
+          "n": 51584,
+          "within1": 16105,
+          "within2": 23990,
+          "within4": 30843,
+          "within8": 34984,
+          "multiple4": 51,
+          "single2": 12212,
+          "best2": "PHerc1447_192_w+34",
+          "single4": 14627,
+          "best4": "PHerc1447_192_w+34"
+        },
+        "atlas-15-443": {
+          "n": 37068,
+          "within1": 14606,
+          "within2": 23260,
+          "within4": 27836,
+          "within8": 29472,
+          "multiple4": 37,
+          "single2": 11003,
+          "best2": "PHerc1447_073_w+36",
+          "single4": 13709,
+          "best4": "PHerc1447_073_w+36"
+        },
+        "atlas-15-510": {
+          "n": 47616,
+          "within1": 16248,
+          "within2": 23890,
+          "within4": 31855,
+          "within8": 34552,
+          "multiple4": 9,
+          "single2": 17974,
+          "best2": "PHerc1447_024_w+26",
+          "single4": 22365,
+          "best4": "PHerc1447_024_w+26"
+        },
+        "atlas-15-526": {
+          "n": 40935,
+          "within1": 12769,
+          "within2": 21382,
+          "within4": 29318,
+          "within8": 32870,
+          "multiple4": 60,
+          "single2": 16102,
+          "best2": "PHerc1447_018_w+28",
+          "single4": 22428,
+          "best4": "PHerc1447_018_w+28"
+        },
+        "atlas-15-532": {
+          "n": 43200,
+          "within1": 19407,
+          "within2": 28216,
+          "within4": 33093,
+          "within8": 35579,
+          "multiple4": 33,
+          "single2": 21722,
+          "best2": "PHerc1447_023_w+27",
+          "single4": 25022,
+          "best4": "PHerc1447_023_w+27"
+        }
+      },
+      "area_cap_cm2": 31.899590289138033
+    },
+    "all-fan": {
+      "area_cm2": 54.5246629610647,
+      "grids": 1600,
+      "cells": 25247243,
+      "summary": {
+        "registered": {
+          "pooled": {
+            "n": 17063,
+            "within1": 3151,
+            "within2": 6007,
+            "within4": 9050,
+            "within8": 11947,
+            "multiple4": 6,
+            "single2": 5350,
+            "single4": 7581
+          },
+          "mean": {
+            "within1": 0.18431618425497065,
+            "within2": 0.35120484181377104,
+            "within4": 0.529829816644407,
+            "within8": 0.7007234880834359,
+            "multiple4": 0.0003592107590538296,
+            "single2": 0.3123671931422269,
+            "single4": 0.4428866009543797
+          }
+        },
+        "atlas": {
+          "pooled": {
+            "n": 668363,
+            "within1": 250303,
+            "within2": 412213,
+            "within4": 516286,
+            "within8": 566673,
+            "multiple4": 133,
+            "single2": 363215,
+            "single4": 447494
+          },
+          "mean": {
+            "within1": 0.37174839613164223,
+            "within2": 0.6109501235440875,
+            "within4": 0.7658115573356344,
+            "within8": 0.8421648571260865,
+            "multiple4": 0.00020349734457637687,
+            "single2": 0.5248795034027395,
+            "single4": 0.6466197663073362
+          }
+        }
+      },
+      "targets": {
+        "w058": {
+          "n": 5922,
+          "within1": 1223,
+          "within2": 2211,
+          "within4": 3214,
+          "within8": 3987,
+          "multiple4": 0,
+          "single2": 2074,
+          "best2": "fan-0020.tifxyz",
+          "single4": 2893,
+          "best4": "fan-0020.tifxyz"
+        },
+        "w060": {
+          "n": 5694,
+          "within1": 945,
+          "within2": 2089,
+          "within4": 3095,
+          "within8": 4073,
+          "multiple4": 3,
+          "single2": 1827,
+          "best2": "fan-0016.tifxyz",
+          "single4": 2576,
+          "best4": "fan-0016.tifxyz"
+        },
+        "w062": {
+          "n": 5447,
+          "within1": 983,
+          "within2": 1707,
+          "within4": 2741,
+          "within8": 3887,
+          "multiple4": 3,
+          "single2": 1449,
+          "best2": "fan-0023.tifxyz",
+          "single4": 2112,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-386": {
+          "n": 38476,
+          "within1": 16247,
+          "within2": 25299,
+          "within4": 30421,
+          "within8": 32795,
+          "multiple4": 0,
+          "single2": 22178,
+          "best2": "fan-0018.tifxyz",
+          "single4": 26335,
+          "best4": "fan-0018.tifxyz"
+        },
+        "atlas-15-389": {
+          "n": 33409,
+          "within1": 10260,
+          "within2": 18156,
+          "within4": 24098,
+          "within8": 27021,
+          "multiple4": 7,
+          "single2": 14346,
+          "best2": "fan-0039.tifxyz",
+          "single4": 18540,
+          "best4": "fan-0039.tifxyz"
+        },
+        "atlas-15-391": {
+          "n": 38060,
+          "within1": 18746,
+          "within2": 28725,
+          "within4": 33314,
+          "within8": 35295,
+          "multiple4": 0,
+          "single2": 22926,
+          "best2": "fan-0015.tifxyz",
+          "single4": 26019,
+          "best4": "fan-0015.tifxyz"
+        },
+        "atlas-15-392": {
+          "n": 39411,
+          "within1": 23630,
+          "within2": 35394,
+          "within4": 38027,
+          "within8": 38572,
+          "multiple4": 1,
+          "single2": 35394,
+          "best2": "fan-0008.tifxyz",
+          "single4": 38019,
+          "best4": "fan-0008.tifxyz"
+        },
+        "atlas-15-393": {
+          "n": 50774,
+          "within1": 19217,
+          "within2": 33379,
+          "within4": 41700,
+          "within8": 43269,
+          "multiple4": 0,
+          "single2": 29304,
+          "best2": "fan-0031.tifxyz",
+          "single4": 35108,
+          "best4": "fan-0031.tifxyz"
+        },
+        "atlas-15-395": {
+          "n": 56892,
+          "within1": 22568,
+          "within2": 36518,
+          "within4": 43308,
+          "within8": 46400,
+          "multiple4": 1,
+          "single2": 36195,
+          "best2": "fan-0013.tifxyz",
+          "single4": 42592,
+          "best4": "fan-0013.tifxyz"
+        },
+        "atlas-15-397": {
+          "n": 34460,
+          "within1": 7770,
+          "within2": 13180,
+          "within4": 17920,
+          "within8": 25072,
+          "multiple4": 36,
+          "single2": 8362,
+          "best2": "fan-0023.tifxyz",
+          "single4": 10648,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-398": {
+          "n": 36652,
+          "within1": 14365,
+          "within2": 23095,
+          "within4": 29653,
+          "within8": 33832,
+          "multiple4": 5,
+          "single2": 17517,
+          "best2": "fan-0046.tifxyz",
+          "single4": 20931,
+          "best4": "fan-0046.tifxyz"
+        },
+        "atlas-15-411": {
+          "n": 50112,
+          "within1": 25993,
+          "within2": 41341,
+          "within4": 46434,
+          "within8": 47747,
+          "multiple4": 35,
+          "single2": 41092,
+          "best2": "fan-0022.tifxyz",
+          "single4": 46003,
+          "best4": "fan-0022.tifxyz"
+        },
+        "atlas-15-415": {
+          "n": 49014,
+          "within1": 11201,
+          "within2": 18705,
+          "within4": 24430,
+          "within8": 29732,
+          "multiple4": 0,
+          "single2": 13936,
+          "best2": "fan-0010.tifxyz",
+          "single4": 18066,
+          "best4": "fan-0010.tifxyz"
+        },
+        "atlas-15-436": {
+          "n": 20700,
+          "within1": 6181,
+          "within2": 9640,
+          "within4": 12553,
+          "within8": 13564,
+          "multiple4": 0,
+          "single2": 3902,
+          "best2": "fan-0020.tifxyz",
+          "single4": 5452,
+          "best4": "fan-0020.tifxyz"
+        },
+        "atlas-15-442": {
+          "n": 51584,
+          "within1": 15897,
+          "within2": 27481,
+          "within4": 39021,
+          "within8": 45322,
+          "multiple4": 20,
+          "single2": 26693,
+          "best2": "fan-0017.tifxyz",
+          "single4": 37864,
+          "best4": "fan-0017.tifxyz"
+        },
+        "atlas-15-443": {
+          "n": 37068,
+          "within1": 12450,
+          "within2": 22143,
+          "within4": 27467,
+          "within8": 29303,
+          "multiple4": 23,
+          "single2": 15627,
+          "best2": "fan-0007.tifxyz",
+          "single4": 19067,
+          "best4": "fan-0007.tifxyz"
+        },
+        "atlas-15-510": {
+          "n": 47616,
+          "within1": 14550,
+          "within2": 25059,
+          "within4": 36972,
+          "within8": 41716,
+          "multiple4": 0,
+          "single2": 24974,
+          "best2": "fan-0009.tifxyz",
+          "single4": 36836,
+          "best4": "fan-0009.tifxyz"
+        },
+        "atlas-15-526": {
+          "n": 40935,
+          "within1": 12188,
+          "within2": 22335,
+          "within4": 32106,
+          "within8": 35892,
+          "multiple4": 0,
+          "single2": 20540,
+          "best2": "fan-0003.tifxyz",
+          "single4": 29632,
+          "best4": "fan-0003.tifxyz"
+        },
+        "atlas-15-532": {
+          "n": 43200,
+          "within1": 19040,
+          "within2": 31763,
+          "within4": 38862,
+          "within8": 41141,
+          "multiple4": 5,
+          "single2": 30229,
+          "best2": "fan-0012.tifxyz",
+          "single4": 36382,
+          "best4": "fan-0012.tifxyz"
+        }
+      },
+      "area_cap_cm2": 31.899590289138033
+    },
+    "capped": {
+      "area_cm2": 31.250386895503283,
+      "grids": 29,
+      "cells": 14040423,
+      "summary": {
+        "registered": {
+          "pooled": {
+            "n": 17063,
+            "within1": 2963,
+            "within2": 5600,
+            "within4": 8164,
+            "within8": 10131,
+            "multiple4": 6,
+            "single2": 5350,
+            "single4": 7581
+          },
+          "mean": {
+            "within1": 0.17334770859804785,
+            "within2": 0.32742471548695024,
+            "within4": 0.4780062154120386,
+            "within8": 0.5939809241837847,
+            "multiple4": 0.0003592107590538296,
+            "single2": 0.3123671931422269,
+            "single4": 0.4428866009543797
+          }
+        },
+        "atlas": {
+          "pooled": {
+            "n": 668363,
+            "within1": 199275,
+            "within2": 326563,
+            "within4": 406916,
+            "within8": 448263,
+            "multiple4": 81,
+            "single2": 306051,
+            "single4": 379256
+          },
+          "mean": {
+            "within1": 0.29159529593648886,
+            "within2": 0.4762564222735484,
+            "within4": 0.5923103496707778,
+            "within8": 0.6536960301756392,
+            "multiple4": 0.00012257583419995237,
+            "single2": 0.4370341798631397,
+            "single4": 0.5408977891293769
+          }
+        }
+      },
+      "targets": {
+        "w058": {
+          "n": 5922,
+          "within1": 1157,
+          "within2": 2081,
+          "within4": 2926,
+          "within8": 3446,
+          "multiple4": 0,
+          "single2": 2074,
+          "best2": "fan-0020.tifxyz",
+          "single4": 2893,
+          "best4": "fan-0020.tifxyz"
+        },
+        "w060": {
+          "n": 5694,
+          "within1": 865,
+          "within2": 1905,
+          "within4": 2725,
+          "within8": 3420,
+          "multiple4": 3,
+          "single2": 1827,
+          "best2": "fan-0016.tifxyz",
+          "single4": 2576,
+          "best4": "fan-0016.tifxyz"
+        },
+        "w062": {
+          "n": 5447,
+          "within1": 941,
+          "within2": 1614,
+          "within4": 2513,
+          "within8": 3265,
+          "multiple4": 3,
+          "single2": 1449,
+          "best2": "fan-0023.tifxyz",
+          "single4": 2112,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-386": {
+          "n": 38476,
+          "within1": 15643,
+          "within2": 24352,
+          "within4": 29189,
+          "within8": 31394,
+          "multiple4": 0,
+          "single2": 22178,
+          "best2": "fan-0018.tifxyz",
+          "single4": 26335,
+          "best4": "fan-0018.tifxyz"
+        },
+        "atlas-15-389": {
+          "n": 33409,
+          "within1": 0,
+          "within2": 0,
+          "within4": 0,
+          "within8": 34,
+          "multiple4": 0,
+          "single2": 0,
+          "best2": "fan-0001.tifxyz",
+          "single4": 0,
+          "best4": "fan-0001.tifxyz"
+        },
+        "atlas-15-391": {
+          "n": 38060,
+          "within1": 16572,
+          "within2": 25263,
+          "within4": 29211,
+          "within8": 31181,
+          "multiple4": 0,
+          "single2": 22926,
+          "best2": "fan-0015.tifxyz",
+          "single4": 26019,
+          "best4": "fan-0015.tifxyz"
+        },
+        "atlas-15-392": {
+          "n": 39411,
+          "within1": 23630,
+          "within2": 35394,
+          "within4": 38027,
+          "within8": 38550,
+          "multiple4": 1,
+          "single2": 35394,
+          "best2": "fan-0008.tifxyz",
+          "single4": 38019,
+          "best4": "fan-0008.tifxyz"
+        },
+        "atlas-15-393": {
+          "n": 50774,
+          "within1": 1562,
+          "within2": 4014,
+          "within4": 6499,
+          "within8": 8009,
+          "multiple4": 0,
+          "single2": 3988,
+          "best2": "fan-0028.tifxyz",
+          "single4": 6205,
+          "best4": "fan-0028.tifxyz"
+        },
+        "atlas-15-395": {
+          "n": 56892,
+          "within1": 22353,
+          "within2": 36195,
+          "within4": 42617,
+          "within8": 45240,
+          "multiple4": 0,
+          "single2": 36195,
+          "best2": "fan-0013.tifxyz",
+          "single4": 42592,
+          "best4": "fan-0013.tifxyz"
+        },
+        "atlas-15-397": {
+          "n": 34460,
+          "within1": 7483,
+          "within2": 12401,
+          "within4": 16799,
+          "within8": 23886,
+          "multiple4": 36,
+          "single2": 8362,
+          "best2": "fan-0023.tifxyz",
+          "single4": 10648,
+          "best4": "fan-0023.tifxyz"
+        },
+        "atlas-15-398": {
+          "n": 36652,
+          "within1": 0,
+          "within2": 15,
+          "within4": 136,
+          "within8": 1898,
+          "multiple4": 0,
+          "single2": 15,
+          "best2": "fan-0010.tifxyz",
+          "single4": 136,
+          "best4": "fan-0010.tifxyz"
+        },
+        "atlas-15-411": {
+          "n": 50112,
+          "within1": 25961,
+          "within2": 41260,
+          "within4": 46324,
+          "within8": 47534,
+          "multiple4": 34,
+          "single2": 41092,
+          "best2": "fan-0022.tifxyz",
+          "single4": 46003,
+          "best4": "fan-0022.tifxyz"
+        },
+        "atlas-15-415": {
+          "n": 49014,
+          "within1": 8560,
+          "within2": 13936,
+          "within4": 18066,
+          "within8": 21818,
+          "multiple4": 0,
+          "single2": 13936,
+          "best2": "fan-0010.tifxyz",
+          "single4": 18066,
+          "best4": "fan-0010.tifxyz"
+        },
+        "atlas-15-436": {
+          "n": 20700,
+          "within1": 4972,
+          "within2": 7628,
+          "within4": 9540,
+          "within8": 10341,
+          "multiple4": 0,
+          "single2": 3902,
+          "best2": "fan-0020.tifxyz",
+          "single4": 5452,
+          "best4": "fan-0020.tifxyz"
+        },
+        "atlas-15-442": {
+          "n": 51584,
+          "within1": 15663,
+          "within2": 27024,
+          "within4": 38413,
+          "within8": 44538,
+          "multiple4": 5,
+          "single2": 26693,
+          "best2": "fan-0017.tifxyz",
+          "single4": 37864,
+          "best4": "fan-0017.tifxyz"
+        },
+        "atlas-15-443": {
+          "n": 37068,
+          "within1": 12291,
+          "within2": 21807,
+          "within4": 26768,
+          "within8": 28012,
+          "multiple4": 0,
+          "single2": 15627,
+          "best2": "fan-0007.tifxyz",
+          "single4": 19067,
+          "best4": "fan-0007.tifxyz"
+        },
+        "atlas-15-510": {
+          "n": 47616,
+          "within1": 14515,
+          "within2": 24974,
+          "within4": 36836,
+          "within8": 41546,
+          "multiple4": 0,
+          "single2": 24974,
+          "best2": "fan-0009.tifxyz",
+          "single4": 36836,
+          "best4": "fan-0009.tifxyz"
+        },
+        "atlas-15-526": {
+          "n": 40935,
+          "within1": 11032,
+          "within2": 20540,
+          "within4": 29632,
+          "within8": 33208,
+          "multiple4": 0,
+          "single2": 20540,
+          "best2": "fan-0003.tifxyz",
+          "single4": 29632,
+          "best4": "fan-0003.tifxyz"
+        },
+        "atlas-15-532": {
+          "n": 43200,
+          "within1": 19038,
+          "within2": 31760,
+          "within4": 38859,
+          "within8": 41074,
+          "multiple4": 5,
+          "single2": 30229,
+          "best2": "fan-0012.tifxyz",
+          "single4": 36382,
+          "best4": "fan-0012.tifxyz"
+        }
+      },
+      "area_cap_cm2": 31.899590289138033
+    }
+  },
+  "views": {
+    "atlas-15-386": {
+      "0": [
+        "fan-0018.tifxyz",
+        27582
+      ],
+      "1": [
+        "PHerc1447_006_w+47",
+        23786
+      ],
+      "xyz": [
+        2407,
+        3140,
+        14068
+      ],
+      "reference": 38136
+    },
+    "atlas-15-389": {
+      "0": [
+        "fan-0039.tifxyz",
+        76712
+      ],
+      "1": [
+        "PHerc1447_026_w+54",
+        83787
+      ],
+      "2": [
+        "fan-0039.tifxyz",
+        66168
+      ],
+      "3": [
+        "PHerc1447_026_w+54",
+        79968
+      ],
+      "xyz": [
+        2408,
+        2881,
+        14096
+      ],
+      "reference": 132468
+    },
+    "atlas-15-391": {
+      "0": [
+        "fan-0015.tifxyz",
+        108057
+      ],
+      "1": [
+        "PHerc1447_001_w+45",
+        128168
+      ],
+      "2": [
+        "fan-0015.tifxyz",
+        93805
+      ],
+      "3": [
+        "PHerc1447_001_w+45",
+        123210
+      ],
+      "xyz": [
+        2418,
+        3167,
+        14085
+      ],
+      "reference": 151074
+    },
+    "atlas-15-392": {
+      "0": [
+        "fan-0008.tifxyz",
+        151875
+      ],
+      "1": [
+        "PHerc1447_000_w+43",
+        130754
+      ],
+      "2": [
+        "fan-0008.tifxyz",
+        140636
+      ],
+      "3": [
+        "PHerc1447_000_w+43",
+        128626
+      ],
+      "xyz": [
+        2432,
+        3189,
+        14107
+      ],
+      "reference": 156455
+    },
+    "atlas-15-393": {
+      "0": [
+        "fan-0031.tifxyz",
+        34984
+      ],
+      "1": [
+        "PHerc1447_027_w+51",
+        31735
+      ],
+      "xyz": [
+        2424,
+        2974,
+        14059
+      ],
+      "reference": 50421
+    },
+    "atlas-15-395": {
+      "0": [
+        "fan-0013.tifxyz",
+        43591
+      ],
+      "1": [
+        "PHerc1447_021_w+42",
+        1260
+      ],
+      "xyz": [
+        2433,
+        3237,
+        14057
+      ],
+      "reference": 56530
+    },
+    "atlas-15-397": {
+      "0": [
+        "fan-0023.tifxyz",
+        11282
+      ],
+      "1": [
+        "PHerc1447_009_w+48",
+        11185
+      ],
+      "xyz": [
+        2457,
+        2976,
+        14138
+      ],
+      "reference": 34180
+    },
+    "atlas-15-398": {
+      "0": [
+        "fan-0046.tifxyz",
+        21464
+      ],
+      "1": [
+        "PHerc1447_000_w+43",
+        0
+      ],
+      "xyz": [
+        2444,
+        3226,
+        14095
+      ],
+      "reference": 36367
+    },
+    "atlas-15-411": {
+      "0": [
+        "fan-0022.tifxyz",
+        46605
+      ],
+      "1": [
+        "PHerc1447_019_w+50",
+        42922
+      ],
+      "xyz": [
+        2480,
+        2888,
+        14043
+      ],
+      "reference": 49665
+    },
+    "atlas-15-415": {
+      "0": [
+        "fan-0010.tifxyz",
+        21465
+      ],
+      "1": [
+        "PHerc1447_013_w+40",
+        12700
+      ],
+      "xyz": [
+        2510,
+        3094,
+        14088
+      ],
+      "reference": 48715
+    },
+    "atlas-15-436": {
+      "0": [
+        "fan-0020.tifxyz",
+        22443
+      ],
+      "1": [
+        "PHerc1447_008_w+44",
+        443
+      ],
+      "2": [
+        "fan-0020.tifxyz",
+        19657
+      ],
+      "3": [
+        "PHerc1447_008_w+44",
+        408
+      ],
+      "xyz": [
+        2526,
+        2910,
+        14203
+      ],
+      "reference": 82063
+    },
+    "atlas-15-442": {
+      "0": [
+        "fan-0017.tifxyz",
+        42601
+      ],
+      "1": [
+        "PHerc1447_020_w+34",
+        10027
+      ],
+      "xyz": [
+        2553,
+        3189,
+        14025
+      ],
+      "reference": 51129
+    },
+    "atlas-15-443": {
+      "0": [
+        "fan-0007.tifxyz",
+        19095
+      ],
+      "1": [
+        "PHerc1447_073_w+36",
+        13677
+      ],
+      "xyz": [
+        2561,
+        3069,
+        14139
+      ],
+      "reference": 36810
+    },
+    "atlas-15-510": {
+      "0": [
+        "fan-0009.tifxyz",
+        40994
+      ],
+      "1": [
+        "PHerc1447_024_w+26",
+        22614
+      ],
+      "xyz": [
+        2768,
+        3121,
+        14015
+      ],
+      "reference": 47177
+    },
+    "atlas-15-526": {
+      "0": [
+        "fan-0003.tifxyz",
+        131445
+      ],
+      "1": [
+        "PHerc1447_018_w+28",
+        99472
+      ],
+      "2": [
+        "fan-0003.tifxyz",
+        106279
+      ],
+      "3": [
+        "PHerc1447_018_w+28",
+        92884
+      ],
+      "xyz": [
+        2878,
+        2958,
+        14112
+      ],
+      "reference": 162269
+    },
+    "atlas-15-532": {
+      "0": [
+        "fan-0012.tifxyz",
+        36825
+      ],
+      "1": [
+        "PHerc1447_023_w+27",
+        25500
+      ],
+      "xyz": [
+        2905,
+        2952,
+        14038
+      ],
+      "reference": 42785
+    }
+  }
+}

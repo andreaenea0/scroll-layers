@@ -1,6 +1,6 @@
 # Trace the surfaces in a PHerc. 1447 volume on CPU
 
-[Source](fan.py) · [C++ graph](fan.cpp) · [Evaluation protocol](fan-plan.md) · [Credits and licenses](../../DATA_SOURCES.md)
+[External scores and area controls](fan-results.md) · [Paired CT views](fan-panels.md) · [Source](fan.py) · [C++ graph](fan.cpp) · [Evaluation protocol](fan-plan.md) · [Credits and licenses](../../DATA_SOURCES.md)
 
 Start with the public M7 prediction for a **13.27 × 8.85 × 8.85 mm** region of PHerc. 1447 and get TIFXYZ grids you can review in VC3D. No seed, known surface, winding numbers or raw CT are needed for tracing. Use acquisition `20250521151220` for inspection. The projection parameters are specific to this crop. This is a way to propose surfaces where no reliable axis passes through the volume.
 
@@ -26,6 +26,8 @@ The crop and area convention match the [HoloLock 0.5.1 public report](https://gi
 | Source | Grids | Total cm² | Largest cm² | ≥0.5 cm² | ≥1 cm² | ≥72% height | ≥99% height |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | HoloLock, published | 1,600 | 50.119 | 1.090 | 25 | 1 | 45 | — |
+| HoloLock, our rerun | 1,600 | 50.158 | 1.085 | 25 | 1 | 44 | 16 |
+| HoloLock, rerun exports | 80 | 31.901 | 1.085 | 25 | 1 | 42 | 16 |
 | Scroll Layers, by area | 1,600 | 54.255 | 1.465 | 42 | 20 | 60 | 38 |
 | Scroll Layers, export | 80 | 49.181 | 1.465 | 42 | 20 | 60 | 38 |
 
