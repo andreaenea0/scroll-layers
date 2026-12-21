@@ -2,6 +2,8 @@
 
 This experiment asks whether feeding information back from the opposite side of a gap helps recover its interior. It builds on [Scroll Between by HTC682](https://github.com/HTC682/scroll-between/tree/98a732025d8cf91cda78d758638b38d2959a72ac) and uses that project's **exact rays, thresholded M7 samples, held-out intersections and reference masks**. The requested number of sheets is an input. An assignment of two or three does not prove that the material has that many layers.
 
+[Results on all 22 targets](interval-results.md) · [Generate a TIFXYZ review patch](interval-results.md#try-a-review-patch)
+
 ## What changes
 
 [Intervals](intervals.py) estimates offsets in units of the local pitch. Start with profiles containing the expected number of interior bands. Spread the offsets across the mesh at six spatial scales, from 13 down to 0.85 grid steps, resolving nearest-band collisions and enforcing spacing after each pass. Reproject each reverse sheet into the forward rays, reversing the slot order. Use 45% of that discrepancy below 14 voxels and fall back to the forward estimate otherwise. A separate local correction uses the displacement between M7 and **both known boundaries**, interpolated by rank. All constants, including a +0.10 voxel forward offset, are fixed from development. The reverse projection changes the estimate itself. Scroll Between uses it to filter output.
