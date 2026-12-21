@@ -130,7 +130,9 @@ def main():
         rows.append(q)
         joint = np.array([r[common] for r in rows])
         if not common.any():
-            raise ValueError("No common positive profiles")
+            result[k] = dict(valid=int(valid.sum()), common=0)
+            print(k, result[k], flush=True)
+            continue
         result[k] = dict(
             valid=int(valid.sum()),
             mean_contrast=np.round(q[valid].mean(axis=0, dtype=np.float64), 3).tolist(),

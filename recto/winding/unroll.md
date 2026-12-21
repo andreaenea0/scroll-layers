@@ -1,6 +1,8 @@
 # Trace several turns of PHerc. 139 with no input meshes
 
-The largest connected result spans **8.998 turns** and contains **219.71 cm²** of proposed papyrus surface. One command produces a TIFXYZ review mesh from the public M7 prediction on a CPU. Use this to explore places where neighboring meshes do not exist. You can also keep the compact radius array to check proposals against other tracers.
+[Extended run to loss of support, 306.54 cm²](extended.md) · [Inspect and exclude an uncertain contact](contact.md)
+
+In the 27-slab run below, the largest connected result spans **8.998 turns** and contains **219.71 cm²** of proposed papyrus surface. One command produces a TIFXYZ review mesh from the public M7 prediction on a CPU. Use this to explore places where neighboring meshes do not exist. You can also keep the compact radius array to check proposals against other tracers.
 
 **What the area means.** It sums the triangles in one connected grid after filtering. There are holes, and multiple paths can run through a contact between layers. The grid overlaps published surfaces. Its area measures the size of the proposal. We have neither verified a complete continuous physical sheet nor measured 219.71 cm² of new coverage. This is a geometric result with no text interpretation.
 

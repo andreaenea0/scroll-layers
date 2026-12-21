@@ -46,7 +46,9 @@ def catalog(v, cache):
 
 
 def partition(root, data, tag, blocks, cap=24):
-    out = {b: [] for b in blocks}
+    lengths = dict.fromkeys(blocks, 0)
+    for b in blocks:
+        (root / f"{tag}-{b}.part").write_bytes(b"")
     count = 0
     for q in data:
         count += 1
@@ -70,16 +72,17 @@ def partition(root, data, tag, blocks, cap=24):
                 ).astype("f4")
                 if not np.isfinite(u).all():
                     raise ValueError("Nonfinite mesh")
-                out[b].append(u)
-    sizes = []
+                with (root / f"{tag}-{b}.part").open("ab") as fp:
+                    u.tofile(fp)
+                lengths[b] += len(u)
     for b in blocks:
-        q = np.concatenate(out[b], axis=0) if out[b] else np.empty((0, 4, 3), np.float32)
-        sizes.append(len(q))
+        raw = root / f"{tag}-{b}.part"
+        q = np.fromfile(raw, dtype="f4").reshape((lengths[b], 4, 3))
         f = root / f"{tag}-{b}.npy"
         tmp = f.with_suffix(".tmp.npy")
         np.save(tmp, q)
         tmp.replace(f)
-        del out[b]
+        raw.unlink()
     return count
 
 

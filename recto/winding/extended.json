@@ -1,0 +1,373 @@
+{
+  "chart": {
+    "volume": "20250728140407",
+    "m7": "PHerc0139/representations/predictions/surfaces/20250728140407-surface-20260413222639-surface-m7-L0-th0.2.zarr",
+    "center_xy": [
+      3100,
+      3450
+    ],
+    "z0": 1344,
+    "start": -12126,
+    "shape": [
+      6528,
+      36856
+    ],
+    "input_vertices": 86170317,
+    "spacing_violations": 0,
+    "min_shared_spacing_vox": 6,
+    "steep_edges": 9725,
+    "folded_cells": 65,
+    "components": 424,
+    "all_cells": 84641738,
+    "cells": 84637964,
+    "axial_intervals": 6428,
+    "turn_span": 8.997803,
+    "vertices": 86141985,
+    "area_cm2": 306.54009,
+    "min_cosine": 0.10094,
+    "eroded_six": {
+      "cells": 64981741,
+      "axial_intervals": 5705,
+      "turn_span": 8.994873
+    },
+    "radius2_sha256": "2f428ae9daaf24ac917eb101bb72ebc33330b3782ca0b15e479fe612f17c3382",
+    "xyz_sha256": "a7a43859d6fd6e007a97c459d5229ce1af553fdad8be8032396dbd19ed226bd8"
+  },
+  "inventory": {
+    "datasets": {
+      "registered": 38,
+      "atlas": 1178,
+      "phase": 1428,
+      "interleaf": 2,
+      "trace": 329
+    },
+    "cumulative": {
+      "registered": [
+        {
+          "threshold": 4,
+          "cells": 31922201,
+          "area": 120.90342,
+          "components": 11947,
+          "largest": 6748445,
+          "largest_area": 25.99747
+        },
+        {
+          "threshold": 8,
+          "cells": 28312944,
+          "area": 108.22321,
+          "components": 6927,
+          "largest": 6106584,
+          "largest_area": 23.75003
+        }
+      ],
+      "atlas": [
+        {
+          "threshold": 4,
+          "cells": 30055871,
+          "area": 113.50901,
+          "components": 11937,
+          "largest": 6394199,
+          "largest_area": 24.67388
+        },
+        {
+          "threshold": 8,
+          "cells": 26393413,
+          "area": 100.41711,
+          "components": 7243,
+          "largest": 5704662,
+          "largest_area": 22.20565
+        }
+      ],
+      "phase": [
+        {
+          "threshold": 4,
+          "cells": 29030382,
+          "area": 110.09466,
+          "components": 11215,
+          "largest": 5970305,
+          "largest_area": 23.13697
+        },
+        {
+          "threshold": 8,
+          "cells": 25688187,
+          "area": 98.00501,
+          "components": 6919,
+          "largest": 5234818,
+          "largest_area": 20.54592
+        }
+      ],
+      "interleaf": [
+        {
+          "threshold": 4,
+          "cells": 24998692,
+          "area": 95.32972,
+          "components": 12817,
+          "largest": 2455344,
+          "largest_area": 9.99374
+        },
+        {
+          "threshold": 8,
+          "cells": 22500741,
+          "area": 86.26063,
+          "components": 4902,
+          "largest": 2423843,
+          "largest_area": 9.86355
+        }
+      ],
+      "trace": [
+        {
+          "threshold": 4,
+          "cells": 24769335,
+          "area": 94.51363,
+          "components": 12491,
+          "largest": 2455344,
+          "largest_area": 9.99374
+        },
+        {
+          "threshold": 8,
+          "cells": 22355997,
+          "area": 85.74951,
+          "components": 4805,
+          "largest": 2423843,
+          "largest_area": 9.86355
+        }
+      ]
+    },
+    "bound_sha256": "30f88bd884397982b73cd3b9803420f1f478e06d0b1e0bc67c5fb5274bd318be"
+  },
+  "separated": {
+    "original_components": 12491,
+    "original_cells": 2455344,
+    "induced_extra": 84,
+    "threshold": 4,
+    "components": 4,
+    "all_cells": 2455211,
+    "min_bound_vox": 4.0009765625,
+    "source_sha256": "2f428ae9daaf24ac917eb101bb72ebc33330b3782ca0b15e479fe612f17c3382",
+    "cells": 2455203,
+    "axial_intervals": 3246,
+    "turn_span": 0.75708,
+    "shape": [
+      3247,
+      3102
+    ],
+    "z0": 7800,
+    "start": -1171,
+    "vertices": 2527176,
+    "area_cm2": 9.99312,
+    "min_cosine": 0.12365,
+    "radius2_sha256": "93f7e1d51c9eaebd671cf9cb49ab7af98f766d3ca6bb4ef94d9855e2c1a1f3d4",
+    "xyz_sha256": "25b984040a7b7c322a9900b32ec20afbf66b92b6a462068c447aa15d61853d89"
+  },
+  "contrast": {
+    "sampled": 153948,
+    "shift_voxels": [
+      -6,
+      -3,
+      0,
+      3,
+      6
+    ],
+    "raw": {
+      "valid": 153943,
+      "common": 153943,
+      "mean_contrast": [
+        -13.332,
+        16.742,
+        42.595,
+        12.731,
+        -20.941
+      ],
+      "positive": [
+        54221,
+        93545,
+        121544,
+        88196,
+        49306
+      ],
+      "joint_positive": [
+        54221,
+        93545,
+        121544,
+        88196,
+        49306
+      ],
+      "joint_above_15": [
+        35473,
+        75488,
+        108184,
+        72194,
+        33473
+      ],
+      "joint_best_at_center": 64237,
+      "joint_unique_best_at_center": 64235
+    },
+    "jan": {
+      "valid": 153947,
+      "common": 153942,
+      "mean_contrast": [
+        -9.529,
+        17.042,
+        36.954,
+        9.861,
+        -18.286
+      ],
+      "positive": [
+        57611,
+        96638,
+        120899,
+        86639,
+        50304
+      ],
+      "joint_positive": [
+        47593,
+        87983,
+        116441,
+        80895,
+        42945
+      ],
+      "joint_above_15": [
+        31105,
+        69556,
+        101337,
+        64355,
+        27714
+      ],
+      "joint_best_at_center": 55010,
+      "joint_unique_best_at_center": 55005
+    },
+    "apr": {
+      "valid": 0,
+      "common": 0
+    }
+  },
+  "cuts": {
+    "contact": {
+      "cells": 84628918,
+      "axial_intervals": 6428,
+      "turn_span": 8.997803,
+      "components": 1,
+      "all_cells": 84628918,
+      "area_cm2": 306.50064,
+      "eroded_six": {
+        "cells": 55420747,
+        "axial_intervals": 5705,
+        "turn_span": 7.898926
+      }
+    },
+    "sector": {
+      "cells": 84271316,
+      "axial_intervals": 6428,
+      "turn_span": 8.997803,
+      "components": 3,
+      "all_cells": 84271475,
+      "area_cm2": 305.17851,
+      "eroded_six": {
+        "cells": 55419744,
+        "axial_intervals": 5705,
+        "turn_span": 7.898926
+      }
+    },
+    "prefix": {
+      "cells": 70874955,
+      "axial_intervals": 6428,
+      "turn_span": 7.618164,
+      "components": 8,
+      "all_cells": 70934176,
+      "area_cm2": 253.54616,
+      "eroded_six": {
+        "cells": 55079489,
+        "axial_intervals": 5705,
+        "turn_span": 7.615234
+      }
+    }
+  },
+  "inputs": {
+    "contact": {
+      "shape": [
+        192,
+        384,
+        384
+      ],
+      "ct_sha256": "73681e4c5fc305ae2c557fe09af118006e94424ab49731a30f28237d13a1a2e0",
+      "m7_sha256": "7189c1dcf8326242408afe857ff992efbde8eff6c1249642a5bec2235cc7f577"
+    },
+    "pilot": {
+      "shape": [
+        192,
+        3456,
+        3456
+      ],
+      "sha256": "a47f0c41daecd03de66cceb77d4c8d957f1fab89499f8374c0ce1d1cd8b14622"
+    }
+  },
+  "views": {
+    "separated": [
+      {
+        "row": 624,
+        "col": 2424,
+        "sampled": 157696,
+        "shape": [
+          352,
+          448
+        ],
+        "xyz": [
+          2633,
+          4260,
+          9224
+        ]
+      },
+      {
+        "row": 1385,
+        "col": 2104,
+        "sampled": 157564,
+        "shape": [
+          352,
+          448
+        ],
+        "xyz": [
+          3076,
+          4205,
+          10746
+        ]
+      },
+      {
+        "row": 2050,
+        "col": 1448,
+        "sampled": 155872,
+        "shape": [
+          352,
+          448
+        ],
+        "xyz": [
+          4065,
+          4105,
+          12076
+        ]
+      }
+    ],
+    "fork": [
+      {
+        "z": 5072,
+        "xy": [
+          1789,
+          4076
+        ]
+      },
+      {
+        "z": 5152,
+        "xy": [
+          1789,
+          4076
+        ]
+      },
+      {
+        "z": 5172,
+        "xy": [
+          1789,
+          4076
+        ]
+      }
+    ]
+  }
+}

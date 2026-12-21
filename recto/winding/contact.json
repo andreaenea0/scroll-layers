@@ -1,0 +1,462 @@
+{
+  "slab": {
+    "chart_positions": 3451279,
+    "trace_positions": 2444989,
+    "common": 2397380,
+    "within2": 2057394,
+    "within4": 2058517,
+    "median": 0.244,
+    "p90": 16.7248
+  },
+  "trace": {
+    "pieces": 329,
+    "components": 385,
+    "total": 1373929,
+    "area": 77.09743911262919,
+    "largest": {
+      "name": "piece-0000",
+      "components": 1,
+      "total": 149139,
+      "area": 8.369427221762074,
+      "largest_cells": 149139,
+      "largest_area": 8.369427221762072,
+      "turn_span": 6.563291549682617
+    }
+  },
+  "contact": {
+    "files": 53,
+    "rays": 12197,
+    "inside": 7552,
+    "common_side": 1605,
+    "agreed": 3159,
+    "distinct": 4222,
+    "early_distinct": 3961,
+    "any_component": [
+      3775,
+      3955
+    ],
+    "both_any": 3563,
+    "components": [
+      {
+        "mesh": "PHerc0139_000_w+16",
+        "component": 1,
+        "cells": 8810,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_001_w+13",
+        "component": 1,
+        "cells": 8914,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_002_w+12",
+        "component": 1,
+        "cells": 9034,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_003_w+14",
+        "component": 1,
+        "cells": 8622,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_004_w+11",
+        "component": 1,
+        "cells": 8218,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_005_w+17",
+        "component": 1,
+        "cells": 8519,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_006_w+10",
+        "component": 1,
+        "cells": 7771,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_007_w+18",
+        "component": 1,
+        "cells": 7942,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_010_w+19",
+        "component": 1,
+        "cells": 6939,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_011_w+15",
+        "component": 1,
+        "cells": 6812,
+        "common_side": [
+          442,
+          442
+        ],
+        "distinct": [
+          0,
+          3882
+        ],
+        "early_distinct": [
+          0,
+          3801
+        ],
+        "agreed": [
+          1646,
+          1646
+        ]
+      },
+      {
+        "mesh": "PHerc0139_023_w+15",
+        "component": 1,
+        "cells": 3329,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          3531,
+          0
+        ],
+        "early_distinct": [
+          3508,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_025_w+18",
+        "component": 1,
+        "cells": 3431,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_029_w+15",
+        "component": 1,
+        "cells": 1585,
+        "common_side": [
+          867,
+          867
+        ],
+        "distinct": [
+          140,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          1075,
+          1073
+        ]
+      },
+      {
+        "mesh": "PHerc0139_037_w+19",
+        "component": 1,
+        "cells": 463,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_042_w+15",
+        "component": 1,
+        "cells": 93,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          104,
+          0
+        ],
+        "early_distinct": [
+          104,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_046_w+15",
+        "component": 1,
+        "cells": 39,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          73
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_046_w+15",
+        "component": 2,
+        "cells": 1,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_046_w+15",
+        "component": 3,
+        "cells": 2,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_052_w+16",
+        "component": 1,
+        "cells": 20,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      },
+      {
+        "mesh": "PHerc0139_052_w+16",
+        "component": 2,
+        "cells": 15,
+        "common_side": [
+          0,
+          0
+        ],
+        "distinct": [
+          0,
+          0
+        ],
+        "early_distinct": [
+          0,
+          0
+        ],
+        "agreed": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}
