@@ -2,7 +2,7 @@
 
 **Find ink directly in a raw 3D scan, trace a sheet from one point or repair a damaged mesh.** These CPU tools work with Vesuvius Challenge public data and VC3D.
 
-[Try 3D ink](recto/winding/ink-cube.md) · [Trace one sheet](#try-one-point) · [Real CT comparisons](recto/winding/fan-panels.md) · [VC3D example](examples/PHerc0211.zip) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+[Try 3D ink](recto/winding/ink-cube.md) · [Inspect a cube in 3D](recto/winding/ink-cube.md#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Trace one sheet](#try-one-point) · [Real CT comparisons](recto/winding/fan-panels.md) · [VC3D example](examples/PHerc0211.zip) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 
 ## 3D ink without an input surface
 

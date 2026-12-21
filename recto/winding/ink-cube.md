@@ -2,7 +2,7 @@
 
 Give the predictor one **256 × 256 × 256 uint8** crop and the displacement from the scroll axis at its center. It returns one float32 score per voxel in the same frame. It needs no seed, surface model, previous result, ink label or registered segment. The orientation hint is the only external spatial input. At 9.366 μm the crop spans 2.398 mm.
 
-[Results on all 60,213 points](ink-841.md) · [Depth and transfer test](ink-profiles.md)
+[OME-Zarr and VC3D](#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Results on all 60,213 points](ink-841.md) · [Depth and transfer test](ink-profiles.md)
 
 ## Quick check on PHerc. 841
 
@@ -21,6 +21,31 @@ python3 -m recto.winding.ink_841 check --fetch cache --weights cache/argus-v3.pt
 The [setup command](ink_setup.py) fetches 38 public Python files directly from Villa and checks each digest. Use a fresh environment without another installed copy of the `vesuvius` package. The minimal source tree skips the top-level data manager and its unrelated dependencies. After setup the source tree can be used offline.
 
 The check fetches the pinned model (~273 MB), umbilicus, public w00 reference files and CT chunks. It reconstructs a full development cube at z,y,x = (14208, 4032, 3456) and checks 33,734 trilinear queries against the lazy computation to tolerance 10⁻⁶. Scores cover all 16,777,216 voxels, including the boundary. The check writes a numerical report. We verified zero discrepancy on two separate CPU environments, including a clean source download with this setup. Use a new output directory each time.
+
+### Inspect an OME-Zarr volume and mark locations in VC3D
+
+The [volume command](ink_volume.py) keeps the CT and predicted score at exactly the same voxel indices. It also suggests up to 12 high-response locations for inspection. After the CPU setup, try the same PHerc. 841 cube with no reference mesh or label downloads.
+
+```sh
+python3 -m recto.winding.ink_volume review --demo-841 --fetch cache --weights cache/argus-v3.pth
+```
+
+Open `review/cube.ome.zarr` in a viewer that supports OME-Zarr 0.4. Toggle **Raw CT** and **Argus v3 score**. Start at a point in `peaks.csv`. Use the local columns for the cropped array and the first x, y, z columns in the original scan. Follow both sides of the response in successive XY slices before placing a surface anchor.
+
+- For VC3D, open an **isolated copy** of the matching volume, acquisition `20250821151531` for the demo. Load `review/review.json` as a point collection. Loading can replace existing annotations. These are native XYZ voxel coordinates. Check where the sheet actually is before using one for a [one-point trace](disk.md).
+- Each point is a maximum after Gaussian smoothing with σ = 1.35 voxels, within a 13³ neighborhood. The smoothed score must be at least 0.5. We exclude the outer 16 voxels on each side and keep points at least 32 voxels apart. If none pass, the CSV contains just a header and there is no point collection. The filter only selects inspection locations. It leaves all scores unchanged.
+- The volume contains two float32 channels in c,z,y,x order, chunked 1 × 64 × 64 × 64. CT values retain the original 0–255 scale. Scores are in [0,1]. The NGFF transform places local index zero at the physical scan offset in micrometers. The channels have separate display windows.
+- The 12 demo markers are suggestions. High responses can arise from an adjacent sheet, echoes or false detections. No transcription or reading accuracy is implied.
+
+For a **local full-resolution Zarr array** in uint8 z,y,x order, pass the path to the array itself. Give its crop origin, voxel pitch and displacement from the scroll axis. These example arguments refer to the same scan and location. To use a 256³ uint8 NumPy crop instead, replace `--zarr-array scan.zarr/0` with `--cube cube.npy` and retain the original scan coordinates.
+
+```sh
+python3 -m recto.winding.ink_volume local-review --zarr-array scan.zarr/0 \
+  --origin 14208 4032 3456 --pitch 9.366 \
+  --radial 0.6564557002793346 0.7543645760312241 --weights cache/argus-v3.pth
+```
+
+**Check.** We reopened the exported demo through Zarr, confirmed all 16,777,216 CT values, checked each marker against the CSV and verified the physical transform. The score channel matched the lazy calculation exactly at 33,734 trilinear queries. This validates the arrays and coordinates. We have not verified the demo in a graphical VC3D session. Run `python3 -m unittest recto.winding.test_ink_volume` for the synthetic round trip.
 
 ### Your own crop
 
