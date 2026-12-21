@@ -147,6 +147,8 @@ function pointScores(g,points,seed) {
     return {all,ink,outer,steep,longest,anchor};
 }
 
+import {position, correct, surfaceAt, selectSurface, suggest} from "./point_marks.mjs";
+
 const cases=[
     "PHerc0009B_c54_34_33",
     "PHerc0009B_c56_31_27",
@@ -233,6 +235,68 @@ function check() {
     return "Geometry and input checks passed";
 }
 
+function replay(cube,mode="disagreement") {
+    const {seed,points}=select(cube);
+    const ctx=orient(parseCube(cube.ct),seed);
+    const patch=traceContext(ctx),joint=control(ctx,features(ctx),true),plane=makePlane(ctx);
+    const [row,dep,col]=ctx.axes;
+    const marks=[seed],requested=[seed],steps=[];
+    for(let t=0;t<4;t++) {
+        const site=suggest(patch,mode==="disagreement"?joint:patch,requested);
+        if(!site)break;
+        const q=site.point;
+        let next=null,best=12.000001;
+        for(const p of points) {
+            if(p[3])continue;
+            const distance=Math.hypot(p[row]-q[row],p[col]-q[col]);
+            if (distance>=best || !position(patch,p))continue;
+            if(marks.some(b=>Math.hypot(b[row]-p[row],b[col]-p[col])<16))continue;
+            best=distance;next=p.slice(0,3);
+        }
+        steps.push({q,disagreement:site.gap,hit:!!next});
+        requested.push(q);
+        if(next)marks.push(next);
+    }
+    const held=points.filter(p=>marks.every(q=>(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2>=256));
+    const methods={patch,joint,plane};
+    const out={count:marks.length,steps,scores:{}};
+    for(const [name,base] of Object.entries(methods)){
+        out.scores[name]=[];
+        for(let n=1;n<=5;n++) {
+            const g=correct(base,marks.slice(0,n));
+            out.scores[name].push(pointScores(g,held,seed));
+        }
+    }
+    out.scores.selected=[];
+    for (let i=1;i<=5;i++) {
+        const {grid}=selectSurface(patch,joint,plane,marks.slice(0,i));
+        out.scores.selected.push(pointScores(grid,held,seed));
+    }
+    return out;
+}
+
+function anchorAnalysis(bytes,inflate) {
+    const z=zipMembers(bytes),cube={};
+    for(const key of ["ct","sup","ink"])cube[key]=unpack(z.get(key+".npy"),inflate);
+    return replay(cube);
+}
+
+function testMarks() {
+    const offsets=[64,64,64],axes=[0,1,2],slope=[0,0];
+    const g=makePlane({axes,offsets,slope}), h=makePlane({axes,offsets,slope:[0.2,0.07]});
+    const marks=[offsets,[91,69,55],[100,70,83]];
+    const {grid,weights}=selectSurface(g,h,g,marks);
+    for(const p of marks){
+        if(Math.abs(surfaceAt(grid,p)-p[1])>1e-4)throw Error("A correction missed a mark");
+    }
+    const a=suggest(g,h,[offsets]);
+    if(!a || a.gap<2 || weights[1]<=weights[0])throw Error("Expected a second opinion");
+    let failed=false;
+    try{correct(g,[offsets,[64,80,64]]);}catch{failed=true;}
+    if(!failed)throw Error("Ambiguous projected clicks");
+    return "Mark checks passed";
+}
+
 const expected=[
     "8bcf76f39a08439125f692921946d1a5f6574c8d",
     "25929beebea7585ccb1ef08e33b5ffc0e76a14d2",
@@ -245,7 +309,7 @@ const expected=[
 ];
 const [folder,section="all"]=process.argv.slice(2);
 if (folder==="--test") {
-    console.log(check());
+    console.log(check(),testMarks());
 } else if (folder && ["first","rest","all"].includes(section)) {
     const results={};
     for (let i=0;i<cases.length;i++) {
@@ -254,7 +318,8 @@ if (folder==="--test") {
         const bytes=readFileSync(path);
         const sha=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
         if (sha!==expected[i]) throw Error("Input differs from pinned release: "+cases[i]);
-        results[cases[i]]=benchmark(bytes,(b,n)=>inflateRawSync(b,{maxOutputLength:n}));
+        const run=process.argv[4]==="--marks" ? anchorAnalysis : benchmark;
+        results[cases[i]]=run(bytes,(b,n)=>inflateRawSync(b,{maxOutputLength:n}));
     }
     console.log(JSON.stringify(results,null,2));
 } else {
