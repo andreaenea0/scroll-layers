@@ -17,6 +17,10 @@ The smaller example gives 56.37 cm². Run from the repository root on Linux with
 
 On the extended chart a single known location per test window sufficed to choose a turn at **15 of 30** sites. On those 15, Reader V4 averaged **60.91% AP** on previously labeled ink, against **41.13% and 42.15%** at offsets of ±12 voxels. [The earlier two-neighbor method](recto/stack/layer-results.md) covers more sites and scores higher on common ones.
 
+## Trace a volume without a starting mesh
+
+On PHerc. 1447 the [moving fan example](recto/winding/fan.md) produces 80 review grids totaling 49.42 cm² from the public M7 prediction. **20 grids exceed 1 cm²** by the [HoloLock area convention](recto/winding/fan.md#size-and-continuity). [How we test each surface against ATLAS and the registered windings](recto/winding/fan-plan.md)
+
 ## Move a TIFXYZ onto its CT face
 
 [Try one public crop](recto/stack/refit.md#recreate-one-input-from-public-data) · [Compare three methods in surface and XY views](recto/stack/refit.md#same-scale-views) · [Measurements](recto/stack/refit.json)
