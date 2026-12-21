@@ -2,7 +2,7 @@
 
 Choose a volume around a region of interest. **Ink Hunt** searches its whole depth for groups of responses that follow one sheet. It produces up to three editable TIFXYZ grids, with no seed point, input mesh, labels, winding number or scroll axis. [Ink Cube](ink-cube.md) supplies the evidence. [Ink Trace](ink-trace.md) follows the material. The output is a shortlist to inspect in XY. It can include another layer or a response from the wrong side of a sheet.
 
-[Open all three surfaces with the CT and ink in VC3D](ink-store.md) · [Implementation](ink_hunt.py) · [Evaluation](ink_hunt_test.py) · [Credits and licenses](../../DATA_SOURCES.md)
+[55-crop results](ink-hunt-results.md) · [Open all three surfaces with the CT and ink in VC3D](ink-store.md) · [Implementation](ink_hunt.py) · [Evaluation](ink_hunt_test.py) · [Credits and licenses](../../DATA_SOURCES.md)
 
 ## Local use
 
