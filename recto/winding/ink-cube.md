@@ -62,6 +62,8 @@ python3 -m recto.winding.ink_view review local-review --appimage /path/to/VC3D.A
 - The [launcher](ink_view.py) starts its own VC3D process with a private local [Agent Bridge](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer/apps/VC3D/agent_bridge/SPEC.md) and isolated settings. It checks the process ID and protocol, creates a new project and object store, attaches the scalar overlay and checks that the original CT is still active. The command waits for the new window to close. Existing projects and annotation stores are left alone.
 - We tested the PHerc. 841 demo **offscreen on VC3D f7756c7**. The project reopened in a second process with the CT active and its own writable store available. Changing the overlay opacity from 0 to 0.6 changed 130,084 pixels by more than three intensity levels in at least one channel of a 396 × 341 XY view. Returning to opacity 0 restored the original view exactly. This checks the display path separately from the numerical overlay test below.
 
+To start with the predicted sheet already loaded and selected, see [Open CT, ink and editable surfaces in VC3D](ink-store.md). This option requires the pinned Linux build and an additional one-time compile.
+
 ### Show the score over the original CT in VC3D
 
 Convert an existing review to a sparse, single-channel Zarr overlay. This takes no inference and does not load or edit any point collection. For the PHerc. 841 demo above run

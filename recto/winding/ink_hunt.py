@@ -1,6 +1,7 @@
 """Rank candidate papyrus sheets in a raw 256³ CT crop and write editable TIFXYZ grids."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import numpy as np
@@ -101,7 +102,7 @@ def propose(chart, scores, seq, limit=3):
         yield rank, point, anchored(wide, point)
 
 
-def write(out, candidates, origin, volume=None):
+def write(out, candidates, origin, volume=None, raw=None):
     out.mkdir(parents=True, exist_ok=False)
     proposals = []
     for rank, seed, mesh in candidates:
@@ -113,6 +114,8 @@ def write(out, candidates, origin, volume=None):
             row.update(file=None, vertices=0, faces=0)
         proposals.append(row)
     result = dict(origin_zyx=origin.tolist(), proposals=proposals)
+    if raw is not None:
+        result["raw_sha256"] = hashlib.sha256(np.ascontiguousarray(raw)).hexdigest()
     (out / "candidates.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     return result
 
@@ -165,7 +168,7 @@ def main():
     field = InkCube(raw, None, model)
     scores, seq = sample(field)
     candidates = propose(field.leaves, scores, seq, args.limit)
-    result = write(args.output, candidates, origin, args.volume_id)
+    result = write(args.output, candidates, origin, args.volume_id, raw)
     if args.review is not None:
         result["review_points"] = save_review(
             args.output / "review", raw, field.dense(), origin, args.review

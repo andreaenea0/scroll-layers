@@ -80,12 +80,13 @@ class Viewer:
                 raise RuntimeError(f"{method} failed in VC3D: {reply['error']}")
             return reply["result"]
 
-    def show(self, pid, ct, ink):
+    def show(self, pid, ct, ink, surfaces=None):
         hello = self.request("ping")
         if hello.get("protocolVersion") != 2 or int(hello["pid"]) != pid:
             raise ValueError("Expected the newly started VC3D process with protocol v2")
         project = str(ct.parent / "ink-cube.vcproj")
-        self.request("project.create", path=project, volume=str(ct))
+        extra = {} if surfaces is None else dict(store=str(surfaces[0]))
+        self.request("project.create", path=project, volume=str(ct), **extra)
         self.request("volume.open", path=project)
         base = self.request("volume.list")["currentVolumeId"]
         task = self.request("volume.attach", location=str(ink), tags=["role:overlay"])
@@ -117,10 +118,35 @@ class Viewer:
             or abs(layer["opacity"] - 0.6) > 1e-4
         ):
             raise RuntimeError("Check the active volume and overlay in VC3D")
-        return dict(project=project, version=hello["version"], active=True)
+        report = dict(project=project, version=hello["version"], active=True)
+        if surfaces is not None:
+            _, ids = surfaces
+            deadline = time.monotonic() + 35
+            while True:
+                available = self.request("segments.list")
+                if not available.get("loading"):
+                    break
+                if time.monotonic() > deadline:
+                    raise RuntimeError("The new surfaces have not loaded")
+                time.sleep(0.1)
+            if set(ids) != {x["id"] for x in available["segments"] if x["bound"]}:
+                raise RuntimeError("Check surface binding in the new project")
+            self.request("segments.activate", segmentId=ids[0])
+            intersections = self.request("viewer.set_intersects", surfaceIds=[ids[0]])
+            if (
+                self.request("state.get")["activeSurface"]["id"] != ids[0]
+                or ids[0] not in intersections["surfaceIds"]
+            ):
+                raise RuntimeError("The first candidate is not active")
+            report.update(
+                surfaces=len(ids),
+                active_surface=ids[0],
+                intersection_views=intersections["appliedToViewers"],
+            )
+        return report
 
 
-def launch(command, ct, ink, tmp, offscreen):
+def launch(command, ct, ink, tmp, offscreen, surfaces=None):
     address = tmp / "viewer"
     settings = tmp / "config"
     settings.mkdir()
@@ -149,7 +175,7 @@ def launch(command, ct, ink, tmp, offscreen):
             sock.settimeout(45)
             sock.connect(str(address))
             with sock.makefile("rb") as stream:
-                report = Viewer(sock, stream).show(proc.pid, ct, ink)
+                report = Viewer(sock, stream).show(proc.pid, ct, ink, surfaces)
         print(json.dumps(report), flush=True)
         if not offscreen:
             proc.wait()
@@ -169,15 +195,29 @@ def main():
     parser.add_argument(
         "--offscreen", action="store_true", help="Prepare and check the project without a display"
     )
-    args = parser.parse_args()
-    command = (
-        [str(args.vc3d.resolve())] if args.vc3d else [str(args.appimage.resolve()), "VC3D"]
+    choose = parser.add_mutually_exclusive_group()
+    choose.add_argument(
+        "--peak", type=int, help="Also trace this 1-based Ink Cube peak in the review"
     )
+    choose.add_argument("--hunt", type=Path, help="Also load this folder of Ink Hunt grids")
+    parser.add_argument(
+        "--writer", type=Path, help="Optional ink-store helper compiled with ink_store"
+    )
+    args = parser.parse_args()
+    attach = args.peak is not None or args.hunt is not None
+    if attach != (args.writer is not None) or (attach and not args.appimage):
+        parser.error("Use --peak or --hunt together with --writer and the extracted --appimage")
+    command = [str(args.vc3d.resolve())] if args.vc3d else [str(args.appimage.resolve()), "VC3D"]
     if not os.access(command[0], os.X_OK) or not Path(command[0]).is_file():
         parser.error("Choose an executable VC3D build supporting Agent Bridge v2")
     ct, ink = prepare(args.review, args.out.resolve())
+    surfaces = None
+    if attach:
+        from .ink_store import create
+
+        surfaces = create(args.review, ct, args.appimage, args.writer, args.hunt, args.peak)
     with tempfile.TemporaryDirectory(prefix="sl-", dir="/tmp") as name:
-        launch(command, ct, ink, Path(name), args.offscreen)
+        launch(command, ct, ink, Path(name), args.offscreen, surfaces)
 
 
 if __name__ == "__main__":
