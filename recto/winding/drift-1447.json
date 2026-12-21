@@ -1,0 +1,788 @@
+{
+  "fan": {
+    "summary": {
+      "registered": {
+        "pooled": {
+          "n": 17063,
+          "within1": 2782,
+          "within2": 5114,
+          "within4": 8171,
+          "within8": 10491,
+          "multiple4": 30,
+          "single2": 4760,
+          "single4": 7390
+        },
+        "mean": {
+          "within1": 0.1628187193126129,
+          "within2": 0.29939588630980957,
+          "within4": 0.4786837157497339,
+          "within8": 0.6150972695113613,
+          "multiple4": 0.0018135844470770516,
+          "single2": 0.2782997173267967,
+          "single4": 0.43209891628424324
+        }
+      },
+      "atlas": {
+        "pooled": {
+          "n": 668363,
+          "within1": 361763,
+          "within2": 451906,
+          "within4": 497036,
+          "within8": 538167,
+          "multiple4": 823,
+          "single2": 412315,
+          "single4": 447539
+        },
+        "mean": {
+          "within1": 0.5298099778056109,
+          "within2": 0.6622476147456647,
+          "within4": 0.7290888583257531,
+          "within8": 0.7920015730134004,
+          "multiple4": 0.001310426245505057,
+          "single2": 0.5949967811257921,
+          "single4": 0.6460588723581506
+        }
+      }
+    },
+    "grids": 80,
+    "changes": {
+      "valid": 23401862,
+      "measured": 22473315,
+      "damped": 1175432,
+      "restored": 763
+    },
+    "most_passes": 13,
+    "run_file_sha256": "4b7bcfef28d0fe56a82976e1e393505bf141a3df3cc18e3f2ab361fd201a0c0b",
+    "targets": {
+      "w058": {
+        "n": 5922,
+        "within1": 1026,
+        "within2": 1856,
+        "within4": 2872,
+        "within8": 3596,
+        "multiple4": 4,
+        "single2": 1794,
+        "best2": "fan-0020.tifxyz",
+        "single4": 2736,
+        "best4": "fan-0020.tifxyz"
+      },
+      "w060": {
+        "n": 5694,
+        "within1": 901,
+        "within2": 1676,
+        "within4": 2731,
+        "within8": 3487,
+        "multiple4": 1,
+        "single2": 1577,
+        "best2": "fan-0016.tifxyz",
+        "single4": 2527,
+        "best4": "fan-0016.tifxyz"
+      },
+      "w062": {
+        "n": 5447,
+        "within1": 855,
+        "within2": 1582,
+        "within4": 2568,
+        "within8": 3408,
+        "multiple4": 25,
+        "single2": 1389,
+        "best2": "fan-0023.tifxyz",
+        "single4": 2127,
+        "best4": "fan-0023.tifxyz"
+      },
+      "atlas-15-386": {
+        "n": 38476,
+        "within1": 18118,
+        "within2": 24779,
+        "within4": 28404,
+        "within8": 30841,
+        "multiple4": 8,
+        "single2": 22495,
+        "best2": "fan-0018.tifxyz",
+        "single4": 25700,
+        "best4": "fan-0018.tifxyz"
+      },
+      "atlas-15-389": {
+        "n": 33409,
+        "within1": 13806,
+        "within2": 17470,
+        "within4": 19260,
+        "within8": 21434,
+        "multiple4": 140,
+        "single2": 16827,
+        "best2": "fan-0039.tifxyz",
+        "single4": 18477,
+        "best4": "fan-0039.tifxyz"
+      },
+      "atlas-15-391": {
+        "n": 38060,
+        "within1": 19947,
+        "within2": 25839,
+        "within4": 28735,
+        "within8": 31497,
+        "multiple4": 9,
+        "single2": 23334,
+        "best2": "fan-0015.tifxyz",
+        "single4": 25593,
+        "best4": "fan-0015.tifxyz"
+      },
+      "atlas-15-392": {
+        "n": 39411,
+        "within1": 31722,
+        "within2": 36641,
+        "within4": 37983,
+        "within8": 38399,
+        "multiple4": 11,
+        "single2": 36626,
+        "best2": "fan-0008.tifxyz",
+        "single4": 37919,
+        "best4": "fan-0008.tifxyz"
+      },
+      "atlas-15-393": {
+        "n": 50774,
+        "within1": 27178,
+        "within2": 36647,
+        "within4": 40899,
+        "within8": 42967,
+        "multiple4": 0,
+        "single2": 31689,
+        "best2": "fan-0031.tifxyz",
+        "single4": 34558,
+        "best4": "fan-0031.tifxyz"
+      },
+      "atlas-15-395": {
+        "n": 56892,
+        "within1": 31264,
+        "within2": 39396,
+        "within4": 42620,
+        "within8": 45048,
+        "multiple4": 39,
+        "single2": 39300,
+        "best2": "fan-0013.tifxyz",
+        "single4": 42334,
+        "best4": "fan-0013.tifxyz"
+      },
+      "atlas-15-397": {
+        "n": 34460,
+        "within1": 8655,
+        "within2": 13074,
+        "within4": 16827,
+        "within8": 22700,
+        "multiple4": 62,
+        "single2": 8537,
+        "best2": "fan-0023.tifxyz",
+        "single4": 10519,
+        "best4": "fan-0023.tifxyz"
+      },
+      "atlas-15-398": {
+        "n": 36652,
+        "within1": 22609,
+        "within2": 26817,
+        "within4": 29176,
+        "within8": 32858,
+        "multiple4": 102,
+        "single2": 19937,
+        "best2": "fan-0046.tifxyz",
+        "single4": 20792,
+        "best4": "fan-0046.tifxyz"
+      },
+      "atlas-15-411": {
+        "n": 50112,
+        "within1": 35755,
+        "within2": 43358,
+        "within4": 46120,
+        "within8": 47344,
+        "multiple4": 144,
+        "single2": 43155,
+        "best2": "fan-0022.tifxyz",
+        "single4": 45764,
+        "best4": "fan-0022.tifxyz"
+      },
+      "atlas-15-415": {
+        "n": 49014,
+        "within1": 13821,
+        "within2": 19174,
+        "within4": 23257,
+        "within8": 28297,
+        "multiple4": 0,
+        "single2": 14631,
+        "best2": "fan-0010.tifxyz",
+        "single4": 17385,
+        "best4": "fan-0010.tifxyz"
+      },
+      "atlas-15-436": {
+        "n": 20700,
+        "within1": 7112,
+        "within2": 9001,
+        "within4": 9695,
+        "within8": 10309,
+        "multiple4": 43,
+        "single2": 5299,
+        "best2": "fan-0020.tifxyz",
+        "single4": 5595,
+        "best4": "fan-0020.tifxyz"
+      },
+      "atlas-15-442": {
+        "n": 51584,
+        "within1": 29533,
+        "within2": 36441,
+        "within4": 40550,
+        "within8": 44362,
+        "multiple4": 134,
+        "single2": 35674,
+        "best2": "fan-0017.tifxyz",
+        "single4": 39469,
+        "best4": "fan-0017.tifxyz"
+      },
+      "atlas-15-443": {
+        "n": 37068,
+        "within1": 19561,
+        "within2": 23973,
+        "within4": 26320,
+        "within8": 28727,
+        "multiple4": 53,
+        "single2": 17114,
+        "best2": "fan-0007.tifxyz",
+        "single4": 18563,
+        "best4": "fan-0007.tifxyz"
+      },
+      "atlas-15-510": {
+        "n": 47616,
+        "within1": 31571,
+        "within2": 37599,
+        "within4": 39667,
+        "within8": 40684,
+        "multiple4": 0,
+        "single2": 37599,
+        "best2": "fan-0009.tifxyz",
+        "single4": 39667,
+        "best4": "fan-0009.tifxyz"
+      },
+      "atlas-15-526": {
+        "n": 40935,
+        "within1": 19959,
+        "within2": 25689,
+        "within4": 29305,
+        "within8": 32294,
+        "multiple4": 1,
+        "single2": 25689,
+        "best2": "fan-0003.tifxyz",
+        "single4": 29305,
+        "best4": "fan-0003.tifxyz"
+      },
+      "atlas-15-532": {
+        "n": 43200,
+        "within1": 31152,
+        "within2": 36008,
+        "within4": 38218,
+        "within8": 40406,
+        "multiple4": 77,
+        "single2": 34409,
+        "best2": "fan-0012.tifxyz",
+        "single4": 35899,
+        "best4": "fan-0012.tifxyz"
+      }
+    }
+  },
+  "holo": {
+    "summary": {
+      "registered": {
+        "pooled": {
+          "n": 17063,
+          "within1": 2455,
+          "within2": 4545,
+          "within4": 7230,
+          "within8": 9241,
+          "multiple4": 17,
+          "single2": 4249,
+          "single4": 6555
+        },
+        "mean": {
+          "within1": 0.14369543874638865,
+          "within2": 0.2660568063732668,
+          "within4": 0.4238397373093729,
+          "within8": 0.5422864258216366,
+          "multiple4": 0.0010278564486338752,
+          "single2": 0.2484041596764357,
+          "single4": 0.3835003237836732
+        }
+      },
+      "atlas": {
+        "pooled": {
+          "n": 668363,
+          "within1": 232243,
+          "within2": 284406,
+          "within4": 311087,
+          "within8": 342169,
+          "multiple4": 312,
+          "single2": 273723,
+          "single4": 296630
+        },
+        "mean": {
+          "within1": 0.34026072421055187,
+          "within2": 0.41756274108123775,
+          "within4": 0.4578062345099747,
+          "within8": 0.5065893490577011,
+          "multiple4": 0.0004890164171098014,
+          "single2": 0.40326518134251305,
+          "single4": 0.4380468815540756
+        }
+      }
+    },
+    "grids": 80,
+    "changes": {
+      "valid": 4934768,
+      "measured": 4834575,
+      "damped": 11051,
+      "restored": 2334
+    },
+    "most_passes": 13,
+    "run_file_sha256": "56647b4e84855bb22d05a4d6cc819095af390a4f73970bce770db57c0dc0d25e",
+    "targets": {
+      "w058": {
+        "n": 5922,
+        "within1": 883,
+        "within2": 1611,
+        "within4": 2386,
+        "within8": 2892,
+        "multiple4": 2,
+        "single2": 1583,
+        "best2": "PHerc1447_008_w+44",
+        "single4": 2330,
+        "best4": "PHerc1447_008_w+44"
+      },
+      "w060": {
+        "n": 5694,
+        "within1": 831,
+        "within2": 1571,
+        "within4": 2597,
+        "within8": 3401,
+        "multiple4": 1,
+        "single2": 1449,
+        "best2": "PHerc1447_002_w+46",
+        "single4": 2336,
+        "best4": "PHerc1447_002_w+46"
+      },
+      "w062": {
+        "n": 5447,
+        "within1": 741,
+        "within2": 1363,
+        "within4": 2247,
+        "within8": 2948,
+        "multiple4": 14,
+        "single2": 1217,
+        "best2": "PHerc1447_009_w+48",
+        "single4": 1889,
+        "best4": "PHerc1447_009_w+48"
+      },
+      "atlas-15-386": {
+        "n": 38476,
+        "within1": 16075,
+        "within2": 21718,
+        "within4": 24613,
+        "within8": 27094,
+        "multiple4": 55,
+        "single2": 20891,
+        "best2": "PHerc1447_006_w+47",
+        "single4": 23259,
+        "best4": "PHerc1447_006_w+47"
+      },
+      "atlas-15-389": {
+        "n": 33409,
+        "within1": 14616,
+        "within2": 18355,
+        "within4": 20668,
+        "within8": 22894,
+        "multiple4": 69,
+        "single2": 17842,
+        "best2": "PHerc1447_026_w+54",
+        "single4": 20008,
+        "best4": "PHerc1447_026_w+54"
+      },
+      "atlas-15-391": {
+        "n": 38060,
+        "within1": 22107,
+        "within2": 28626,
+        "within4": 31541,
+        "within8": 32965,
+        "multiple4": 19,
+        "single2": 28626,
+        "best2": "PHerc1447_001_w+45",
+        "single4": 31504,
+        "best4": "PHerc1447_001_w+45"
+      },
+      "atlas-15-392": {
+        "n": 39411,
+        "within1": 28121,
+        "within2": 31721,
+        "within4": 32679,
+        "within8": 32980,
+        "multiple4": 3,
+        "single2": 31721,
+        "best2": "PHerc1447_000_w+43",
+        "single4": 32670,
+        "best4": "PHerc1447_000_w+43"
+      },
+      "atlas-15-393": {
+        "n": 50774,
+        "within1": 22509,
+        "within2": 29035,
+        "within4": 31706,
+        "within8": 33129,
+        "multiple4": 0,
+        "single2": 28974,
+        "best2": "PHerc1447_027_w+51",
+        "single4": 31463,
+        "best4": "PHerc1447_027_w+51"
+      },
+      "atlas-15-395": {
+        "n": 56892,
+        "within1": 878,
+        "within2": 1144,
+        "within4": 1427,
+        "within8": 2940,
+        "multiple4": 0,
+        "single2": 1140,
+        "best2": "PHerc1447_021_w+42",
+        "single4": 1335,
+        "best4": "PHerc1447_021_w+42"
+      },
+      "atlas-15-397": {
+        "n": 34460,
+        "within1": 4909,
+        "within2": 7401,
+        "within4": 9604,
+        "within8": 13594,
+        "multiple4": 14,
+        "single2": 7370,
+        "best2": "PHerc1447_009_w+48",
+        "single4": 9208,
+        "best4": "PHerc1447_009_w+48"
+      },
+      "atlas-15-398": {
+        "n": 36652,
+        "within1": 0,
+        "within2": 8,
+        "within4": 148,
+        "within8": 1636,
+        "multiple4": 0,
+        "single2": 8,
+        "best2": "PHerc1447_080_w+40",
+        "single4": 148,
+        "best4": "PHerc1447_080_w+40"
+      },
+      "atlas-15-411": {
+        "n": 50112,
+        "within1": 34777,
+        "within2": 40815,
+        "within4": 42743,
+        "within8": 43779,
+        "multiple4": 39,
+        "single2": 40743,
+        "best2": "PHerc1447_019_w+50",
+        "single4": 42450,
+        "best4": "PHerc1447_019_w+50"
+      },
+      "atlas-15-415": {
+        "n": 49014,
+        "within1": 13691,
+        "within2": 18074,
+        "within4": 21003,
+        "within8": 24464,
+        "multiple4": 0,
+        "single2": 9239,
+        "best2": "PHerc1447_080_w+40",
+        "single4": 10653,
+        "best4": "PHerc1447_080_w+40"
+      },
+      "atlas-15-436": {
+        "n": 20700,
+        "within1": 13,
+        "within2": 56,
+        "within4": 126,
+        "within8": 1118,
+        "multiple4": 0,
+        "single2": 56,
+        "best2": "PHerc1447_008_w+44",
+        "single4": 82,
+        "best4": "PHerc1447_008_w+44"
+      },
+      "atlas-15-442": {
+        "n": 51584,
+        "within1": 7877,
+        "within2": 9230,
+        "within4": 10126,
+        "within8": 11805,
+        "multiple4": 54,
+        "single2": 9229,
+        "best2": "PHerc1447_020_w+34",
+        "single4": 10055,
+        "best4": "PHerc1447_020_w+34"
+      },
+      "atlas-15-443": {
+        "n": 37068,
+        "within1": 11133,
+        "within2": 12685,
+        "within4": 13531,
+        "within8": 15788,
+        "multiple4": 37,
+        "single2": 12641,
+        "best2": "PHerc1447_073_w+36",
+        "single4": 13387,
+        "best4": "PHerc1447_073_w+36"
+      },
+      "atlas-15-510": {
+        "n": 47616,
+        "within1": 18202,
+        "within2": 21435,
+        "within4": 22672,
+        "within8": 22940,
+        "multiple4": 0,
+        "single2": 21435,
+        "best2": "PHerc1447_024_w+26",
+        "single4": 22672,
+        "best4": "PHerc1447_024_w+26"
+      },
+      "atlas-15-526": {
+        "n": 40935,
+        "within1": 15476,
+        "within2": 19562,
+        "within4": 22394,
+        "within8": 25228,
+        "multiple4": 12,
+        "single2": 19551,
+        "best2": "PHerc1447_018_w+28",
+        "single4": 22374,
+        "best4": "PHerc1447_018_w+28"
+      },
+      "atlas-15-532": {
+        "n": 43200,
+        "within1": 21859,
+        "within2": 24541,
+        "within4": 26106,
+        "within8": 29815,
+        "multiple4": 10,
+        "single2": 24257,
+        "best2": "PHerc1447_023_w+27",
+        "single4": 25362,
+        "best4": "PHerc1447_023_w+27"
+      }
+    }
+  },
+  "fan_vs_holo": {
+    "atlas": {
+      "single2": {
+        "avg": [
+          0.5949967811257921,
+          0.40326518134251305
+        ],
+        "wins_ties_losses": [
+          14,
+          0,
+          2
+        ],
+        "pooled_hits": [
+          412315,
+          273723
+        ]
+      },
+      "single4": {
+        "avg": [
+          0.6460588723581506,
+          0.4380468815540756
+        ],
+        "wins_ties_losses": [
+          14,
+          0,
+          2
+        ],
+        "pooled_hits": [
+          447539,
+          296630
+        ]
+      },
+      "within1": {
+        "avg": [
+          0.5298099778056109,
+          0.34026072421055187
+        ],
+        "wins_ties_losses": [
+          14,
+          0,
+          2
+        ],
+        "pooled_hits": [
+          361763,
+          232243
+        ]
+      },
+      "within2": {
+        "avg": [
+          0.6622476147456647,
+          0.41756274108123775
+        ],
+        "wins_ties_losses": [
+          14,
+          0,
+          2
+        ],
+        "pooled_hits": [
+          451906,
+          284406
+        ]
+      },
+      "within4": {
+        "avg": [
+          0.7290888583257531,
+          0.4578062345099747
+        ],
+        "wins_ties_losses": [
+          14,
+          0,
+          2
+        ],
+        "pooled_hits": [
+          497036,
+          311087
+        ]
+      },
+      "within8": {
+        "avg": [
+          0.7920015730134004,
+          0.5065893490577011
+        ],
+        "wins_ties_losses": [
+          14,
+          0,
+          2
+        ],
+        "pooled_hits": [
+          538167,
+          342169
+        ]
+      },
+      "multiple4": {
+        "avg": [
+          0.001310426245505057,
+          0.0004890164171098014
+        ],
+        "wins_ties_losses": [
+          10,
+          3,
+          3
+        ],
+        "pooled_hits": [
+          823,
+          312
+        ]
+      }
+    },
+    "registered": {
+      "single2": {
+        "avg": [
+          0.2782997173267967,
+          0.2484041596764357
+        ],
+        "wins_ties_losses": [
+          3,
+          0,
+          0
+        ],
+        "pooled_hits": [
+          4760,
+          4249
+        ]
+      },
+      "single4": {
+        "avg": [
+          0.43209891628424324,
+          0.3835003237836732
+        ],
+        "wins_ties_losses": [
+          3,
+          0,
+          0
+        ],
+        "pooled_hits": [
+          7390,
+          6555
+        ]
+      },
+      "within1": {
+        "avg": [
+          0.1628187193126129,
+          0.14369543874638865
+        ],
+        "wins_ties_losses": [
+          3,
+          0,
+          0
+        ],
+        "pooled_hits": [
+          2782,
+          2455
+        ]
+      },
+      "within2": {
+        "avg": [
+          0.29939588630980957,
+          0.2660568063732668
+        ],
+        "wins_ties_losses": [
+          3,
+          0,
+          0
+        ],
+        "pooled_hits": [
+          5114,
+          4545
+        ]
+      },
+      "within4": {
+        "avg": [
+          0.4786837157497339,
+          0.4238397373093729
+        ],
+        "wins_ties_losses": [
+          3,
+          0,
+          0
+        ],
+        "pooled_hits": [
+          8171,
+          7230
+        ]
+      },
+      "within8": {
+        "avg": [
+          0.6150972695113613,
+          0.5422864258216366
+        ],
+        "wins_ties_losses": [
+          3,
+          0,
+          0
+        ],
+        "pooled_hits": [
+          10491,
+          9241
+        ]
+      },
+      "multiple4": {
+        "avg": [
+          0.0018135844470770516,
+          0.0010278564486338752
+        ],
+        "wins_ties_losses": [
+          2,
+          1,
+          0
+        ],
+        "pooled_hits": [
+          30,
+          17
+        ]
+      }
+    }
+  }
+}

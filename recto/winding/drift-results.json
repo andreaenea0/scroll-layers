@@ -1,0 +1,1582 @@
+{
+  "corrected_vs_original": {
+    "sweep": {
+      "atlas": {
+        "single2": {
+          "avg": [
+            0.8146645831671736,
+            0.6987230933335998
+          ],
+          "wins_ties_losses": [
+            71,
+            0,
+            4
+          ],
+          "pooled_hits": [
+            827341,
+            703576
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.8830145213365599,
+            0.8929040328115903
+          ],
+          "wins_ties_losses": [
+            23,
+            0,
+            52
+          ],
+          "pooled_hits": [
+            886110,
+            893076
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.6755185630558953,
+            0.4205470964110222
+          ],
+          "wins_ties_losses": [
+            73,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            691086,
+            419737
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.8280333023522246,
+            0.7082848941214804
+          ],
+          "wins_ties_losses": [
+            71,
+            0,
+            4
+          ],
+          "pooled_hits": [
+            835809,
+            709869
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.9002197300199621,
+            0.9095671180721323
+          ],
+          "wins_ties_losses": [
+            25,
+            0,
+            50
+          ],
+          "pooled_hits": [
+            897506,
+            904329
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.9486125210657775,
+            0.958607801563884
+          ],
+          "wins_ties_losses": [
+            9,
+            4,
+            62
+          ],
+          "pooled_hits": [
+            936536,
+            944431
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.00725334671807086,
+            0.0002625324308559628
+          ],
+          "wins_ties_losses": [
+            46,
+            29,
+            0
+          ],
+          "pooled_hits": [
+            7741,
+            246
+          ]
+        }
+      },
+      "registered": {
+        "single2": {
+          "avg": [
+            0.43871626010935766,
+            0.4910781004602305
+          ],
+          "wins_ties_losses": [
+            4,
+            1,
+            32
+          ],
+          "pooled_hits": [
+            52573,
+            58939
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.6006841970238812,
+            0.6206424833612854
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            36
+          ],
+          "pooled_hits": [
+            71732,
+            74032
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.34051923448918237,
+            0.4150182601441097
+          ],
+          "wins_ties_losses": [
+            6,
+            0,
+            31
+          ],
+          "pooled_hits": [
+            42045,
+            51420
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.5872642580636176,
+            0.6570461249464151
+          ],
+          "wins_ties_losses": [
+            5,
+            0,
+            32
+          ],
+          "pooled_hits": [
+            72322,
+            80910
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.8132202839757332,
+            0.8401197876250728
+          ],
+          "wins_ties_losses": [
+            0,
+            0,
+            37
+          ],
+          "pooled_hits": [
+            99736,
+            102899
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.9265694721515662,
+            0.9345747257463065
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            36
+          ],
+          "pooled_hits": [
+            113545,
+            114484
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.006998944138807409,
+            0.0004795936121553891
+          ],
+          "wins_ties_losses": [
+            36,
+            1,
+            0
+          ],
+          "pooled_hits": [
+            827,
+            56
+          ]
+        }
+      },
+      "input": "sweep-results.json",
+      "outputs": {
+        "valid": 23918098,
+        "measured": 23918098,
+        "damped": 591861,
+        "restored": 171
+      }
+    },
+    "trace": {
+      "atlas": {
+        "single2": {
+          "avg": [
+            0.8438671626942024,
+            0.7128071120802086
+          ],
+          "wins_ties_losses": [
+            73,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            852937,
+            713239
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.9225289740443617,
+            0.9167395542447726
+          ],
+          "wins_ties_losses": [
+            55,
+            1,
+            19
+          ],
+          "pooled_hits": [
+            920209,
+            911453
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.6737678398126736,
+            0.4271277394038113
+          ],
+          "wins_ties_losses": [
+            73,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            694040,
+            424194
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.8564543487677543,
+            0.7226189413826031
+          ],
+          "wins_ties_losses": [
+            73,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            863839,
+            721982
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.9383119543740681,
+            0.9323985046287758
+          ],
+          "wins_ties_losses": [
+            52,
+            1,
+            22
+          ],
+          "pooled_hits": [
+            933491,
+            924677
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.9770888137795174,
+            0.9784025422168171
+          ],
+          "wins_ties_losses": [
+            30,
+            10,
+            35
+          ],
+          "pooled_hits": [
+            961438,
+            961983
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.006590930267663133,
+            0.0025033807040907665
+          ],
+          "wins_ties_losses": [
+            30,
+            40,
+            5
+          ],
+          "pooled_hits": [
+            6149,
+            1477
+          ]
+        }
+      },
+      "registered": {
+        "single2": {
+          "avg": [
+            0.5458116167117913,
+            0.5647219065441449
+          ],
+          "wins_ties_losses": [
+            11,
+            0,
+            26
+          ],
+          "pooled_hits": [
+            65831,
+            68191
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.710950126940033,
+            0.715918848422049
+          ],
+          "wins_ties_losses": [
+            13,
+            0,
+            24
+          ],
+          "pooled_hits": [
+            85367,
+            85931
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.40250648414767737,
+            0.4297638893039773
+          ],
+          "wins_ties_losses": [
+            9,
+            0,
+            28
+          ],
+          "pooled_hits": [
+            49759,
+            53260
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.6554296451793724,
+            0.6775647879283605
+          ],
+          "wins_ties_losses": [
+            9,
+            0,
+            28
+          ],
+          "pooled_hits": [
+            80645,
+            83450
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.8589877657840065,
+            0.8656763315886749
+          ],
+          "wins_ties_losses": [
+            10,
+            0,
+            27
+          ],
+          "pooled_hits": [
+            105284,
+            106089
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.955997770079128,
+            0.9584289206072464
+          ],
+          "wins_ties_losses": [
+            7,
+            1,
+            29
+          ],
+          "pooled_hits": [
+            117155,
+            117460
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.010434276189034463,
+            0.0044500597526321425
+          ],
+          "wins_ties_losses": [
+            36,
+            1,
+            0
+          ],
+          "pooled_hits": [
+            1261,
+            548
+          ]
+        }
+      },
+      "input": "sweep-results.json",
+      "outputs": {
+        "valid": 1454579,
+        "measured": 1454578,
+        "damped": 1017,
+        "restored": 58
+      }
+    },
+    "fan": {
+      "atlas": {
+        "single2": {
+          "avg": [
+            0.5949967811257921,
+            0.5248795034027395
+          ],
+          "wins_ties_losses": [
+            16,
+            0,
+            0
+          ],
+          "pooled_hits": [
+            412315,
+            363215
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.6460588723581506,
+            0.6466197663073362
+          ],
+          "wins_ties_losses": [
+            3,
+            0,
+            13
+          ],
+          "pooled_hits": [
+            447539,
+            447494
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.5298099778056109,
+            0.3565552837153006
+          ],
+          "wins_ties_losses": [
+            16,
+            0,
+            0
+          ],
+          "pooled_hits": [
+            361763,
+            242107
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.6622476147456647,
+            0.5848864615047411
+          ],
+          "wins_ties_losses": [
+            16,
+            0,
+            0
+          ],
+          "pooled_hits": [
+            451906,
+            398111
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.7290888583257531,
+            0.7293846111346252
+          ],
+          "wins_ties_losses": [
+            4,
+            1,
+            11
+          ],
+          "pooled_hits": [
+            497036,
+            496809
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.7920015730134004,
+            0.8037117595601443
+          ],
+          "wins_ties_losses": [
+            2,
+            0,
+            14
+          ],
+          "pooled_hits": [
+            538167,
+            546043
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.001310426245505057,
+            0.00015892275640539744
+          ],
+          "wins_ties_losses": [
+            13,
+            3,
+            0
+          ],
+          "pooled_hits": [
+            823,
+            106
+          ]
+        }
+      },
+      "registered": {
+        "single2": {
+          "avg": [
+            0.2782997173267967,
+            0.3123671931422269
+          ],
+          "wins_ties_losses": [
+            0,
+            0,
+            3
+          ],
+          "pooled_hits": [
+            4760,
+            5350
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.43209891628424324,
+            0.4428866009543797
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            7390,
+            7581
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.1628187193126129,
+            0.1762484219295589
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            2782,
+            3013
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.29939588630980957,
+            0.3326897049407447
+          ],
+          "wins_ties_losses": [
+            0,
+            0,
+            3
+          ],
+          "pooled_hits": [
+            5114,
+            5691
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.4786837157497339,
+            0.48777435781857764
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            8171,
+            8333
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.6150972695113613,
+            0.6184309713419911
+          ],
+          "wins_ties_losses": [
+            0,
+            1,
+            2
+          ],
+          "pooled_hits": [
+            10491,
+            10547
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.0018135844470770516,
+            0.0003592107590538296
+          ],
+          "wins_ties_losses": [
+            2,
+            0,
+            1
+          ],
+          "pooled_hits": [
+            30,
+            6
+          ]
+        }
+      },
+      "input": "fan-results.json",
+      "outputs": {
+        "valid": 23401862,
+        "measured": 22473315,
+        "damped": 1175432,
+        "restored": 763
+      }
+    },
+    "holo": {
+      "atlas": {
+        "single2": {
+          "avg": [
+            0.40326518134251305,
+            0.37236625431619585
+          ],
+          "wins_ties_losses": [
+            16,
+            0,
+            0
+          ],
+          "pooled_hits": [
+            273723,
+            252619
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.4380468815540756,
+            0.43991459958472423
+          ],
+          "wins_ties_losses": [
+            6,
+            0,
+            10
+          ],
+          "pooled_hits": [
+            296630,
+            297738
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.34026072421055187,
+            0.2612228099100336
+          ],
+          "wins_ties_losses": [
+            15,
+            1,
+            0
+          ],
+          "pooled_hits": [
+            232243,
+            177872
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.41756274108123775,
+            0.38570027602983953
+          ],
+          "wins_ties_losses": [
+            16,
+            0,
+            0
+          ],
+          "pooled_hits": [
+            284406,
+            262710
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.4578062345099747,
+            0.4585707902672186
+          ],
+          "wins_ties_losses": [
+            8,
+            0,
+            8
+          ],
+          "pooled_hits": [
+            311087,
+            311577
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.5065893490577011,
+            0.5073023773441098
+          ],
+          "wins_ties_losses": [
+            5,
+            0,
+            11
+          ],
+          "pooled_hits": [
+            342169,
+            342333
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.0004890164171098014,
+            0.00013183350483873493
+          ],
+          "wins_ties_losses": [
+            10,
+            6,
+            0
+          ],
+          "pooled_hits": [
+            312,
+            89
+          ]
+        }
+      },
+      "registered": {
+        "single2": {
+          "avg": [
+            0.2484041596764357,
+            0.28020039956483545
+          ],
+          "wins_ties_losses": [
+            0,
+            0,
+            3
+          ],
+          "pooled_hits": [
+            4249,
+            4800
+          ]
+        },
+        "single4": {
+          "avg": [
+            0.3835003237836732,
+            0.38691129895291865
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            6555,
+            6617
+          ]
+        },
+        "within1": {
+          "avg": [
+            0.14369543874638865,
+            0.1508819308652919
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            2455,
+            2583
+          ]
+        },
+        "within2": {
+          "avg": [
+            0.2660568063732668,
+            0.29780751713098164
+          ],
+          "wins_ties_losses": [
+            0,
+            0,
+            3
+          ],
+          "pooled_hits": [
+            4545,
+            5096
+          ]
+        },
+        "within4": {
+          "avg": [
+            0.4238397373093729,
+            0.4267793278856246
+          ],
+          "wins_ties_losses": [
+            1,
+            0,
+            2
+          ],
+          "pooled_hits": [
+            7230,
+            7284
+          ]
+        },
+        "within8": {
+          "avg": [
+            0.5422864258216366,
+            0.5415401162387957
+          ],
+          "wins_ties_losses": [
+            2,
+            0,
+            1
+          ],
+          "pooled_hits": [
+            9241,
+            9228
+          ]
+        },
+        "multiple4": {
+          "avg": [
+            0.0010278564486338752,
+            0.00023947383936921978
+          ],
+          "wins_ties_losses": [
+            2,
+            0,
+            1
+          ],
+          "pooled_hits": [
+            17,
+            4
+          ]
+        }
+      },
+      "input": "fan-results.json",
+      "outputs": {
+        "valid": 4934768,
+        "measured": 4834575,
+        "damped": 11051,
+        "restored": 2334
+      }
+    }
+  },
+  "reader": {
+    "count": 30,
+    "n": 15,
+    "o": {
+      "raw": {
+        "ap": 0.6091059770772486,
+        "auc": 0.5896635743710967,
+        "wins": 0,
+        "hits": 1018080
+      },
+      "corrected": {
+        "ap": 0.5297450771803409,
+        "auc": 0.5491821386822854,
+        "wins": 3,
+        "hits": 1018080
+      },
+      "fixed_normals": {
+        "ap": 0.5231129941259905,
+        "auc": 0.5470790963068607,
+        "wins": 2,
+        "hits": 1018080
+      }
+    },
+    "cases": [
+      {
+        "site": 0,
+        "winding": 35,
+        "nearest": 41.18890492637398,
+        "column": 36153,
+        "accepted": false
+      },
+      {
+        "site": 1,
+        "winding": 35,
+        "nearest": 86.0253440262582,
+        "column": 36601,
+        "accepted": false
+      },
+      {
+        "site": 2,
+        "winding": 35,
+        "nearest": 106.43003347216012,
+        "column": 32775,
+        "accepted": false
+      },
+      {
+        "site": 3,
+        "winding": 35,
+        "nearest": 57.44419117073853,
+        "column": 35915,
+        "accepted": false
+      },
+      {
+        "site": 4,
+        "winding": 35,
+        "nearest": 119.95448289360625,
+        "column": 33040,
+        "accepted": false
+      },
+      {
+        "site": 5,
+        "winding": 35,
+        "nearest": 44.221985249832585,
+        "column": 36388,
+        "accepted": false
+      },
+      {
+        "site": 6,
+        "winding": 39,
+        "nearest": 1.3829595641262709,
+        "column": 32628,
+        "motion": {
+          "valid": 125514,
+          "measured": 125514,
+          "damped": 11681,
+          "restored": 0,
+          "passes": 3,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 125514,
+        "supervised": 102063,
+        "ink": 42988,
+        "inside": 102063,
+        "unique": 89838,
+        "scores": {
+          "raw": {
+            "supported": 91227,
+            "ap": 0.7441714916279796,
+            "auc": 0.736661298583616
+          },
+          "corrected": {
+            "supported": 91227,
+            "ap": 0.5811227452536718,
+            "auc": 0.6472540989206567
+          },
+          "fixed_normals": {
+            "supported": 91227,
+            "ap": 0.5760218626063365,
+            "auc": 0.6394536289807338
+          }
+        }
+      },
+      {
+        "site": 7,
+        "winding": 39,
+        "nearest": 1.1280611453921199,
+        "column": 33568,
+        "motion": {
+          "valid": 147456,
+          "measured": 147456,
+          "damped": 19429,
+          "restored": 0,
+          "passes": 2,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 147456,
+        "supervised": 102271,
+        "ink": 39110,
+        "inside": 102271,
+        "unique": 89806,
+        "scores": {
+          "raw": {
+            "supported": 102271,
+            "ap": 0.617227010866477,
+            "auc": 0.7124304938796489
+          },
+          "corrected": {
+            "supported": 102271,
+            "ap": 0.5989685103421879,
+            "auc": 0.6644783883014527
+          },
+          "fixed_normals": {
+            "supported": 102271,
+            "ap": 0.5665953140227445,
+            "auc": 0.6275513932484358
+          }
+        }
+      },
+      {
+        "site": 8,
+        "winding": 39,
+        "nearest": 1.371978831388791,
+        "column": 34147,
+        "motion": {
+          "valid": 115690,
+          "measured": 115688,
+          "damped": 10941,
+          "restored": 0,
+          "passes": 3,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 115690,
+        "supervised": 85807,
+        "ink": 28740,
+        "inside": 85807,
+        "unique": 62612,
+        "scores": {
+          "raw": {
+            "supported": 57901,
+            "ap": 0.5959756624427248,
+            "auc": 0.5600917942124191
+          },
+          "corrected": {
+            "supported": 57901,
+            "ap": 0.37328267669068976,
+            "auc": 0.4863333908052432
+          },
+          "fixed_normals": {
+            "supported": 57901,
+            "ap": 0.34758337262394884,
+            "auc": 0.47468387675383683
+          }
+        }
+      },
+      {
+        "site": 9,
+        "winding": 39,
+        "nearest": 1.1879344503704898,
+        "column": 33583,
+        "motion": {
+          "valid": 127188,
+          "measured": 127188,
+          "damped": 11428,
+          "restored": 0,
+          "passes": 5,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 127188,
+        "supervised": 53799,
+        "ink": 23834,
+        "inside": 53799,
+        "unique": 46239,
+        "scores": {
+          "raw": {
+            "supported": 39266,
+            "ap": 0.5973524337247932,
+            "auc": 0.4461138341575283
+          },
+          "corrected": {
+            "supported": 39266,
+            "ap": 0.4612289167334436,
+            "auc": 0.402377162184166
+          },
+          "fixed_normals": {
+            "supported": 39266,
+            "ap": 0.4309684430617769,
+            "auc": 0.38384063525429046
+          }
+        }
+      },
+      {
+        "site": 10,
+        "winding": 40,
+        "nearest": 15.878637670917865,
+        "column": 32334,
+        "accepted": false
+      },
+      {
+        "site": 11,
+        "winding": 40,
+        "nearest": 2.159431878735188,
+        "column": 31016,
+        "motion": {
+          "valid": 147456,
+          "measured": 147456,
+          "damped": 9337,
+          "restored": 0,
+          "passes": 3,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 147456,
+        "supervised": 102400,
+        "ink": 38613,
+        "inside": 102400,
+        "unique": 97802,
+        "scores": {
+          "raw": {
+            "supported": 102400,
+            "ap": 0.6008640544990592,
+            "auc": 0.7109023149755979
+          },
+          "corrected": {
+            "supported": 102400,
+            "ap": 0.39283833893218495,
+            "auc": 0.47214094743021506
+          },
+          "fixed_normals": {
+            "supported": 102400,
+            "ap": 0.37457697254261213,
+            "auc": 0.4715913029253057
+          }
+        }
+      },
+      {
+        "site": 12,
+        "winding": 40,
+        "nearest": 3.1308075790988372,
+        "column": 30787,
+        "motion": {
+          "valid": 33050,
+          "measured": 33050,
+          "damped": 1722,
+          "restored": 0,
+          "passes": 2,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 33050,
+        "supervised": 94052,
+        "ink": 42137,
+        "inside": 94052,
+        "unique": 66575,
+        "scores": {
+          "raw": {
+            "supported": 19412,
+            "ap": 0.4865236289742537,
+            "auc": 0.5593789062886511
+          },
+          "corrected": {
+            "supported": 19412,
+            "ap": 0.4800059698099971,
+            "auc": 0.5578507959906449
+          },
+          "fixed_normals": {
+            "supported": 19412,
+            "ap": 0.4790772774716946,
+            "auc": 0.5578181365087215
+          }
+        }
+      },
+      {
+        "site": 13,
+        "winding": 40,
+        "nearest": 10.836292078541222,
+        "column": 28150,
+        "accepted": false
+      },
+      {
+        "site": 14,
+        "winding": 40,
+        "nearest": 2.9177991055460653,
+        "column": 29499,
+        "motion": {
+          "valid": 145454,
+          "measured": 145454,
+          "damped": 12620,
+          "restored": 0,
+          "passes": 3,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 145454,
+        "supervised": 83822,
+        "ink": 40897,
+        "inside": 83822,
+        "unique": 81674,
+        "scores": {
+          "raw": {
+            "supported": 82609,
+            "ap": 0.5289775286721443,
+            "auc": 0.42982978774368596
+          },
+          "corrected": {
+            "supported": 82609,
+            "ap": 0.4673195921771568,
+            "auc": 0.44563134977113195
+          },
+          "fixed_normals": {
+            "supported": 82609,
+            "ap": 0.455547559614994,
+            "auc": 0.44758690927870287
+          }
+        }
+      },
+      {
+        "site": 15,
+        "winding": 40,
+        "nearest": 0.9386515503333781,
+        "column": 28637,
+        "motion": {
+          "valid": 147118,
+          "measured": 147118,
+          "damped": 7614,
+          "restored": 0,
+          "passes": 2,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 147118,
+        "supervised": 83274,
+        "ink": 37510,
+        "inside": 83274,
+        "unique": 78697,
+        "scores": {
+          "raw": {
+            "supported": 82989,
+            "ap": 0.6825717182686768,
+            "auc": 0.6683566572032733
+          },
+          "corrected": {
+            "supported": 82989,
+            "ap": 0.6151262352275988,
+            "auc": 0.5988185876301937
+          },
+          "fixed_normals": {
+            "supported": 82989,
+            "ap": 0.6248591272026159,
+            "auc": 0.6030059093760063
+          }
+        }
+      },
+      {
+        "site": 16,
+        "winding": 41,
+        "nearest": 16.686890216298288,
+        "column": 24037,
+        "accepted": false
+      },
+      {
+        "site": 17,
+        "winding": 41,
+        "nearest": 0.7122548627749747,
+        "column": 27489,
+        "motion": {
+          "valid": 142682,
+          "measured": 142682,
+          "damped": 13422,
+          "restored": 0,
+          "passes": 2,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 142682,
+        "supervised": 102087,
+        "ink": 47489,
+        "inside": 102087,
+        "unique": 95534,
+        "scores": {
+          "raw": {
+            "supported": 97200,
+            "ap": 0.5923224263539262,
+            "auc": 0.5766093509848234
+          },
+          "corrected": {
+            "supported": 97200,
+            "ap": 0.49776692692179203,
+            "auc": 0.5515263399222944
+          },
+          "fixed_normals": {
+            "supported": 97200,
+            "ap": 0.5533871170025259,
+            "auc": 0.5946896979258546
+          }
+        }
+      },
+      {
+        "site": 18,
+        "winding": 41,
+        "nearest": 13.353483031957655,
+        "column": 29456,
+        "accepted": false
+      },
+      {
+        "site": 19,
+        "winding": 44,
+        "nearest": 0.9795632987374914,
+        "column": 16682,
+        "motion": {
+          "valid": 125046,
+          "measured": 125046,
+          "damped": 19477,
+          "restored": 0,
+          "passes": 4,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 125046,
+        "supervised": 100708,
+        "ink": 45940,
+        "inside": 100708,
+        "unique": 92966,
+        "scores": {
+          "raw": {
+            "supported": 91937,
+            "ap": 0.7737255471652661,
+            "auc": 0.746005922667616
+          },
+          "corrected": {
+            "supported": 91937,
+            "ap": 0.5795078437246111,
+            "auc": 0.6154096941675757
+          },
+          "fixed_normals": {
+            "supported": 91937,
+            "ap": 0.5816236215052959,
+            "auc": 0.6352345133025448
+          }
+        }
+      },
+      {
+        "site": 20,
+        "winding": 44,
+        "nearest": 0.6877010020158457,
+        "column": 16111,
+        "motion": {
+          "valid": 86661,
+          "measured": 86661,
+          "damped": 5538,
+          "restored": 0,
+          "passes": 2,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 86661,
+        "supervised": 99277,
+        "ink": 36999,
+        "inside": 99277,
+        "unique": 91960,
+        "scores": {
+          "raw": {
+            "supported": 55588,
+            "ap": 0.4719170049478054,
+            "auc": 0.4730940687711572
+          },
+          "corrected": {
+            "supported": 55588,
+            "ap": 0.3353702760964784,
+            "auc": 0.41944651023777624
+          },
+          "fixed_normals": {
+            "supported": 55588,
+            "ap": 0.32340839467346877,
+            "auc": 0.4062500839490966
+          }
+        }
+      },
+      {
+        "site": 21,
+        "winding": 44,
+        "nearest": 8.112137730338622,
+        "column": 16533,
+        "accepted": false
+      },
+      {
+        "site": 22,
+        "winding": 44,
+        "nearest": 0.599114016636173,
+        "column": 16939,
+        "motion": {
+          "valid": 147456,
+          "measured": 147456,
+          "damped": 15972,
+          "restored": 0,
+          "passes": 3,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 147456,
+        "supervised": 72049,
+        "ink": 29686,
+        "inside": 72049,
+        "unique": 69255,
+        "scores": {
+          "raw": {
+            "supported": 72049,
+            "ap": 0.8290798379958623,
+            "auc": 0.8739902008990037
+          },
+          "corrected": {
+            "supported": 72049,
+            "ap": 0.8564028134411712,
+            "auc": 0.8867337673695935
+          },
+          "fixed_normals": {
+            "supported": 72049,
+            "ap": 0.7990198335466776,
+            "auc": 0.8529292698779514
+          }
+        }
+      },
+      {
+        "site": 23,
+        "winding": 44,
+        "nearest": 0.8193226623433407,
+        "column": 17103,
+        "motion": {
+          "valid": 147376,
+          "measured": 147376,
+          "damped": 13834,
+          "restored": 0,
+          "passes": 3,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 147376,
+        "supervised": 51270,
+        "ink": 19590,
+        "inside": 51270,
+        "unique": 50107,
+        "scores": {
+          "raw": {
+            "supported": 51270,
+            "ap": 0.6250189421781507,
+            "auc": 0.584159742041394
+          },
+          "corrected": {
+            "supported": 51270,
+            "ap": 0.6802018954066423,
+            "auc": 0.7136123244311414
+          },
+          "fixed_normals": {
+            "supported": 51270,
+            "ap": 0.6833300995041172,
+            "auc": 0.7126364292168752
+          }
+        }
+      },
+      {
+        "site": 24,
+        "winding": 40,
+        "nearest": 32.47725621320337,
+        "column": 20560,
+        "accepted": false
+      },
+      {
+        "site": 25,
+        "winding": 40,
+        "nearest": 12.002728959262944,
+        "column": 32354,
+        "accepted": false
+      },
+      {
+        "site": 26,
+        "winding": 40,
+        "nearest": 1.2965611373149342,
+        "column": 30284,
+        "motion": {
+          "valid": 132708,
+          "measured": 132708,
+          "damped": 12084,
+          "restored": 0,
+          "passes": 5,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 132708,
+        "supervised": 57146,
+        "ink": 31282,
+        "inside": 57146,
+        "unique": 53074,
+        "scores": {
+          "raw": {
+            "supported": 56607,
+            "ap": 0.6605589942405364,
+            "auc": 0.628293777805613
+          },
+          "corrected": {
+            "supported": 56607,
+            "ap": 0.6970537360817111,
+            "auc": 0.6399671332905243
+          },
+          "fixed_normals": {
+            "supported": 56607,
+            "ap": 0.7207214072738846,
+            "auc": 0.663838176505897
+          }
+        }
+      },
+      {
+        "site": 27,
+        "winding": 40,
+        "nearest": 22.204904884875283,
+        "column": 25472,
+        "accepted": false
+      },
+      {
+        "site": 28,
+        "winding": 40,
+        "nearest": 6.035124347977636,
+        "column": 28380,
+        "accepted": false
+      },
+      {
+        "site": 29,
+        "winding": 40,
+        "nearest": 1.6473729113047757,
+        "column": 30003,
+        "motion": {
+          "valid": 108750,
+          "measured": 108750,
+          "damped": 16114,
+          "restored": 0,
+          "passes": 3,
+          "normal_fallback": 0
+        },
+        "accepted": true,
+        "valid_pixels": 108750,
+        "supervised": 31167,
+        "ink": 10397,
+        "inside": 31167,
+        "unique": 29809,
+        "scores": {
+          "raw": {
+            "supported": 15354,
+            "ap": 0.330303374201072,
+            "auc": 0.13903546535242267
+          },
+          "corrected": {
+            "supported": 15354,
+            "ap": 0.3299796808657781,
+            "auc": 0.13615158978167152
+          },
+          "fixed_normals": {
+            "supported": 15354,
+            "ap": 0.32997450923716626,
+            "auc": 0.13507648149865828
+          }
+        }
+      }
+    ]
+  }
+}

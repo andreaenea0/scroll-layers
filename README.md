@@ -28,6 +28,12 @@ On a [test defined before scoring](recto/winding/fan-plan.md), one exported grid
 
 ![Reference, Scroll Layers and HoloLock on one CT crop](evidence/fan-392-surface.png)
 
+## Inspect the fibers on a grid from any tracer
+
+The [optional CT correction](recto/winding/drift.md) preserves the input mask. It improves agreement with 176 of 182 ATLAS patch and method pairs on PHerc. 139 and PHerc. 1447. It also **reduces** agreement with the numbered surfaces and hurts Reader V4 on the multi-turn chart. Keep the original mesh.
+
+On [PHerc. 139 with matched M7 input](recto/winding/sweep-results.md), HerculeX Trace leads our cylindrical sweep by 71.28% to 69.87% mean single-grid coverage within two voxels of an ATLAS patch. With the correction our sweep reaches 81.47% and Trace reaches 84.39%. [Reproduce the CT comparisons at the median and the extremes](recto/winding/sweep-panels.md).
+
 ## Move a TIFXYZ onto its CT face
 
 [Try one public crop](recto/stack/refit.md#recreate-one-input-from-public-data) · [Compare three methods in surface and XY views](recto/stack/refit.md#same-scale-views) · [Measurements](recto/stack/refit.json)
