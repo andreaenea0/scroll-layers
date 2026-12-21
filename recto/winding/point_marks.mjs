@@ -69,9 +69,29 @@ function correct(g,marks) {
         for(let i=0;i<rows.length;i++)a+=weights[i]*rows[i][k];
         out[k]=Math.min(127,Math.max(0,a));
     }
+    // A height correction can extend slightly outside the volume. Clamping
+    // then changes a subcell mark's interpolated value. Project its three
+    // vertices onto the required value with the box constraints in place.
+    for(let i=0;i<marks.length;i++){
+        const p=poses[i];
+        for(let pass=0;pass<4;pass++){
+            const delta=marks[i][axis]-atMark(out,p);
+            if(Math.abs(delta)<1e-5)break;
+            let den=0;
+            for(let j=0;j<3;j++){
+                const v=out[p.indices[j]];
+                if(delta>0?v<127:v>0)den+=p.weights[j]**2;
+            }
+            if(!den)break;
+            for(let j=0;j<3;j++){
+                const k=p.indices[j];
+                out[k]=Math.max(0,Math.min(127,out[k]+p.weights[j]*delta/den));
+            }
+        }
+    }
     const result={...g,[key]:out};
     if(marks.some(p=>Math.abs(surfaceAt(result,p)-p[axis])>0.001)) {
-        throw Error("The surface would leave the crop at a mark");
+        throw Error("Cannot fit these marks within the cube. Move them farther apart.");
     }
     return result;
 }

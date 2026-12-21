@@ -13,6 +13,10 @@ A confirmation changes two things.
 1. Reweight Point Patch, the joint path and the tangent plane by their compatibility with each additional mark. Start with weights 0.60, 0.25 and 0.15. For each additional click with projected height error (e), multiply each weight by `0.02 + 0.98 exp(−0.5 (e/2.5)²)` and normalize.
 2. Enforce all marks on the actual triangulated surface. Solve a small linear system on their triangle weights, with a Gaussian displacement field of width 14 voxels and one basis function per mark. Reject incompatible constraints. A corrected mesh can have long edges. Count and review them. Only the original bounded patch has the six-voxel edge guarantee.
 
+## Boundary correction during the run
+
+The [initial run](https://github.com/andreaenea0/scroll-layers/blob/24327f397c9d7d39e89c3d7d1fdcb0cae1a4f983/recto/winding/point-marks.md) completed 139 A and stopped on 139 B. At one confirmation the annotated depth was 1 and clipping to the cube changed the fitted height to 1.19. We checked the resulting height residuals on that cube. We now restore the triangle constraint after clipping by distributing the residual over its unconstrained vertices. The evaluator's marks are spaced far enough apart for these triangles to be disjoint. No sample, mark, scoring rule or fitted parameter was changed. The new synthetic test includes depths 0 and 127. The other transfer scores have not been seen yet.
+
 ## Follow-up fixed on known data
 
 The one-point results for all eight cubes are known. We developed the additional marks on the same two 9B examples. An earlier longer-range correction hurt ink coverage there. With the local correction and reweighting, the two development cases reached 42/47 and 111/122 ink positions within two voxels, against 38/47 and 85/122 without extra marks on matched support. We have not run this follow-up on the other six at plan time. This is a new task on a familiar set.

@@ -294,6 +294,11 @@ function testMarks() {
     let failed=false;
     try{correct(g,[offsets,[64,80,64]]);}catch{failed=true;}
     if(!failed)throw Error("Ambiguous projected clicks");
+    for(const depth of [0,127]){
+        const p=[93,depth,58];
+        const target=correct(g,[offsets,p]);
+        if(Math.abs(surfaceAt(target,p)-depth)>0.001)throw Error("Subcell mark near face");
+    }
     return "Mark checks passed";
 }
 
