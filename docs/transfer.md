@@ -73,7 +73,7 @@ The first 24 windows were used for development. We [fixed the numerical sources 
 | Method | Mean | Median | 95th percentile | Over 4 | New over 4 | Over 8 | Rotation |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Standard Inpaint | 1.249 | 0.865 | 4.046 | 94 | 0 | 0 | 0° |
-| Rim consensus | 1.228 | 0.867 | 3.879 | 86 | 1 | 0 | 2.6° |
+| Rim consensus | 1.228 | 0.867 | 3.879 | 86 | 1 | 0 | 11.1° |
 | Full projection | 0.915 | 0.390 | 3.722 | 81 | 10 | 0 | 24.5° |
 | Damped transfer | 0.940 | 0.473 | 3.512 | 76 | 5 | 0 | 18.9° |
 | **Scroll Layers** | **0.506** | **0.282** | **1.732** | **15** | **2** | **0** | **26.1°** |

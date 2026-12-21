@@ -36,6 +36,9 @@ def grow(v, slabs):
             end = x[-8:] if side > 0 else x[:8]
             if not np.isfinite(end).any():
                 break
+            z = int(base[1][0]) + side * 192
+            if z < 0 or z + 192 > v.shape[0]:
+                break
             base = extend(v, base, up=side)
             if not np.isfinite(base[0]).any():
                 break
@@ -108,7 +111,11 @@ def largest(face):
     g, n = label(face)
     if n == 0:
         raise ValueError("No complete connected cells")
-    return g == 1 + np.bincount(g.ravel())[1:].argmax(), n
+    # Count in stripes so NumPy never widens the entire label image to int64.
+    counts = np.zeros(n + 1, dtype=np.int64)
+    for i in range(0, len(g), 64):
+        counts += np.bincount(g[i : i + 64].ravel(), minlength=n + 1)
+    return g == 1 + counts[1:].argmax(), n
 
 
 def connected(keep, report):
@@ -212,14 +219,14 @@ def main():
     inputs(parser)
     parser.add_argument("--build", action="store_true", help="Compile turns.cpp in place with c++")
     parser.add_argument(
-        "--slabs", type=int, default=2, help="Extra 192-slice slabs on each side, 0 to 26"
+        "--slabs", type=int, default=2, help="Extra 192-slice slabs on each side, 0 to 64"
     )
     parser.add_argument(
         "--tifxyz", action="store_true", help="Also write a review mesh in the public T2 frame"
     )
     args = parser.parse_args()
-    if args.out.exists() or not 0 <= args.slabs <= 26:
-        parser.error("Use a new directory and 0 to 26 slabs per side")
+    if args.out.exists() or not 0 <= args.slabs <= 64:
+        parser.error("Use a new directory and 0 to 64 slabs per side")
     if args.build:
         build()
     t = time.monotonic()

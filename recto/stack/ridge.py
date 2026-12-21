@@ -35,19 +35,19 @@ STEP = 3
 AXIS = np.arange(-11, 12, dtype=np.float32)
 
 
-def divide(q, d):
+def divide(q, d, step=STEP):
     """Refine the two triangles split along (0,0) to (1,1) of complete cells."""
     h, w = q.shape[:2]
-    ok = np.zeros(((h - 1) * STEP + 1, (w - 1) * STEP + 1), bool)
+    ok = np.zeros(((h - 1) * step + 1, (w - 1) * step + 1), bool)
     rows, cols = np.where(faces(q))
-    for i in range(STEP + 1):
-        for j in range(STEP + 1):
-            ok[rows * STEP + i, cols * STEP + j] = True
+    for i in range(step + 1):
+        for j in range(step + 1):
+            ok[rows * step + i, cols * step + j] = True
     rr, cc = np.where(ok)
-    r = np.minimum(rr // STEP, h - 2)
-    c = np.minimum(cc // STEP, w - 2)
-    u = (rr - r * STEP).astype(np.float32) / STEP
-    v = (cc - c * STEP).astype(np.float32) / STEP
+    r = np.minimum(rr // step, h - 2)
+    c = np.minimum(cc // step, w - 2)
+    u = (rr - r * step).astype(np.float32) / step
+    v = (cc - c * step).astype(np.float32) / step
     weights = [
         (0, 0, 1 - np.maximum(u, v)),
         (1, 1, np.minimum(u, v)),

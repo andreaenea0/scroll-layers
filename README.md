@@ -13,7 +13,24 @@ python -m pip install -r recto/flow/requirements.txt
 python -m recto.winding.unroll pilot --build --fetch ../cache --slabs 2 --tifxyz
 ```
 
-The smaller example gives 56.37 cm². Run from the repository root on Linux with Python 3.10+ and a C++17 compiler. [Check how the trace handles sheet contacts](recto/winding/unroll.md#how-to-inspect-a-point)
+The smaller example gives 56.37 cm². Run from the repository root on Linux with Python 3.10+ and a C++17 compiler. [Check how the trace handles sheet contacts](recto/winding/unroll.md#how-to-inspect-a-point) · [Planned ink signal test on the extended chart](recto/winding/chart-reader-plan.md)
+
+## Move a TIFXYZ onto its CT face
+
+[Try one public crop](recto/stack/refit.md#recreate-one-input-from-public-data) · [Compare three methods in surface and XY views](recto/stack/refit.md#same-scale-views) · [Measurements](recto/stack/refit.json)
+
+Use a single existing mesh with local CT or streamed PHerc. 139 and PHerc. 1447 scans. The command keeps the source intact. No M7 or flanking grids are required.
+
+```sh
+python -m recto.stack.refit source.tifxyz review --scroll 139 --fetch cache
+```
+
+| Interleaf input | HoloLock 0.5.1 | Scroll Layers |
+|---|---|---|
+| ![Original surface](evidence/refit-58-input-surface.png) | ![HoloLock surface](evidence/refit-58-hololock-surface.png) | ![Refitted surface](evidence/refit-58-refit-surface.png) |
+| ![Original in section](evidence/refit-58-input-xy.png) | ![HoloLock in section](evidence/refit-58-hololock-xy.png) | ![Refitted in section](evidence/refit-58-refit-xy.png) |
+
+Across 19 matched crops, **13,746 of 16,060** originally covered rays land within two voxels of an ATLAS-15k reference after refitting, compared with **11,410** on the input and **10,022** after HoloLock's default single-segment refinement. At four voxels the unchanged input leads by 44. [Check selection and limitations](recto/stack/refit.md#matched-crops).
 
 ## Inspect the gap at PHerc. 139, Z 3410
 
