@@ -18,7 +18,7 @@ python3 -m recto.winding.ink_841 check --fetch cache --weights cache/argus-v3.pt
 
 The [setup command](ink_setup.py) fetches 38 public Python files directly from Villa and checks each digest. Use a fresh environment without another installed copy of the `vesuvius` package. The minimal source tree skips the top-level data manager and its unrelated dependencies. After setup the source tree can be used offline.
 
-The check fetches the pinned model (~273 MB), umbilicus, public w00 reference files and CT chunks. It reconstructs a full development cube at z,y,x = (14208, 4032, 3456) and checks 33,734 trilinear queries against the lazy computation to tolerance 10⁻⁶. Scores cover all 16,777,216 voxels, including the boundary. The check writes a numerical report. Use a new output directory each time.
+The check fetches the pinned model (~273 MB), umbilicus, public w00 reference files and CT chunks. It reconstructs a full development cube at z,y,x = (14208, 4032, 3456) and checks 33,734 trilinear queries against the lazy computation to tolerance 10⁻⁶. Scores cover all 16,777,216 voxels, including the boundary. The check writes a numerical report. We verified zero discrepancy on two separate CPU environments, including a clean source download with this setup. Use a new output directory each time.
 
 ### Your own crop
 
