@@ -4,6 +4,8 @@ Can a classifier trained on photographs of other papyri tell two **already publi
 
 This plan precedes the recognition runs. We have inspected the public metadata, eligibility, alternatives, label counts, box geometry, orientations and crop counts. We have used some of these scrolls in other experiments. This is a new endpoint for the [existing Ink Cube predictor](ink-cube.md), evaluated on a small public set. It cannot certify human legibility.
 
+[Positive control and reproduction commands](ink-signs-control.md)
+
 ## Inputs
 
 Use the [HercuLabels signs](https://huggingface.co/datasets/Dreamskid/herculabels/tree/28ad8b002915d8a24047deaa267b8fc5b3dbdda1/letters/3d) and [catalogue](https://github.com/dreamskid/herculabels/blob/b08afb029450d8e4dfc5622f76b11527aaaefde2/README.md#letters-letters) by Yohann Tschudi with credit to each source below. Exclude PHerc. 846B because the Koenders source lacks a stated license. Keep every other row marked `sure` with exactly one candidate. Do not select by reader response, stroke coverage or the classifier. Six canvases give 52 signs and 229 within-canvas pairs with different identities.
