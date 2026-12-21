@@ -43,11 +43,21 @@ All 11,546 initial columns excluded those tiles at both endpoints. 1,143 have in
 | Score | Field | w058 | w060 | Balanced | Both right on a switch | Contrast order | Blank error |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Center | Original | 95.63% | 51.62% | 73.62% | 90 / 560 | 91.43% | 53.90% |
+| Center | Bridge | 91.78% | 42.31% | 67.04% | 132 / 560 | 75.54% | 75.67% |
 | Center | Rank | 87.58% | 68.19% | 77.88% | 311 / 560 | 89.82% | 51.46% |
 | Center | 70/30 | 90.73% | 64.01% | 77.37% | 245 / 560 | 92.14% | 51.68% |
 | Band | Original | 95.63% | 51.57% | 73.60% | 80 / 560 | 91.96% | 54.22% |
+| Band | Bridge | 97.38% | 43.65% | 70.51% | 60 / 560 | 85.54% | 72.11% |
 | Band | Rank | 82.59% | 70.93% | 76.76% | 344 / 560 | 87.50% | 54.47% |
 | Band | 70/30 | 90.81% | 66.05% | 78.43% | 287 / 560 | 92.68% | 53.68% |
+
+### Matched comparison with Bridge
+
+We also ran [ericnyt's Bridge on the same inputs](https://github.com/andreaenea0/scroll-layers/blob/6a7a9dad329374eacbc8972ecfc7b75193bdca5a/recto/winding/ink-pairs.md#matched-bridge-run). The comparison covered all 62 crops, 161,644 queries and 4,609 Bridge reader calls. Both pipelines used the same frozen Argus v3 reader, umbilicus, CPU precision, query grid and blending. Their geometry and intensity processing differ. The relevant comparison here is with **Original**. We developed Rank on these same columns.
+
+- Original increased balanced center accuracy from 67.04% to 73.62%. With the band maximum, accuracy rose from 70.51% to 73.60%. At 80% recall the center blank-partner error fell from 75.67% to 53.90%, still high.
+- Bridge won the stricter center test on pairs where the ink-bearing winding changes. It got both decisions right on 132 of 560 switches, versus 90 for Original. For the band, the counts were 60 and 80, respectively. Bridge also had higher band accuracy when w058 alone carried ink.
+- We only ran this comparison on the initial population. Bridge materialized all voxels while Original skipped unused levels. We make no speed claim from this run.
 
 ## What limits this test
 
