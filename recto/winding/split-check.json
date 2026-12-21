@@ -1,0 +1,457 @@
+{
+  "50": {
+    "native": {
+      "within_2": {
+        "total": 7519,
+        "neither": 4275,
+        "w46_only": 172,
+        "proposal_only": 71,
+        "both": 3001,
+        "midpoint": 2544,
+        "any_ridge": 3742
+      },
+      "over_2_to_8": {
+        "total": 3191,
+        "neither": 1944,
+        "w46_only": 151,
+        "proposal_only": 368,
+        "both": 728,
+        "midpoint": 904,
+        "any_ridge": 1467
+      },
+      "over_8": {
+        "total": 3691,
+        "neither": 1458,
+        "w46_only": 316,
+        "proposal_only": 1184,
+        "both": 733,
+        "midpoint": 1168,
+        "any_ridge": 2654
+      }
+    },
+    "fine": {
+      "within_2": {
+        "total": 6183,
+        "neither": 3743,
+        "w46_only": 154,
+        "proposal_only": 58,
+        "both": 2228,
+        "midpoint": 1853,
+        "any_ridge": 2867
+      },
+      "over_2_to_8": {
+        "total": 2438,
+        "neither": 1581,
+        "w46_only": 131,
+        "proposal_only": 234,
+        "both": 492,
+        "midpoint": 610,
+        "any_ridge": 1010
+      },
+      "over_8": {
+        "total": 2966,
+        "neither": 1316,
+        "w46_only": 267,
+        "proposal_only": 865,
+        "both": 518,
+        "midpoint": 832,
+        "any_ridge": 1975
+      }
+    },
+    "native_by_fine": {
+      "within_2": [
+        [
+          3291,
+          26,
+          19,
+          191
+        ],
+        [
+          36,
+          82,
+          0,
+          22
+        ],
+        [
+          17,
+          0,
+          20,
+          18
+        ],
+        [
+          399,
+          46,
+          19,
+          1997
+        ]
+      ],
+      "over_2_to_8": [
+        [
+          1430,
+          22,
+          26,
+          55
+        ],
+        [
+          25,
+          90,
+          1,
+          13
+        ],
+        [
+          38,
+          0,
+          173,
+          21
+        ],
+        [
+          88,
+          19,
+          34,
+          403
+        ]
+      ],
+      "over_8": [
+        [
+          1089,
+          33,
+          87,
+          30
+        ],
+        [
+          51,
+          169,
+          7,
+          29
+        ],
+        [
+          136,
+          5,
+          672,
+          45
+        ],
+        [
+          40,
+          60,
+          99,
+          414
+        ]
+      ]
+    }
+  },
+  "65": {
+    "native": {
+      "within_2": {
+        "total": 7519,
+        "neither": 3261,
+        "w46_only": 220,
+        "proposal_only": 101,
+        "both": 3937,
+        "midpoint": 3403,
+        "any_ridge": 4875
+      },
+      "over_2_to_8": {
+        "total": 3191,
+        "neither": 1497,
+        "w46_only": 206,
+        "proposal_only": 479,
+        "both": 1009,
+        "midpoint": 1270,
+        "any_ridge": 1953
+      },
+      "over_8": {
+        "total": 3691,
+        "neither": 1010,
+        "w46_only": 390,
+        "proposal_only": 1292,
+        "both": 999,
+        "midpoint": 1479,
+        "any_ridge": 3102
+      }
+    },
+    "fine": {
+      "within_2": {
+        "total": 6183,
+        "neither": 2962,
+        "w46_only": 196,
+        "proposal_only": 90,
+        "both": 2935,
+        "midpoint": 2512,
+        "any_ridge": 3750
+      },
+      "over_2_to_8": {
+        "total": 2438,
+        "neither": 1267,
+        "w46_only": 178,
+        "proposal_only": 303,
+        "both": 690,
+        "midpoint": 850,
+        "any_ridge": 1356
+      },
+      "over_8": {
+        "total": 2966,
+        "neither": 950,
+        "w46_only": 355,
+        "proposal_only": 950,
+        "both": 711,
+        "midpoint": 1064,
+        "any_ridge": 2361
+      }
+    },
+    "native_by_fine": {
+      "within_2": [
+        [
+          2458,
+          32,
+          22,
+          176
+        ],
+        [
+          44,
+          106,
+          0,
+          31
+        ],
+        [
+          19,
+          1,
+          35,
+          25
+        ],
+        [
+          441,
+          57,
+          33,
+          2703
+        ]
+      ],
+      "over_2_to_8": [
+        [
+          1082,
+          18,
+          29,
+          53
+        ],
+        [
+          23,
+          125,
+          1,
+          20
+        ],
+        [
+          55,
+          1,
+          227,
+          34
+        ],
+        [
+          107,
+          34,
+          46,
+          583
+        ]
+      ],
+      "over_8": [
+        [
+          720,
+          39,
+          68,
+          25
+        ],
+        [
+          66,
+          216,
+          8,
+          34
+        ],
+        [
+          123,
+          13,
+          750,
+          70
+        ],
+        [
+          41,
+          87,
+          124,
+          582
+        ]
+      ]
+    }
+  },
+  "80": {
+    "native": {
+      "within_2": {
+        "total": 7519,
+        "neither": 2354,
+        "w46_only": 241,
+        "proposal_only": 141,
+        "both": 4783,
+        "midpoint": 4194,
+        "any_ridge": 5839
+      },
+      "over_2_to_8": {
+        "total": 3191,
+        "neither": 1076,
+        "w46_only": 261,
+        "proposal_only": 572,
+        "both": 1282,
+        "midpoint": 1610,
+        "any_ridge": 2362
+      },
+      "over_8": {
+        "total": 3691,
+        "neither": 702,
+        "w46_only": 442,
+        "proposal_only": 1257,
+        "both": 1290,
+        "midpoint": 1711,
+        "any_ridge": 3381
+      }
+    },
+    "fine": {
+      "within_2": {
+        "total": 6183,
+        "neither": 2278,
+        "w46_only": 219,
+        "proposal_only": 116,
+        "both": 3570,
+        "midpoint": 3121,
+        "any_ridge": 4502
+      },
+      "over_2_to_8": {
+        "total": 2438,
+        "neither": 930,
+        "w46_only": 225,
+        "proposal_only": 385,
+        "both": 898,
+        "midpoint": 1121,
+        "any_ridge": 1695
+      },
+      "over_8": {
+        "total": 2966,
+        "neither": 655,
+        "w46_only": 429,
+        "proposal_only": 965,
+        "both": 917,
+        "midpoint": 1259,
+        "any_ridge": 2636
+      }
+    },
+    "native_by_fine": {
+      "within_2": [
+        [
+          1727,
+          30,
+          25,
+          158
+        ],
+        [
+          47,
+          118,
+          0,
+          36
+        ],
+        [
+          31,
+          2,
+          46,
+          32
+        ],
+        [
+          473,
+          69,
+          45,
+          3344
+        ]
+      ],
+      "over_2_to_8": [
+        [
+          736,
+          18,
+          35,
+          53
+        ],
+        [
+          24,
+          159,
+          1,
+          26
+        ],
+        [
+          66,
+          0,
+          281,
+          40
+        ],
+        [
+          104,
+          48,
+          68,
+          779
+        ]
+      ],
+      "over_8": [
+        [
+          452,
+          41,
+          59,
+          20
+        ],
+        [
+          58,
+          267,
+          7,
+          40
+        ],
+        [
+          101,
+          15,
+          738,
+          81
+        ],
+        [
+          44,
+          106,
+          161,
+          776
+        ]
+      ]
+    }
+  },
+  "geometry": {
+    "valid": 104361,
+    "meeting45": 103037,
+    "near45": {
+      "rays": 87225,
+      "present": 75315,
+      "close2": 108,
+      "close4": 272,
+      "mid2": 486
+    },
+    "apart": {
+      "rays": 15798,
+      "present": 14848,
+      "close2": 7526,
+      "close4": 9297,
+      "mid2": 3395
+    },
+    "bracketed": {
+      "rays": 15160,
+      "present": 14415,
+      "close2": 7521,
+      "close4": 9280,
+      "mid2": 3387
+    }
+  },
+  "in_bounds": {
+    "native": 14401,
+    "fine": 11630
+  },
+  "review": {
+    "groups": 1521,
+    "pairs": 20,
+    "eligible": 2966,
+    "represented": 496
+  }
+}

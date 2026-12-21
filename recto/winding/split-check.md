@@ -1,5 +1,7 @@
 # Where the public traces diverge on PHerc. 139
 
+[Results from both CT acquisitions and a paired VC3D review list](split-check-results.md)
+
 [mrluker’s report in Villa #3076](https://github.com/ScrollPrize/villa/issues/3076) identifies one block where the w046 trace separates from w045. Does the [earlier proposal between w045 and w047](README.md) pick up the same material there? We had already used this interval for development and measured [raw CT evidence on a different set of rays](fine.md). This is a local follow-up to the reported problem. No global ground truth is implied.
 
 ## Geometry already measured

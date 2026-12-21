@@ -130,6 +130,34 @@ def split(points):
         yield key, a, b, seq
 
 
+def sparse_chunk(url):
+    """Ask S3 for the full key if a range error has no XML body."""
+    error = None
+    for wait in [0, 7, 18] + [30] * 3:
+        if wait:
+            time.sleep(wait)
+        try:
+            with urllib.request.urlopen(url, timeout=45) as f:
+                if f.status != 200:
+                    raise ValueError("Check fallback key")
+                body = f.read(2097153)
+                if len(body) != 2097152:
+                    raise ValueError("Unexpected raw tile size")
+                return np.frombuffer(body, dtype="u1").reshape((128,) * 3)
+        except OSError as exc:
+            error = exc
+            if getattr(exc, "code", None) == 404:
+                response = exc.read(2048)
+                if b"<Code>NoSuchKey</Code>" in response:
+                    return None
+                if not response:
+                    continue
+                raise
+            if getattr(exc, "code", None) in (401, 403):
+                raise
+    raise error
+
+
 def read_range(url, a, b):
     start = a * 16384
     length = (b + 1 - a) * 16384
@@ -152,10 +180,13 @@ def read_range(url, a, b):
                 response = exc.read(2048)
                 if b"<Code>NoSuchKey</Code>" in response:
                     return np.zeros((b + 1 - a, 128, 128), "u1")
-                raise
+                block = sparse_chunk(url)
+                if block is None:
+                    return np.zeros((b + 1 - a, 128, 128), "u1")
+                return block[a : b + 1]
             if trial == 5 or code in (401, 403):
                 raise
-            time.sleep(2 ** (trial + 1))
+            time.sleep(min(44, 7 * 2**trial))
 
 
 def profiles(cache, data, source, workers=2, online=False):
@@ -290,6 +321,81 @@ def report(data, raw):
     return res
 
 
+def review(data, traces, folder, count=20):
+    """Provide one pair of review marks per connected disagreement group."""
+    import csv
+    import uuid
+
+    valid = (band(data) == 2) & traces["native"][:, 0] & traces["fine"][:, 0]
+    active = np.flatnonzero(valid)
+    if not len(active):
+        raise ValueError("No disagreements with both CT profiles available")
+    coords = data["index"]
+    order = 4 * types(traces["native"]) + types(traces["fine"])
+    shape = tuple(coords.max(0) + 1)
+    groups = []
+    for code in np.unique(order[active]):
+        ids = active[order[active] == code]
+        binary = np.zeros(shape, bool)
+        binary[tuple(coords[ids].T)] = True
+        component, n = ndi.label(binary)
+        labels = component[tuple(coords[ids].T)]
+        for label in range(1, n + 1):
+            members = ids[labels == label]
+            xy = coords[members]
+            center = xy.mean(0)
+            anchor = members[np.argmin(np.sum((xy - center) ** 2, axis=1))]
+            groups.append((len(members), int(code), int(anchor)))
+    groups.sort(key=lambda t: (-t[0], t[1], t[2]))
+    names = ("neither", "w046", "proposal", "both")
+    points = [{}, {}]
+    folder.mkdir(parents=True, exist_ok=False)
+    with (folder / "pairs.csv").open("x", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(
+            [
+                "rank",
+                "size",
+                "native_support",
+                "fine_support",
+                "distance_voxels",
+                "w046_x",
+                "w046_y",
+                "w046_z",
+                "proposal_x",
+                "proposal_y",
+                "proposal_z",
+            ]
+        )
+        for rank, (size, code, index) in enumerate(groups[:count], 1):
+            a = data["p"][index].astype(float)
+            b = a + data["d"][index] * data["prop"][index]
+            writer.writerow(
+                [rank, size, names[code // 4], names[code % 4], np.linalg.norm(b - a), *a, *b]
+            )
+            for i, vector in enumerate((a, b)):
+                points[i][str(rank)] = dict(p=vector.tolist(), creation_time=0, wind_a=None)
+    sets = {}
+    for i, (name, color) in enumerate(
+        [("PHerc. 139 w046", [0.18, 0.70, 1.0]), ("PHerc. 139 proposal", [1.0, 0.58, 0.08])]
+    ):
+        sets[str(i + 1)] = dict(
+            uuid=str(uuid.uuid4()),
+            name=name,
+            color=color,
+            points=points[i],
+            metadata=dict(winding_is_absolute=False),
+        )
+    doc = dict(vc_pointcollections_json_version="1", collections=sets)
+    (folder / "pairs.json").write_text(json.dumps(doc, indent=2, allow_nan=False) + "\n")
+    return dict(
+        groups=len(groups),
+        pairs=len(points[0]),
+        eligible=len(active),
+        represented=sum(g[0] for g in groups[:count]),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
@@ -298,7 +404,12 @@ def main():
     )
     parser.add_argument("--source", choices=["geometry", "native", "fine", "both"], default="both")
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=2)
+    parser.add_argument(
+        "--review", type=Path, help="New folder for paired VC3D marks from both scans"
+    )
     args = parser.parse_args()
+    if args.review and (args.source != "both" or args.review.exists()):
+        parser.error("--review requires both scans and a new output directory")
     args.cache.mkdir(parents=True, exist_ok=True)
     data = positions(args.cache, args.fetch)
     if args.source == "geometry":
@@ -309,7 +420,11 @@ def main():
         for k in GRID
         if args.source in {k, "both"}
     }
-    print(json.dumps(report(data, raw), allow_nan=False))
+    result = report(data, raw)
+    if args.review:
+        traces = {k: evidence(data, *v) for k, v in raw.items()}
+        result["review"] = review(data, traces, args.review)
+    print(json.dumps(result, allow_nan=False))
 
 
 if __name__ == "__main__":
