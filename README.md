@@ -2,7 +2,7 @@
 
 **Find ink directly in a raw 3D scan, trace a sheet from one point or repair a damaged mesh.** These CPU tools work with Vesuvius Challenge public data and VC3D.
 
-[Try 3D ink](recto/winding/ink-cube.md) · [Inspect a cube in 3D](recto/winding/ink-cube.md#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Trace one sheet](#try-one-point) · [Real CT comparisons](recto/winding/fan-panels.md) · [VC3D example](examples/PHerc0211.zip) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+[Try 3D ink](recto/winding/ink-cube.md) · [Open CT and ink in VC3D](recto/winding/ink-cube.md#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Trace one sheet](#try-one-point) · [Real CT comparisons](recto/winding/fan-panels.md) · [VC3D example](examples/PHerc0211.zip) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 
 ## 3D ink without an input surface
 
@@ -16,6 +16,8 @@ Ink Cube predicts one score per voxel from a 256³ CT crop and a direction from 
 We developed on w00 and scored the two other segments after freezing the method. Some contrast persists away from the annotated sheet. Treat this as a way to find candidate regions. [All tiles, limitations and depth profiles](recto/winding/ink-841.md) · [Reproduce a dense cube](recto/winding/ink-cube.md#quick-check-on-pherc-841)
 
 On [40,000 positions from PHerc. 1447](recto/winding/ink-1447.md), the same model reached 0.79418 point AUC and 0.78999 band AUC. It trails RectoInk 16 on the reported band measure. At 80% recall on the surface, half the probes away from positive origins still triggered.
+
+[**Try the overlay in VC3D**](recto/winding/ink-cube.md#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d). Generate a CPU prediction and open the CT and score in a separate project. The [native overlay](recto/winding/ink-cube.md#show-the-score-over-the-original-ct-in-vc3d) also works in full-volume voxel coordinates. We recovered all 912,384 expected pixel values across 11 planes with the VC3D renderer.
 
 ### Which sheet carries the ink?
 

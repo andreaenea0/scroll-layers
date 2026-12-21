@@ -2,7 +2,7 @@
 
 Give the predictor one **256 × 256 × 256 uint8** crop and the displacement from the scroll axis at its center. It returns one float32 score per voxel in the same frame. It needs no seed, surface model, previous result, ink label or registered segment. The orientation hint is the only external spatial input. At 9.366 μm the crop spans 2.398 mm.
 
-[OME-Zarr and VC3D](#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Results on all 60,213 points](ink-841.md) · [Depth and transfer test](ink-profiles.md)
+[Generate the review](#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Open VC3D](#open-a-new-vc3d-project-with-the-score-already-attached) · [Overlay on the full scan](#show-the-score-over-the-original-ct-in-vc3d) · [Results on all 60,213 points](ink-841.md) · [Depth and transfer test](ink-profiles.md)
 
 ## Quick check on PHerc. 841
 
@@ -32,7 +32,7 @@ python3 -m recto.winding.ink_volume review --demo-841 --fetch cache --weights ca
 
 Open `review/cube.ome.zarr` in a viewer that supports OME-Zarr 0.4. Toggle **Raw CT** and **Argus v3 score**. Start at a point in `peaks.csv`. Use the local columns for the cropped array and the first x, y, z columns in the original scan. Follow both sides of the response in successive XY slices before placing a surface anchor.
 
-- For VC3D, open an **isolated copy** of the matching volume, acquisition `20250821151531` for the demo. Load `review/review.json` as a point collection. Loading can replace existing annotations. These are native XYZ voxel coordinates. Check where the sheet actually is before using one for a [one-point trace](disk.md).
+- For optional point markers in VC3D, open an **isolated copy** of the matching volume, acquisition `20250821151531` for the demo. Load `review/review.json` as a point collection. Loading can replace existing annotations. These are native XYZ voxel coordinates. Check where the sheet actually is before using one for a [one-point trace](disk.md).
 - Each point is a maximum after Gaussian smoothing with σ = 1.35 voxels, within a 13³ neighborhood. The smoothed score must be at least 0.5. We exclude the outer 16 voxels on each side and keep points at least 32 voxels apart. If none pass, the CSV contains just a header and there is no point collection. The filter only selects inspection locations. It leaves all scores unchanged.
 - The volume contains two float32 channels in c,z,y,x order, chunked 1 × 64 × 64 × 64. CT values retain the original 0–255 scale. Scores are in [0,1]. The NGFF transform places local index zero at the physical scan offset in micrometers. The channels have separate display windows.
 - The 12 demo markers are suggestions. High responses can arise from an adjacent sheet, echoes or false detections. No transcription or reading accuracy is implied.
@@ -45,7 +45,46 @@ python3 -m recto.winding.ink_volume local-review --zarr-array scan.zarr/0 \
   --radial 0.6564557002793346 0.7543645760312241 --weights cache/argus-v3.pth
 ```
 
-**Check.** We reopened the exported demo through Zarr, confirmed all 16,777,216 CT values, checked each marker against the CSV and verified the physical transform. The score channel matched the lazy calculation exactly at 33,734 trilinear queries. This validates the arrays and coordinates. We have not verified the demo in a graphical VC3D session. Run `python3 -m unittest recto.winding.test_ink_volume` for the synthetic round trip.
+**Check.** We reopened the exported demo through Zarr, confirmed all 16,777,216 CT values, checked each marker against the CSV and verified the physical transform. The score channel matched the lazy calculation exactly at 33,734 trilinear queries. This validates the arrays and coordinates. See the separate [VC3D project check](#open-a-new-vc3d-project-with-the-score-already-attached) below. Run `python3 -m unittest recto.winding.test_ink_volume` for the synthetic round trip.
+
+### Open a new VC3D project with the score already attached
+
+After creating the review, use an executable Linux VC3D AppImage with Agent Bridge v2. This opens a separate viewer in a fresh project. The CT remains the base volume and the score is a magenta overlay. Lower the opacity to zero to see the CT alone.
+
+```sh
+python3 -m recto.winding.ink_view review local-review --appimage /path/to/VC3D.AppImage
+```
+
+- **Coordinates in this project are local**, 0 to 255 along each axis. Use the local columns in `peaks.csv`. Add the XYZ offset in `local-review/coordinates.json` before using points on the full scan. The native `review.json` markers belong to the full scan.
+- Keep the new directory together. Reopen `local-review/ink-cube.vcproj` and select `ink.zarr` under Overlay volume if needed. Use `--offscreen` for a display-free project creation and attachment check. An extracted `AppRun` can replace the AppImage. A standalone executable uses `--vc3d /path/to/VC3D`.
+- The [launcher](ink_view.py) starts its own VC3D process with a private local [Agent Bridge](https://github.com/ScrollPrize/villa/blob/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer/apps/VC3D/agent_bridge/SPEC.md) and isolated settings. It checks the process ID and protocol, creates a new project and object store, attaches the scalar overlay and checks that the original CT is still active. The command waits for the new window to close. Existing projects and annotation stores are left alone.
+- We tested the PHerc. 841 demo **offscreen on VC3D f7756c7**. The project reopened in a second process with the CT active and its own writable store available. Changing the overlay opacity from 0 to 0.6 changed 130,084 pixels by more than three intensity levels in at least one channel of a 396 × 341 XY view. Returning to opacity 0 restored the original view exactly. This checks the display path separately from the numerical overlay test below.
+
+### Show the score over the original CT in VC3D
+
+Convert an existing review to a sparse, single-channel Zarr overlay. This takes no inference and does not load or edit any point collection. For the PHerc. 841 demo above run
+
+```sh
+python3 -m recto.winding.ink_overlay review ph841-ink.zarr
+```
+
+1. In a VC3D project with **PHerc. 841, acquisition 20250821151531**, keep the native CT active. Use **File → Attach Volume** and select the new `ph841-ink.zarr` folder. An optional tag is `role:overlay`. Attaching adds a reference to the project. Keep the folder in place.
+2. Select this volume as an **overlay**. Use intensity as alpha, a contrasting color, opacity around 0.6 and a display window from 1 to 255. Enter **3584, 4160, 14336** in the XYZ Focus field, or use one of the absolute positions in `review/peaks.csv`. Toggle the overlay while stepping through XY slices. Leave the CT as the base volume.
+3. For other local reviews, pass the matching native uint8 ZYX array using `--scan /path/to/scan.zarr/0`. The converter checks every raw CT voxel against the original review before writing. It refuses to overwrite an existing destination.
+
+The [converter](ink_overlay.py) stores a plain Zarr v2 array at `0` with the full native scan shape and fills only the chunks intersecting the review. This works in voxel coordinates even when the CT lacks physical transforms. A black value of 0 means unmeasured. Use (byte − 1) / 254 for measured values. The original float32 scores in the review remain available for numerical work. Read small slices only. Materializing the full array in memory could require more than a terabyte.
+
+#### Check the placement with Volume Cartographer
+
+We ran the [official renderer](https://github.com/ScrollPrize/villa/tree/f7756c758c450880389ca0e48acc0d3a95b43099/volume-cartographer) from the Linux VC3D AppImage dated November 3, 2026. **912,384 of 912,384 pixels matched exactly**. The [check](ink_overlay_check.py) writes a flat TIFXYZ sampling grid with pixel centers at integer scan positions, renders 11 planes at 29-voxel intervals and checks 288 × 288 pixels on each. Nine planes cut through the measured region. Two outside it were entirely zero. This tests placement and the renderer. An exact match here says nothing about whether a particular high score represents ink.
+
+```sh
+python3 -m recto.winding.ink_overlay_check review ph841-ink.zarr --appimage /path/to/VC3D.AppImage
+```
+
+An extracted `AppRun` also works. Alternatively use `--renderer /path/to/vc_render_tifxyz`. The overlay has no physical scale transform, so the renderer can warn about unknown physical units. All sampling here is in native voxels. See also the [viewer placement rules](https://github.com/ScrollPrize/villa/blob/728f25be9a086c530cfaed82836b3da0036dc1db/volume-cartographer/apps/VC3D/volume_viewers/ViewerSampling.cpp#L156-L194).
+
+On the demo, the array has shape (19400, 7703, 7703) and native origin (14208, 4032, 3456) for the measured crop, in ZYX order. All 16,777,216 encoded measurements were in the expected region, with a two-voxel shell of zeros around it. The maximum absolute quantization error was 0.001969. All 64 raw 64³ chunks matched the expected C-order bytes. The data occupy 16 MiB plus metadata. A [separate test](test_ink_overlay.py) checks a crop offset from the chunk grid on all three axes.
 
 ### Your own crop
 
