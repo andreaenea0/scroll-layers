@@ -4,6 +4,8 @@
 
 **[Run the PHerc. 841 demo](recto/winding/hunt-demo.md)** · [Use your own scan](recto/winding/ink-hunt.md#local-use) · [Return saved edits](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) · [Compare real CT sections](#inspect-the-material) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 
+**[Trace one point in a local browser](recto/winding/point-web.md)** · [Download the HTML tool](https://github.com/andreaenea0/scroll-layers/raw/refs/heads/main/recto/winding/point-patch.html). Inspect eight public CT examples or your own 128³ block. Compare paths where they diverge, add marks on the same layer and export the corrected surface for VC3D. No installation or model weights.
+
 After [installing the CPU dependencies](recto/winding/hunt-demo.md#install), run from this repository's root. The command checks the public inputs and writes the CT, ink volume and native TIFXYZ surfaces to a new folder.
 
 ```sh

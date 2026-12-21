@@ -1,5 +1,7 @@
 # Trace one native 128³ CT cube from one point
 
+[Open the local browser tool](point-web.md) · [Interactive corrections](point-marks-results.md)
+
 [Point Patch](point-patch.md) can now use a single native 128³ chunk. This version runs in JavaScript, with no neural network. It takes only the raw CT bytes and an integer point on the desired layer. It returns a 32 × 32 regular grid in **native cube coordinates**. Check any extrapolation near a tear, boundary or bend. An edge bound constrains slopes and cannot establish sheet identity.
 
 [Results on all eight cubes](point-128-results.md)

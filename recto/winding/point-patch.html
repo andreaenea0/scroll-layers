@@ -1,0 +1,1500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; worker-src blob:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Point Patch · Scroll Layers</title>
+<style>
+:root{color-scheme:dark;--bg:#101317;--line:#323941;--ink:#efefeb;--dim:#b8c0c6;--sea:#68ded7;--amber:#fdbd6d;--slate:#191e24}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--ink);font:14px/1.48 system-ui,sans-serif}
+header,footer,.work{max-width:1340px;margin:auto;padding:0 24px}
+header{height:60px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+h1{font-size:21px;letter-spacing:-.4px;margin:0;font-weight:650}h2{font-size:15px;margin:0 0 9px;font-weight:650}
+p{margin:5px 0 8px}a{color:var(--sea)}button,select,input{font:inherit;color:inherit;min-width:0}
+button,select,input[type=text],input[type=number]{background:#252c33;border:1px solid #49545e;padding:8px 10px;border-radius:5px}
+button{cursor:pointer;font-weight:550;line-height:1.35}button:hover:not(:disabled),select:hover{border-color:var(--sea)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}button.primary{color:#082526;background:var(--sea);border-color:var(--sea)}
+button:disabled,select:disabled,input:disabled{opacity:.42;cursor:default}
+input[type=range]{accent-color:var(--sea);width:100%;margin:0}input[type=checkbox]{accent-color:var(--sea);vertical-align:-2px}
+.subtle,small{color:var(--dim);font-size:12px}strong{font-weight:620}.subtle b{color:var(--ink)}.mono,output{font:13px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.brand{font-size:11px;letter-spacing:1.8px;font-weight:680;color:var(--sea);text-transform:uppercase}
+.right{margin-left:auto}.work{display:grid;grid-template-columns:minmax(0,1fr) 335px;gap:25px;padding-top:18px}
+.view{min-width:0;align-self:start;position:sticky;top:10px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>select{flex:1}
+.bar{margin-bottom:10px}.bar .mono{color:var(--sea)}.bar label{font-size:12px}
+#quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:auto;max-width:min(100%,max(525px,calc(100vh - 222px)))}
+figure{min-width:0;margin:0;background:#090b0d;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+figcaption{display:flex;align-items:center;gap:8px;padding:4px 10px;background:#1a2026;font-size:12px;height:29px;font-weight:570}
+figure input[type=range]{height:19px;width:calc(100% - 18px);display:block;margin:4px auto}
+canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:manipulation}
+#flat{image-rendering:pixelated}.empty{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:12%;color:var(--dim);font-size:14px}
+.landing{min-height:450px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:7px;background:#0e1114}
+.intro{max-width:445px;padding:25px}.intro h2{font-size:28px;line-height:1.2;font-weight:550;letter-spacing:-.8px;margin:14px 0}
+.intro p{line-height:1.6;color:var(--dim);margin-bottom:16px}.intro button{padding:10px 15px}
+[hidden]{display:none!important}.side>section{padding:13px 0;border-top:1px solid var(--line)}.side>section:first-child{padding-top:0;border-top:none}
+.btnline{display:flex;gap:7px;margin:7px 0}.btnline button{flex:1;font-size:13px}
+.full{width:100%;margin:3px 0}.status{border-left:3px solid var(--sea);padding:8px 10px;background:#1c272b;margin:8px 0;font-size:13px}
+.warn{color:var(--amber);border-color:var(--amber)}.blue{color:var(--sea)}.pink{color:#ee80d2}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:12px;color:var(--dim)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:currentColor}
+.coord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.coord label{color:var(--dim);font-size:12px}.coord input{width:100%;padding:5px 6px}
+#originFields input,#volume{font:13px ui-monospace,monospace}
+summary{cursor:pointer;font-size:13px;font-weight:570;padding:5px 0}details p{font-size:13px;color:var(--dim)}
+footer{margin-top:15px;padding-top:15px;padding-bottom:24px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+table{font-size:12px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:4px}th:first-child,td:first-child{text-align:left}
+#busy{color:var(--sea)}code{overflow-wrap:anywhere}
+@media(max-width:850px){.work{grid-template-columns:1fr;gap:15px}.view{position:static}#quad{max-width:100%}.landing{min-height:0}.work,footer,header{padding-left:12px;padding-right:12px}.brand{letter-spacing:.5px}.side{max-width:560px;width:100%;margin:auto}header{gap:9px}.intro h2{font-size:23px}.bar{flex-wrap:wrap}.empty{padding:3%;font-size:12px}figcaption{font-size:11px;padding:4px 5px}}
+</style>
+</head>
+<body>
+<header><span class="brand">Scroll Layers</span><h1>Point Patch</h1><span class="right subtle" id="busy" aria-live="polite">Local CPU</span></header>
+<main class="work">
+<div class="view">
+<div id="welcome" class="landing">
+<div class="intro">
+<span class="brand">128³ native CT</span>
+<h2>Follow a papyrus sheet from one point</h2>
+<p>Inspect three linked CT sections. Trace a layer, compare three alternatives and add a mark where the two disagree. Save the surface for VC3D.</p>
+<div class="row"><button id="demo" class="primary">Try PHerc. 9B</button><button id="openStart">Open my cube</button></div>
+<p class="subtle">The example downloads about 2 MB of public CT from GitHub. Local cubes stay on this device. No account or model weights are needed.</p>
+</div>
+</div>
+<div id="workspace" hidden>
+<div class="row bar"><span id="caseName" class="mono"></span><span class="right"></span><label><input id="overlay" type="checkbox" checked> Surface</label><label><input id="labels" type="checkbox"> Label points</label></div>
+<div id="quad">
+<figure>
+<figcaption>XY<output id="xyValue" class="right"></output></figcaption>
+<canvas id="xy" width="512" height="512" aria-label="XY view. Use coordinate inputs below for keyboard access."></canvas>
+
+<input type="range" min="0" max="127" value="64" id="xyRange" aria-label="Z voxel">
+</figure>
+<figure>
+<figcaption>XZ<output id="xzValue" class="right"></output></figcaption>
+<canvas id="xz" width="512" height="512" aria-label="XZ view. Use coordinate inputs below for keyboard access."></canvas>
+
+<input type="range" min="0" max="127" value="64" id="xzRange" aria-label="Y voxel">
+</figure>
+<figure>
+<figcaption>YZ<output id="yzValue" class="right"></output></figcaption>
+<canvas id="yz" width="512" height="512" aria-label="YZ view. Use coordinate inputs below for keyboard access."></canvas>
+
+<input type="range" min="0" max="127" value="64" id="yzRange" aria-label="X voxel">
+</figure>
+<figure>
+<figcaption>CT on surface<output id="flatValue" class="right"></output></figcaption>
+<canvas id="flat" width="124" height="124" aria-label="CT on surface view. Use coordinate inputs below for keyboard access." hidden></canvas>
+<div id="noFlat" class="empty">Trace a surface to inspect the CT layer along it.</div>
+<input type="range" min="-10" max="10" value="0" id="flatRange" aria-label="Offset voxel">
+</figure>
+</div>
+<div class="legend"><span class="blue">Crosshair</span><span class="warn">Trace and first mark</span><span id="inkKey" class="pink" hidden>Ink</span><span id="blankKey" hidden>Blank</span></div>
+<div class="row"><span class="subtle">Click to position. Scroll inside a view to move one slice.</span><label class="right subtle" for="gain">Contrast</label><input style="width:95px" type="range" min="0.5" max="3" step="0.1" value="1.5" id="gain"></div>
+<p class="subtle" id="coords"></p></div></div>
+<aside class="side">
+<section><h2>1 &nbsp; Open a cube</h2>
+<div class="row"><select id="samples" aria-label="Public CT sample"></select><button id="load">Load sample</button></div>
+<input type="file" id="local" accept=".npz,.npy,.raw,.bin" hidden>
+<button id="open" class="full">Open local file…</button>
+<details><summary>Inputs and privacy</summary>
+<p>Use a 128 × 128 × 128 unsigned byte CT in ZYX order. Open raw bytes, a C-order NPY or a NumPy NPZ with <code>ct</code>. Optional entries are <code>origin_zyx</code> (int64 or int32), and binary <code>sup</code> and <code>ink</code> masks.</p>
+<p>The sample buttons fetch a fixed public NPZ. The local-file button reads only the file you choose. This page sends no cubes, coordinates, predictions or usage reports. Use a current browser with raw deflate support for compressed samples.</p>
+</details>
+<div class="status" id="status" role="status">Choose a public example or a local cube.</div>
+</section>
+<section>
+<h2>2 &nbsp; Place a point</h2>
+<div class="coord"><label>X<input type="number" id="posX" min="0" max="127" value="64" step="1" disabled></label><label>Y<input type="number" id="posY" min="0" max="127" value="64" step="1" disabled></label><label>Z<input type="number" id="posZ" min="0" max="127" value="64" step="1" disabled></label></div>
+<button class="primary full" id="trace" disabled>Trace from crosshair</button>
+<div class="btnline"><button id="first" disabled>First point</button><button id="preset" disabled>Sample point</button></div>
+<div id="pointTip" class="subtle">Use a visible layer at least 7 voxels from each face of the cube. Tracing again resets extra marks.</div>
+</section>
+<section>
+<h2>3 &nbsp; Check continuity</h2>
+<label for="method" class="subtle">Surface to inspect</label><select id="method" class="full" aria-label="Displayed surface" disabled>
+<option value="fit">Current fit</option><option value="patch">Original Point Patch</option><option value="joint">One Point · joint</option><option value="plane">Tangent plane</option></select>
+<div class="btnline"><button id="suggest" disabled>Find disagreement</button><button id="confirm" disabled>Add mark</button></div>
+<div class="btnline"><button id="undo" disabled>Undo mark</button><button id="reset" disabled>Clear extras</button></div>
+<p id="report" class="subtle">Check the same side of the sheet in neighboring slices. Short edges can still jump between layers.</p>
+<div id="comparison" hidden></div>
+<details><summary>How to correct a trace</summary>
+<p>After tracing, choose Find disagreement to visit a place where two methods diverge. Move the crosshair to the same physical sheet and use Add mark. If the route is ambiguous, skip to another site. You can also add a mark anywhere inside the projected grid. In Export, you can choose a base and apply your marks to that surface instead. Without extra marks, the original joint path can miss the first point.</p>
+<p>Extra marks reweight three estimates and locally move the fit through the marks. Check the orange contour. The lower right shows CT sampled along the fitted surface. Its slider changes the normal offset toward increasing depth-axis coordinates. Black can mean missing CT. This view does not predict ink.</p>
+</details>
+</section>
+<section>
+<h2>4 &nbsp; Export to VC3D</h2>
+<details id="exportSettings"><summary>Volume and cube origin</summary>
+<label class="subtle" for="volume">Original volume ID</label><input class="full" id="volume" type="text" placeholder="Leave empty for no binding">
+<div class="coord" id="originFields"><label>Origin X<input id="originX" type="number" min="0" max="8388607" step="1" value="0"></label><label>Origin Y<input id="originY" type="number" min="0" max="8388607" step="1" value="0"></label><label>Origin Z<input id="originZ" type="number" min="0" max="8388607" step="1" value="0"></label></div>
+<p>Set the level-zero XYZ offset before exporting. A raw cube defaults to local coordinates. Check that the ID matches your scan.</p></details>
+<label for="fitMode" class="subtle">Base for Current fit</label>
+<select id="fitMode" class="full" disabled><option value="auto">Reweight from marks</option><option value="patch">Keep Point Patch</option><option value="joint">Keep One Point · joint</option><option value="plane">Keep tangent plane</option></select>
+<p id="frame" class="subtle"></p>
+<button class="full" id="save" disabled>Download current fit · ZIP</button>
+<p class="subtle">The archive contains the full proposed TIFXYZ square. Inspect edges, tears and empty space before use. Unzip it before opening in VC3D.</p>
+</section>
+</aside>
+</main>
+<canvas hidden id="raster" width="128" height="128"></canvas>
+<footer><span id="dataCredit"></span>
+<details><summary>Data, credits and license</summary>
+<p>Examples from <a href="https://github.com/Kaymue-commits/vesuvius-open-3d-ink-9um/tree/a6a2fde03cc93919e2978b3aa48a00f935891a20/data/samples" target="_blank" rel="noreferrer">Kaymue-commits</a>, derived from Vesuvius Challenge Open Data, CC BY-NC 4.0. Credit the scan and annotation teams, C. Thomas and S. Chicoineau. The samples contain model-assisted labels. Noncommercial research use. No sample data are embedded here.</p>
+<p>The joint comparison adapts <a href="https://github.com/Kapersky1337/one-point/tree/ba6eef2164b5d771637525a1cb017091282730b9" target="_blank" rel="noreferrer">Zeel Patel’s One Point</a> to native chunks. <a href="https://github.com/andreaenea0/scroll-layers" target="_blank" rel="noreferrer">Source and reproducible comparisons</a>. MIT license.</p><pre style="white-space:pre-wrap;font-size:11px">MIT License
+
+Copyright (c) 2026 andreaenea0
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+MIT License
+
+Copyright (c) 2026 Zeel Patel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre>
+</details></footer>
+
+<script id="math">
+// SPDX-License-Identifier: MIT
+// Native byte CT to surface geometry. All array coordinates are in Z,Y,X order.
+const clip = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
+
+function orient(a, seed) {
+    // Sum outer products of gradients in the 15-cubed seed neighborhood.
+    if (!(a instanceof Uint8Array) || a.length!==128**3 ||
+        !Array.isArray(seed) || seed.length!==3 ||
+        !seed.every(v=>Number.isInteger(v) && v>=7 && v<=120)) {
+        throw Error("Use a native 128³ byte cube with a seven-voxel seed margin");
+    }
+    const p0=seed[0]*16384+seed[1]*128+seed[2];
+    let A=0,B=0,C=0,D=0,E=0,F=0;
+    for (let z=-7;z<=7;z++) for (let y=-7;y<=7;y++) for (let x=-7;x<=7;x++) {
+        const p=p0+z*16384+y*128+x;
+        const u=(a[p+(z<7?16384:0)]-a[p-(z> -7?16384:0)])*(Math.abs(z)===7?1:0.5);
+        const v=(a[p+(y<7?128:0)]-a[p-(y> -7?128:0)])*(Math.abs(y)===7?1:0.5);
+        const w=(a[p+(x<7?1:0)]-a[p-(x> -7?1:0)])*(Math.abs(x)===7?1:0.5);
+        A+=u*u; B+=u*v; C+=u*w; D+=v*v; E+=v*w; F+=w*w;
+    }
+    let best=-1,n;
+    // Multiple initial vectors avoid an orthogonal starting direction.
+    for (let j=0;j<3;j++) {
+        let u=+(j===0),v=+(j===1),w=+(j===2),m=0;
+        for (let k=0;k<64;k++) {
+            const a=A*u+B*v+C*w,b=B*u+D*v+E*w,c=C*u+E*v+F*w;
+            m=Math.sqrt(a*a+b*b+c*c);
+            if (!m) break;
+            u=a/m; v=b/m; w=c/m;
+        }
+        if (m>best) { n=[u,v,w]; best=m; }
+    }
+    if (!best) throw Error("No contrast around seed");
+    const sizes=n.map(Math.abs),axis=sizes.indexOf(Math.max(...sizes));
+    const axes=[0,1,2];
+    axes[1]=axis; axes[axis]=1;
+    const offsets=axes.map(i=>seed[i]);
+    const step=axes.map(i=>[16384,128,1][i]);
+    const slope=[-n[axes[0]]/n[axis],-n[axes[2]]/n[axis]];
+    const aligned=new Uint8Array(128**3);
+    for(let i=0,k=0;i<128;i++) for(let j=0;j<128;j++) {
+        for(let l=0,q=i*step[0]+j*step[1];l<128;l++,q+=step[2]) aligned[k++]=a[q];
+    }
+    return {aligned,axes,offsets,slope,strength:best/(A+D+F)};
+}
+
+function kernel(sigma) {
+    const radius=Math.floor(sigma*4+0.5), w=new Float64Array(radius+1);
+    let sum=0;
+    for(let i=0;i<=radius;i++){
+        w[i]=Math.exp(-0.5*(i/sigma)**2);
+        sum+=i?2*w[i]:w[i];
+    }
+    for(let i=0;i<=radius;i++) w[i]/=sum;
+    return w;
+}
+
+function filterAt(a,n,stride,sigma,phase=0,pitch=1) {
+    // Symmetric Gaussian, half-sample reflection. Retain the requested phase.
+    const weight=kernel(sigma),r=weight.length-1;
+    const count=Math.floor((n-1-phase)/pitch)+1;
+    const out=new Float32Array(a.length/n*count);
+    const left=new Int32Array(count*r), right=new Int32Array(count*r);
+    const reflect=i=>i<0?-1-i:i>=n?2*n-1-i:i;
+    for(let j=0;j<count;j++){
+        const i=phase+j*pitch;
+        for(let k=1;k<=r;k++) {
+            left[j*r+k-1]=reflect(i-k)*stride;
+            right[j*r+k-1]=reflect(i+k)*stride;
+        }
+    }
+    for(let p=0,q=0;p<a.length;p+=n*stride) for(let j=0;j<count;j++){
+        const b=p+(phase+j*pitch)*stride;
+        if(stride>=16) {
+            for(let u=0;u<stride;u++) out[q+u]=weight[0]*a[b+u];
+            for(let k=1;k<=r;k++){
+                const v=p+left[j*r+k-1],w=p+right[j*r+k-1],f=weight[k];
+                for(let u=0;u<stride;u++)out[q+u]+=f*(a[v+u]+a[w+u]);
+            }
+            q+=stride;
+        } else {
+            for(let u=0;u<stride;u++) {
+                let v=weight[0]*a[b+u];
+                for(let k=1;k<=r;k++)v+=weight[k]*(a[p+u+left[j*r+k-1]]+a[p+u+right[j*r+k-1]]);
+                out[q++]=v;
+            }
+        }
+    }
+    return out;
+}
+
+function smoothed(v,sz,sy,sx) {
+    return filterAt(filterAt(filterAt(v,128,16384,sz),128,128,sy),128,1,sx);
+}
+
+function gridGeometry(data,axes,offsets,az,ax,dz,dx,nz,nx,sampleZ=1) {
+    const h=Math.floor((nz-1)/sampleZ)+1,w=nx;
+    const g={x:new Float32Array(w*h),y:new Float32Array(w*h),z:new Float32Array(w*h),
+             scale:[1/dx,1/(dz*sampleZ)],w,h,axes,seed:offsets};
+    const p=[g.z,g.y,g.x];
+    for(let i=0,k=0;i<h;i++)for(let j=0;j<w;j++,k++){
+        p[axes[0]][k]=az+i*dz*sampleZ;
+        p[axes[1]][k]=data[i*sampleZ*nx+j];
+        p[axes[2]][k]=ax+j*dx;
+    }
+    return g;
+}
+
+function makePlane(ctx,dz=4,dx=4) {
+    const {axes,offsets,slope}=ctx;
+    const [z,y,x]=offsets,az=z%dz,ax=x%dx,nz=Math.floor(128/dz),nx=Math.floor(128/dx);
+    const a=Float32Array.from({length:nz*nx},(_,k)=>clip(y+(az+Math.floor(k/nx)*dz-z)*slope[0]+(ax+k%nx*dx-x)*slope[1],0,127));
+    return gridGeometry(a,axes,offsets,az,ax,dz,dx,nz,nx);
+}
+
+function slopes(ctx,sigma=5.5) {
+    // Smooth only at the two-voxel sample locations, then gather a local
+    // normal field. The positive denominator makes the fitted slopes finite.
+    const [z,y,x]=ctx.offsets,sz=z%2,sx=x%2;
+    const a=filterAt(filterAt(filterAt(ctx.aligned,128,1,1.22,sx,2),128,8192,1.22,sz,2),128,64,1.22,0,2);
+    const dz=new Float32Array(64**3),dy=new Float32Array(64**3),dx=new Float32Array(64**3);
+    for(let i=0;i<a.length;i++){
+        const s=i>>12,t=(i>>6)&63,u=i&63;
+        const p=(a[i+(s<63?4096:0)]-a[i-(s?4096:0)])*(s===0||s===63?0.5:0.25);
+        const q=(a[i+(t<63?64:0)]-a[i-(t?64:0)])*(t===0||t===63?0.5:0.25);
+        const r=(a[i+(u<63?1:0)]-a[i-(u?1:0)])*(u===0||u===63?0.5:0.25);
+        dz[i]=p*q; dy[i]=q*q; dx[i]=r*q;
+    }
+    const pool=a=>filterAt(filterAt(filterAt(a,64,4096,sigma),64,64,sigma),64,1,sigma);
+    const p=pool(dz),q=pool(dy),r=pool(dx);
+    for(let i=0;i<a.length;i++){
+        const f=q[i]+2;
+        const d=Math.max(f,0.31*Math.sqrt(p[i]*p[i]+r[i]*r[i]+f*f));
+        p[i]/=-d; r[i]/=-d;
+    }
+    return {p,r};
+}
+
+function cosineFit(curvature=0.6) {
+    // Minimize squared edge residuals plus a squared Laplacian penalty,
+    // with natural boundary conditions on the four sides of a square.
+    const cos=new Float64Array(4096), inv=new Float64Array(4096);
+    const gain=new Float64Array(4096), freq=new Float64Array(64);
+    for(let i=0;i<64;i++) {
+        freq[i]=2-2*Math.cos(Math.PI*i/64);
+        for(let j=0;j<64;j++){
+            const t=Math.cos(Math.PI*(j+0.5)*i/64)*Math.sqrt((i?2:1)/64);
+            cos[i*64+j]=t;
+            inv[j*64+i]=t;
+        }
+    }
+    for(let i=1;i<4096;i++){
+        const v=freq[i>>6]+freq[i&63];
+        gain[i]=1/(v+curvature*v*v);
+    }
+    const temp=new Float64Array(4096);
+    function pass(a,b,m) {
+        for(let y=0;y<4096;y+=64)for(let k=0;k<64;k++){
+            let v=0;
+            for(let x=0;x<64;x++)v+=a[y+x]*m[k*64+x];
+            b[k*64+(y>>6)]=v;
+        }
+    }
+    return rhs=>{
+        pass(rhs,temp,cos);
+        pass(temp,rhs,cos);
+        for(let k=0;k<4096;k++)rhs[k]*=gain[k];
+        pass(rhs,temp,inv);
+        pass(temp,rhs,inv);
+    };
+}
+
+function integrate(ctx, field, iterations=12) {
+    const {offsets,slope}=ctx,[z,y,x]=offsets;
+    const r0=z>>1,c0=x>>1,anchor=r0*64+c0;
+    const fit=cosineFit();
+    const a=Float64Array.from({length:4096},(_,k)=>y+2*((k>>6)-r0)*slope[0]+2*((k&63)-c0)*slope[1]);
+    const p=new Float64Array(4096),q=new Float64Array(4096),rhs=new Float64Array(4096);
+    for(let iter=0;iter<iterations;iter++) {
+        for(let k=0;k<4096;k++){
+            const f=clip(a[k]*0.5,0,63),i=Math.min(62,Math.floor(f)),d=f-i;
+            const b=(k>>6)*4096+i*64+(k&63);
+            p[k]=(1-d)*field.p[b]+d*field.p[b+64];
+            q[k]=(1-d)*field.r[b]+d*field.r[b+64];
+        }
+        rhs.fill(0);
+        for(let k=0;k<4096;k++){
+            if(k>=64){
+                const e=a[k]-a[k-64],v=e+clip(p[k]+p[k-64]-e,-3.4,3.4);
+                rhs[k]+=v; rhs[k-64]-=v;
+            }
+            if(k&63){
+                const e=a[k]-a[k-1],v=e+clip(q[k]+q[k-1]-e,-3.4,3.4);
+                rhs[k]+=v; rhs[k-1]-=v;
+            }
+        }
+        fit(rhs);
+        const shift=y-rhs[anchor];
+        for(let k=0;k<4096;k++)a[k]+=0.66*(rhs[k]+shift-a[k]);
+    }
+    return a;
+}
+
+function envelope(a,limit) {
+    for(const step of [1,64]) {
+        for(let i=0;i<64;i++){
+            const start=step===1 ? i*64 : i;
+            for(let p=start+step;p<=start+63*step;p+=step)a[p]=Math.min(a[p],a[p-step]+limit);
+            for(let p=start+62*step;p>=start;p-=step)a[p]=Math.min(a[p],a[p+step]+limit);
+        }
+    }
+}
+
+function bound(a,offsets) {
+    const [z,y,x]=offsets,limit=2.22;
+    const up=new Float64Array(a.length),down=new Float64Array(a.length);
+    for(let k=0;k<a.length;k++){
+        const range=limit*(Math.abs((k>>6)-(z>>1))+Math.abs((k&63)-(x>>1)));
+        up[k]=clip(a[k],y-range,y+range); down[k]=-up[k];
+    }
+    envelope(up,limit);envelope(down,limit);
+    for(let k=0;k<a.length;k++)up[k]=clip((up[k]-down[k])*0.5,0,127);
+    up[(z>>1)*64+(x>>1)]=y;
+    return up;
+}
+
+function build(ctx,a) {
+    const [z,y,x]=ctx.offsets;
+    const data=new Float32Array(1024);
+    for(let i=0;i<32;i++) for(let j=0;j<32;j++) {
+        data[i*32+j]=a[(i*2+((z>>1)%2))*64+j*2+((x>>1)%2)];
+    }
+    return gridGeometry(data,ctx.axes,ctx.offsets,z%4,x%4,4,4,32,32);
+}
+
+function refine(ctx, a) {
+    // Match the material profile in units normal to the tangent plane.
+    const [z,y,x]=ctx.offsets, ci=z>>1,cj=x>>1;
+    const profile=new Float32Array(4096*29), height=new Float32Array(4096);
+    const line=new Float32Array(128), lut=kernel(1);
+    for(let i=0;i<64;i++) for(let j=0;j<64;j++){
+        const k=i*64+j;
+        const u=(a[i<63?k+64:k]-a[i?k-64:k])*(i===0||i===63?0.5:0.25);
+        const v=(a[j<63?k+1:k]-a[j?k-1:k])*(j===0||j===63?0.5:0.25);
+        height[k]=Math.min(2.1,Math.sqrt(1+u*u+v*v));
+        const base=(i*2+(z&1))*16384+j*2+(x&1);
+        for(let l=0;l<128;l++) {
+            let b=lut[0]*ctx.aligned[base+l*128];
+            for(let t=1;t<=4;t++){
+                const y0=l<t?t-1-l:l-t,y1=l+t>=128?255-l-t:l+t;
+                b+=lut[t]*(ctx.aligned[base+y0*128]+ctx.aligned[base+y1*128]);
+            }
+            line[l]=b;
+        }
+        for(let t=0;t<29;t++){
+            const l=clip(a[k]+(t-14)*height[k],0,127),b=Math.floor(l);
+            profile[k*29+t]=line[b]+(l-b)*(line[Math.min(127,b+1)]-line[b]);
+        }
+    }
+    const ref=new Float64Array(13);
+    let sum=0;
+    for(let i=0;i<64;i++) for(let j=0;j<64;j++){
+        const f=Math.exp(-((i-ci)**2+(j-cj)**2)/18);
+        for(let l=0;l<13;l++) ref[l]+=f*profile[(i*64+j)*29+l+8];
+        sum+=f;
+    }
+    const mean=ref.reduce((s,v)=>s+v,0)/13/sum;
+    let q=0;
+    for(let l=0;l<13;l++){ref[l]=ref[l]/sum-mean;q+=ref[l]*ref[l];}
+    for(let l=0;l<13;l++)ref[l]/=Math.sqrt(q+1e-8);
+    const sign=ref[0]+ref[1]+ref[2]+ref[3] < ref[9]+ref[10]+ref[11]+ref[12] ? 1 : -1;
+    const cost=new Float32Array(4096*13);
+    for(let k=0;k<4096;k++) for(let t=0;t<13;t++){
+        const first=k*29+t+2,center=first+6;
+        let s=0,r=0,d=0;
+        for(let l=0;l<13;l++){
+            const v=profile[first+l];
+            s+=v;r+=v*v;d+=v*ref[l];
+        }
+        const contrast=(profile[center+sign*2]-profile[center-sign*4])/32;
+        const corr=0.35*d/Math.sqrt(Math.max(0,r/13-(s/13)**2)+25);
+        cost[k*13+t]=1.5*(contrast+corr);
+    }
+    const smooth=filterAt(filterAt(filterAt(cost,64,64*13,4),64,13,4),13,1,0.6);
+    const out=new Float64Array(4096);
+    for(let k=0;k<4096;k++){
+        let v=0,w=0;
+        for(let l=-6;l<=6;l++){
+            const f=Math.exp(smooth[k*13+6+l]-0.5*(l/2.5)**2);
+            v+=f*l; w+=f;
+        }
+        const r2=((k>>6)-ci)**2+((k&63)-cj)**2;
+        out[k]=a[k]+height[k]*v/w*(1-Math.exp(-r2/12));
+    }
+    return out;
+}
+
+function traceContext(ctx) {
+    const field=slopes(ctx);
+    const height=integrate(ctx,field);
+    const corrected=refine(ctx,height);
+    return build(ctx,bound(corrected,ctx.offsets));
+}
+
+function trace(ct,seed) {
+    return traceContext(orient(ct,seed));
+}
+
+function parseCube(a) {
+    if (a.dtype!=="|u1" || a.shape.join(",")!=="128,128,128" || a.data.length!==128**3) {
+        throw Error("Need a 128 × 128 × 128 uint8 CT in Z,Y,X order");
+    }
+    return a.data;
+}
+
+function readOrigin(a) {
+    if (!["<i8","<i4"].includes(a.dtype) || a.shape.join(",")!=="3") throw Error("Bad origin");
+    const v=new DataView(a.data.buffer,a.data.byteOffset,a.data.length);
+    return [0,1,2].map(i=>a.dtype==="<i8"?Number(v.getBigInt64(8*i,true)):v.getInt32(4*i,true));
+}
+
+function zipMembers(a) {
+    const d = new DataView(a.buffer,a.byteOffset,a.byteLength);
+    const u16 = i => d.getUint16(i,true);
+    const u32 = i => d.getUint32(i,true);
+    const out = new Map();
+    for (let k=0;k+30<=a.length && u32(k)===0x04034b50;) {
+        const flags=u16(k+6), method=u16(k+8), crc=u32(k+14);
+        if ((flags & 9) || ![0,8].includes(method)) throw Error("Need a stored or deflate NPZ");
+        let length=u32(k+18), size=u32(k+22);
+        const names=u16(k+26), extra=u16(k+28), p=k+30+names;
+        if (names>300) throw Error("Unexpected ZIP path");
+        const filename=String.fromCharCode(...a.subarray(k+30,p));
+        if (length===4294967295 && size===4294967295 && extra>=20 && u16(p)===1) {
+            size=Number(d.getBigUint64(p+4,true));
+            length=Number(d.getBigUint64(p+12,true));
+        }
+        const start=p+extra;
+        if (!size || !length || size>33554432 || start+length>a.length ||
+            out.has(filename) || out.size>=64) throw Error("Inconsistent NPZ member");
+        out.set(filename,{method,bytes:a.subarray(start,start+length),size,crc});
+        k=start+length;
+    }
+    return out;
+}
+
+function readNpy(a) {
+    if (a[0]!==147 || String.fromCharCode(...a.subarray(1,6))!=="NUMPY") throw Error("Expected NPY");
+    const d=new DataView(a.buffer,a.byteOffset,a.byteLength);
+    const p=a[6]===1 ? 10 : 12;
+    const n=p===10 ? d.getUint16(8,true) : d.getUint32(8,true);
+    if (n>8192 || n+p>a.length) throw Error("Invalid NPY header");
+    const header=String.fromCharCode(...a.subarray(p,p+n));
+    const dtype=header.match(/['"]descr['"]\s*:\s*['"]([^'"]+)['"]/);
+    const shape=header.match(/['"]shape['"]\s*:\s*\(([\d,\s]*)\)/);
+    if (!dtype || !shape || !/['"]fortran_order['"]\s*:\s*False/.test(header)) {
+        throw Error("Expected a C-order numeric NPY array");
+    }
+    const dims=shape[1].split(",").map(s=>s.trim()).filter(Boolean).map(Number);
+    const data=a.subarray(p+n);
+    return {shape:dims,dtype:dtype[1],data};
+}
+
+function checksum(a) {
+    const table=new Uint32Array(256);
+    for(let i=0;i<256;i++){
+        let n=i;
+        for(let j=0;j<8;j++) n=(n>>>1)^((n&1)?0xedb88320:0);
+        table[i]=n;
+    }
+    let crc=0xffffffff;
+    for(let i=0;i<a.length;i++)crc=table[(a[i]^crc)&255]^(crc>>>8);
+    return (~crc)>>>0;
+}
+
+function unpack(member,inflate) {
+    if (!member) throw Error("Missing NPY member");
+    const a=member.method===0 ? member.bytes : inflate(member.bytes,member.size);
+    if (a.byteLength!==member.size || checksum(a)!==member.crc) throw Error("Bad NPZ checksum");
+    return readNpy(a);
+}
+
+
+
+// SPDX-License-Identifier: MIT
+// Additional user marks in a fixed projected grid. The coordinate along
+// the depth axis is not used to rank proposed locations.
+function position(g,p) {
+    const data=[g.z,g.y,g.x];
+    const a=g.axes,r=(p[a[0]]-data[a[0]][0])/4,c=(p[a[2]]-data[a[2]][0])/4;
+    if (r<0 || c<0 || r>31 || c>31) return null;
+    const i=Math.min(30,Math.floor(r)),j=Math.min(30,Math.floor(c));
+    const u=r-i,v=c-j,k=i*32+j;
+    return {r,c,indices:[k,k+(u>=v?32:1),k+33],weights:[1-Math.max(u,v),Math.abs(u-v),Math.min(u,v)]};
+}
+function atMark(values,p) {
+    const {indices:i,weights:w}=p;
+    return values[i[0]]*w[0]+values[i[1]]*w[1]+values[i[2]]*w[2];
+}
+function surfaceAt(g,p) {
+    const v=position(g,p);
+    return v ? atMark([g.z,g.y,g.x][g.axes[1]],v) : NaN;
+}
+
+function solve(a,b) {
+    // Pivot the small dense system of point constraints.
+    const n=b.length;
+    for(let i=0;i<n;i++) {
+        let p=i;
+        for(let j=i+1;j<n;j++)if(Math.abs(a[j][i])>Math.abs(a[p][i]))p=j;
+        if(Math.abs(a[p][i])<1e-8)throw Error("Marks coincide in the projection. Choose a different site.");
+        if(p!==i){[b[p],b[i]]=[b[i],b[p]];[a[p],a[i]]=[a[i],a[p]];}
+        const s=a[i][i];
+        for(let j=i;j<n;j++)a[i][j]/=s;
+        b[i]/=s;
+        for(let j=0;j<n;j++)if(j!==i) {
+            const q=a[j][i];
+            for(let k=i;k<n;k++)a[j][k]-=q*a[i][k];
+            b[j]-=q*b[i];
+        }
+    }
+    return b;
+}
+
+function correct(g,marks) {
+    if(marks.length<2)return g;
+    const axis=g.axes[1],key="zyx"[axis],raw=g[key];
+    const poses=marks.map(p=>position(g,p));
+    if(poses.some(p=>!p))throw Error("The mark falls outside the projected patch");
+    // Interpolate depth residuals with a Gaussian covariance
+    // of width 14 voxels to limit the reach of a wrong click. Use the actual triangle
+    // weights at the click, not a snap to the nearest vertex.
+    const rows=poses.map(p=>{
+        const values=new Float64Array(1024);
+        for(let k=0;k<1024;k++){
+            let sum=0;
+            for(let t=0;t<3;t++){
+                const v=p.indices[t];
+                if(!p.weights[t])continue;
+                const d=Math.hypot((k>>5)-(v>>5),(k&31)-(v&31));
+                sum+=p.weights[t]*Math.exp(-0.5*(d/3.5)**2);
+            }
+            values[k]=sum;
+        }
+        return values;
+    });
+    const matrix=poses.map(p=>rows.map(v=>atMark(v,p)));
+    const residual=poses.map((p,i)=>marks[i][axis]-atMark(raw,p));
+    const weights=solve(matrix,residual);
+    const out=raw.slice();
+    for(let k=0;k<1024;k++){
+        let a=raw[k];
+        for(let i=0;i<rows.length;i++)a+=weights[i]*rows[i][k];
+        out[k]=Math.min(127,Math.max(0,a));
+    }
+    // A height correction can extend slightly outside the volume. Clamping
+    // then changes a subcell mark's interpolated value. Project its three
+    // vertices onto the required value with the box constraints in place.
+    for(let i=0;i<marks.length;i++){
+        const p=poses[i];
+        for(let pass=0;pass<4;pass++){
+            const delta=marks[i][axis]-atMark(out,p);
+            if(Math.abs(delta)<1e-5)break;
+            let den=0;
+            for(let j=0;j<3;j++){
+                const v=out[p.indices[j]];
+                if(delta>0?v<127:v>0)den+=p.weights[j]**2;
+            }
+            if(!den)break;
+            for(let j=0;j<3;j++){
+                const k=p.indices[j];
+                out[k]=Math.max(0,Math.min(127,out[k]+p.weights[j]*delta/den));
+            }
+        }
+    }
+    const result={...g,[key]:out};
+    if(marks.some(p=>Math.abs(surfaceAt(result,p)-p[axis])>0.001)) {
+        throw Error("Cannot fit these marks within the cube. Move them farther apart.");
+    }
+    return result;
+}
+
+function suggest(g,other,visited) {
+    // Pick a well separated place to inspect. A discrepancy can also come
+    // from the second method being wrong, so never select its height as truth.
+    const axis=g.axes[1],key="zyx"[axis],v=[g.z,g.y,g.x];
+    const seed=visited[0], row=g.axes[0], col=g.axes[2];
+    let best=null,top=-1;
+    for(let k=0;k<1024;k++){
+        const point=[v[0][k],v[1][k],v[2][k]];
+        const gap=Math.abs(g[key][k]-other[key][k]);
+        const d=Math.hypot(point[row]-seed[row],point[col]-seed[col]);
+        if (d<28 || d>52 || Math.min(...point)<5 || Math.max(...point)>122)continue;
+        let separation=Infinity;
+        for(const p of visited)separation=Math.min(separation,Math.hypot(point[row]-p[row],point[col]-p[col]));
+        if(separation<24)continue;
+        const score=(2+Math.min(gap,12))*Math.min(separation,48);
+        if(score>top) { top=score;best={point:point.map(Math.round),gap}; }
+    }
+    return best;
+}
+
+// Ask which of the three continuations is compatible with the new
+// observations before imposing positional constraints. Retain all three scores.
+function selectSurface(patch,joint,plane,marks) {
+    if (marks.length<2)return {grid:patch,weights:[1,0,0]};
+    const shapes=[patch,joint,plane],weights=[0.6,0.25,0.15],axis=patch.axes[1];
+    for(let i=1;i<marks.length;i++){
+        const p=marks[i];
+        for(let j=0;j<3;j++){
+            const r=surfaceAt(shapes[j],p)-p[axis];
+            if(!Number.isFinite(r))throw Error("Choose a mark inside the projected patch");
+            weights[j]*=0.02+0.98*Math.exp(-0.5*(r/2.5)**2);
+        }
+    }
+    const sum=weights.reduce((x,y)=>x+y);
+    for(let i=0;i<weights.length;i++) weights[i]/=sum;
+    const key="zyx"[axis],values=patch[key].slice();
+    for(let i=0;i<values.length;i++) {
+        values[i]=weights[0]*patch[key][i]+weights[1]*joint[key][i]+weights[2]*plane[key][i];
+    }
+    const grid=correct({...patch,[key]:values},marks);
+    return {grid,weights};
+}
+
+
+
+// Reimplementation of Zeel Patel's One Point features and paths for a
+// 128-cubed input. Keep the upstream MIT notice (one-point-license.md).
+function gradients(a) {
+    const z=new Float32Array(a.length),y=new Float32Array(a.length),x=new Float32Array(a.length);
+    for(let i=0;i<a.length;i++){
+        const d=i>>14,r=(i>>7)&127,c=i&127;
+        z[i]=!d ? a[i+16384]-a[i] : d===127 ? a[i]-a[i-16384] : (a[i+16384]-a[i-16384])/2;
+        y[i]=!r ? a[i+128]-a[i] : r===127 ? a[i]-a[i-128] : (a[i+128]-a[i-128])/2;
+        x[i]=!c ? a[i+1]-a[i] : c===127 ? a[i]-a[i-1] : (a[i+1]-a[i-1])/2;
+    }
+    return [z,y,x];
+}
+
+function features(ctx) {
+    const a=smoothed(ctx.aligned,0.85,0.8,0.85);
+    const [z,y,x]=gradients(a),p=ctx.offsets[0]%2,q=ctx.offsets[2]%4;
+    function product(t) {
+        const a=new Float32Array(t.length);
+        for(let i=0;i<t.length;i++)a[i]=y[i]*t[i];
+        return filterAt(filterAt(filterAt(a,128,1,3,q,4),128,4096,3,p,2),128,32,2);
+    }
+    const zz=product(z),yy=product(y),xx=product(x),loss=new Float32Array(yy.length);
+    const dz=new Float32Array(yy.length),dx=new Float32Array(yy.length);
+    for(let i=0;i<64;i++) for(let j=0;j<32;j++) for(let t=0;t<128;t++) {
+        const k=(i*128+t)*32+j,r=(i*32+j)*128+t;
+        const l=(105-a[((p+2*i)*128+t)*128+q+4*j])/50;
+        loss[r]=clip(l,0,1.3);
+        dz[r]=clip(-zz[k]/(yy[k]+5),-0.85,0.85);
+        dx[r]=clip(-xx[k]/(yy[k]+5),-0.85,0.85);
+    }
+    return {loss,dz,dx};
+}
+
+function rowPath(cost, dx, base) {
+    let prev=Float64Array.from(cost.subarray(0,128)), next=new Float64Array(128);
+    const undo=new Int8Array(32*128);
+    const path=new Int32Array(32);
+    for(let j=1;j<32;j++) {
+        for(let y=0;y<128;y++) {
+            const k=j*128+y, offset=dx[base+k]*4;
+            let best=Infinity,choice=0;
+            for(let move=-4;move<=4;move++) {
+                if(y-move<0 || y-move>=128) continue;
+                const f=prev[y-move]+0.19*(move-offset)**2;
+                if(f<best) { best=f; choice=move; }
+            }
+            next[y]=best+cost[k];
+            undo[k]=choice;
+        }
+        [prev,next]=[next,prev];
+    }
+    for(let i=1;i<128;i++) if(prev[i]<prev[path[31]])path[31]=i;
+    for(let j=31;j>0;j--) path[j-1]=path[j]-undo[j*128+path[j]];
+    return path;
+}
+
+function control(ctx,f,joint) {
+    const {loss,dz,dx}=f;
+    const [z,y,x]=ctx.offsets, iz=z>>1, ix=x>>2;
+    const cost=loss.slice(iz*4096,(iz+1)*4096),a=new Int32Array(64*32);
+    for(let t=0;t<128;t++)cost[ix*128+t]+=0.6*(t-y)**2;
+    const init=rowPath(cost,dx,iz*4096);
+    for(let k=0;k<4096;k++)cost[k]=loss[iz*4096+k]+0.1*((k%128)-init[k>>7])**2;
+    a.set(rowPath(cost,dx,iz*4096),iz*32);
+    for(const step of [1,-1])for(let i=iz+step;i>=0&&i<64;i+=step) {
+        for(let j=0;j<32;j++){
+            const l=(i-step)*32+j, last=a[l], est=last+step*2*dz[l*128+last];
+            let best=Infinity;
+            for(let t=0;t<128;t++){
+                const v=t-est,k=j*128+t;
+                cost[k]=Math.abs(v)>2.6 ? 1e5 : loss[i*4096+k]+0.22*v*v;
+                if(cost[k]<best){a[i*32+j]=t;best=cost[k];}
+            }
+        }
+        if(joint)a.set(rowPath(cost,dx,i*4096),i*32);
+    }
+    const smooth=filterAt(filterAt(a,64,32,0.7),32,1,0.55);
+    const data=smooth.subarray((iz%2)*32);
+    return gridGeometry(data,ctx.axes,ctx.offsets,z%4,x%4,2,4,64,32,2);
+}
+
+// Exact squared distance from a 3D point to a triangle, in an orthogonal
+// coordinate frame with depth last. Outside the face, try all three edges.
+function line2(x,y,z,a,b,c) {
+    const t=clip((x*a+y*b+z*c)/(a*a+b*b+c*c),0,1);
+    return (x-a*t)**2+(y-b*t)**2+(z-c*t)**2;
+}
+
+function tri2(x,y,z,a,b,c,d,e,f) {
+    const s=a*a+b*b+c*c,r=a*d+b*e+c*f,t=d*d+e*e+f*f;
+    const u=a*x+b*y+c*z,v=d*x+e*y+f*z;
+    const det=s*t-r*r, p=(u*t-v*r)/det, q=(v*s-u*r)/det;
+    if(p>=0 && q>=0 && p+q<=1) return (x-a*p-d*q)**2+(y-b*p-e*q)**2+(z-c*p-f*q)**2;
+    return Math.min(line2(x,y,z,a,b,c),line2(x,y,z,d,e,f),line2(x-a,y-b,z-c,d-a,e-b,f-c));
+}
+
+function measure(g, p) {
+    const data=[g.z,g.y,g.x],axes=g.axes,depth=data[axes[1]];
+    const [u,v,w]=[p[axes[0]]-data[axes[0]][0],p[axes[2]]-data[axes[2]][0],p[axes[1]]];
+    let best=Infinity, safe=Infinity;
+    for(let i=Math.max(0,Math.ceil((u-8)/4)-1);i<=Math.min(g.h-2,Math.floor((u+8)/4));i++){
+        for(let j=Math.max(0,Math.ceil((v-8)/4)-1);j<=Math.min(g.w-2,Math.floor((v+8)/4));j++){
+            const k=i*g.w+j;
+            const y=depth[k],a=depth[k+g.w]-y,b=depth[k+1]-y,c=depth[k+g.w+1]-y;
+            const x=u-i*4, z=v-j*4, d=w-y;
+            const v2=Math.min(tri2(x,z,d,4,0,a,4,4,c),tri2(x,z,d,0,4,b,4,4,c));
+            best=Math.min(best,v2);
+            if(Math.max(a*a,b*b,(a-c)**2,(b-c)**2)<=20) safe=Math.min(safe,v2);
+        }
+    }
+    return [best,safe];
+}
+
+function pointScores(g,points,seed) {
+    const all=[0,0,0,0,0,0],ink=[0,0,0,0,0,0],outer=[0,0,0,0,0,0];
+    const add=(a,b,s)=>{
+        a[0]++; if(b<=1)a[1]++; if(b<=4)a[2]++; if(b<=16)a[3]++;
+        if(b>64)a[4]++; if(s<=4)a[5]++;
+    };
+    for(const p of points) {
+        const r=(seed[0]-p[0])**2+(seed[1]-p[1])**2+(seed[2]-p[2])**2;
+        if(r<16**2 || r>56**2) continue;
+        const [b,s]=measure(g,p);
+        add(all,b,s);
+        if(p[3])add(ink,b,s);
+        if(r>=40**2)add(outer,b,s);
+    }
+    const a=[g.z,g.y,g.x][g.axes[1]],iz=seed[g.axes[0]]>>2,ix=seed[g.axes[2]]>>2;
+    const anchor=Math.abs(a[iz*g.w+ix]-seed[g.axes[1]]);
+    let steep=0,longest=0;
+    for(let i=0;i<g.h;i++)for(let j=0;j<g.w;j++) {
+        const k=i*g.w+j;
+        for(const t of [j?1:0,i?g.w:0]) if(t){
+            const r=Math.sqrt(16+(a[k]-a[k-t])**2);
+            if(r>6)steep++;
+            longest=Math.max(longest,r);
+        }
+    }
+    return {all,ink,outer,steep,longest,anchor};
+}
+</script>
+<script id="run" type="text/plain">
+self.onmessage = ({data}) => {
+    try {
+        const c=orient(data.ct,data.seed);
+        const patch=traceContext(c);
+        self.postMessage({patch,plane:makePlane(c)});
+        self.postMessage({joint:control(c,features(c),true)});
+    } catch(e) {
+        self.postMessage({error:e.message});
+    }
+};
+</script>
+<script>
+function writeTiff(w,h,a) {
+    const floating=a instanceof Float32Array;
+    if ((!floating && !(a instanceof Uint8Array)) || w*h!==a.length ||
+        !Number.isInteger(w) || !Number.isInteger(h) || w<=0 || h<=0 ||
+        w*h>134217728) throw Error("Need one float32 or uint8 raster");
+    const offset=160;
+    const tags=[
+        [256,4,w],[257,4,h],[258,3,floating?32:8],[259,3,1],[262,3,1],
+        [273,4,offset],[277,3,1],[278,4,h],[279,4,a.byteLength],[339,3,floating?3:1]
+    ];
+    const b=new Uint8Array(offset+a.byteLength), v=new DataView(b.buffer);
+    v.setUint16(0,0x4949,true);
+    v.setUint16(2,42,true);
+    v.setUint32(4,8,true);
+    v.setUint16(8,tags.length,true);
+    tags.forEach(([tag,type,value],i)=>{
+        const k=10+i*12;
+        v.setUint16(k,tag,true);
+        v.setUint16(k+2,type,true);
+        v.setUint32(k+4,1,true);
+        v.setUint32(k+8,value,true);
+    });
+    b.set(new Uint8Array(a.buffer,a.byteOffset,a.byteLength),offset);
+    return b;
+}
+
+
+
+// Input and output utilities. No data leaves this viewer.
+const datasets = [
+  [
+    "PHerc. 9B · A",
+    "PHerc0009B_c54_34_33",
+    "20250521125136"
+  ],
+  [
+    "PHerc. 9B · B",
+    "PHerc0009B_c56_31_27",
+    "20250521125136"
+  ],
+  [
+    "PHerc. 139 · A",
+    "PHerc0139_c26_22_17",
+    "20250728140407"
+  ],
+  [
+    "PHerc. 139 · B",
+    "PHerc0139_c29_20_30",
+    "20250728140407"
+  ],
+  [
+    "PHerc. 500P2 · A",
+    "PHerc0500P2_c40_14_11",
+    "20250820143440"
+  ],
+  [
+    "PHerc. 500P2 · B",
+    "PHerc0500P2_c45_15_15",
+    "20250820143440"
+  ],
+  [
+    "PHerc. 814 · A",
+    "PHerc0814_c29_26_13",
+    "20250804134230"
+  ],
+  [
+    "PHerc. 814 · B",
+    "PHerc0814_c30_29_15",
+    "20250804134230"
+  ]
+];
+const release = "https://raw.githubusercontent.com/Kaymue-commits/vesuvius-open-3d-ink-9um/a6a2fde03cc93919e2978b3aa48a00f935891a20/data/samples/";
+
+async function unzipArray(part) {
+    if (!part) throw Error("The NPZ needs a ct array");
+    if (part.method===0) return unpack(part);
+    const stream = new Blob([part.bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const reader=stream.getReader(), out=new Uint8Array(part.size);
+    let at=0;
+    for (;;) {
+        const {done,value}=await reader.read();
+        if (done) break;
+        if(at+value.byteLength>out.length){await reader.cancel();throw Error("Oversized NPZ entry");}
+        out.set(value,at);
+        at+=value.byteLength;
+    }
+    if (at!==part.size) throw Error("Incomplete array");
+    return unpack(part,()=>out);
+}
+
+function choosePoint(mask, ink) {
+    let point=null,best=Infinity;
+    for(let i=0;i<mask.length;i++) if (mask[i] && !ink[i]){
+        const z=i>>14,y=(i>>7)&127,x=i&127;
+        const d=(z-63.5)**2+(y-63.5)**2+(x-63.5)**2;
+        if (d<best){point=[z,y,x];best=d;}
+    }
+    return point;
+}
+
+async function openCube(a, filename) {
+    let ct, origin=[0,0,0], point=null, mask=null, ink=null;
+    if (/\.npz$/i.test(filename)) {
+        const m=zipMembers(a), get=key=>unzipArray(m.get(key+".npy"));
+        ct=parseCube(await get("ct"));
+        if (m.has("origin_zyx.npy")) origin=readOrigin(await get("origin_zyx"));
+        if (m.has("sup.npy") && m.has("ink.npy")) {
+            mask=parseCube(await get("sup"));
+            ink=parseCube(await get("ink"));
+            for(let i=0;i<mask.length;i++) if (mask[i]>1 || ink[i]>mask[i]) {
+                throw Error("Need binary masks with ink contained in sup");
+            }
+            point=choosePoint(mask,ink);
+        }
+    } else if (/\.npy$/i.test(filename)) {
+        ct=parseCube(readNpy(a));
+    } else if (a.length===128**3) {
+        ct=a;
+    } else {
+        throw Error("Use 128³ uint8 data as NPY, NPZ with a ct array, or raw bytes");
+    }
+    if (!origin.every(n=>Number.isSafeInteger(n) && n>=0 && n<2**23)) throw Error("Check origin_zyx");
+    return {ct, origin, point, mask, ink};
+}
+
+function archive(entries) {
+    // Small uncompressed ZIP with one folder of standard TIFFs and metadata.
+    const encoder=new TextEncoder();
+    const files=Object.entries(entries).map(([name,value])=>({
+        name:encoder.encode(name),data:typeof value==="string"?encoder.encode(value):value
+    }));
+    const total=files.reduce((n,f)=>n+30+46+2*f.name.length+f.data.length,22);
+    const out=new Uint8Array(total),v=new DataView(out.buffer);
+    let p=0;
+    const u16=x=>{v.setUint16(p,x,true);p+=2;};
+    const u32=x=>{v.setUint32(p,x,true);p+=4;};
+    const add=a=>{out.set(a,p);p+=a.length;};
+    function header(f) {
+        u16(20);u16(0x800);u16(0);u16(0);u16(33);
+        u32(f.crc);u32(f.data.length);u32(f.data.length);u16(f.name.length);u16(0);
+    }
+    for (const f of files) {
+        f.crc=checksum(f.data); f.offset=p;
+        u32(0x04034b50);header(f);add(f.name);add(f.data);
+    }
+    const start=p;
+    for (const f of files) {
+        u32(0x02014b50);u16(20);header(f);u16(0);u16(0);u16(0);u32(0);
+        u32(f.offset);add(f.name);
+    }
+    const end=p;
+    u32(0x06054b50);u16(0);u16(0);u16(files.length);u16(files.length);
+    u32(end-start);u32(start);u16(0);
+    if (p!==out.length) throw Error("ZIP size mismatch");
+    return out;
+}
+
+function exportGrid(g, seed, origin, volume, uuid, credit, marks=[seed], weights=[1,0,0], base="auto") {
+    if (!origin.every(n=>Number.isSafeInteger(n) && n>=0 && n<2**23)) throw Error("Check ZYX origin");
+    const coords=[g.x,g.y,g.z].map((a,i)=>a.map(v=>v+origin[2-i]));
+    if (!coords.every(c=>c.every(Number.isFinite))) throw Error("Nonfinite surface");
+    const bbox=[coords.map(a=>Math.min(...a)),coords.map(a=>Math.max(...a))];
+    const meta={format:"tifxyz",type:"seg",uuid,scale:[0.25,0.25],bbox};
+    if (volume) {
+        meta.volume=volume;
+        meta.coordinates={volume_uuid:volume,scale_factor:1};
+    }
+    const name="point-"+uuid.slice(0,8)+".tifxyz/";
+    const files={};
+    coords.forEach((v,i)=>{files[name+"xyz"[i]+".tif"]=writeTiff(g.w,g.h,v);});
+    files[name+"meta.json"]=JSON.stringify(meta,null,2)+"\n";
+    const note={method:"Scroll Layers Point Patch 128",origin_zyx:origin,
+        seed_xyz:seed.map((v,k)=>v+origin[k]).reverse(),depth_axis:"zyx"[g.axes[1]],
+        additional_marks_xyz:marks.slice(1).map(p=>p.map((v,k)=>v+origin[k]).reverse()),
+        base,weights_patch_joint_plane:weights, units:"native scan voxels",
+        status:"Inspect this full square in CT before use. Sheet identity unverified.",credit};
+    files[name+"trace.json"]=JSON.stringify(note,null,2)+"\n";
+    return archive(files);
+}
+
+function intensity(v) {
+    return Math.max(0,Math.min(255,Math.round((v-100)*state.gain+111)));
+}
+function cut(a,b,slice) {
+    if ((a[2]<slice)===(b[2]<slice)) return null;
+    const t=(slice-a[2])/(b[2]-a[2]);
+    return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
+}
+function drawContour(ctx,grid,direction,slice) {
+    const data=[grid.z,grid.y,grid.x];
+    const p=Array.from({length:1024},(_,i)=>direction.map(k=>data[k][i]));
+    const level=slice+0.0001;
+    function segment(a,b,c) {
+        const first=cut(a,b,level),second=cut(b,c,level),third=cut(c,a,level);
+        const q=first || second, r=third || second;
+        if(!q || !r || q===r) return;
+        ctx.moveTo(q[0]+0.5,q[1]+0.5);
+        ctx.lineTo(r[0]+0.5,r[1]+0.5);
+    }
+    ctx.beginPath();
+    for(let i=0;i<31;i++) for(let j=0;j<31;j++){
+        const k=i*32+j;
+        segment(p[k],p[k+1],p[k+33]);
+        segment(p[k],p[k+32],p[k+33]);
+    }
+    ctx.lineWidth=1.6;
+    ctx.strokeStyle="#181b27c0";
+    ctx.stroke();
+    ctx.lineWidth=0.76;
+    ctx.strokeStyle="#fdbd6d";
+    ctx.stroke();
+}
+function cubeAt(a,z,y,x) {
+    if (z<0 || y<0 || x<0 || z>127 || y>127 || x>127) return -1;
+    const i=Math.min(126,Math.floor(z)),j=Math.min(126,Math.floor(y)),k=Math.min(126,Math.floor(x));
+    const b=i*16384+j*128+k, t=z-i,u=y-j,v=x-k;
+    function layer(k) {
+        return (a[k]*(1-v)+a[k+1]*v)*(1-u)+(a[k+128]*(1-v)+a[k+129]*v)*u;
+    }
+    return layer(b)*(1-t)+layer(b+16384)*t;
+}
+function onGrid(g,u,v,offset) {
+    const i=Math.floor(v),j=Math.floor(u);
+    if(i<0 || i>=31 || j<0 || j>=31)return null;
+    const b=i*32+j, x=u-j,y=v-i;
+    const k=x>=y ? b+1 : b+32;
+    const p=[g.z,g.y,g.x];
+    const w0=1-Math.max(x,y),w1=Math.abs(x-y),w2=Math.min(x,y);
+    const xyz=p.map(a=>a[b]*w0+a[k]*w1+a[b+33]*w2);
+    if(offset!==0) {
+        const a=p.map(c=>x>=y?c[b+1]-c[b]:c[b+33]-c[b+32]);
+        const d=p.map(c=>x>=y?c[b+33]-c[b+1]:c[b+32]-c[b]);
+        const n=[a[1]*d[2]-a[2]*d[1],a[2]*d[0]-a[0]*d[2],a[0]*d[1]-a[1]*d[0]];
+        const amount=offset*Math.sign(n[g.axes[1]])/Math.hypot(...n);
+        for(let l=0;l<3;l++)xyz[l]+=n[l]*amount;
+    }
+    return xyz;
+}
+function showSlice(id,dir) {
+    const canvas=el(id),c=canvas.getContext("2d"),a=state.data;
+    const [u,v,w]=dir;
+    const slice=state.cursor[w],buf=c.createImageData(128,128);
+    const pitches=[16384,128,1];
+    let b=0;
+    for(let y=0;y<128;y++) for(let x=0;x<128;x++,b+=4){
+        const index=slice*pitches[w]+x*pitches[u]+y*pitches[v];
+        const f=intensity(a.ct[index]);
+        buf.data[b]=buf.data[b+1]=buf.data[b+2]=f;
+        buf.data[b+3]=255;
+    }
+    const work=el("raster");
+    work.getContext("2d").putImageData(buf,0,0);
+    c.setTransform(4,0,0,4,0,0);
+    c.imageSmoothingEnabled=false;
+    c.drawImage(work,0,0);
+    if(state.grid && el("overlay").checked)drawContour(c,state.grid,dir,slice);
+    if(a.mask && el("labels").checked) {
+        for(let y=0;y<128;y++)for(let x=0;x<128;x++){
+            const k=slice*pitches[w]+x*pitches[u]+y*pitches[v];
+            if (a.mask[k]) {
+                c.fillStyle=a.ink[k]?"#ee80d2":"#fff";
+                c.fillRect(x-0.18,y-0.18,1.36,1.36);
+            }
+        }
+    }
+    if(state.mark && state.mark[w]===slice) {
+        c.beginPath();c.arc(state.mark[u]+0.5,state.mark[v]+0.5,2.4,0,2*Math.PI);
+        c.strokeStyle="#ffbd6d";c.lineWidth=0.7;c.stroke();
+    }
+    const px=state.cursor[u]+0.5,py=state.cursor[v]+0.5;
+    c.beginPath();
+    c.moveTo(px,0);c.lineTo(px,py-2);c.moveTo(px,py+2);c.lineTo(px,128);
+    c.moveTo(0,py);c.lineTo(px-2,py);c.moveTo(px+2,py);c.lineTo(128,py);
+    c.strokeStyle="#61f7ed";c.lineWidth=0.36;c.stroke();
+    el(id+"Range").value=slice;
+    el(id+"Value").textContent="ZYX"[w]+" "+slice;
+}
+
+function showFlat() {
+    const g=state.grid,a=state.data;
+    el("flat").hidden=!g;el("noFlat").hidden=!!g;
+    el("flatRange").disabled=!g;
+    el("flatValue").textContent=String(state.depth);
+    if(!g)return;
+    const out=el("flat"),c=out.getContext("2d"),buf=c.createImageData(124,124);
+    for(let y=0,k=0;y<124;y++)for(let x=0;x<124;x++,k+=4) {
+        const p=onGrid(g,(x+0.5)/4,(y+0.5)/4,state.depth);
+        const s=cubeAt(a.ct,p[0],p[1],p[2]);
+        const f=s<0?0:intensity(s);
+        buf.data[k]=buf.data[k+1]=buf.data[k+2]=f;
+        buf.data[k+3]=255;
+    }
+    c.putImageData(buf,0,0);
+    const dir=g.axes, j=(state.cursor[dir[2]]-state.mark[dir[2]]%4);
+    const i=(state.cursor[dir[0]]-state.mark[dir[0]]%4);
+    c.strokeStyle="#61f7ed";c.lineWidth=0.7;c.beginPath();c.arc(j,i,3,0,Math.PI*2);c.stroke();
+}
+
+const el=id=>document.getElementById(id);
+const dirs={xy:[2,1,0],xz:[2,0,1],yz:[1,0,2]};
+const state={
+    data:null, cursor:[64,64,64], gain:1.5, depth:0, grid:null, grids:{},
+    mark:null, marks:[], requested:[], loading:false, worker:null, weights:[1,0,0]
+};
+const tell=(message,error=false)=>{
+    el("status").textContent=message;
+    el("status").classList.toggle("warn",error);
+};
+function enable() {
+    const have=!!state.data, ready=!!state.grids.joint;
+    const busy=state.loading || !!state.worker;
+    el("busy").textContent=state.loading?"Opening cube…":state.worker?"Tracing…":"Local CPU";
+    for(const id of ["demo","load","open","openStart","samples"])el(id).disabled=busy;
+    for(const id of ["posX","posY","posZ"])el(id).disabled=!have;
+    el("trace").disabled=!have || busy;
+    el("first").disabled=!state.mark;
+    el("preset").disabled=!state.data?.point;
+    el("labels").disabled=!state.data?.mask;
+    for(const id of ["method","fitMode","suggest","confirm","undo","reset","save"])el(id).disabled=busy || !ready;
+    if(state.marks.length<2)el("reset").disabled=el("undo").disabled=true;
+    if(state.marks.length>=16)el("confirm").disabled=true;
+}
+function originZYX() {
+    const origin=["Z","Y","X"].map(k=>el("origin"+k).valueAsNumber);
+    if(!origin.every(n=>Number.isSafeInteger(n)&&n>=0&&n<2**23))return null;
+    return origin;
+}
+function frame() {
+    const v=el("volume").value.trim(),origin=originZYX();
+    el("frame").textContent=!origin?"Set integer origin values from 0 to 8388607.":
+        (v?"Scan "+v:"Unbound")+" · XYZ origin "+origin.slice().reverse().join(", ");
+    const xyz=state.cursor.slice().reverse().join(", ");
+    const absolute=origin?state.cursor.map((v,k)=>origin[k]+v).reverse().join(", "):"check origin";
+    el("coords").textContent="Cube XYZ ("+xyz+")  ·  Scan XYZ ("+absolute+")";
+}
+function draw() {
+    if(!state.data)return;
+    for(const [id,d] of Object.entries(dirs))showSlice(id,d);
+    for(let i=0;i<3;i++)el("pos"+"ZYX"[i]).value=state.cursor[i];
+    for(const key of ["blankKey","inkKey"])el(key).hidden=!el("labels").checked || !state.data.mask;
+    showFlat();
+    frame();
+}
+function move(p) {
+    if(!p || !p.every(Number.isFinite))return;
+    state.cursor=p.map(v=>clip(Math.round(v),0,127));
+    draw();
+}
+function clearTrace() {
+    Object.assign(state,{grid:null,grids:{},marks:[],requested:[],mark:null,weights:[1,0,0],depth:0});
+    el("method").value="fit";
+    el("fitMode").value="auto";
+    el("flatRange").value=0;
+    el("report").textContent="Follow the same side of the sheet across neighboring slices. Short edges alone cannot rule out a jump.";
+    el("comparison").hidden=true;
+}
+function pointsIn(mask,ink) {
+    const points=[];
+    if(mask)for(let i=0;i<mask.length;i++) if(mask[i])points.push([i>>14,(i>>7)&127,i&127,ink[i]]);
+    return points;
+}
+function install(a,label,volume="",credit="") {
+    clearTrace();
+    state.data={...a,credit,points:pointsIn(a.mask,a.ink)};
+    el("caseName").textContent=label;
+    el("dataCredit").textContent=credit;
+    el("welcome").hidden=true;
+    el("workspace").hidden=false;
+    el("labels").checked=false;
+    el("overlay").checked=true;
+    el("volume").value=volume;
+    for(let i=0;i<3;i++)el("origin"+"ZYX"[i]).value=a.origin[i];
+    el("exportSettings").open=!volume;
+    move(a.point || [64,64,64]);
+    enable();
+    tell(a.point?"The crosshair starts on a labeled blank point. Trace now or choose a new point.":"Click the surface in two views, then trace from the crosshair.");
+}
+async function loadCube(file,index,auto=false) {
+    if(state.loading || state.worker)return;
+    state.loading=true;
+    enable();
+    tell(file?"Reading local file…":"Downloading the public CT sample…");
+    let ok=false;
+    try {
+        const sample=file?null:datasets[index];
+        const max=64*1024*1024;
+        let bytes,name;
+        if(file){
+            if(file.size>max)throw Error("Choose a cube file smaller than 64 MB");
+            bytes=new Uint8Array(await file.arrayBuffer());name=file.name;
+        }else{
+            name=sample[1]+".npz";
+            const r=await fetch(release+name,{credentials:"omit",referrerPolicy:"no-referrer",redirect:"error"});
+            if(!r.ok || Number(r.headers.get("content-length"))>max)throw Error("Cannot download sample");
+            bytes=new Uint8Array(await r.arrayBuffer());
+            if(bytes.length>max)throw Error("Unexpected file size");
+        }
+        const data=await openCube(bytes,name);
+        const credit=sample?"Vesuvius Challenge Open Data · Kaymue-commits · C. Thomas & S. Chicoineau · CC BY-NC 4.0 · "+release+name:"";
+        install(data,sample?sample[0]:name,sample?sample[2]:"",credit);
+        ok=true;
+    } catch(e) {
+        tell(e.message+(file?"":" You can also download the sample from the credits and open it locally."),true);
+    } finally {state.loading=false;enable();}
+    if(ok && auto && state.data.point)startTrace();
+}
+
+function scoreTable() {
+    const s=state,table=el("comparison");
+    const support=s.data.points.filter(p=>s.marks.every(q=>(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2>=256));
+    table.replaceChildren();
+    table.hidden=!support.length;
+    const t=document.createElement("table");
+    const row=(items,head=false)=>{
+        const tr=document.createElement("tr");
+        for (const x of items) {
+            const item=document.createElement(head?"th":"td");
+            item.textContent=x;
+            tr.append(item);
+        }
+        t.append(tr);
+    };
+    row(["Surface","All ≤2","Ink ≤2","All >8"],true);
+    let fit;
+    for(const [k,name] of [["fit","Fit"],["patch","Patch"],["joint","Joint"],["plane","Plane"]]){
+        const v=pointScores(s.grids[k],support,s.mark);
+        if(k==="fit")fit=v;
+        row([name,v.all[2]+"/"+v.all[0],v.ink[0]?v.ink[2]+"/"+v.ink[0]:"—",v.all[4]]);
+    }
+    const note=document.createElement("p");
+    note.className="subtle";
+    note.textContent="Labeled points 16–56 voxels from the seed and ≥16 from extra marks. Values measure distance to triangles. Only Fit uses extra marks. This is a geometry check.";
+    table.append(t,note);
+    if(!fit.all[0])table.hidden=true;
+    return fit;
+}
+function display() {
+    state.grid=state.grids[el("method").value] || state.grids.fit;
+    draw();
+}
+function updateFit(marks) {
+    const g=state.grids;
+    const base=el("fitMode").value;
+    const r=base==="auto"?selectSurface(g.patch,g.joint,g.plane,marks):
+        {grid:correct(g[base],marks),weights:["patch","joint","plane"].map(k=>+(base===k))};
+    state.fitMode=base;
+    g.fit=r.grid;state.weights=r.weights;state.marks=marks;
+    el("method").value="fit";
+    const test=scoreTable();
+    const label=marks.length+" mark"+(marks.length===1?"":"s")+" · Seed error "+test.anchor.toFixed(2)+" voxels";
+    const mix=r.weights.map(x=>Math.round(x*100)).join(" / ");
+    const edges=test.steep?test.steep+" edges over 6 voxels. Inspect before export.":"All row and column edges ≤6 voxels. Verify continuity in CT.";
+    el("report").textContent=label+" · Patch / Joint / Plane weights (%)  "+mix+". "+edges;
+    el("report").classList.toggle("warn",!!test.steep);
+    display();
+    enable();
+}
+
+
+function startTrace() {
+    if(!state.data || state.worker || state.loading)return;
+    const seed=state.cursor.slice();
+    if(seed.some(x=>x<7||x>120)){
+        tell("The first point must be at least seven voxels inside every face.",true);
+        return;
+    }
+    const source=el("math").textContent+"\n"+el("run").textContent;
+    const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+    function stop(){
+        if(state.worker)state.worker.terminate();
+        state.worker=null;
+        URL.revokeObjectURL(url);
+        enable();
+    }
+    function fail(message){
+        clearTrace();stop();draw();tell(message,true);
+    }
+    try {
+        const worker=state.worker=new Worker(url);
+        clearTrace();
+        state.mark=seed;state.marks=[seed];state.requested=[seed];
+        el("overlay").checked=true;
+        enable();draw();tell("Tracing a surface from the marked point…");
+        worker.onmessage=({data})=>{
+            if(worker!==state.worker)return;
+            if(data.error){fail(data.error);return;}
+            if(data.patch){
+                state.grids={patch:data.patch,plane:data.plane,fit:data.patch};
+                display();
+                tell("First trace ready. Computing the independent joint path…");
+            } else if(data.joint) {
+                state.grids.joint=data.joint;
+                stop();
+                updateFit([seed]);
+                tell("Compare the alternatives and visit a disagreement before exporting.");
+            }
+        };
+        worker.onerror=e=>fail(e.message || "Cannot start the local worker. Try a current desktop browser.");
+        worker.postMessage({ct:state.data.ct,seed});
+    } catch(e) {fail(e.message);}
+}
+function uuid4() {
+    if(globalThis.crypto.randomUUID)return globalThis.crypto.randomUUID();
+    const a=globalThis.crypto.getRandomValues(new Uint8Array(16));
+    a[6]=0x40|(a[6]&15);a[8]=0x80|(a[8]&63);
+    return Array.from(a,(v,i)=>([4,6,8,10].includes(i)?"-":"")+v.toString(16).padStart(2,"0")).join("");
+}
+function save() {
+    if(state.worker || !state.grids.joint)return;
+    try{
+        const origin=originZYX();
+        if(!origin)throw Error("Check all three origin coordinates before export.");
+        const id=uuid4(),v=el("volume").value.trim();
+        const data=exportGrid(state.grids.fit,state.mark,origin,v,id,state.data.credit,state.marks,state.weights,state.fitMode);
+        const url=URL.createObjectURL(new Blob([data],{type:"application/zip"}));
+        const link=document.createElement("a");
+        link.href=url;link.download="point-"+id.slice(0,8)+".zip";
+        document.body.append(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),20000);
+        tell("Exported Current fit. Extract the folder and check it against the source volume.");
+    }catch(e){tell(e.message,true);}
+}
+function requestSite() {
+    const {patch,joint}=state.grids;
+    const s=suggest(patch,joint,state.requested);
+    if(!s){tell("No more separated suggestions. You can still add a mark manually.");return;}
+    state.requested.push(s.point);
+    move(s.point);
+    tell("Patch and Joint differ by "+s.gap.toFixed(1)+" voxels along "+"ZYX"[patch.axes[1]]+". Move to the same sheet before adding a mark, or skip with Find disagreement.");
+}
+function addPoint() {
+    try {
+        if(state.marks.length>=16)throw Error("This local fit supports up to 16 marks.");
+        const p=state.cursor.slice();
+        updateFit([...state.marks,p]);
+        state.requested.push(p);
+        tell("Mark added. All marks are on Current fit. Review the connecting surface.");
+    }catch(e){tell(e.message,true);}
+}
+function initialize() {
+    datasets.forEach(([label],i)=>{
+        const option=document.createElement("option");option.value=i;option.textContent=label;
+        el("samples").append(option);
+    });
+    el("samples").value="0";
+    el("demo").onclick=()=>{el("samples").value="0";return loadCube(null,0,true);};
+    el("load").onclick=()=>loadCube(null,+el("samples").value);
+    el("open").onclick=el("openStart").onclick=()=>el("local").click();
+    el("local").onchange=()=>{
+        const f=el("local").files[0];
+        el("local").value="";
+        if(f)return loadCube(f,null);
+    };
+    el("trace").onclick=startTrace;
+    el("save").onclick=save;
+    el("suggest").onclick=requestSite;
+    el("confirm").onclick=addPoint;
+    el("undo").onclick=()=>{
+        if(state.marks.length<2)return;
+        updateFit(state.marks.slice(0,-1));
+        tell("Last mark removed.");
+    };
+    el("reset").onclick=()=>{
+        state.requested=[state.mark];
+        el("fitMode").value="auto";
+        updateFit([state.mark]);
+        tell("Back to the original patch.");
+    };
+    el("first").onclick=()=>move(state.mark);
+    el("preset").onclick=()=>move(state.data.point);
+    el("fitMode").onchange=()=>{
+        try {
+            updateFit(state.marks);
+            tell("Showing Current fit for the selected base. Check it before exporting.");
+        } catch(e) {el("fitMode").value=state.fitMode;tell(e.message,true);}
+    };
+    el("method").onchange=()=>{
+        display();
+        tell(el("method").value==="fit"?"Showing the surface that will be exported.":"Comparing an original estimate. Download always exports Current fit.");
+    };
+    el("gain").oninput=()=>{state.gain=+el("gain").value;draw();};
+    el("labels").onchange=el("overlay").onchange=draw;
+    el("volume").oninput=frame;
+    for(let i=0;i<3;i++) {
+        const key="ZYX"[i],input=el("pos"+key);
+        input.onchange=()=>{
+            const p=state.cursor.slice();
+            if(Number.isFinite(input.valueAsNumber))p[i]=input.valueAsNumber;
+            move(p);
+        };
+        el("origin"+key).oninput=frame;
+    }
+    for(const id of ["xy","xz","yz","flat"]){
+        const canvas=el(id),range=el(id+"Range"),dir=dirs[id];
+        range.oninput=()=>{
+            if(!dir){state.depth=+range.value;showFlat();return;}
+            const p=state.cursor.slice();p[dir[2]]=+range.value;move(p);
+        };
+        canvas.addEventListener("wheel",e=>{
+            if(!state.data || !e.deltaY || e.ctrlKey)return;
+            e.preventDefault();
+            range.value=clip(+range.value+Math.sign(e.deltaY),+range.min,+range.max);
+            range.oninput();
+        },{passive:false});
+        canvas.addEventListener("pointerdown",e=>{
+            if(!state.data || e.button!==0)return;
+            const r=canvas.getBoundingClientRect();
+            const u=clip((e.clientX-r.left)/r.width,0,0.999999);
+            const v=clip((e.clientY-r.top)/r.height,0,0.999999);
+            if(!dir) {
+                if(!state.grid)return;
+                const p=onGrid(state.grid,31*u,31*v,state.depth);
+                if(p && p.every(x=>x>=0 && x<=127))move(p);
+                else tell("This offset falls outside the scan.",true);
+            } else {
+                const p=state.cursor.slice();
+                p[dir[0]]=Math.floor(128*u);p[dir[1]]=Math.floor(128*v);move(p);
+            }
+        });
+    }
+    enable();frame();
+}
+initialize();
+
+</script>
+</body>
+</html>
