@@ -6,6 +6,8 @@
 
 We checked the pinned filenames and SHA-256 digests of all 63 image and label pairs. We reproduced the original methods and their counts on both groups. The same 28 and 27 crops qualified. Each method saw the same marked voxel and the same 145³ CT box. Ink Trace repeats boundary values to fit its 256³ input. The original methods use the reference code. No ink model or surface mesh is supplied.
 
+[Follow-up with an explicit edge bound](point-patch.md) · [Fixed second-group test](point-patch.md#fixed-second-group-test)
+
 ## Complete cells
 
 A cell has four corners, four edge midpoints and the center of the prescribed diagonal. All nine probes must have known labels and lie within the given distance of a positive voxel. The primary set is fixed by the three existing methods. Missing, ambiguous and unknown Ink Trace projections all fail. Each long-edge count includes any fully projected cell with at least one edge over six. The safe2 row adds the edge limit to the two-voxel test.

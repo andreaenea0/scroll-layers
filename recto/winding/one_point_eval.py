@@ -11,7 +11,8 @@ No downloads, training, model weights, output files or rendered material.
 
 The default uses the same 145-cubed scan context, extending boundary values
 for the fixed 256-cubed Ink Trace input. The native context option sees more
-CT and must be reported separately. Both evaluate the same bounded rays.
+CT and must be reported separately. The bounded context instead runs Point Patch
+on the same 145-cubed region. All variants evaluate the same bounded rays.
 """
 import argparse
 import hashlib
@@ -153,6 +154,21 @@ def candidate(image, seed, controls, context):
 
     if image.dtype != np.uint8:
         raise ValueError("Ink Trace requires uint8. Do not silently rescale.")
+    if context == "bounded":
+        from .point_patch import patch
+
+        raw = image[tuple(slice(x - 72, x + 73) for x in seed)]
+        grid, axes = patch(raw)
+        pts = grid[:, ::2].reshape(-1, 3)
+        keep = np.abs(pts[:, axes[0]] - 72) >= 16
+        pred = pts[keep] - 72 + seed
+        # The published ray axes must agree with the independent CT-only prediction.
+        rc, reference = rays(controls, seed)
+        if reference != [int(axes[0]), int(axes[2]), int(axes[1])] or not np.array_equal(
+            (pred - seed)[:, reference[:2]], rc
+        ):
+            raise ValueError("Check projected grid and benchmark axes")
+        return pred
     if context == "shared":
         raw = image[tuple(slice(x - 72, x + 73) for x in seed)]
         if raw.shape != (145,) * 3:
@@ -287,6 +303,10 @@ def run(ref, manifest, name, cache, context):
     from recto.winding import ink_field, ink_trace
 
     files = [Path(m.__file__) for m in (ink_field, ink_trace)] + [Path(__file__)]
+    if context == "bounded":
+        from . import point_patch
+
+        files = [Path(point_patch.__file__), Path(__file__)]
     packages = {}
     for package in ("numpy", "scipy", "tifffile", "imagecodecs"):
         try:
@@ -296,7 +316,7 @@ def run(ref, manifest, name, cache, context):
     return dict(
         revision=REVISION,
         context=context,
-        methods=METHODS,
+        methods=METHODS if context != "bounded" else METHODS[:3] + ["point_patch"],
         set=name,
         packages=packages,
         sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files},
@@ -312,7 +332,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--self-check", action="store_true", help="Only run synthetic geometry checks"
     )
-    parser.add_argument("--context", choices=["shared", "native"], default="shared")
+    parser.add_argument("--context", choices=["shared", "native", "bounded"], default="shared")
     parser.add_argument("--set", choices=["first", "second", "both"], default="both")
     args = parser.parse_args()
     smoke()
