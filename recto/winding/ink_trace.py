@@ -124,8 +124,9 @@ def export(output, local, start, volume=None):
     xyz = np.where(ok[..., None], (local + start)[..., ::-1], -1).astype("<f4")
     bounds = [fn(xyz[ok], axis=0).tolist() for fn in (np.min, np.max)]
     meta = dict(format="tifxyz", type="seg", scale=[0.5, 0.5], uuid=str(uuid.uuid4()), bbox=bounds)
-    if volume is not None:
+    if volume:
         meta["volume"] = volume
+        meta["coordinates"] = dict(volume_uuid=str(volume), scale_factor=1.0)
     output.mkdir(parents=True, exist_ok=False)
     for k, t in enumerate("xyz"):
         tifffile.imwrite(output / (t + ".tif"), xyz[..., k], metadata=None)

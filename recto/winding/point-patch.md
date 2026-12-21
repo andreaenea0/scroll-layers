@@ -21,6 +21,25 @@ python3 -m recto.winding.point_patch scan.zarr patch.tifxyz --xyz "$x" "$y" "$z"
 
 Use a new folder. Open the patch on the **same coordinate system** as the input. The first example therefore has crop-local coordinates. `trace.json` reports the projected depth axis, mark error, edge length and local orientation warnings. Inspect the result in neighboring slices. The output always spans the full projected square. It can extend across a tear, on masked CT, into empty space or to the wrong sheet. The edge bound also flattens steep bends. Place another point or use [Ink Trace](ink-trace.md) if the chosen depth axis fails to describe the fold.
 
+
+## Start from a saved VC3D point
+
+In VC3D, export a collection containing exactly one point on this scan. Use the version 1 point collections JSON. A point in a separate local review cube must be moved to the original frame first. The command expects coordinates in the same scan, with no crop offset to add.
+
+```sh
+python3 -m recto.winding.test_point_io
+python3 -m recto.winding.point_patch scan.zarr patch.tifxyz --vc-point mark.json --volume-id "$volume"
+```
+
+The [reader](point_io.py) merges coordinate declarations in the file and collection, including historical flat fields. It divides the stored XYZ by the declared number of annotation units per native voxel. For example, 39.1 at half scale maps to 78.2, rounded to voxel 78. Nearest-integer ties go to the even integer. If the file has no scale, the default is native. Pass `--point-scale 0.5` for an unscaled declaration from an actual half-resolution annotation. This argument cannot override a conflicting declaration.
+
+Check the ID against the scan's `meta.json` UUID or `metadata.json` ID. For an NPY or a volume without a declared ID give `--volume-id`. If the point itself has no volume ID, verify the frame manually. See `point_import` in the output trace for the original position, frame, scale and displacement from rounding.
+
+Point Patch, Folio, Ink Trace and Ink Hunt now store a supplied volume ID in `coordinates.volume_uuid` with `scale_factor = 1`. The top-level compatibility field remains. The separate `scale` still describes grid spacing. See VC3D's [coordinate convention](https://github.com/ScrollPrize/villa/blob/adbc99aab32a9b3c960b4da54c25d2ccc8247433/vc_object_store/include/vc_object_store/objects/GeometryCoordinates.hpp#L17-L47) and [point import](https://github.com/ScrollPrize/villa/blob/adbc99aab32a9b3c960b4da54c25d2ccc8247433/vc_object_store/src/formats/PointCollectionInput.cpp).
+
+The tests include scale conversion, disagreement between frames, invalid scales, a point count check, a synthetic curved layer and reading back the coordinates in both output formats. They exercise the files and code without an interactive VC3D session.
+
+
 ## What changes
 
 In [the first comparison with One Point](one-point-results.md), Ink Trace recovered more complete cells within two voxels but fell behind when long edges also counted as failures. Point Patch constructs the patch directly in the frame used for marking.

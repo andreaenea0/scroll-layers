@@ -257,6 +257,7 @@ def export(output, xyz, volume, info):
     )
     if volume:
         meta["volume"] = volume
+        meta["coordinates"] = dict(volume_uuid=str(volume), scale_factor=1.0)
     for k, c in enumerate("xyz"):
         tifffile.imwrite(output / (c + ".tif"), xyz[..., k].astype("<f4"), metadata=None)
     (output / "meta.json").write_text(json.dumps(meta, indent=2, allow_nan=False) + "\n")

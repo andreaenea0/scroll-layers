@@ -149,11 +149,26 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("scan", type=Path, help="Local uint8 ZYX array, NPY or level-zero Zarr")
     p.add_argument("output", type=Path, help="New TIFXYZ folder")
-    p.add_argument("--xyz", nargs=3, type=int, required=True, metavar=("X", "Y", "Z"))
+    start = p.add_mutually_exclusive_group(required=True)
+    start.add_argument("--xyz", nargs=3, type=int, metavar=("X", "Y", "Z"))
+    start.add_argument("--vc-point", type=Path, help="VC3D export containing one point")
+    p.add_argument("--point-scale", type=float, help="Stored units per native voxel for --vc-point")
     p.add_argument("--volume-id")
     a = p.parse_args()
     if a.output.exists():
         p.error("Use a new folder")
+    mark = None
+    if a.vc_point is not None:
+        from .point_io import point_in_scan
+
+        try:
+            a.xyz, a.volume_id, mark = point_in_scan(
+                a.vc_point, a.scan, a.volume_id, a.point_scale
+            )
+        except (ValueError, OverflowError) as e:
+            p.error(str(e))
+    elif a.point_scale is not None:
+        p.error("--point-scale applies only to --vc-point")
     if a.scan.suffix == ".npy":
         volume = np.load(a.scan, mmap_mode="r", allow_pickle=False)
     else:
@@ -167,6 +182,8 @@ def main():
     report.update(
         seed_xyz=a.xyz, axis=depth, seed_error=float(np.linalg.norm(grid[16, 16] - a.xyz))
     )
+    if mark is not None:
+        report["point_import"] = mark
     folio.export(a.output, grid, a.volume_id, report)
     print(json.dumps(report, allow_nan=False))
 
