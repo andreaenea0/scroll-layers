@@ -62,3 +62,37 @@ The share positive in January rises from 78.49% to 98.20%. Requiring more than 1
 3. Default `wide` maximizes area subject to at least 54 cells along both grid axes. `--mode area` drops that requirement. `--mode square` prioritizes the shorter side measured in grid steps. Grid pitch in the angular direction varies with radius. A nominally square strip need not be physically square. `--min-area` gives the final cutoff in cm².
 
 Run `python3 -m unittest recto.winding.test_windows` to compare the search with exhaustive enumeration on small masked grids. In each output, `report.json` contains the surface digest, counts, area and orientation check. The companion NPZ holds the polar grid for follow-up measurements. There is no text or ink inference in this tool.
+
+## Check every joint
+
+Only two of the fourteen seam rows fall on the five-cell sampling grid above. Use [the seam audit](window_seams.py) to inspect **all 12,093 connecting faces**. The report lists each joint separately and the optional marker file highlights the weakest positions shared by both acquisitions.
+
+```sh
+python3 -m recto.winding.window_seams strips/window-0?.npz --fetch cache --review seams.json
+```
+
+Open the matching window on volume `20250728140407`. **Load point collections in an isolated copy. VC3D can replace existing annotations.** The new VC3D v1 file groups markers by window and the first z of the next slab. Each marker is halfway between the two grid rows at the center of the face. Use absolute XY slices on both sides. Inspect the material through the gap before accepting a joint.
+
+For each connecting face we take four consecutive horizontal edge midpoints on fixed axial planes. At the same angular column we sample CT radially in XY, independent of the fit normal. The middle two profiles span the join. The preceding pair and the following pair stay inside their respective slabs. Every pair is two voxels apart in z. Compare the central 25 values (−6 to +6 voxels at half-voxel spacing) by Pearson correlation. Sample the identical profiles through the January registration. Require all four 49-value depth profiles to be positive in both scans, with constant central profiles scored as zero correlation.
+
+| Window | Next z | Paired faces | Native across | Native inside | January across | January inside | Both below 0.25 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 00 | 14400 | 753 | 0.844 | 0.842 | 0.752 | 0.759 | 12 |
+| 00 | 14592 | 753 | 0.916 | 0.901 | 0.855 | 0.843 | 2 |
+| 00 | 14784 | 753 | 0.891 | 0.898 | 0.806 | 0.813 | 14 |
+| 00 | 14976 | 753 | 0.899 | 0.909 | 0.823 | 0.828 | 2 |
+| 00 | 15168 | 753 | 0.917 | 0.909 | 0.837 | 0.822 | 3 |
+| 01 | 14016 | 1,257 | 0.893 | 0.895 | 0.819 | 0.820 | 18 |
+| 01 | 14208 | 1,257 | 0.875 | 0.889 | 0.803 | 0.805 | 24 |
+| 01 | 14400 | 1,257 | 0.858 | 0.864 | 0.775 | 0.773 | 15 |
+| 01 | 14592 | 1,257 | 0.873 | 0.857 | 0.782 | 0.769 | 8 |
+| 02 | 14400 | 660 | 0.832 | 0.831 | 0.751 | 0.743 | 6 |
+| 02 | 14592 | 660 | 0.885 | 0.874 | 0.806 | 0.801 | 1 |
+| 02 | 14784 | 660 | 0.896 | 0.900 | 0.817 | 0.818 | 1 |
+| 02 | 14976 | 660 | 0.878 | 0.863 | 0.773 | 0.762 | 3 |
+| 02 | 15168 | 660 | 0.922 | 0.928 | 0.855 | 0.859 | 4 |
+| All | | 12,093 | 0.883 | 0.882 | 0.803 | 0.800 | 113 |
+
+No faces were excluded by the intensity check. Shifting the second profile by −6 or +6 voxels gives mean correlations of −0.224 and −0.251 in the native scan, −0.159 and −0.180 in January. In 356 native and 439 January pairs **at least one offset scores better** than the actual join. Native correlation falls below 0.25 at 164 positions, January at 291, and both at 113. These last 113 positions are the review markers. The largest count occurs in window 01 near z 14208. A weak score can reflect a damaged region. A strong match can occur on adjacent layers. The comparison tests local profile continuity and cannot establish the identity of the entire sheet.
+
+After inspecting the surface, [flatten the grid at physical scale](rectify.md) and sample 17 measured CT layers.
