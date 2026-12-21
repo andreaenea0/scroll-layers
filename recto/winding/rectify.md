@@ -65,6 +65,8 @@ The test takes the central 80 × 80 vertices of each input. Rectify took **0.401
 
 ## External evaluation plan
 
+[Results for all 111 pairs on 28 scrolls](atlas-fit.md) · [Per-crop data](atlas-fit.csv)
+
 This section fixes the [ATLAS-15k test](atlas_fit.py) before evaluating the solver on those crops. Several ATLAS surfaces have been used in earlier work on other tasks. This is a transfer check on public external meshes, with no claim that the scrolls are unseen. Our development rectangles are excluded.
 
 1. Use [Qualzz20's ATLAS-15k](https://huggingface.co/datasets/Qualzz20/ATLAS-15k/tree/fabd0c5496d5584a5f4c5783ee60d471198e182f) at the pinned revision in [sources.py](../../bench/sources.py). Require the prize flag and the open-data S3 bucket. Keep the 80 × 80 fully positive, finite square nearest each grid center, breaking ties in row-major order. Count missing squares separately.
