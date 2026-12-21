@@ -32,6 +32,7 @@ Most of the gain comes from extra coverage. Among 48,466 evaluations of ink and 
 
 | Input | Tool and evidence |
 |---|---|
+| A PHerc. 139 M7 volume, without a seed | [Extract rectangles](recto/winding/windows.md) with no holes. Three examples exceed 1 cm² each. [Check them in a separate CT acquisition](recto/winding/windows.md#check-the-signal-in-another-scan). |
 | A PHerc. 139 M7 volume | [Grow a connected 306.54 cm² proposal](recto/winding/extended.md). Inspect the [disputed connection](recto/winding/contact.md) before trusting the turn count. |
 | A PHerc. 1447 volume | [Extract multiple sheets](recto/winding/fan.md). With 80 outputs each, best-grid coverage within two voxels averages 52.49% vs 37.24% for HoloLock across 16 ATLAS patches. |
 | Two known surfaces | [Recover up to three in between](recto/stack/interval-results.md#try-a-review-patch). Lower MAE on 10 of 14 follow-up targets against Scroll Between, using the same rays. |
