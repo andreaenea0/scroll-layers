@@ -38,6 +38,8 @@ The evaluator then matches each reference position to its nearest point on that 
 
 The first column shares an ink model with our output. The other two compare different models on the same scan. All three are model predictions. Source images use different inference settings. There are no independent ink labels in this comparison.
 
+[Query one 3D ink field on six surfaces](folio-cube-results.md) · [Work from only one marked contour](carry.md)
+
 ## Reproduce
 
 Use the [Ink Cube environment](ink-cube.md#quick-check-on-pherc-841) including the pinned Villa reader sources and set `PYTHONPATH` as shown there. Also install `opencv-python-headless`. Start in the repository root with dedicated output directories. Download only after reviewing the data terms.
