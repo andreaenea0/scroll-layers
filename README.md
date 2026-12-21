@@ -1,8 +1,16 @@
 # Scroll Layers
 
-**Find ink directly in a raw 3D scan, trace a sheet from one point or repair a damaged mesh.** These CPU tools work with Vesuvius Challenge public data and VC3D.
+**Find ink before tracing the sheet.** Start with a raw 256³ CT crop. A CPU pipeline estimates a 3D ink field, ranks up to three candidate sheets and opens them over the original CT for editing in VC3D. No input mesh, axis or starting point is required.
 
-[Try 3D ink](recto/winding/ink-cube.md) · [Open CT and ink in VC3D](recto/winding/ink-cube.md#inspect-an-ome-zarr-volume-and-mark-locations-in-vc3d) · [Trace one sheet](#try-one-point) · [Real CT comparisons](recto/winding/fan-panels.md) · [VC3D example](examples/PHerc0211.zip) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+**[Run the PHerc. 841 demo](recto/winding/hunt-demo.md)** · [Use your own scan](recto/winding/ink-hunt.md#local-use) · [Return saved edits](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) · [Compare real CT sections](#inspect-the-material) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+
+After [installing the CPU dependencies](recto/winding/hunt-demo.md#install), run from this repository's root. The command checks the public inputs and writes the CT, ink volume and native TIFXYZ surfaces to a new folder.
+
+```sh
+python3 -m recto.winding.hunt_demo trial --cache cache --fetch
+```
+
+Add [`--appimage "$app"`](recto/winding/hunt-demo.md#run-one-of-these) for an editable project with the pinned Linux build. With cached inputs our offscreen run took 205 seconds on one CPU reader thread. **Check the surface in XY before relying on any ink response.**
 
 ## 3D ink without an input surface
 
@@ -21,9 +29,11 @@ The offset probes have no separate labels. The methods use different readers and
 
 ### From an ink peak to a surface
 
-**No starting point?** [Ink Hunt](recto/winding/ink-hunt.md) ranks candidate sheets directly from a CT crop. It writes up to three TIFXYZ grids for inspection. Across [55 selected contexts](recto/winding/ink-hunt-results.md), they came within four voxels of 45.56% of the labelled ink positions against 34.01% for the strongest control. [Open the CT, ink and editable surfaces together in VC3D](recto/winding/ink-store.md). On the PHerc. 841 example the full run from a raw Zarr crop to the first open project took 200 seconds with one CPU reader thread. [Return a corrected sheet to the original scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) with one command.
+**No starting point?** [Ink Hunt](recto/winding/ink-hunt.md) ranks candidate sheets directly from a CT crop. It writes up to three TIFXYZ grids for inspection. Across [55 selected contexts](recto/winding/ink-hunt-results.md), they came within four voxels of 45.56% of the labelled ink positions against 34.01% for the strongest control. On [12 CubeInk contexts on PHerc. 139](recto/winding/ink-hunt-139-results.md) the method lost the primary comparison, 44.25% vs 45.69%. [Open the CT, ink and editable surfaces together in VC3D](recto/winding/ink-store.md). On the PHerc. 841 example the full run from a raw Zarr crop to the first open project took 200 seconds with one CPU reader thread. [Return a corrected sheet to the original scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) with one command.
 
 [Ink Trace](recto/winding/ink-trace.md) turns a point in the CT or an Ink Cube peak into a connected TIFXYZ for VC3D. On [55 crops](recto/winding/ink-trace-results.md), starting on the known sheet, 75.16% of the other reference positions fell within four voxels. Taking the original Ink Cube level through the point gave 67.62%. Check the starting point in XY. A four-voxel shift can halve the near-hit rate.
+
+**Already have a page?** [Scout](recto/winding/scout.md) ranks places outside visited boxes for inspection, using opposed ink maps. It returns a list of nonoverlapping windows and optional VC3D points. Its PHerc. 846B test is in progress.
 
 ### When the scroll axis is available
 
@@ -57,6 +67,8 @@ Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447
 ## Trace a long strip between marked contours
 
 [Folio](recto/winding/folio.md) fits a TIFXYZ to the raw CT between two sparsely marked XY slices. On a [published strip of PHerc. 211](recto/winding/folio-211.md) it produced a continuous 2.17 cm² grid from 56 simulated marks, including extra marks at difficult bends. Correlation with the published Argus prediction rose from 0.476 for a loft to **0.902**. With only 10 marks per band on [PHerc. 1203](recto/winding/folio-1203.md), only 28.4% of test positions fell within four voxels.
+
+With [only one marked slice](recto/winding/carry-results.md), the strongest one-guide result on that PHerc. 211 strip kept a Reader v4 correlation of 0.713 versus 0.714 with two slices. The long-distance transfer test failed. [Compare six surfaces using one fixed 3D ink field](recto/winding/folio-cube-results.md).
 
 ## Extend four marks on raw CT
 
