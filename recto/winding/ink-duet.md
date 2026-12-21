@@ -1,5 +1,7 @@
 # Ink Cube on OneSheet Duet
 
+[Results on all 207,417 pairs](ink-duet-results.md) · [Per-scroll, per-distance and gap scores](ink-duet.csv) · [Paired block intervals](ink-duet-intervals.csv)
+
 **Evaluation plan.** Use every pair in [Pray Apostel's OneSheet Duet v0.4.0](https://github.com/praysimanjuntak/onesheet/releases/tag/v0.4.0) at its two native-voxel endpoints. Compare the [frozen predictors](https://github.com/andreaenea0/scroll-layers/tree/92096430ca306ffb2939c592f0db20f8db6f8389/recto/winding) to the supplied STOS and Lift9 v11a raw-CT scores. Also show the supplied Reader V3 and Argus V3 scores on known surfaces as a separate reference. Use the original **source** as our primary method throughout. Report **rank** and **mix** for all cases as secondary comparisons, regardless of which wins.
 
 [Duet definition](https://github.com/praysimanjuntak/onesheet/tree/7a6afc3e5a8605263a2b0b37460a94c3da871a27#duet-which-surface-carries-ink) · [Prediction runner](ink_duet.py) · [Our separate paired-column test](ink-pairs.md)

@@ -17,6 +17,20 @@ We developed on w00 and scored the two other segments after freezing the method.
 
 On [40,000 positions from PHerc. 1447](recto/winding/ink-1447.md), the same model reached 0.79418 point AUC and 0.78999 band AUC. It trails RectoInk 16 on the reported band measure. At 80% recall on the surface, half the probes away from positive origins still triggered.
 
+### Which sheet carries the ink?
+
+We checked [all 207,417 pairs in OneSheet Duet](recto/winding/ink-duet-results.md), a public test with separate labels on two nearby surfaces. Ink Cube used raw CT and the outward direction. The supplied surface readers used the published meshes. All methods scored every endpoint. Each scroll gets equal weight.
+
+| Input | Method | Average precision ↑ | Mixed pairs ordered correctly ↑ | Blank partner hit at 80% recall ↓ |
+|---|---|---:|---:|---:|
+| CT | STOS | 0.29072 | 54.60% | 75.75% |
+| CT | Lift9 v11a | 0.28700 | 49.20% | 78.67% |
+| CT and orientation | **Ink Cube** | **0.76732** | **84.90%** | **22.36%** |
+| CT and known surfaces | Reader v3 | 0.78775 | 85.74% | 16.72% |
+| CT and known surfaces | Argus v3 | 0.79666 | 86.27% | 17.36% |
+
+Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447. These scrolls were studied earlier. Adjacent samples share strokes. The test does not establish a new reading. [Frozen plan](https://github.com/andreaenea0/scroll-layers/blob/8e8dadc43d9b806d4768fdde70316933630d696b/recto/winding/ink-duet.md) · [Run with Duet's own scorer](recto/winding/ink-duet.md#run) · [Local changes of side](recto/winding/ink-rank-results.md)
+
 ## Try one point
 
 The Disk tracer follows M7 surface predictions from one landmark. It returns a new TIFXYZ segment and 17 CT planes for an ink reader. Run in the repository root with Python 3.12 and a C++17 compiler on Linux. This PHerc. 139 example fetches only the nearby public scan and prediction blocks.
