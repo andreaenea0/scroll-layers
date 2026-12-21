@@ -15,6 +15,8 @@ Ink Cube predicts one score per voxel from a 256³ CT crop and a direction from 
 
 We developed on w00 and scored the two other segments after freezing the method. Some contrast persists away from the annotated sheet. Treat this as a way to find candidate regions. [All tiles, limitations and depth profiles](recto/winding/ink-841.md) · [Reproduce a dense cube](recto/winding/ink-cube.md#quick-check-on-pherc-841)
 
+On [40,000 positions from PHerc. 1447](recto/winding/ink-1447.md), the same model reached 0.79418 point AUC and 0.78999 band AUC. It trails RectoInk 16 on the reported band measure. At 80% recall on the surface, half the probes away from positive origins still triggered.
+
 ## Try one point
 
 The Disk tracer follows M7 surface predictions from one landmark. It returns a new TIFXYZ segment and 17 CT planes for an ink reader. Run in the repository root with Python 3.12 and a C++17 compiler on Linux. This PHerc. 139 example fetches only the nearby public scan and prediction blocks.
