@@ -2,6 +2,8 @@
 
 A single **256³ array of native uint8 CT values** is enough. There is no umbilicus file, global location, seed, mask, surface or trained orientation classifier in the predictor. Use this mode to inspect an unplaced crop. The labels below test three specific scroll regions. They do not establish accuracy on detached fragments.
 
+[Results on 526,496 cells](ink-panels-results.md) · [All three panels and the local check](ink-panels-results.md#all-regions-including-the-loss)
+
 ## Run on a cube
 
 Use the [CPU setup and pinned weights](ink-cube.md#quick-check-on-pherc-841). From the repository root:

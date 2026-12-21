@@ -6,7 +6,20 @@
 
 ## 3D ink without an input surface
 
-Ink Cube predicts one score per voxel from a 256³ CT crop and a direction from the scroll axis. It constructs its own local surfaces within that crop. On **60,213 PHerc. 841 validation positions** using the [public PR #2877 protocol](https://github.com/ScrollPrize/villa/pull/2877), it improved both AUCs on every segment relative to the published [Bridge scores](https://github.com/ericnyt/vesuvius-3d-recto-stos/blob/c322b77e830dde5fef8e264a37d8a7601706ea9f/eval/pr2877_pherc0841_exact.json). Both use the same frozen Argus v3 reader.
+Give [Ink Cube](recto/winding/ink-panels.md#run-on-a-cube) one **256³ uint8 scan crop**. It creates its own local surfaces, evaluates them from both sides with a frozen ink reader and returns a score at each native voxel. Use `--axis-free` when you have no scroll axis, mesh or guide. [Open a prediction over the original CT in VC3D](recto/winding/ink-cube.md#open-a-new-vc3d-project-with-the-score-already-attached).
+
+On [526,496 labelled cells across three scrolls](recto/winding/ink-panels-results.md), both raw-cube methods saw only CT. Ink Cube improved the two measures below on PHerc. 500P2 and 841 and lost on 9B.
+
+| Equal weight per scroll | [Ink in 3D contrast](https://github.com/HTC682/ink-in-3d/tree/e6c80d47f83d19d056ad8aad7da31a146c3afa03) | Ink Cube |
+|---|---:|---:|
+| Average precision on the reference surface | 0.53120 | **0.60895** |
+| Positives above the mean of both ±12-voxel probes | 77.91% | **88.07%** |
+
+The offset probes have no separate labels. The methods use different readers and tiling. [Protocol](recto/winding/ink-panels.md) · [Per-scroll results and local comparisons](recto/winding/ink-panels-results.md#all-regions-including-the-loss)
+
+### When the scroll axis is available
+
+A direction from the axis lets Ink Cube evaluate just one side of each local surface. On **60,213 PHerc. 841 validation positions** using the [public PR #2877 protocol](https://github.com/ScrollPrize/villa/pull/2877), it improved both AUCs on every segment relative to the published [Bridge scores](https://github.com/ericnyt/vesuvius-3d-recto-stos/blob/c322b77e830dde5fef8e264a37d8a7601706ea9f/eval/pr2877_pherc0841_exact.json). Both use the same frozen Argus v3 reader.
 
 | Mean per segment | Bridge | Ink Cube |
 |---|---:|---:|
