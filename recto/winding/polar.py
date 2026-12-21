@@ -107,7 +107,7 @@ def prefetch(v, polar, start, workers=6):
 
 
 class Polar:
-    def __init__(self, ctr, mid=1200, delta=480, m=4096):
+    def __init__(self, ctr, mid=1200, delta=480, m=4096, *, start=0, period=None):
         self.m = m
         self.delta = delta
         self.ctr = np.asarray(ctr, dtype="f8")
@@ -115,7 +115,7 @@ class Polar:
         xy = (
             self.ctr
             + (self.mid[:, None] + np.arange(-delta, delta + 1)[None, :])[..., None]
-            * directions(m)[:, None, :]
+            * directions(period or m)[(np.arange(m) + start) % (period or m), None, :]
         )
         self.lo = xy.min((0, 1))
         self.hi = xy.max((0, 1))

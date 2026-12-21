@@ -6,14 +6,25 @@
 
 ## From one XYZ point to a review surface and CT layers
 
+For PHerc. 139 [extract a small sector](recto/winding/sector.md) directly. No survey is needed.
+
+```sh
+python3 -m pip install -r recto/flow/requirements.txt
+python3 -m recto.winding.sector_point point --xyz 4187 2743 4471 --build --fetch cache --layers
+```
+
+On 61 familiar sites the sector returned 60 surfaces versus 55 previously. On their 55 common sites Reader V4 average precision rose from **73.48% to 82.19%**. The sector also made more large geometric errors. [All scores and a case where high AP is misleading](recto/winding/sector.md#geometry-checked-separately).
+
+### Earlier survey approach
+
 [Try one coordinate on PHerc. 139](recto/winding/anchor.md) · [Reader V4 evaluation](recto/winding/anchor-plan.md)
 
 ```sh
 python3 -m pip install -r recto/flow/requirements.txt
-python3 -m recto.winding.anchor point --xyz 4187 2743 4471 --survey survey --build --fetch cache --layers
+python3 -m recto.winding.anchor survey-point --xyz 4187 2743 4471 --survey survey --build --fetch cache --layers
 ```
 
-Open `point/review.tifxyz` in VC3D on volume `20250728140407`. The point chooses a connected surface from M7 across three adjacent height blocks. The same run samples 17 raw CT layers for a reader. On a first run allow several GB of downloads. The survey is reusable.
+Open `survey-point/review.tifxyz` in VC3D on volume `20250728140407`. The point chooses a connected surface from M7 across three adjacent height blocks. The same run samples 17 raw CT layers for a reader. On a first run allow several GB of downloads. The survey is reusable.
 
 In a [test specified before scoring 31 separate windows](recto/winding/anchor-results.md), the point-based tracer returned a surface at **28 of 31** sites. With identical support, smooth sampling raised mean Reader V4 average precision from **61.52% to 70.15%**, winning 24 of 28 pairs. Sampling on the entire registered mesh reached 81.16%. These are known labels on PHerc. 139. [Earlier development results](recto/winding/anchor.md#development-results).
 
