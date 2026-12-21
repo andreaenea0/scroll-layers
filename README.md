@@ -54,6 +54,10 @@ We checked [all 207,417 pairs in OneSheet Duet](recto/winding/ink-duet-results.m
 
 Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447. These scrolls were studied earlier. Adjacent samples share strokes. The test does not establish a new reading. [Frozen plan](https://github.com/andreaenea0/scroll-layers/blob/8e8dadc43d9b806d4768fdde70316933630d696b/recto/winding/ink-duet.md) · [Run with Duet's own scorer](recto/winding/ink-duet.md#run) · [Local changes of side](recto/winding/ink-rank-results.md)
 
+## Trace a long strip between marked contours
+
+[Folio](recto/winding/folio.md) fits a TIFXYZ to the raw CT between two sparsely marked XY slices. On a previously published strip of PHerc. 211 it produced a continuous 2.17 cm² grid from 56 simulated marks, including extra marks at difficult bends. [Fixed transfer test on PHerc. 1203](recto/winding/folio.md#fixed-transfer-test)
+
 ## Extend four marks on raw CT
 
 [Relay](recto/winding/relay.md) takes a short guide in [Scroll Trace](https://github.com/RadmehrVafadar/scroll-trace/tree/38d6f8e437cdcd8978516e0b15588d3759ad276e) and advances Spatial v5 in overlapping steps without asking for more marks. It returns one TIFXYZ. This costs four additional local predictions.
