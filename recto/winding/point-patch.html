@@ -124,6 +124,10 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:4px}th:first-
 <p>After tracing, choose Find disagreement to visit a place where two methods diverge. Move the crosshair to the same physical sheet and use Add mark. If the route is ambiguous, skip to another site. You can also add a mark anywhere inside the projected grid. In Export, you can choose a base and apply your marks to that surface instead. Without extra marks, the original joint path can miss the first point.</p>
 <p>Extra marks reweight three estimates and locally move the fit through the marks. Check the orange contour. The lower right shows CT sampled along the fitted surface. Its slider changes the normal offset toward increasing depth-axis coordinates. Black can mean missing CT. This view does not predict ink.</p>
 </details>
+<details><summary>Prepare an independent check</summary>
+<p>Choose a disputed site with the crosshair. The original patch and joint path are compared from the seed to this site. Extra marks are ignored. The PDF contains CT sections with anonymous A and B tracks. A separate key records the methods.</p>
+<p>The ZIP contains actual scan pixels. Verify rights before sharing either file. For a method-hidden review, give only the PDF to the reviewer.</p>
+<button id="review" class="full" disabled>Save review PDF + key · ZIP</button></details>
 </section>
 <section>
 <h2>4 &nbsp; Export to VC3D</h2>
@@ -1189,7 +1193,7 @@ function enable() {
     el("first").disabled=!state.mark;
     el("preset").disabled=!state.data?.point;
     el("labels").disabled=!state.data?.mask;
-    for(const id of ["method","fitMode","suggest","confirm","undo","reset","save"])el(id).disabled=busy || !ready;
+    for(const id of ["method","fitMode","review","suggest","confirm","undo","reset","save"])el(id).disabled=busy || !ready;
     if(state.marks.length<2)el("reset").disabled=el("undo").disabled=true;
     if(state.marks.length>=16)el("confirm").disabled=true;
 }
@@ -1494,6 +1498,222 @@ function initialize() {
     enable();frame();
 }
 initialize();
+
+// SPDX-License-Identifier: MIT
+// Method-hidden CT review. Page graphics use a top-left origin, PDF uses bottom-left.
+function documentPDF(pages) {
+    const enc=new TextEncoder(), ascii=s=>enc.encode(s);
+    const objects=[null,null,null,[ascii("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")],
+        [ascii("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")]];
+    const add=parts=>objects.push(parts)-1;
+    const stream=(attrs,bytes)=>add([ascii("<< "+attrs+" /Length "+bytes.length+" >>\nstream\n"),bytes,ascii("\nendstream")]);
+    let kids=[];
+    for(const page of pages) {
+        const ims=page.images.map(({w,h,bytes},i)=>{
+            const id=stream("/Type /XObject /Subtype /Image /ColorSpace /DeviceGray /Width "+w+
+                " /Height "+h+" /BitsPerComponent 8 /Interpolate false",bytes);
+            return "/I"+i+" "+id+" 0 R";
+        });
+        const source=stream("",ascii(page.ops.join("\n")+"\n"));
+        kids.push(add([ascii("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << "+
+            "/Font << /F1 3 0 R /F2 4 0 R >> /XObject << "+ims.join(" ")+" >> >> /Contents "+source+" 0 R >>")]));
+    }
+    objects[1]=[ascii("<< /Type /Catalog /Pages 2 0 R >>")];
+    objects[2]=[ascii("<< /Type /Pages /Count "+pages.length+" /Kids ["+kids.map(x=>x+" 0 R").join(" ")+"] >>")];
+    const parts=[],offsets=[];
+    let size=0;
+    function write(bytes) {parts.push(bytes);size+=bytes.length;}
+    write(ascii("%PDF-1.4\n%"));write(new Uint8Array([232,235,237,239,10]));
+    for(let i=1;i<objects.length;i++){
+        offsets.push(size);
+        write(ascii(i+" 0 obj\n"));
+        for(const bytes of objects[i])write(bytes);
+        write(ascii("\nendobj\n"));
+    }
+    const start=size;
+    write(ascii("xref\n0 "+objects.length+"\n0000000000 65535 f \n"));
+    for(const p of offsets)write(ascii(String(p).padStart(10,"0")+" 00000 n \n"));
+    write(ascii("trailer\n<< /Size "+objects.length+" /Root 1 0 R >>\nstartxref\n"+start+"\n%%EOF\n"));
+    const out=new Uint8Array(size);
+    let at=0;
+    for(const a of parts){out.set(a,at);at+=a.length;}
+    return out;
+}
+
+function sheetReview(ct,mark,routeA,routeB,target,token,source,gain=1.5) {
+    const [r,d,c]=routeA.axes, axes="ZYX", dr=target[r]-mark[r], dc=target[c]-mark[c];
+    const length=Math.hypot(dr,dc);
+    if(length<14)throw Error("Choose a site at least 14 projected voxels from the seed.");
+    if(!position(routeA,target))throw Error("Move the end site inside the projected grid.");
+    const a=surfaceAt(routeA,target),b=surfaceAt(routeB,target);
+    const str=x=>(Math.round(100*x)/100).toString();
+    const color=["1 0.65 0.03","0.1 0.92 1"];
+    const pages=[];
+    let page;
+    const cmd=x=>page.ops.push(x);
+    function word(x,y,size,title,bold=false,col="0.08 0.13 0.17") {
+        const plain=String(title).replace(/[^ -~]/g,"?").replace(/[\\()]/g,ch=>"\\"+ch);
+        cmd("BT /F"+(bold?2:1)+" "+size+" Tf "+col+" rg "+str(x)+" "+str(792-y)+" Td ("+plain+") Tj ET");
+    }
+    function line(x,y,x2,y2,width,col) {
+        cmd(col+" RG "+str(width)+" w "+str(x)+" "+str(792-y)+" m "+str(x2)+" "+str(792-y2)+" l S");
+    }
+    function sheet(title,note) {
+        page={images:[],ops:[]};pages.push(page);
+        word(34,31,9,"SCROLL LAYERS    /    CT REVIEW    /    "+token,true,"0.1 0.38 0.41");
+        word(523,31,9,"0"+pages.length+"   /   03",true);
+        word(34,61,21,title,true);
+        word(34,81,10,note);
+        line(34,728,578,728,0.65,"0.65 0.7 0.72");
+        if(source){
+            word(34,745,8,"Vesuvius Challenge Open Data  /  Kaymue-commits  /  C. Thomas and S. Chicoineau  /  CC BY-NC 4.0",true);
+            word(34,758,7.5,"Adapted CT sections and route overlays. Code from Scroll Layers.   https://creativecommons.org/licenses/by-nc/4.0/");
+            word(34,771,6.6,source);
+        }else{
+            word(34,749,9,"Local CT input. Include the scan, source and license when sharing authorized material.",true);
+        }
+    }
+    function key(x,y) {
+        for(let i=0;i<2;i++) {
+            const left=x+i*121;
+            line(left,y-3,left+24,y-3,5,"0.12 0.15 0.19");
+            line(left,y-3,left+24,y-3,2.4,color[i]);
+            word(left+30,y,9,i?"B   Cyan":"A   Amber",true);
+        }
+    }
+    // A row of a reslice corresponds to a line parallel to the depth axis.
+    // Place samples at pixel centres. Orthogonal cuts use integer native voxels.
+    function panel(left,top,size,map,overlay,emphasis=false) {
+        const bytes=new Uint8Array(128*128),id=page.images.length,lines=[[],[]];
+        for(let i=0;i<128;i++){
+            const p=map(i);
+            for(let j=0;j<128;j++){
+                p[d]=j;
+                const f=cubeAt(ct,...p);
+                bytes[i*128+j]=f<0?0:Math.min(255,Math.max(0,Math.round((f-100)*gain+111)));
+            }
+        }
+        page.images.push({w:128,h:128,bytes});
+        cmd("q "+str(size)+" 0 0 "+str(size)+" "+str(left)+" "+str(792-top-size)+" cm /I"+id+" Do Q");
+        const xx=v=>left+size*(v+0.5)/128, yy=i=>top+size*(i+0.5)/128;
+        if(overlay) {
+            for(let j=0;j<2;j++) {
+                let on=false;
+                const g=j?routeB:routeA;
+                for(let v=0;v<=254;v++) {
+                    const p=map(v/2);
+                    const h=surfaceAt(g,p);
+                    if(!Number.isFinite(h)){on=false;continue;}
+                    lines[j].push(str(xx(h))+" "+str(792-yy(v/2))+(on?" l":" m"));on=true;
+                }
+            }
+            const thickness=emphasis?1.38:0.92;
+            for(const pass of [0,1])for(let j=0;j<2;j++) {
+                if(!lines[j].length)continue;
+                cmd((pass?color[j]:"0.07 0.08 0.10")+" RG "+str(thickness+(pass?0:0.7))+" w 1 J 1 j");
+                cmd(lines[j].join("\n")+" S");
+            }
+        }
+        return {xx,yy};
+    }
+    const title="Depth along "+axes[d]+" increases to the right. All views use the same contrast. Black outside the CT is missing data.";
+    const location="Start at local XYZ ("+mark.slice().reverse().join(", ")+"). Check "+axes[r]+" = "+target[r]+" and "+axes[c]+" = "+target[c]+".";
+    const start=Math.floor((127-length)/2);
+    function path(i,shift=0) {
+        const p=mark.slice();
+        p[r]+=(dr*(i-start)-dc*shift)/length;
+        p[c]+=(dc*(i-start)+dr*shift)/length;
+        return p;
+    }
+    function pointer(p) {
+        const x=p.xx(mark[d]),y=p.yy(start);
+        for(const sign of [-1,1]){
+            for(const [w,col] of [[2.6,"0 0 0"],[1.2,"1 1 1"]]){
+                line(x+sign*5,y,x+sign*12,y,w,col);
+                line(x,y+sign*5,x,y+sign*12,w,col);
+            }
+        }
+    }
+    sheet("Which route stays on the marked sheet?",title);
+    word(34,108,10,location,true);
+    word(34,130,9,"Start at the white cross",true);
+    word(312,130,9,"Same oblique section",true);
+    const raw=panel(34,139,265,i=>path(i),false,true);
+    const fit=panel(312,139,265,i=>path(i),true,true);
+    pointer(raw);pointer(fit);
+    for(const q of [raw,fit]) {
+        const y=q.yy(start+length),x1=q.xx(0)-1,x2=q.xx(127)+1;
+        for(const x of [x1,x2])line(x-4,y,x+4,y,2.4,"0.91 0.19 0.42");
+    }
+    word(34,426,9,"Pink tabs show the target row.",true);
+    key(312,426);
+    word(34,448,9,"Follow the face down the image. Below are three parallel sections displaced by -5, 0 and +5 voxels.");
+    for(let k=0;k<3;k++){
+        panel(34+184*k,461,175,i=>path(i,(k-1)*5),false);
+    }
+    word(34,657,9,"The oblique section follows the straight projected line between the two sites. CT is trilinearly interpolated.");
+    word(34,681,11,"At the target row, choose A, B, neither or unresolved.",true);
+    word(34,698,10,"What visible feature supports this choice? If the route changes layer, where do you first lose it?");
+    word(34,714,9,"The next two pages show native slices. Use them to check the same side of the material.");
+    for(const fixed of [c,r]) {
+        const vertical=fixed===r?c:r;
+        const axis=axes[fixed],from=mark[fixed],to=target[fixed];
+        const span=Math.abs(to-from);
+        const first=span>=8?from:Math.max(0,Math.min(119,Math.floor((from+to)/2)-4));
+        const last=span>=8?to:first+8;
+        const label=axes[d]+axes[vertical]+" sections";
+        sheet(label+" along "+axis,axes[d]+" increases rightward. "+axes[vertical]+" increases downward. Native cube coordinates. "+location);
+        key(34,103);
+        word(312,103,10,"Target "+axes[d]+"     A   "+a.toFixed(1)+"       B   "+b.toFixed(1),true);
+        for(let i=0;i<9;i++){
+            const slice=Math.round(first+(last-first)*i/8);
+            const left=34+(i%3)*184,top=133+Math.floor(i/3)*195;
+            word(left,top-5,8,axis+" = "+slice+(slice===from?"     Start slice":"")+(slice===to?"     Target slice":""),true);
+            const q=panel(left,top,175,j=>{
+                const p=mark.slice();
+                p[fixed]=slice;p[vertical]=j;
+                return p;
+            },true);
+            if(slice===to){
+                const y=q.yy(target[vertical]);
+                line(left-2,y,left+5,y,2.1,"0.91 0.19 0.42");
+                line(left+170,y,left+177,y,2.1,"0.91 0.19 0.42");
+            }
+        }
+        word(34,717,9,"Pink tabs show the target row. Where traces coincide, the upper line can hide the other.");
+    }
+    return {pages,depths:[a,b]};
+}
+
+function reviewFiles(data,mark,patch,joint,target,token,swap,gain) {
+    const source=data.credit?data.credit.split(" · ").at(-1):"";
+    const [a,b]=swap?[joint,patch]:[patch,joint];
+    const review=sheetReview(data.ct,mark,a,b,target,token,source,gain);
+    const key={case:token,route_A:swap?"One Point joint":"Point Patch",
+        route_B:swap?"Point Patch":"One Point joint",seed_zyx:mark,
+        depth_axis:"ZYX"[patch.axes[1]],target_plane_zyx:target.map((v,k)=>k===patch.axes[1]?null:v),
+        depths_A_B:review.depths,source,contrast:gain,
+        note:"Only the PDF is intended for independent review. Please check permission to share the source."};
+    return {["review-"+token+".pdf"]:documentPDF(review.pages),
+        ["private-key-"+token+".json"]:JSON.stringify(key,null,2)+"\n"};
+}
+
+function saveReview(){
+    if(!state.grids.joint || state.worker || state.loading)return;
+    try{
+        const token=uuid4().slice(0,8).toUpperCase();
+        const swap=!!(globalThis.crypto.getRandomValues(new Uint8Array(1))[0]&1);
+        const info=reviewFiles(state.data,state.mark,state.grids.patch,state.grids.joint,
+            state.cursor,token,swap,state.gain);
+        const object=URL.createObjectURL(new Blob([archive(info)],{type:"application/zip"}));
+        const link=document.createElement("a");
+        link.href=object;link.download="check-"+token+".zip";
+        document.body.append(link);link.click();link.remove();
+        setTimeout(()=>URL.revokeObjectURL(object),20000);
+        tell("Prepared local CT review "+token+". Keep the key private. Check permission before sharing the PDF.");
+    } catch(e) {tell(e.message,true);}
+}
+el("review").onclick=saveReview;
 
 </script>
 </body>

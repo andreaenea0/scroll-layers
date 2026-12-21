@@ -34,6 +34,19 @@ The ZIP contains a new TIFXYZ folder with three 32 × 32 float32 TIFFs, `meta.js
 
 **Limits.** One height per projected position cannot turn back on itself. The square can extend into holes, voids or a neighboring turn. Point Patch bounds the original row and column edges. Extra marks or a different base can remove that guarantee. The joint estimate alone can miss the first point. Review every proposed surface in the scan. Use a new cube and first mark after a major change in orientation.
 
+## Ask a reviewer about one disputed route
+
+Trace the cube and move the crosshair to a disputed location at least 14 projected voxels from the seed. Expand **Prepare an independent check**. Download the ZIP, extract it, and keep the JSON key separate. Compare the PDF to the original scan before using it. It contains actual CT pixels. Confirm the scan's license and any confidentiality restrictions before sharing anything.
+
+The PDF hides the method names. It randomly assigns A and B to the two original routes from the first point. It ignores manual corrections, the chosen base, support masks and scores. The key records the assignment. Someone familiar with the public comparison might recognize a method, so this is not guaranteed blinding.
+
+- Page 1 cuts the volume along the line from the marked point to the chosen site in the grid plane. Each horizontal row runs parallel to the depth axis. The first pair shows the same oblique section without and with both paths. The white cross marks the start and the pink tabs mark the row in question. Three nearby reslices give context.
+- Pages 2 and 3 follow the paths in two orthogonal series of native sections. Each series has nine slices. If the two sites have nearly the same slice coordinate, the range is expanded to nine adjacent slices. Both routes use the same contrast. The paths can hide each other at coincident locations.
+
+Only the two projected coordinates select the end row. Neither the crosshair depth nor a mark at that location chooses a winner. A useful answer identifies a material feature that continues along one path from the starting side of the sheet. If neither candidate is convincing, stop the proposed extension until another mark resolves it.
+
+The numerical check parsed the PDF object table and all image lengths, recovered the rendered rasters and matched all 18 native sections point by point to their corresponding CT slices after display scaling. The PDF has no scripts or links to external images. Opening it in a real PDF viewer is a separate check.
+
 ## Checks and credit
 
 We ran the embedded computation on all eight pinned NPZs in JavaScript. The test used stand-ins for browser events, canvas, compression streams, workers and downloads. It compared the original grids, four fitting modes after simulated marks, scores, saved volume IDs and all XYZ values read back from TIFF. This is a computational and file-format check. Interactive browser behavior and importing these particular files in VC3D still need direct testing. For the independent command-line comparison use [these commands](point-128.md#reproduce).
