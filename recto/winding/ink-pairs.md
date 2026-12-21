@@ -39,3 +39,19 @@ python3 -m recto.winding.ink_pairs --fetch cache --weights cache/argus-v3.pth
 ```
 
 [Credits and data terms](../../DATA_SOURCES.md#ink-from-raw-ct-crops). To compare another 3D predictor use `queries(pair)` to sample its output in z,y,x order, reshape to (11546, 2, 7), then call `report(pair, scores)`. Pass all 161,644 queries, including zeros.
+
+## Matched Bridge run
+
+We are also running [ericnyt's MIT Bridge](https://github.com/ericnyt/vesuvius-3d-recto-stos/tree/c322b77e830dde5fef8e264a37d8a7601706ea9f) on the same 62 raw input crops, with the same umbilicus, 192-voxel grid stride, tent blending, center and band queries, and CPU bfloat16 Argus v3 reader as Ink Cube. Both infer the surfaces internally. This comparison uses each method's own rendering, input normalization and mapping back to voxels. It is a test of two pipelines, so the change cannot be attributed to geometry alone.
+
+The [adapter](ink_pair_bridge.py) calls the original `infer_multiaxis_poisson_crop_bridge_3d` with automatic axes, four-voxel spacing, zero depth offset, 1.5-voxel normal suppression radius, one 2.5D reader, one image per batch, no TTA, no M7 and no additional 3D model. We use the same Villa implementation of Argus for both. In a separate check on one synthetic 17 × 192 × 192 input, it produced identical logits to the standalone Bridge loader with this checkpoint in both CPU float32 and CPU bfloat16. This run uses the CPU configuration. GPU defaults can differ.
+
+From this repository root, with the same environment and cache as above, put the pinned source tree on the Python path. The adapter checks the seven source digests. It needs no training or other checkpoints.
+
+```sh
+git clone --filter=blob:none --no-checkout https://github.com/ericnyt/vesuvius-3d-recto-stos.git bridge-source
+git -C bridge-source checkout c322b77e830dde5fef8e264a37d8a7601706ea9f -- src/recto_stos
+PYTHONPATH="$PWD/bridge-source/src${PYTHONPATH:+:$PYTHONPATH}" python3 -m recto.winding.ink_pair_bridge --offline cache --weights cache/argus-v3.pth
+```
+
+The applications both score a dense voxel field. Bridge materializes every voxel in each crop and Ink Cube skips depth levels that cannot affect any requested corner. Time on this test therefore measures different workloads. We compare scores only.
