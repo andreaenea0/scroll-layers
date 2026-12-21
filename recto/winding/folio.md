@@ -26,6 +26,8 @@ The [3D field](folio_field.py) combines two phases of CT derivatives in each fou
 
 ## Development strip
 
+[Reconstruct the PHerc. 211 strip and measure its ink map](folio-211.md).
+
 On a previously published part of **PHerc. 211**, 56 simulated marks at Z 8608 and 9024 produced a 105 × 1,445 grid spanning 2.17 cm² in about 22 seconds on a shared CPU machine. We used the public mesh to simulate the marks, including denser guidance at difficult bends. The marks and the parameter choices benefited from development on this strip. This is a feasibility demonstration. We next test a different scroll with uniformly spaced marks.
 
 [Results on PHerc. 1203](folio-1203.md). Folio leads both interpolants in all 14 eligible bands. Most interior points still miss at four voxels and nine grids trigger orientation warnings.

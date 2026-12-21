@@ -56,7 +56,7 @@ Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447
 
 ## Trace a long strip between marked contours
 
-[Folio](recto/winding/folio.md) fits a TIFXYZ to the raw CT between two sparsely marked XY slices. On a previously published strip of PHerc. 211 it produced a continuous 2.17 cm² grid from 56 simulated marks, including extra marks at difficult bends. [Fixed transfer test on PHerc. 1203](recto/winding/folio.md#fixed-transfer-test)
+[Folio](recto/winding/folio.md) fits a TIFXYZ to the raw CT between two sparsely marked XY slices. On a [published strip of PHerc. 211](recto/winding/folio-211.md) it produced a continuous 2.17 cm² grid from 56 simulated marks, including extra marks at difficult bends. Correlation with the published Argus prediction rose from 0.476 for a loft to **0.902**. With only 10 marks per band on [PHerc. 1203](recto/winding/folio-1203.md), only 28.4% of test positions fell within four voxels.
 
 ## Extend four marks on raw CT
 
