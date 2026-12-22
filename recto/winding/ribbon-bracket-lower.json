@@ -1,0 +1,379 @@
+{
+  "chart": "lower",
+  "lines": [
+    6,
+    7
+  ],
+  "sigma": 90,
+  "logp_sha256": "9afd6e134eb760eeb2cc66852eb3c7f913a5a009c4ffa1acf3828d666fb07ccd",
+  "views": {
+    "center": {
+      "all": {
+        "lines": [
+          {
+            "order": {
+              "n": 20160,
+              "rank": 294,
+              "fraction": 0.014583333333333334,
+              "ties": 1,
+              "log_gap_to_best": 5.326274144446586
+            },
+            "different_pairs": 27,
+            "correct_pairs": 18,
+            "top1": 2,
+            "positions": 8,
+            "alphabet": {
+              "n": 110075314176,
+              "rank": 140729067,
+              "fraction": 0.0012784798122400774
+            }
+          },
+          {
+            "order": {
+              "n": 2520,
+              "rank": 373,
+              "fraction": 0.14801587301587302,
+              "ties": 1,
+              "log_gap_to_best": 6.272760263883896
+            },
+            "different_pairs": 20,
+            "correct_pairs": 14,
+            "top1": 1,
+            "positions": 7,
+            "alphabet": {
+              "n": 4586471424,
+              "rank": 400788329,
+              "fraction": 0.08738489613229955
+            }
+          }
+        ],
+        "joint": {
+          "n": 50803200,
+          "rank": 425286,
+          "fraction": 0.00837124433106576
+        }
+      },
+      "interior": {
+        "lines": [
+          {
+            "order": {
+              "n": 720,
+              "rank": 37,
+              "fraction": 0.05138888888888889,
+              "ties": 1,
+              "log_gap_to_best": 4.701085187064566
+            },
+            "different_pairs": 15,
+            "correct_pairs": 9,
+            "top1": 2,
+            "positions": 6,
+            "alphabet": {
+              "n": 191102976,
+              "rank": 99592,
+              "fraction": 0.0005211431139617627
+            }
+          },
+          {
+            "order": {
+              "n": 60,
+              "rank": 32,
+              "fraction": 0.5333333333333333,
+              "ties": 1,
+              "log_gap_to_best": 3.880914523668906
+            },
+            "different_pairs": 9,
+            "correct_pairs": 5,
+            "top1": 1,
+            "positions": 5,
+            "alphabet": {
+              "n": 7962624,
+              "rank": 1641970,
+              "fraction": 0.20620966153870884
+            }
+          }
+        ],
+        "joint": {
+          "n": 43200,
+          "rank": 3011,
+          "fraction": 0.06969907407407408
+        }
+      }
+    },
+    "minus12": {
+      "all": {
+        "lines": [
+          {
+            "order": {
+              "n": 20160,
+              "rank": 13717,
+              "fraction": 0.680406746031746,
+              "ties": 1,
+              "log_gap_to_best": 11.089778359865957
+            },
+            "different_pairs": 27,
+            "correct_pairs": 11,
+            "top1": 0,
+            "positions": 8,
+            "alphabet": {
+              "n": 110075314176,
+              "rank": 19542753166,
+              "fraction": 0.17753983545078045
+            }
+          },
+          {
+            "order": {
+              "n": 2520,
+              "rank": 1975,
+              "fraction": 0.7837301587301587,
+              "ties": 1,
+              "log_gap_to_best": 7.5482330743774035
+            },
+            "different_pairs": 20,
+            "correct_pairs": 8,
+            "top1": 0,
+            "positions": 7,
+            "alphabet": {
+              "n": 4586471424,
+              "rank": 2594324950,
+              "fraction": 0.5656472503948168
+            }
+          }
+        ],
+        "joint": {
+          "n": 50803200,
+          "rank": 41248430,
+          "fraction": 0.8119258235701688
+        }
+      },
+      "interior": {
+        "lines": [
+          {
+            "order": {
+              "n": 720,
+              "rank": 533,
+              "fraction": 0.7402777777777778,
+              "ties": 1,
+              "log_gap_to_best": 10.084253788392246
+            },
+            "different_pairs": 15,
+            "correct_pairs": 6,
+            "top1": 0,
+            "positions": 6,
+            "alphabet": {
+              "n": 191102976,
+              "rank": 18651198,
+              "fraction": 0.09759763238851916
+            }
+          },
+          {
+            "order": {
+              "n": 60,
+              "rank": 47,
+              "fraction": 0.7833333333333333,
+              "ties": 1,
+              "log_gap_to_best": 3.3764686859796154
+            },
+            "different_pairs": 9,
+            "correct_pairs": 3,
+            "top1": 0,
+            "positions": 5,
+            "alphabet": {
+              "n": 7962624,
+              "rank": 3695102,
+              "fraction": 0.4640558187853652
+            }
+          }
+        ],
+        "joint": {
+          "n": 43200,
+          "rank": 34917,
+          "fraction": 0.8082638888888889
+        }
+      }
+    },
+    "plus12": {
+      "all": {
+        "lines": [
+          {
+            "order": {
+              "n": 20160,
+              "rank": 9798,
+              "fraction": 0.48601190476190476,
+              "ties": 1,
+              "log_gap_to_best": 7.322624634556863
+            },
+            "different_pairs": 27,
+            "correct_pairs": 13,
+            "top1": 1,
+            "positions": 8,
+            "alphabet": {
+              "n": 110075314176,
+              "rank": 15006727682,
+              "fraction": 0.13633145446222086
+            }
+          },
+          {
+            "order": {
+              "n": 2520,
+              "rank": 482,
+              "fraction": 0.19126984126984126,
+              "ties": 1,
+              "log_gap_to_best": 3.5381707979460266
+            },
+            "different_pairs": 20,
+            "correct_pairs": 14,
+            "top1": 1,
+            "positions": 7,
+            "alphabet": {
+              "n": 4586471424,
+              "rank": 830574506,
+              "fraction": 0.18109226662871714
+            }
+          }
+        ],
+        "joint": {
+          "n": 50803200,
+          "rank": 14558674,
+          "fraction": 0.28657001921138825
+        }
+      },
+      "interior": {
+        "lines": [
+          {
+            "order": {
+              "n": 720,
+              "rank": 250,
+              "fraction": 0.3472222222222222,
+              "ties": 1,
+              "log_gap_to_best": 5.176287973282351
+            },
+            "different_pairs": 15,
+            "correct_pairs": 9,
+            "top1": 1,
+            "positions": 6,
+            "alphabet": {
+              "n": 191102976,
+              "rank": 7840512,
+              "fraction": 0.041027681327160496
+            }
+          },
+          {
+            "order": {
+              "n": 60,
+              "rank": 22,
+              "fraction": 0.36666666666666664,
+              "ties": 1,
+              "log_gap_to_best": 2.636514694935304
+            },
+            "different_pairs": 9,
+            "correct_pairs": 5,
+            "top1": 1,
+            "positions": 5,
+            "alphabet": {
+              "n": 7962624,
+              "rank": 1490785,
+              "fraction": 0.1872228300620499
+            }
+          }
+        ],
+        "joint": {
+          "n": 43200,
+          "rank": 13194,
+          "fraction": 0.30541666666666667
+        }
+      }
+    },
+    "constant": {
+      "all": {
+        "lines": [
+          {
+            "order": {
+              "n": 20160,
+              "rank": 20160,
+              "fraction": 1,
+              "ties": 20160,
+              "log_gap_to_best": 0
+            },
+            "different_pairs": 27,
+            "correct_pairs": 13.5,
+            "top1": 0,
+            "positions": 8,
+            "alphabet": {
+              "n": 110075314176,
+              "rank": 110075314176,
+              "fraction": 1
+            }
+          },
+          {
+            "order": {
+              "n": 2520,
+              "rank": 2520,
+              "fraction": 1,
+              "ties": 2520,
+              "log_gap_to_best": 0
+            },
+            "different_pairs": 20,
+            "correct_pairs": 10,
+            "top1": 0,
+            "positions": 7,
+            "alphabet": {
+              "n": 4586471424,
+              "rank": 4586471424,
+              "fraction": 1
+            }
+          }
+        ],
+        "joint": {
+          "n": 50803200,
+          "rank": 50803200,
+          "fraction": 1
+        }
+      },
+      "interior": {
+        "lines": [
+          {
+            "order": {
+              "n": 720,
+              "rank": 720,
+              "fraction": 1,
+              "ties": 720,
+              "log_gap_to_best": 0
+            },
+            "different_pairs": 15,
+            "correct_pairs": 7.5,
+            "top1": 0,
+            "positions": 6,
+            "alphabet": {
+              "n": 191102976,
+              "rank": 191102976,
+              "fraction": 1
+            }
+          },
+          {
+            "order": {
+              "n": 60,
+              "rank": 60,
+              "fraction": 1,
+              "ties": 60,
+              "log_gap_to_best": 0
+            },
+            "different_pairs": 9,
+            "correct_pairs": 4.5,
+            "top1": 0,
+            "positions": 5,
+            "alphabet": {
+              "n": 7962624,
+              "rank": 7962624,
+              "fraction": 1
+            }
+          }
+        ],
+        "joint": {
+          "n": 43200,
+          "rank": 43200,
+          "fraction": 1
+        }
+      }
+    }
+  }
+}

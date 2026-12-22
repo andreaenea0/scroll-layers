@@ -41,6 +41,19 @@ We have seen the geometry, the endpoints and the number and spacing of occupied 
 
 Require both individual orders to be in the **best 5%**, joint fraction at most **1%**, a better joint fraction than either displacement control and all ties on the constant. As a separate guard against exploiting just the clicked signs, require the joint interior-only fraction to be at most **5%** and better than both displacements. The primary statistic uses the actual signs in all orders. We include the full-alphabet and first-choice diagnostics regardless of result. No substitution of another graph, width or line pair.
 
+## Transfer result
+
+**The test failed two requirements.** The joint score fell in the best 0.84% of 50,803,200 orders. Line 7 alone missed 5%, and restricting both lines to the interior signs worsened their joint fraction to 6.97%. All 792 windows were available. The [full record](ribbon-bracket-lower.json) includes the unrestricted-alphabet counts. The [decision rule](https://github.com/andreaenea0/scroll-layers/blob/5fdc3a6616ca9a43c575eb6c5aade760052276ee/recto/winding/ribbon-bracket.md#locked-transfer-on-lines-6-and-7) is unchanged.
+
+| View | Line 6 of 20,160 | Line 7 of 2,520 | Joint rank | Joint fraction | Interior rank of 43,200 |
+|---|---:|---:|---:|---:|---:|
+| Center | 294 | 373 | 425,286 | 0.837% | 3,011 |
+| −12 voxels | 13,717 | 1,975 | 41,248,430 | 81.19% | 34,917 |
+| +12 voxels | 9,798 | 482 | 14,558,674 | 28.66% | 13,194 |
+| Constant | 20,160 | 2,520 | 50,803,200 | 100% | 43,200 |
+
+Both joint ranks beat both displaced controls. The centered view chose 3 of 15 labels first out of 24. Scoring only the interiors gave ranks of 37 of 720 on line 6 and 32 of 60 on line 7. These finite ranks compare orders of a supplied set of signs, including repetitions. The correct order was never the top prediction on either line. Even at [known centers](ribbon-ordinal.md#lower-rectangle-lines-6-and-7) the fixed judge picked only 4 of 15 first. No language model or guess about missing text enters the score.
+
 ## Reproduction
 
 Use the [data and five-mark charts](ribbon-ordinal.md#run-the-two-reading-tests) and the [pinned O5 setup](ink-signs.md). The first two evaluations reuse the original log probabilities in the original window order. For the lower chart, scan first and score separately using the public annotations.
