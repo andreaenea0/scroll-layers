@@ -35,6 +35,41 @@ Run the [comparison commands](ink-steer.md#reproduce) to regenerate the JSON. Th
 python3 -m recto.winding.steer_interval recto/winding/ink-steer-results.json
 ```
 
+## Does the choice of location matter?
+
+These [follow-up controls](steer_control.py) use the same 36 development crops and the same budget. Each run reproduced all 36 original CT hashes and the exact first-mark and guided counts. [Per-crop data](ink-steer-control.json) give the counts within four, over eight or missing, and ink within four, in this order.
+
+Remove both trace-disagreement terms from the kernel when selecting the request, when applying the correction, or both. The remaining spatial term still accounts for the first mark and where the surrounding surface has valid support. All unavailable attempts count. No available answers failed the fit.
+
+| Disagreement used for | JSON key | Applied | Within 4 | Over 8 or missing | Ink within 4, pooled |
+|---|---|---:|---:|---:|---:|
+| Neither | `both_zero` | 15 | 76.07% | 6.92% | 105,508 |
+| Correction alone | `position_only` | 15 | 76.40% | 6.28% | 106,373 |
+| Request alone | `correction_only` | 18 | 80.66% | 5.40% | 100,726 |
+| Both | `original` | 18 | **82.55%** | **4.69%** | 106,167 |
+
+The two policies asked at the same location in seven crops. The largest geometry gain came from choosing the request. Part of that gain can come from finding more answerable locations. The full method covered 206 fewer ink sites than the correction-alone control.
+
+**Spatial checks.** Requiring a path of known reference sites in the crop from the first mark to the answer left all 18 accepted answers and the counts unchanged. A step must join four-neighbors on the reference image and span at most six native voxels. This checks local annotation connectivity. Touching sheets can still be ambiguous. Restricting scores to sites at least 32 native voxels from the seed and from the requested answer where available left 408,748 positions. Within four voxels, coverage rose from 69.82% to 78.32% with guidance. The pooled gain was 30,391 sites. Over eight or missing fell from 9.31% to 5.89%.
+
+**How accurate must the second mark be?** Shift every available answer along its crop's fixed camera depth axis. Leave the first mark unchanged. All 18 answers still passed the geometric checks at each shift. Percentages average the three scrolls equally.
+
+| Shift, native voxels | Within 4 | Over 8 or missing | Ink within 4, pooled |
+|---|---:|---:|---:|
+| −4 | 76.11% | 4.90% | 98,532 |
+| −2 | 81.52% | 4.71% | 106,556 |
+| 0 | 82.55% | 4.69% | 106,167 |
+| +2 | 78.44% | 4.73% | 98,773 |
+| +4 | 73.14% | 5.01% | 88,726 |
+
+At +4 the within-four rate fell below the first mark alone. A displaced answer can still reduce large errors while moving much of a good surface out of tolerance. Inspect the depth of the confirmed point carefully. The sign of this simulated shift refers to each camera's coordinate system.
+
+Run after the [main comparison](ink-steer.md#reproduce). The command writes one JSON record per line.
+
+```sh
+python3 -m recto.winding.steer_control cache > controls.jsonl
+```
+
 ## Try it in VC3D
 
 Use a completed [Ink Focus search](ink-focus.md#try-pherc-841) as input. On the first run, check that the starting point belongs to the intended face. Use `--xyz X Y Z` to pick it yourself, or `--rank 1` to use the first proposal's seed. These commands do not call the reader again.
