@@ -1070,19 +1070,30 @@ async function nativeCube(spec,signal,progress) {
     const base=spec.url+"/0/";
     nativeLayout(await nativeBytes(base+".zarray",false,signal),spec.origin);
     const ct=new Uint8Array(128**3);
+    const blocks=new Array(spec.keys.length);
     let next=0,done=0;
     async function read(){
         while(next<spec.keys.length && !signal.aborted){
-            const key=spec.keys[next++];
+            const slot=next++, key=spec.keys[slot];
             const block=await nativeBytes(base+key.join("/"),true,signal);
+            blocks[slot]={key_zyx:key,present:block!==null,constant:block ? !block.some(v=>v!==block[0]) : null};
             if(block)copyBlock(ct,spec.origin,block,key);
             if(!signal.aborted)progress(++done,spec.keys.length);
         }
     }
     await Promise.all(Array.from({length:Math.min(3,spec.keys.length)},read));
     if(signal.aborted)throw Error("Download cancelled.");
+    const missing=blocks.filter(b=>!b.present);
+    if(missing.length){
+        throw Error("No trace. "+missing.length+" of "+blocks.length+
+            " CT blocks are absent (Zarr fill). Missing Z/Y/X: "+missing.map(b=>b.key_zyx.join("/")).join(", ")+
+            ". Move the Focus inside observed CT.");
+    }
+    if(blocks.every(b=>b.constant) && blocks.length>1){
+        throw Error("No trace. Each CT block is constant. A block edge can mimic a sheet.");
+    }
     if(!ct.some(x=>x!==ct[0]))throw Error("The cube is uniform. Move the Focus onto visible papyrus.");
-    return {ct,origin:spec.origin,point:[64,64,64],mask:null,ink:null,native:spec};
+    return {ct,origin:spec.origin,point:[64,64,64],mask:null,ink:null,native:{...spec,blocks}};
 }
 
 async function unzipArray(part) {
@@ -1189,6 +1200,7 @@ function exportGrid(g, seed, origin, volume, uuid, credit, marks=[seed], weights
         additional_marks_xyz:marks.slice(1).map(p=>p.map((v,k)=>v+origin[k]).reverse()),
         base,weights_patch_joint_plane:weights, units:"native scan voxels",
         status:"Inspect this full square in CT before use. Sheet identity unverified.",credit};
+    note.ct_blocks=native?.blocks ? {status:"all-present",blocks:native.blocks} : {status:"unknown"};
     if(native)note.source={scan:native.url,voxel_um:native.pitch,working_level:native.level,focus_xyz_l0:native.xyz};
     files[name+"trace.json"]=JSON.stringify(note,null,2)+"\n";
     return archive(files);
@@ -1440,7 +1452,8 @@ function pointsIn(mask,ink) {
 function install(a,label,volume="",credit="") {
     clearTrace();
     state.data={...a,credit,points:pointsIn(a.mask,a.ink)};
-    el("caseName").textContent=label;
+    const count=a.native?.blocks?.length;
+    el("caseName").textContent=label+(count?" · "+count+"/"+count+" CT blocks present":" · Block coverage unknown");
     el("dataCredit").textContent=credit;
     el("nativePanel").open=false;
     el("preset").textContent=a.native?"VC3D Focus":"Sample point";

@@ -43,9 +43,14 @@ class Worker {
     }
 }
 const {state,nativeSpec,nativeLayout,nativeFromForm,install,exportGrid,zipMembers,nativeBytes}=new Function(
-    "fetch","document","Worker",math+"\n"+app+
+    "fetch","document","Worker","DOMParser",math+"\n"+app+
     "\ndraw=frame; return {state,nativeSpec,nativeLayout,nativeFromForm,install,exportGrid,zipMembers,nativeBytes};"
-)(fetch,document,Worker);
+)(fetch,document,Worker,class {
+    parseFromString(xml) {
+        const get=k=>xml.split("<"+k+">")[1]?.split("</"+k+">")[0];
+        return {documentElement:{nodeName:"Error",querySelector:k=>({textContent:get(k)})}};
+    }
+});
 assert.equal(requests.length,0);
 el("nativeStart").onclick();
 el("native1447").onclick();
@@ -103,7 +108,24 @@ for(const [i,axis] of [..."xyz"].entries()){
     const v=new DataView(tif.buffer,tif.byteOffset,tif.byteLength);
     assert.equal(v.getFloat32(160+4*(16*32+16),true),s.xyz[i]);
 }
+assert.deepEqual(json("trace.json").ct_blocks,{status:"all-present",
+    blocks:s.keys.map(key_zyx=>({key_zyx,present:true,constant:false}))});
 const loaded=state.data;
+const first=s.url+"/0/"+s.keys[0].join("/");
+const absent=(key)=>new Response("<Error><Code>NoSuchKey</Code><Key>"+key+"</Key></Error>",{status:404});
+const constant=value=>new Response(new Uint8Array(128**3).fill(value));
+serve=url=>url.endsWith("/.zarray")?new Response(JSON.stringify(header)):
+    url===first?absent(url.slice(bucket.length)):constant(143);
+await el("nativeFetch").onclick();
+assert.match(el("nativePlan").textContent,/1 of 8 CT blocks are absent/);
+assert.ok(el("nativePlan").textContent.includes(s.keys[0].join("/")));
+assert.equal(state.data,loaded);
+serve=url=>url.endsWith("/.zarray")?new Response(JSON.stringify(header)):constant(url===first?0:143);
+await el("nativeFetch").onclick();
+assert.match(el("nativePlan").textContent,/Each CT block is constant/);
+assert.equal(state.data,loaded);
+serve=()=>absent("wrong/key");
+await assert.rejects(nativeBytes(first,true,new AbortController().signal),/unavailable/);
 serve=()=>new Response("",{status:403});
 await el("nativeFetch").onclick();
 assert.match(el("nativePlan").textContent,/403/);
@@ -123,4 +145,5 @@ for(const size of [33,128**3+1]){
 install({ct:state.data.ct,origin:[0,0,0],point:null},"Local file");
 assert.equal(el("volume").readOnly,false);
 assert.equal(el("originY").readOnly,false);
-console.log("Pass: no startup fetch, both presets, scale and URL checks, 8 synthetic blocks, all 128³ voxels, trace, TIFXYZ, HTTP failure, cancellation, local reset.");
+assert.match(el("caseName").textContent,/unknown/);
+console.log("Pass: missing and constant block seams, no startup fetch, both presets, scale and URL checks, 8 synthetic blocks, all 128³ voxels, trace, TIFXYZ, HTTP failure, cancellation, local reset.");
