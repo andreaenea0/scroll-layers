@@ -16,6 +16,37 @@ This is a development result. It does not show generalization or measure reading
 - Evaluate all 161,812 valid reference vertices whose projections are inside the rectangle. Include multiple depths at a single projected coordinate. Use absolute depth error with bilinear interpolation. Compare the CT graph with and without the ordinal correction. Count any missing position as a miss. Report within four voxels, at least nine voxels, median and 90th percentile, including the fraction within four for positions at least 160 voxels away from the transverse line.
 - Call this a useful transfer if the correction reaches **70% within four**, improves that fraction by **at least five percentage points**, improves the distant fraction and reduces errors of at least nine voxels. Report failures regardless of any later revision. This test is within one scan, on a curved surface that can fold back in the chosen projection. No ink prediction, sign identity or box enters either fit.
 
+## Reproduce the depth test
+
+Use the [environment and verified WSM files](ribbon-846b-results.md#reproduce-the-two-lines). Install numcodecs for the Blosc-compressed M7 volume. Each region has its own cache and its own directory containing only the mark file at the start of reconstruction. The [mark extractor](ribbon_marks_lower.py) also writes a separate reference file for evaluation. This example starts with the more difficult lower chart.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+python3 -m recto.winding.ribbon_marks_lower wsm-data ref-low
+mkdir low
+cp ref-low/mid5.json low/
+python3 -m recto.winding.ribbon_lower low coarse-low
+python3 -m recto.winding.ribbon_m7 low surfaces-low --lower
+python3 -m recto.winding.ribbon_ordinal --chart low --output low/ordinal.npy
+python3 -m recto.winding.ribbon_ordinal_score ref-low low low/ordinal.npy --lower
+```
+
+For the development chart, start after the first `ribbon_scan` command of the [two-line study](ribbon-846b-results.md#reproduce-the-two-lines). Native CT and ink predictions are unnecessary for this geometry test.
+
+```sh
+python3 -m recto.winding.ribbon_m7 work surfaces-top
+python3 -m recto.winding.ribbon_ordinal --chart work --output work/ordinal.npy
+python3 -m recto.winding.ribbon_ordinal_score reference work work/ordinal.npy
+```
+
+The [sampler](ribbon_m7.py) uses a compact volume on the development rectangle. It reads 271 public M7 blocks and retains every other Z and X position around a preliminary envelope, with Y at native pitch. On this chart 99.7835% of the requested samples fit in that volume. It fills out-of-band samples with zero. Both the sampler and the [scorer](ribbon_ordinal_score.py) were rerun. The hashes of the uint8 score array and the float32 ordinal result in C order begin `5154cf0c6616` and `75462b5c0016`. The lower camera rays are axis-aligned. Each sample there needs only its two Y neighbors. The [development counts](ribbon-ordinal-top.json) include recoveries and losses.
+
+## Fixed downstream question
+
+Does more accurate tracing help a reader? This follow-up precedes the full-support sign and order results. Use the same frozen Argus v3 and O5, all native samples, the 352-pixel square and identical ±12 controls from the [CT experiment](ribbon-846b-results.md#follow-up-fixed-before-scoring-full-support). Score all 16 known signs on lines 2 and 3 of the ordinal development chart. Repeat the [same order search](ribbon-order.md), including the exact same windows and cutoffs. Require a strictly higher pair count at center than with the uncorrected graph to claim an improvement in the square test. Report the two exact order rankings separately. The original CT result remains the primary order test.
+
+For the other chart use all **15** sure signs on lines 6 and 7. Use their centers only for evaluation. All 15 squares must be complete or the test fails. Require more than 70% pairs correct, one-sided permutation p below 0.05, strictly more pairs than either displacement and the constant square and at least four correct first choices among 24 letters. Report the six confirmed positions separately. This tests identification at known centers on the same scan. There is no search for new text here.
+
 ## Inputs and terms
 
 Source volumes from [the Vesuvius Challenge](https://scrollprize.org/data), PHerc. 846B, under [CC BY-NC 4.0](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt). The reference comes from [David de Meij's published page](sign-846b.md). All derived measurements here use those terms. The source code is MIT. Cache files, meshes and sign identities remain local.
