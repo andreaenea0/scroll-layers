@@ -73,7 +73,7 @@ def unroll(point, normal, u, v, w, rounds=5):
     return chart, np.stack([c * e1 - s * e2, s * e1 + c * e2], 1), stretch
 
 
-def sample(point, chart, axes, quality, step=20.0, hole=24.0, rim=12.0):
+def sample(point, chart, axes, quality, step=20.0, hole=60.0, rim=20.0):
     """Grid of points in z, y, x and of quality; NaN where the sheet has no patch near.
 
     Inside the sheet the grid interpolates between patches, skipping triangles with a side longer
