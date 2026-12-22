@@ -32,9 +32,9 @@ def geometry(scan, mesh):
         )
 
 
-def evaluate(mesh, grid, info):
+def evaluate(mesh, grid, info, columns=f.COLUMNS):
     ref = np.stack([f.section(mesh, z, f.COLS) for z in f.ZS])
-    report, u, d = f.compare(ref, grid, np.asarray(info["guide_columns"]))
+    report, u, d = f.compare(ref, grid, np.asarray(info["guide_columns"]), columns)
     row = info["guide_row"]
     valid = np.isfinite(ref).all(-1)
     margin = np.abs(f.ZS - f.ZS[row])[:, None]
@@ -61,7 +61,7 @@ def assess_ink(scan, grid, ref, u, d, images, reader):
     away = f.ink_metrics(isolated, u, d, pred, images)
     for key in scores:
         scores[key]["away"] = away[key]["overall"]
-    return dict(input_sha256=digest, ink=scores)
+    return dict(input_sha256=digest, missing_samples=int(np.count_nonzero(ct == 0)), ink=scores)
 
 
 def main():

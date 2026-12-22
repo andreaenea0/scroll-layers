@@ -112,10 +112,10 @@ def solve(scan, xyz):
     )
 
 
-def compare(ref, out, pins):
+def compare(ref, out, pins, columns=COLUMNS):
     dist = np.full(ref.shape[:2], np.nan)
     u = dist.copy()
-    for i, (l, h) in enumerate(zip(COLUMNS, COLUMNS[1:])):
+    for i, (l, h) in enumerate(zip(columns, columns[1:])):
         start, stop = pins[i : i + 2]
         ix = slice((l - COLUMNS[0]) * 5 + int(i != 0), (h - COLUMNS[0]) * 5 + 1)
         for k, r in enumerate(ref):
@@ -131,7 +131,7 @@ def compare(ref, out, pins):
             u[k, ix] = start + j + f[m, j]
     valid = np.isfinite(ref).all(-1)
     dz = np.minimum(ZS[-1] - ZS, ZS - ZS[0])[:, None]
-    ds = np.min(abs(COLS[:, None] - COLUMNS[None, :]), axis=1) * 20.0
+    ds = np.min(abs(COLS[:, None] - columns[None, :]), axis=1) * 20.0
     far = valid & (np.hypot(dz, ds) > 24)
     return (
         dict(
