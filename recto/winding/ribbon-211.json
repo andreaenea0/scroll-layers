@@ -1,0 +1,1360 @@
+{
+  "groups": [
+    {
+      "tangent": {
+        "all": {
+          "hits": 17793,
+          "depth_hits": 17793,
+          "n": 152869,
+          "bad": 118789,
+          "missing": 0
+        },
+        "near": {
+          "hits": 10407,
+          "depth_hits": 10407,
+          "n": 34505,
+          "bad": 16194,
+          "missing": 0
+        },
+        "far": {
+          "hits": 5570,
+          "depth_hits": 5570,
+          "n": 101165,
+          "bad": 88879,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "hits": 84701,
+          "depth_hits": 83164,
+          "n": 152869,
+          "bad": 41724,
+          "missing": 0
+        },
+        "near": {
+          "hits": 24599,
+          "depth_hits": 24244,
+          "n": 34505,
+          "bad": 2667,
+          "missing": 0
+        },
+        "far": {
+          "hits": 52191,
+          "depth_hits": 51165,
+          "n": 101165,
+          "bad": 32625,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "hits": 78828,
+          "depth_hits": 77235,
+          "n": 152869,
+          "bad": 47222,
+          "missing": 0
+        },
+        "near": {
+          "hits": 24958,
+          "depth_hits": 24569,
+          "n": 34505,
+          "bad": 3376,
+          "missing": 0
+        },
+        "far": {
+          "hits": 46323,
+          "depth_hits": 45294,
+          "n": 101165,
+          "bad": 36987,
+          "missing": 0
+        }
+      },
+      "all_wins_vs_tangent": 8,
+      "all_wins_vs_control": 4,
+      "near_wins_vs_tangent": 7,
+      "near_wins_vs_control": 4,
+      "far_wins_vs_tangent": 8,
+      "far_wins_vs_control": 3
+    },
+    {
+      "tangent": {
+        "all": {
+          "hits": 15979,
+          "depth_hits": 15979,
+          "n": 150808,
+          "bad": 117416,
+          "missing": 0
+        },
+        "near": {
+          "hits": 9070,
+          "depth_hits": 9070,
+          "n": 32372,
+          "bad": 14893,
+          "missing": 0
+        },
+        "far": {
+          "hits": 5838,
+          "depth_hits": 5838,
+          "n": 99862,
+          "bad": 87026,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "hits": 50742,
+          "depth_hits": 48706,
+          "n": 150808,
+          "bad": 56047,
+          "missing": 0
+        },
+        "near": {
+          "hits": 14184,
+          "depth_hits": 13725,
+          "n": 32372,
+          "bad": 7345,
+          "missing": 0
+        },
+        "far": {
+          "hits": 32227,
+          "depth_hits": 30782,
+          "n": 99862,
+          "bad": 37926,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "hits": 56742,
+          "depth_hits": 53845,
+          "n": 150808,
+          "bad": 49821,
+          "missing": 0
+        },
+        "near": {
+          "hits": 13417,
+          "depth_hits": 13106,
+          "n": 32372,
+          "bad": 7896,
+          "missing": 0
+        },
+        "far": {
+          "hits": 38737,
+          "depth_hits": 36292,
+          "n": 99862,
+          "bad": 31040,
+          "missing": 0
+        }
+      },
+      "all_wins_vs_tangent": 8,
+      "all_wins_vs_control": 4,
+      "near_wins_vs_tangent": 5,
+      "near_wins_vs_control": 4,
+      "far_wins_vs_tangent": 8,
+      "far_wins_vs_control": 5
+    }
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "cut_columns": 0,
+      "ct": "5c19093f2c01770dc7ee34af051edf470a65452e73306faa3186391aeb25ac07",
+      "graph": "f29fbafeb92b9d44388cce4821ac80f3542bafc027c3edd7f04dc6b83318fc0c",
+      "tangent": {
+        "all": {
+          "n": 18429,
+          "hits": 2502,
+          "depth_hits": 2502,
+          "bad": 14089,
+          "missing": 0
+        },
+        "near": {
+          "n": 4334,
+          "hits": 2073,
+          "depth_hits": 2073,
+          "bad": 990,
+          "missing": 0
+        },
+        "far": {
+          "n": 12581,
+          "hits": 108,
+          "depth_hits": 108,
+          "bad": 12122,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 18429,
+          "hits": 17240,
+          "depth_hits": 16839,
+          "bad": 326,
+          "missing": 0
+        },
+        "near": {
+          "n": 4334,
+          "hits": 3800,
+          "depth_hits": 3781,
+          "bad": 318,
+          "missing": 0
+        },
+        "far": {
+          "n": 12581,
+          "hits": 12023,
+          "depth_hits": 11672,
+          "bad": 8,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 18429,
+          "hits": 15982,
+          "depth_hits": 15611,
+          "bad": 1203,
+          "missing": 0
+        },
+        "near": {
+          "n": 4334,
+          "hits": 3911,
+          "depth_hits": 3891,
+          "bad": 256,
+          "missing": 0
+        },
+        "far": {
+          "n": 12581,
+          "hits": 10620,
+          "depth_hits": 10297,
+          "bad": 947,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 1,
+      "cut_columns": 0,
+      "ct": "d9923f659d32d875d8f2638919bd62f006c9cb5ab06d72aea326a96b2b4a02d2",
+      "graph": "be2fc4f1a073b82b4c3839768ec800ba41b61af1fc34507b94f0b26087a6d36e",
+      "tangent": {
+        "all": {
+          "n": 17636,
+          "hits": 4170,
+          "depth_hits": 4170,
+          "bad": 11224,
+          "missing": 0
+        },
+        "near": {
+          "n": 4256,
+          "hits": 2050,
+          "depth_hits": 2050,
+          "bad": 1185,
+          "missing": 0
+        },
+        "far": {
+          "n": 11886,
+          "hits": 1677,
+          "depth_hits": 1677,
+          "bad": 9236,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17636,
+          "hits": 16626,
+          "depth_hits": 16549,
+          "bad": 97,
+          "missing": 0
+        },
+        "near": {
+          "n": 4256,
+          "hits": 3976,
+          "depth_hits": 3962,
+          "bad": 60,
+          "missing": 0
+        },
+        "far": {
+          "n": 11886,
+          "hits": 11416,
+          "depth_hits": 11362,
+          "bad": 0,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17636,
+          "hits": 10730,
+          "depth_hits": 10640,
+          "bad": 4599,
+          "missing": 0
+        },
+        "near": {
+          "n": 4256,
+          "hits": 3167,
+          "depth_hits": 3143,
+          "bad": 469,
+          "missing": 0
+        },
+        "far": {
+          "n": 11886,
+          "hits": 6437,
+          "depth_hits": 6372,
+          "bad": 3940,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 2,
+      "cut_columns": 165,
+      "ct": "0549dde62ace0baa9d7e43ed1c3f3418f8731e3a57d7b1ef4d30866e0a44c921",
+      "graph": "65171953121ae4a52912e1e985fb24fd33592dc72a8cc51dcd94470480d43bf5",
+      "tangent": {
+        "all": {
+          "n": 23068,
+          "hits": 1354,
+          "depth_hits": 1354,
+          "bad": 19261,
+          "missing": 0
+        },
+        "near": {
+          "n": 4808,
+          "hits": 982,
+          "depth_hits": 982,
+          "bad": 2332,
+          "missing": 0
+        },
+        "far": {
+          "n": 13597,
+          "hits": 174,
+          "depth_hits": 174,
+          "bad": 12690,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 23068,
+          "hits": 4245,
+          "depth_hits": 4082,
+          "bad": 12430,
+          "missing": 0
+        },
+        "near": {
+          "n": 4808,
+          "hits": 1658,
+          "depth_hits": 1621,
+          "bad": 684,
+          "missing": 0
+        },
+        "far": {
+          "n": 13597,
+          "hits": 2154,
+          "depth_hits": 2052,
+          "bad": 8174,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 23068,
+          "hits": 2128,
+          "depth_hits": 2058,
+          "bad": 14148,
+          "missing": 0
+        },
+        "near": {
+          "n": 4808,
+          "hits": 670,
+          "depth_hits": 643,
+          "bad": 2229,
+          "missing": 0
+        },
+        "far": {
+          "n": 13597,
+          "hits": 1311,
+          "depth_hits": 1274,
+          "bad": 7961,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 3,
+      "cut_columns": 0,
+      "ct": "a62a82232046b77d2fa0459aeaa33806789f1d9eb352f6c7ef9623ff132116f1",
+      "graph": "61f4d6cd7389713e9eaf2d7bce3de17e9893e5965b31342e9a2eb3c0868c7fc3",
+      "tangent": {
+        "all": {
+          "n": 18018,
+          "hits": 1803,
+          "depth_hits": 1803,
+          "bad": 13550,
+          "missing": 0
+        },
+        "near": {
+          "n": 4291,
+          "hits": 834,
+          "depth_hits": 834,
+          "bad": 2186,
+          "missing": 0
+        },
+        "far": {
+          "n": 12201,
+          "hits": 840,
+          "depth_hits": 840,
+          "bad": 10194,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 18018,
+          "hits": 10383,
+          "depth_hits": 10184,
+          "bad": 4038,
+          "missing": 0
+        },
+        "near": {
+          "n": 4291,
+          "hits": 2609,
+          "depth_hits": 2535,
+          "bad": 37,
+          "missing": 0
+        },
+        "far": {
+          "n": 12201,
+          "hits": 6816,
+          "depth_hits": 6708,
+          "bad": 3884,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 18018,
+          "hits": 11164,
+          "depth_hits": 10966,
+          "bad": 3466,
+          "missing": 0
+        },
+        "near": {
+          "n": 4291,
+          "hits": 3237,
+          "depth_hits": 3149,
+          "bad": 5,
+          "missing": 0
+        },
+        "far": {
+          "n": 12201,
+          "hits": 7052,
+          "depth_hits": 6955,
+          "bad": 3366,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 4,
+      "cut_columns": 0,
+      "ct": "094b56603813b0e0de193c34da1995365116625db66c8b7d5dd9fe14a7793c6a",
+      "graph": "f4af0d6cad6ef1d0a9005210607aa56b1baf67d2b6432bb7ee9de8f76a4f2dc1",
+      "tangent": {
+        "all": {
+          "n": 17903,
+          "hits": 1568,
+          "depth_hits": 1568,
+          "bad": 14309,
+          "missing": 0
+        },
+        "near": {
+          "n": 4254,
+          "hits": 486,
+          "depth_hits": 486,
+          "bad": 3132,
+          "missing": 0
+        },
+        "far": {
+          "n": 12137,
+          "hits": 978,
+          "depth_hits": 978,
+          "bad": 9917,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17903,
+          "hits": 12980,
+          "depth_hits": 12827,
+          "bad": 1766,
+          "missing": 0
+        },
+        "near": {
+          "n": 4254,
+          "hits": 4017,
+          "depth_hits": 3982,
+          "bad": 0,
+          "missing": 0
+        },
+        "far": {
+          "n": 12137,
+          "hits": 7649,
+          "depth_hits": 7542,
+          "bad": 1766,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17903,
+          "hits": 13495,
+          "depth_hits": 13303,
+          "bad": 2148,
+          "missing": 0
+        },
+        "near": {
+          "n": 4254,
+          "hits": 3977,
+          "depth_hits": 3940,
+          "bad": 0,
+          "missing": 0
+        },
+        "far": {
+          "n": 12137,
+          "hits": 8200,
+          "depth_hits": 8058,
+          "bad": 2148,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 5,
+      "cut_columns": 66,
+      "ct": "ead95da1bd9395b5b2c7c90ce48d7794051a3ab6ca9c4807678786a0db439c27",
+      "graph": "6646948acfc118f9874502573a80bc2c0eb0850c909b699f41ad83a697912967",
+      "tangent": {
+        "all": {
+          "n": 21700,
+          "hits": 428,
+          "depth_hits": 428,
+          "bad": 20721,
+          "missing": 0
+        },
+        "near": {
+          "n": 4015,
+          "hits": 213,
+          "depth_hits": 213,
+          "bad": 3522,
+          "missing": 0
+        },
+        "far": {
+          "n": 14180,
+          "hits": 127,
+          "depth_hits": 127,
+          "bad": 13896,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 21700,
+          "hits": 5450,
+          "depth_hits": 5204,
+          "bad": 14445,
+          "missing": 0
+        },
+        "near": {
+          "n": 4015,
+          "hits": 1714,
+          "depth_hits": 1618,
+          "bad": 1568,
+          "missing": 0
+        },
+        "far": {
+          "n": 14180,
+          "hits": 3176,
+          "depth_hits": 3062,
+          "bad": 10202,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 21700,
+          "hits": 7576,
+          "depth_hits": 7317,
+          "bad": 12068,
+          "missing": 0
+        },
+        "near": {
+          "n": 4015,
+          "hits": 2945,
+          "depth_hits": 2835,
+          "bad": 398,
+          "missing": 0
+        },
+        "far": {
+          "n": 14180,
+          "hits": 3925,
+          "depth_hits": 3842,
+          "bad": 9175,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 6,
+      "cut_columns": 0,
+      "ct": "d81c685f01b4d6afbe77e5419c2956af94c704b3540a3f0a160c0c9ca52cc32f",
+      "graph": "e8013b7ef4814edf3dbd60b8bebb4d0dddb929cbe34afcf7d68a39599b8b94bd",
+      "tangent": {
+        "all": {
+          "n": 17784,
+          "hits": 1325,
+          "depth_hits": 1325,
+          "bad": 15677,
+          "missing": 0
+        },
+        "near": {
+          "n": 4232,
+          "hits": 1325,
+          "depth_hits": 1325,
+          "bad": 2195,
+          "missing": 0
+        },
+        "far": {
+          "n": 12080,
+          "hits": 0,
+          "depth_hits": 0,
+          "bad": 12080,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17784,
+          "hits": 12502,
+          "depth_hits": 12454,
+          "bad": 4397,
+          "missing": 0
+        },
+        "near": {
+          "n": 4232,
+          "hits": 4163,
+          "depth_hits": 4156,
+          "bad": 0,
+          "missing": 0
+        },
+        "far": {
+          "n": 12080,
+          "hits": 6995,
+          "depth_hits": 6963,
+          "bad": 4367,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17784,
+          "hits": 12005,
+          "depth_hits": 11864,
+          "bad": 4453,
+          "missing": 0
+        },
+        "near": {
+          "n": 4232,
+          "hits": 3830,
+          "depth_hits": 3807,
+          "bad": 11,
+          "missing": 0
+        },
+        "far": {
+          "n": 12080,
+          "hits": 6862,
+          "depth_hits": 6769,
+          "bad": 4413,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 7,
+      "cut_columns": 0,
+      "ct": "36309150d26c5019e6d06fffe054ba0e86087e9e56cf2bea16b5ec1b3c4eab72",
+      "graph": "6e5eb696a6f3666d675da18dddf3fa59c1208818f88aca9101721fb32eb6fafe",
+      "tangent": {
+        "all": {
+          "n": 18331,
+          "hits": 4643,
+          "depth_hits": 4643,
+          "bad": 9958,
+          "missing": 0
+        },
+        "near": {
+          "n": 4315,
+          "hits": 2444,
+          "depth_hits": 2444,
+          "bad": 652,
+          "missing": 0
+        },
+        "far": {
+          "n": 12503,
+          "hits": 1666,
+          "depth_hits": 1666,
+          "bad": 8744,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 18331,
+          "hits": 5275,
+          "depth_hits": 5025,
+          "bad": 4225,
+          "missing": 0
+        },
+        "near": {
+          "n": 4315,
+          "hits": 2662,
+          "depth_hits": 2589,
+          "bad": 0,
+          "missing": 0
+        },
+        "far": {
+          "n": 12503,
+          "hits": 1962,
+          "depth_hits": 1804,
+          "bad": 4224,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 18331,
+          "hits": 5748,
+          "depth_hits": 5476,
+          "bad": 5137,
+          "missing": 0
+        },
+        "near": {
+          "n": 4315,
+          "hits": 3221,
+          "depth_hits": 3161,
+          "bad": 8,
+          "missing": 0
+        },
+        "far": {
+          "n": 12503,
+          "hits": 1916,
+          "depth_hits": 1727,
+          "bad": 5037,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 8,
+      "cut_columns": 0,
+      "ct": "71bbb3b6e3ff085f939a3191baada503223313de09bee8adc133ec76bd6f9fbb",
+      "graph": "7222cf45a7750f6d59c355771186a3dfefb890c782e78b9b76a409dd3eb76828",
+      "tangent": {
+        "all": {
+          "n": 18325,
+          "hits": 1751,
+          "depth_hits": 1751,
+          "bad": 14581,
+          "missing": 0
+        },
+        "near": {
+          "n": 4096,
+          "hits": 1210,
+          "depth_hits": 1210,
+          "bad": 1605,
+          "missing": 0
+        },
+        "far": {
+          "n": 12754,
+          "hits": 401,
+          "depth_hits": 401,
+          "bad": 11810,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 18325,
+          "hits": 3053,
+          "depth_hits": 2554,
+          "bad": 9887,
+          "missing": 0
+        },
+        "near": {
+          "n": 4096,
+          "hits": 1045,
+          "depth_hits": 1026,
+          "bad": 2509,
+          "missing": 0
+        },
+        "far": {
+          "n": 12754,
+          "hits": 1867,
+          "depth_hits": 1399,
+          "bad": 6245,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 18325,
+          "hits": 3845,
+          "depth_hits": 2814,
+          "bad": 11137,
+          "missing": 0
+        },
+        "near": {
+          "n": 4096,
+          "hits": 214,
+          "depth_hits": 207,
+          "bad": 3150,
+          "missing": 0
+        },
+        "far": {
+          "n": 12754,
+          "hits": 3631,
+          "depth_hits": 2607,
+          "bad": 6585,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 9,
+      "cut_columns": 0,
+      "ct": "4937be8170bd5777261f641bec3fd63fd5c37f24e6010ea10bbf57c7e6f6e8fd",
+      "graph": "6553209d590ad189b7f365115df156fe58c6cc189463611075bd9823f0a1a730",
+      "tangent": {
+        "all": {
+          "n": 17278,
+          "hits": 4396,
+          "depth_hits": 4396,
+          "bad": 9831,
+          "missing": 0
+        },
+        "near": {
+          "n": 3967,
+          "hits": 1487,
+          "depth_hits": 1487,
+          "bad": 1601,
+          "missing": 0
+        },
+        "far": {
+          "n": 11901,
+          "hits": 2786,
+          "depth_hits": 2786,
+          "bad": 7188,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17278,
+          "hits": 10360,
+          "depth_hits": 9977,
+          "bad": 429,
+          "missing": 0
+        },
+        "near": {
+          "n": 3967,
+          "hits": 2615,
+          "depth_hits": 2428,
+          "bad": 0,
+          "missing": 0
+        },
+        "far": {
+          "n": 11901,
+          "hits": 6981,
+          "depth_hits": 6828,
+          "bad": 429,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17278,
+          "hits": 9911,
+          "depth_hits": 9714,
+          "bad": 1564,
+          "missing": 0
+        },
+        "near": {
+          "n": 3967,
+          "hits": 3019,
+          "depth_hits": 2935,
+          "bad": 0,
+          "missing": 0
+        },
+        "far": {
+          "n": 11901,
+          "hits": 5855,
+          "depth_hits": 5760,
+          "bad": 1564,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 10,
+      "cut_columns": 0,
+      "ct": "e4a1646660ab1eb7399fd9af503aa7b3b0212ee66e5fba357c25013ea7349851",
+      "graph": "87e71d3d3e4299741715de06cbb1e250386fd407dc2fd836ddb5c03e5223650b",
+      "tangent": {
+        "all": {
+          "n": 22176,
+          "hits": 1341,
+          "depth_hits": 1341,
+          "bad": 18878,
+          "missing": 0
+        },
+        "near": {
+          "n": 4071,
+          "hits": 996,
+          "depth_hits": 996,
+          "bad": 1777,
+          "missing": 0
+        },
+        "far": {
+          "n": 12901,
+          "hits": 281,
+          "depth_hits": 281,
+          "bad": 12207,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 22176,
+          "hits": 5879,
+          "depth_hits": 5575,
+          "bad": 9934,
+          "missing": 0
+        },
+        "near": {
+          "n": 4071,
+          "hits": 2445,
+          "depth_hits": 2345,
+          "bad": 106,
+          "missing": 0
+        },
+        "far": {
+          "n": 12901,
+          "hits": 2882,
+          "depth_hits": 2724,
+          "bad": 5875,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 22176,
+          "hits": 5053,
+          "depth_hits": 4726,
+          "bad": 10790,
+          "missing": 0
+        },
+        "near": {
+          "n": 4071,
+          "hits": 1635,
+          "depth_hits": 1558,
+          "bad": 521,
+          "missing": 0
+        },
+        "far": {
+          "n": 12901,
+          "hits": 3003,
+          "depth_hits": 2792,
+          "bad": 6045,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 11,
+      "cut_columns": 0,
+      "ct": "d3f09c62bd1642570133db9d694bb4efd034d25ac4f1c2354a1307372b4063c5",
+      "graph": "d8f2dafe09f67a7ed14ee97fb15ba21cdb3e6ddde2f21772ad7142ed8ff2901a",
+      "tangent": {
+        "all": {
+          "n": 17573,
+          "hits": 983,
+          "depth_hits": 983,
+          "bad": 14991,
+          "missing": 0
+        },
+        "near": {
+          "n": 4059,
+          "hits": 782,
+          "depth_hits": 782,
+          "bad": 2118,
+          "missing": 0
+        },
+        "far": {
+          "n": 12062,
+          "hits": 139,
+          "depth_hits": 139,
+          "bad": 11643,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17573,
+          "hits": 4780,
+          "depth_hits": 4553,
+          "bad": 4391,
+          "missing": 0
+        },
+        "near": {
+          "n": 4059,
+          "hits": 549,
+          "depth_hits": 537,
+          "bad": 1348,
+          "missing": 0
+        },
+        "far": {
+          "n": 12062,
+          "hits": 3992,
+          "depth_hits": 3778,
+          "bad": 2565,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17573,
+          "hits": 5402,
+          "depth_hits": 5210,
+          "bad": 3824,
+          "missing": 0
+        },
+        "near": {
+          "n": 4059,
+          "hits": 1201,
+          "depth_hits": 1168,
+          "bad": 888,
+          "missing": 0
+        },
+        "far": {
+          "n": 12062,
+          "hits": 3720,
+          "depth_hits": 3572,
+          "bad": 2686,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 12,
+      "cut_columns": 0,
+      "ct": "5e99cb089016d65add0b0a081582f89ad5f9679fa56c29ba8f69e4f59c1f87d9",
+      "graph": "cde0451280410bf53189fcda7a4c312fd8267cf04f8497dfe7a524e84e02f18f",
+      "tangent": {
+        "all": {
+          "n": 17690,
+          "hits": 1391,
+          "depth_hits": 1391,
+          "bad": 14654,
+          "missing": 0
+        },
+        "near": {
+          "n": 4069,
+          "hits": 651,
+          "depth_hits": 651,
+          "bad": 2585,
+          "missing": 0
+        },
+        "far": {
+          "n": 12175,
+          "hits": 541,
+          "depth_hits": 541,
+          "bad": 11030,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17690,
+          "hits": 12850,
+          "depth_hits": 12692,
+          "bad": 2659,
+          "missing": 0
+        },
+        "near": {
+          "n": 4069,
+          "hits": 2883,
+          "depth_hits": 2872,
+          "bad": 776,
+          "missing": 0
+        },
+        "far": {
+          "n": 12175,
+          "hits": 8794,
+          "depth_hits": 8649,
+          "bad": 1679,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17690,
+          "hits": 12586,
+          "depth_hits": 12458,
+          "bad": 3162,
+          "missing": 0
+        },
+        "near": {
+          "n": 4069,
+          "hits": 2922,
+          "depth_hits": 2916,
+          "bad": 773,
+          "missing": 0
+        },
+        "far": {
+          "n": 12175,
+          "hits": 8553,
+          "depth_hits": 8431,
+          "bad": 2165,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 13,
+      "cut_columns": 0,
+      "ct": "0a11f42bc5609f859bdece591b6b0e46bde3f59a8fa2180dd2d32425056d31a4",
+      "graph": "dac845716cf607e83f34310e4bcaa3f1bd340cd3fab1d6c787d7b64c2b2b56b3",
+      "tangent": {
+        "all": {
+          "n": 21933,
+          "hits": 1421,
+          "depth_hits": 1421,
+          "bad": 18715,
+          "missing": 0
+        },
+        "near": {
+          "n": 4010,
+          "hits": 544,
+          "depth_hits": 544,
+          "bad": 2784,
+          "missing": 0
+        },
+        "far": {
+          "n": 13228,
+          "hits": 717,
+          "depth_hits": 717,
+          "bad": 11637,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 21933,
+          "hits": 3873,
+          "depth_hits": 3786,
+          "bad": 15982,
+          "missing": 0
+        },
+        "near": {
+          "n": 4010,
+          "hits": 2007,
+          "depth_hits": 1974,
+          "bad": 846,
+          "missing": 0
+        },
+        "far": {
+          "n": 13228,
+          "hits": 1380,
+          "depth_hits": 1342,
+          "bad": 11124,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 21933,
+          "hits": 6360,
+          "depth_hits": 6086,
+          "bad": 12875,
+          "missing": 0
+        },
+        "near": {
+          "n": 4010,
+          "hits": 1723,
+          "depth_hits": 1698,
+          "bad": 935,
+          "missing": 0
+        },
+        "far": {
+          "n": 13228,
+          "hits": 4008,
+          "depth_hits": 3812,
+          "bad": 8056,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 14,
+      "cut_columns": 0,
+      "ct": "9f2fd6cca379a234f0ea76f7f82227883a6a313f38f63a4fde9d4d65468fb464",
+      "graph": "6fb1f5c28c862cae41c24a5aeb1d6a35b53f28046d4db6d78f835bd3317012e1",
+      "tangent": {
+        "all": {
+          "n": 17978,
+          "hits": 2453,
+          "depth_hits": 2453,
+          "bad": 13519,
+          "missing": 0
+        },
+        "near": {
+          "n": 4070,
+          "hits": 1494,
+          "depth_hits": 1494,
+          "bad": 1715,
+          "missing": 0
+        },
+        "far": {
+          "n": 12456,
+          "hits": 688,
+          "depth_hits": 688,
+          "bad": 10832,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17978,
+          "hits": 2013,
+          "depth_hits": 1879,
+          "bad": 10269,
+          "missing": 0
+        },
+        "near": {
+          "n": 4070,
+          "hits": 910,
+          "depth_hits": 894,
+          "bad": 1706,
+          "missing": 0
+        },
+        "far": {
+          "n": 12456,
+          "hits": 976,
+          "depth_hits": 859,
+          "bad": 7647,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17978,
+          "hits": 6108,
+          "depth_hits": 5598,
+          "bad": 3495,
+          "missing": 0
+        },
+        "near": {
+          "n": 4070,
+          "hits": 1246,
+          "depth_hits": 1207,
+          "bad": 1098,
+          "missing": 0
+        },
+        "far": {
+          "n": 12456,
+          "hits": 4383,
+          "depth_hits": 3927,
+          "bad": 1941,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "index": 15,
+      "cut_columns": 0,
+      "ct": "d8a50585702ac8ec9ff85e75df5aee89cc20ddf635be8211d85ec5e9795de2a3",
+      "graph": "578266ecc5c415a0f46c30077137966d9e46aba0703d2ca07ce653e43305c0ec",
+      "tangent": {
+        "all": {
+          "n": 17855,
+          "hits": 2243,
+          "depth_hits": 2243,
+          "bad": 12247,
+          "missing": 0
+        },
+        "near": {
+          "n": 4030,
+          "hits": 1906,
+          "depth_hits": 1906,
+          "bad": 708,
+          "missing": 0
+        },
+        "far": {
+          "n": 12385,
+          "hits": 285,
+          "depth_hits": 285,
+          "bad": 10679,
+          "missing": 0
+        }
+      },
+      "control": {
+        "all": {
+          "n": 17855,
+          "hits": 7934,
+          "depth_hits": 7690,
+          "bad": 2496,
+          "missing": 0
+        },
+        "near": {
+          "n": 4030,
+          "hits": 1730,
+          "depth_hits": 1649,
+          "bad": 54,
+          "missing": 0
+        },
+        "far": {
+          "n": 12385,
+          "hits": 5355,
+          "depth_hits": 5203,
+          "bad": 2362,
+          "missing": 0
+        }
+      },
+      "proposal": {
+        "all": {
+          "n": 17855,
+          "hits": 7477,
+          "depth_hits": 7239,
+          "bad": 2974,
+          "missing": 0
+        },
+        "near": {
+          "n": 4030,
+          "hits": 1457,
+          "depth_hits": 1417,
+          "bad": 531,
+          "missing": 0
+        },
+        "far": {
+          "n": 12385,
+          "hits": 5584,
+          "depth_hits": 5391,
+          "bad": 1998,
+          "missing": 0
+        }
+      }
+    }
+  ]
+}

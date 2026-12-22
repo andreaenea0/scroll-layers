@@ -66,6 +66,30 @@ Does more accurate tracing help a reader? This follow-up precedes the full-suppo
 
 For the other chart use all **15** sure signs on lines 6 and 7. Use their centers only for evaluation. All 15 squares must be complete or the test fails. Require more than 70% pairs correct, one-sided permutation p below 0.05, strictly more pairs than either displacement and the constant square and at least four correct first choices among 24 letters. Report the six confirmed positions separately. This tests identification at known centers on the same scan. There is no search for new text here.
 
+### Upper rectangle, lines 2 and 3
+
+**At known centers, the ordinal fit improved the pair score from 81 to 94 of 106. Without centers we failed to recover the order.** Both conclusions refer to the [fixed follow-up](https://github.com/andreaenea0/scroll-layers/blob/597db77023ea0cca1367650db4cd678af18bb8a5/recto/winding/ribbon-ordinal.md#fixed-downstream-question) on the development rectangle. The ordinal map has 4,165,628 valid sites, 495 native CT blocks and 1,008 Argus calls. It took about 20 minutes here after staging. Each score below uses all 16 signs. [Counts and ranks](ribbon-ordinal-reading.json).
+
+| View | Correct assignments among different-sign pairs | Confirmed subset | First choices out of 16 | Pair permutation p |
+|---|---:|---:|---:|---:|
+| Original centered CT graph | 81/106 | 36/50 | 3 | 0.0074 |
+| Ordinal graph, center | 94/106 | 46/50 | 3 | 0.000100 |
+| Ordinal −12 | 44/106 | 22/50 | 0 | 0.7876 |
+| Ordinal +12 | 53/106 | 27/50 | 2 | 0.5196 |
+| Constant | 53/106 | 25/50 | 0 | 1 |
+
+Line 2 increased from 15 to 20 of 22 pairs. Line 3 fell from 24 to 23 of 26. The pair count includes comparisons across the two lines. Pairs share signs and are dependent. In 10,000 within-canvas shuffles none equaled the centered ordinal score. This tests the association between the centered patches and the labels. It does not establish significance for the improvement over the first fit. Neither graph reached the earlier target of four first choices. Sign boxes and hand traces were made with the aid of ink predictions on this same scroll.
+
+| Search without sign positions | Line 2 rank of 1,680 | Line 3 rank of 10,080 | Joint rank of 16,934,400 | Joint tail |
+|---|---:|---:|---:|---:|
+| [Original CT](ribbon-order.md) | 655 | 982 | 1,631,541 | 9.63% |
+| Ordinal center | 256 | 1,751 | 1,557,189 | 9.20% |
+| Ordinal −12 | 633 | 5,610 | 7,931,880 | 46.84% |
+| Ordinal +12 | 887 | 6,956 | 11,774,872 | 69.53% |
+| Constant | 1,680 | 10,080 | 16,934,400 | 100% |
+
+Each ordinal center rank missed the best 5%, and the joint rank missed 1%. The search knows the set of signs, including repetitions, in each line. These tests give no transcription and no evidence for a new letter.
+
 ### Run the two reading tests
 
 After both geometry tests, follow the [full CT setup](ribbon-order.md#how-to-complete-the-scan) with separate caches and outputs. The order search uses the exact same locations as the original test. The `scan-ordinal` option changes only the accepted graph digest. The lower chart has its own CT footprint.

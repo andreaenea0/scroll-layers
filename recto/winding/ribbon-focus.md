@@ -44,4 +44,19 @@ python3 -m recto.winding.ribbon_211 trace marks.json fits cache --fetch
 python3 -m recto.winding.ribbon_211 score mesh fits
 ```
 
+## PHerc. 211 results
+
+**The one-click proposal missed the [two-group test](https://github.com/andreaenea0/scroll-layers/blob/69ff16104af84cca37bfe08f261d3f0106bea9f3/recto/winding/ribbon-focus.md) on both sections.** It beat a tangent plane at 16 of 16 clicks. Against the original CT graph it won at four of eight clicks in each section, short of the six required. The first section lost coverage and the second gained it. Neither reached 60%. [All sixteen measurements](ribbon-211.json).
+
+| Native Z | Method | Within four | Within four near click | Within four beyond 192 | Within four along camera normal |
+|---|---|---:|---:|---:|---:|
+| 8928 | Tangent | 11.64% | 30.16% | 5.51% | 11.64% |
+| 8928 | Original graph | 55.41% | 71.29% | 51.59% | 54.40% |
+| 8928 | Ribbon Focus | 51.57% | 72.33% | 45.79% | 50.52% |
+| 8688 | Tangent | 10.60% | 28.02% | 5.85% | 10.60% |
+| 8688 | Original graph | 33.65% | 43.82% | 32.27% | 32.30% |
+| 8688 | Ribbon Focus | 37.63% | 41.45% | 38.79% | 35.70% |
+
+The proposal covered 78,828 of 152,869 observations at the first section and 56,742 of 150,808 at the second. Its worst click covered only 9.2%. The graph and the automatic local frame can each choose a neighboring wrap. A smooth grid and a small error at the click are insufficient to accept the rest of the sheet. Use this as a tracing proposal and check the route through the CT.
+
 [Attribution](ribbon-846b.md) to Angelotti et al., the Vesuvius Challenge contributors, David de Meij and the PHerc. 211 tracers. Public scans and measurements [CC BY-NC 4.0](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt). Original code MIT.
