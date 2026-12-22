@@ -33,7 +33,7 @@ def mesh(source):
     return a, scale[0]
 
 
-def surface(xyz, scale, y, x, h, w):
+def surface(xyz, scale, y, x, h, w, *, allow_holes=False):
     """Bilinear position and a unit normal at the nearest grid knot."""
     if min(x, y) < 0 or min(h, w) < 1:
         raise ValueError("Invalid crop")
@@ -42,23 +42,32 @@ def surface(xyz, scale, y, x, h, w):
     col = (xx + x + np.float32(0.5)) / np.float32(1.0 / scale)
     i, j = row.astype(int), col.astype(int)
     a, b = np.rint(row).astype(int), np.rint(col).astype(int)
-    if (
-        i.max() + 1 >= len(xyz)
-        or j.max() + 1 >= xyz.shape[1]
-        or a.min() < 1
-        or b.min() < 1
-        or a.max() + 1 >= len(xyz)
-        or b.max() + 1 >= xyz.shape[1]
-    ):
-        raise ValueError("Move the crop inside the mesh, including normal neighbors")
+    ok = (
+        (i + 1 < len(xyz))
+        & (j + 1 < xyz.shape[1])
+        & (a >= 1)
+        & (b >= 1)
+        & (a + 1 < len(xyz))
+        & (b + 1 < xyz.shape[1])
+    )
+    if not ok.all():
+        if not allow_holes:
+            raise ValueError("Move the crop inside the mesh, including normal neighbors")
+        for idx in (i, j, a, b):
+            idx[~ok] = 1
     u, v = (row - i).astype("f")[..., None], (col - j).astype("f")[..., None]
     p, q, r, s = xyz[i, j], xyz[i, j + 1], xyz[i + 1, j], xyz[i + 1, j + 1]
     left, right, up, down = xyz[a, b - 1], xyz[a, b + 1], xyz[a - 1, b], xyz[a + 1, b]
-    if any((z < 0).any() or not np.isfinite(z).all() for z in (p, q, r, s, left, right, up, down)):
+    for knot in (p, q, r, s, left, right, up, down):
+        ok &= np.all((knot >= 0) & np.isfinite(knot), axis=-1)
+    if not allow_holes and not ok.all():
         raise ValueError("This interior crop includes an invalid knot")
     pts = ((1 - v) * p + v * q) * (1 - u) + ((1 - v) * r + v * s) * u
     n = np.cross(right - left, down - up)
     mag = np.linalg.norm(n, axis=-1, keepdims=True)
+    if allow_holes:
+        ok &= (mag[..., 0] > 1.0e-6) & np.isfinite(mag[..., 0]) & np.isfinite(pts).all(-1)
+        return pts, np.divide(n, mag, where=ok[..., None], out=np.zeros_like(n)), ok
     if not (mag > 1.0e-6).all():
         raise ValueError("Degenerate surface normal")
     return pts, n / mag
@@ -139,7 +148,12 @@ def render(source, xyz, scale, y, x, h, w, depth=28, flip=True):
     if not 1 <= depth <= 128 or max(h, w) > 256:
         raise ValueError("Check tile and depth")
     p, n = surface(xyz, scale, y, x, h, w)
+    return sample(source, p, n, depth, flip)
+
+
+def sample(source, p, n, depth, flip):
     p, n = p[..., ::-1], n[..., ::-1]
+    h, w = p.shape[:2]
     raw, origin = source.cut(p, n, depth)
     image = np.empty((depth, h, w), "u1")
     for k in range(depth):

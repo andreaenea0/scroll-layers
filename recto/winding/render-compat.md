@@ -6,6 +6,22 @@ Can a researcher reproduce a published surface volume without installing an olde
 
 [render_compat.py](render_compat.py) interpolates XYZ bilinearly at pixel centers, takes a unit normal from centered differences at the closest grid knot, then samples the native scan by trilinear interpolation and truncates to uint8. The 28 planes are centered on half steps. This implements the small subset of the historical renderer needed for a fully supported interior crop at scale 1. It rejects missing local CT chunks, invalid knots, non-square scales and unapplied masks. Online access follows the repository’s Zarr convention of filling absent chunks with zero. Use a verified local copy for the strict support check. It does not depend on either VC3D binary. The public CT, XYZ positions and sampling flags fully determine the output. The script emits a ZYX array and a JSON record of the input and output digests.
 
+## Render a sheet for a Zarr reader
+
+For a complete segment or a rectangular region, [render_surface.py](render_surface.py) streams tiles into an uncompressed, single-level OME-Zarr v0.4 group. Set the physical pitch in micrometers. The following example uses PHerc. 211.
+
+```sh
+python3 -m recto.winding.render_surface volume.ome.zarr segment.tifxyz check.zarr \
+    --pitch 9.362 --crop 128 1152 256 256 --strict
+python3 -m recto.winding.render_surface volume.ome.zarr segment.tifxyz page.zarr --pitch 9.362
+```
+
+Open `page.zarr/0` for the uint8 CT in (slice, row, column) order. Read `page.zarr/support` for its two-dimensional geometric validity, 1 for a complete profile and 0 for an absent one. A hole in the mesh or a missing normal neighbor leaves a zero profile with support 0. Exclude these profiles before measuring or inferring ink. With `--strict`, any such hole rejects the entire output. Missing local CT blocks always stop rendering. As in the crop command, use a verified local copy when strict CT completeness is needed.
+
+This export assumes a square TIFXYZ sampling grid, unit steps, native coordinates and isotropic CT. An input segment with a separate mask must first have the mask applied to a copy of the XYZ arrays. The default canvas size is the number of grid knots divided by the TIFXYZ scale. Cropped exports retain their offset in the metadata. The historical accuracy check applies to interior pixels only. There is no attempt to extrapolate through the edges. This writes a new surface volume and requires free space of approximately depth × height × width bytes plus the support array and chunk padding. It does not modify the source scan.
+
+We read the 19 checked Zarr outputs back with zarr-python 3.4.2 and obtained the same 34,865,152 sampler values as in the comparison. A [small synthetic test](test_render_surface.py) covers holes, odd crops, normal reversal, missing native input and refusal to overwrite an existing output. Run it with `python3 -m recto.winding.test_render_surface` after installing the `zarr` package.
+
 ## Pilot and locked check
 
 The pilot at (x, y) = (128, 1152), size 256 × 256, used Linux builds of VC3D. Compared with the published reference, the older default at `f7756c7` matched 99.6010% of individual samples, the default at `adbc99a` matched 15.7931%, and its explicit linear setting matched 31.4367%. The Python sampler matched 99.6383% of the reference and 99.6058% of the older default, with a largest absolute error of one against both. We used the pilot to select the convention.
