@@ -73,3 +73,21 @@ Sources and licenses are listed with [the input panels](ink-panels.md) and [the 
 The V3 primary result on the three fixed one-mark phase grids is known (**0.71272** mean adjusted AP). The older 1, 3, 6 and 12 mark Ink Slope baselines used V4 with equal weights. We will apply the same direction-aware **Reader V3** to every baseline too, before changing any solver. Use the original nested selection, CT tensors, geometry and evaluation, all three panels and the same CPU readout as above. Require identical reach counts to the earlier grids. Compare with every mark count separately. Claim an improvement against all mark counts only if both mean adjusted AP and mean fraction of correctly ordered eligible four-step pairs, counting missing endpoints as failures, exceed every one of those baselines. Show every loss and ties.
 
 This is a test of the combined workflow with the reader held fixed. Only the phase pipeline has access to registered M7 on 841 and 500P2. Grid differences and the use of M7 both contribute.
+
+### Result with V3 face held fixed
+
+**The joint comparison failed.** One-mark Phase won on correctly ordered pairs over all eligible pairs. It lost on adjusted AP to the 3-, 6- and 12-mark grids. The same [reader](read_one.py) was used on all 15 grids. Both the total and the positive reach counts matched the earlier comparisons on every grid.
+
+| Geometry × marks | 9B | 500P2 | 841 | Mean adjusted AP | Conditional AP | Correct / all pairs | Correct / reached pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Slope × 1 | 0.27534 | 0.36904 | 0.57300 | 0.40579 | 0.86596 | 37.20% | 88.69% |
+| Slope × 3 | 0.81647 | 0.74124 | 0.63373 | 0.73048 | 0.87838 | 60.88% | 86.66% |
+| Slope × 6 | 0.88199 | 0.72701 | 0.63198 | 0.74699 | 0.83973 | 72.54% | 86.89% |
+| Slope × 12 | 0.85772 | 0.70895 | 0.63641 | 0.73436 | 0.81955 | 75.72% | 88.69% |
+| Phase × 1 | 0.83225 | 0.62017 | 0.68575 | 0.71272 | 0.77340 | 79.40% | 88.26% |
+
+* At one point, Phase more than doubles the mean eligible pair score and increases mean adjusted AP from 0.40579 to 0.71272. On 841, it has higher adjusted AP than all tested mark counts. On 9B it loses to six and twelve. On 500P2 it loses to all three multi-point controls.
+* Relative to six points, mean labelled ink coverage is **91.83% vs 88.60%** and the mean largest continuous area is **12.625 vs 11.002 mm²**. The six-point method has higher conditional AP on the material it reaches. AP leaves unreached blank sites out of the ranking, while the all-pairs score charges for either missing endpoint.
+* The same-mark comparison is the closest test of the phase correction. The multi-mark rows are different operating points. Users can supply extra points where the phase choice seems doubtful.
+
+[All control scores](read-one-slope.json) · [Decision before reading the other twelve grids](https://github.com/andreaenea0/scroll-layers/blob/f44d7d146795d13ca414f4cc6610a0acfe80cd28/recto/winding/read-one.md#additional-control-with-the-same-reader-at-every-mark-count).

@@ -1,0 +1,188 @@
+{
+  "PHerc0009B": {
+    "slope1": {
+      "n": 56985,
+      "ink": 17631,
+      "reached": 14927,
+      "positive": 5088,
+      "adjusted": 0.27534076594030676,
+      "conditional": 0.9541141989570653,
+      "pairs": {
+        "count": 2012,
+        "reached": 463,
+        "wins": 435
+      },
+      "score_sha256": "65b70e4ca600f6601c98a2d303ee4e2a500f407c795688b8000cd3a3d5ecd157",
+      "block": "7295b43e17a8994e298f7fac3bd3156646f8ff424b43f7e3235d3a27ecdcaeeb"
+    },
+    "slope3": {
+      "n": 56985,
+      "ink": 17631,
+      "reached": 35430,
+      "positive": 14864,
+      "adjusted": 0.8164680045009772,
+      "conditional": 0.9684571708393925,
+      "pairs": {
+        "count": 2012,
+        "reached": 1340,
+        "wins": 1243
+      },
+      "score_sha256": "33876dafb773ac2ed488b927c33686bb48cf15dd2cd1b33b9911daea78713da4",
+      "block": "cce4f6ae625a1f1c223cb22d9ad4040fc26f7c0990b6a9219bb5264e4ba2f450"
+    },
+    "slope6": {
+      "n": 56985,
+      "ink": 17631,
+      "reached": 50811,
+      "positive": 17631,
+      "adjusted": 0.8819943818223678,
+      "conditional": 0.8819943818223678,
+      "pairs": {
+        "count": 2012,
+        "reached": 2012,
+        "wins": 1870
+      },
+      "score_sha256": "514c1f9591dae1d6963ac53c37700259e75d148c7389f3d6476b67363130a858",
+      "block": "7b8641b14bc3a9eec54bbcf335f0794cc968cd2275e7b74b15b3fbd04f9bd02b"
+    },
+    "slope12": {
+      "n": 56985,
+      "ink": 17631,
+      "reached": 56092,
+      "positive": 17631,
+      "adjusted": 0.8577224743373437,
+      "conditional": 0.8577224743373437,
+      "pairs": {
+        "count": 2012,
+        "reached": 2012,
+        "wins": 1888
+      },
+      "score_sha256": "3abff18481b75bf81b78cae8f9031ee3f29386ef44bb456e9c4695783ecc2131",
+      "block": "8a0a60eaa170cde0a4acc51e5b797a0e15dc17c7f3579e1ac78b877cc5816ee8"
+    }
+  },
+  "PHerc0500P2": {
+    "slope1": {
+      "n": 294062,
+      "ink": 83517,
+      "reached": 92256,
+      "positive": 33959,
+      "adjusted": 0.3690366385866336,
+      "conditional": 0.9075895328142725,
+      "pairs": {
+        "count": 9580,
+        "reached": 3141,
+        "wins": 2672
+      },
+      "score_sha256": "46f1cfb743b83f8941507dd7472b94405ff638c9b983e7e72bfe0487b4f01855",
+      "block": "e0152532b4bafd920a744c5239e38d21959ad5757e9702a09050fdff645fc3d6"
+    },
+    "slope3": {
+      "n": 294062,
+      "ink": 83517,
+      "reached": 205384,
+      "positive": 70801,
+      "adjusted": 0.7412390953904917,
+      "conditional": 0.8743671068166791,
+      "pairs": {
+        "count": 9580,
+        "reached": 7318,
+        "wins": 6464
+      },
+      "score_sha256": "8f88aded97f07f99a085db1da801734c055a6d197e512dc9184fbd38c70e4884",
+      "block": "4735d2a75699cc4a562d2675171434e0ec9d0464d7864436505f6391b377508c"
+    },
+    "slope6": {
+      "n": 294062,
+      "ink": 83517,
+      "reached": 222318,
+      "positive": 71470,
+      "adjusted": 0.7270102613375092,
+      "conditional": 0.8495552818822549,
+      "pairs": {
+        "count": 9580,
+        "reached": 7452,
+        "wins": 6640
+      },
+      "score_sha256": "b81cb723eea5791cadaf1e4c8e18a691b828b61c65fb997c9b597fdf8f962ec4",
+      "block": "2012e239422ba2a8e35ad67487b52b3b37edbbd057ef62ea5a2824a943bb8956"
+    },
+    "slope12": {
+      "n": 294062,
+      "ink": 83517,
+      "reached": 223028,
+      "positive": 70287,
+      "adjusted": 0.7089497066330764,
+      "conditional": 0.8423940792589617,
+      "pairs": {
+        "count": 9580,
+        "reached": 7325,
+        "wins": 6508
+      },
+      "score_sha256": "20f0cad27b9ff39b1e90aa2f07dde414e0f621d25a6a36140c2ba0a960695386",
+      "block": "56e4259ad97057ebef1ee2d9eade39cb1e6b9b4024caf1b133e2f9cfe798c435"
+    }
+  },
+  "PHerc0841": {
+    "slope1": {
+      "n": 171434,
+      "ink": 34162,
+      "reached": 133935,
+      "positive": 26590,
+      "adjusted": 0.5730011410902135,
+      "conditional": 0.7361739368907061,
+      "pairs": {
+        "count": 4601,
+        "reached": 3282,
+        "wins": 2856.5
+      },
+      "score_sha256": "dfc455327de9f5b58c11faa70b17d07688ae6a3c7c229ca0afc4494bdded54c1",
+      "block": "8d711c8a2d5cc231da7495cc83563475799726cbd7a2eb70c69d99a5d07bf811"
+    },
+    "slope3": {
+      "n": 171434,
+      "ink": 34162,
+      "reached": 125527,
+      "positive": 27324,
+      "adjusted": 0.6337268828152766,
+      "conditional": 0.7923209548651544,
+      "pairs": {
+        "count": 4601,
+        "reached": 3114,
+        "wins": 2457
+      },
+      "score_sha256": "09e1b05776304fb7f9e2dfff90553aa89b6c70ea1895deb3e85cff1e35f68bee",
+      "block": "7d5543689aa774b6fca41563f15a18f66a5d73e07f6fc06e20a92ce2b0b90c8b"
+    },
+    "slope6": {
+      "n": 171434,
+      "ink": 34162,
+      "reached": 122892,
+      "positive": 27411,
+      "adjusted": 0.6319798207865014,
+      "conditional": 0.7876288584038693,
+      "pairs": {
+        "count": 4601,
+        "reached": 3241,
+        "wins": 2548
+      },
+      "score_sha256": "c93000e9df72257fe8d70f9fb9cc559a1d1254a57988f50019013eb874a45a70",
+      "block": "da14fb5c4be5e4f85a8baf6af54ead4b1aec7a52d31d64803d4a8685192ee6d4"
+    },
+    "slope12": {
+      "n": 171434,
+      "ink": 34162,
+      "reached": 135149,
+      "positive": 28662,
+      "adjusted": 0.6364090703712025,
+      "conditional": 0.7585306908806441,
+      "pairs": {
+        "count": 4601,
+        "reached": 3609,
+        "wins": 3009
+      },
+      "score_sha256": "ba5875a0e66711cf844cabd7187c0dda6e700e525aa2f8b458b0aa0057ff00a9",
+      "block": "23383dc128d02ba98e12d2a216f7ef4cd125bc8949e575acb767d7289f105849"
+    }
+  }
+}
