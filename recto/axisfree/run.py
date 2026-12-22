@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
+from . import trust
 from .graph import patches
 from .native import library
 from .solve import join, solve_slab
@@ -24,8 +25,8 @@ def one_slab(job):
     return solve_slab(p, pairs) if len(p) else None
 
 
-def run(field, level=0.4, workers=1):
-    """Sheets over all tiles. Slabs of 192 slices are solved one by one, then joined."""
+def solve(field, level=0.4, workers=1):
+    """Slabs of 192 slices, solved one by one."""
     library()
     starts = range(field.low[0], field.high[0], SLAB)
     jobs = [(field, z, min(z + SLAB, field.high[0]), level) for z in starts]
@@ -38,4 +39,17 @@ def run(field, level=0.4, workers=1):
     slabs = [s for s in slabs if s is not None]
     if not slabs:
         raise SystemExit("No sheet in the field at this level")
-    return join(slabs)
+    return slabs
+
+
+def run(field, level=0.4, workers=1):
+    """Sheets over all tiles."""
+    return join(solve(field, level, workers))
+
+
+def run_with_trust(field, level=0.4, workers=1):
+    """Sheets, and for every patch its piece (-1 = leave out) and confidence."""
+    slabs = solve(field, level, workers)
+    loose = trust.links(slabs)
+    sheets = join(slabs)
+    return sheets, *trust.certify(sheets, loose, trust.crest(sheets.patches, field))

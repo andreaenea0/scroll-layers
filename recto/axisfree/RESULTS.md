@@ -152,6 +152,36 @@ Here the public numbers are right in about four places out of ten. The two layer
 
 The doubled public windings of mega2 count against the lines there.
 
+### Surer lines and steps
+
+`--sure` cuts every sheet where it may jump to its neighbour (`trust.py`). A sheet is cut at narrow necks. Then the patches near a weak crest or in contact with other sheets are left out. What is left are pieces. A sure line is a run of at least four points on one piece, and a sure step has a piece at both ends. Neither the CT nor a reference is read.
+
+All constants were chosen on PHerc. 500P2 and the crown of PHerc. 139. We wrote down the rule and the numbers to report, then read mega1 and mega2 once. Two points of one line on the same public winding, in brackets the 5 to 95% range over redrawn surfaces:
+
+| Distance along the line | mega1, all lines | mega1, sure | mega2, all lines | mega2, sure |
+|---|---:|---:|---:|---:|
+| up to 200 voxels | .983 | .997 | .992 | .997 |
+| 200 to 500 | .968 | .996 | .981 | .993 |
+| 500 to 1,000 | .958 | .992 | .950 | .977 |
+| more than 1,000 | .948 | .987 | .837 | .903 |
+| **more than 200** | **.962** (.942-.977) | **.994** (.988-.998) | **.963** (.929-.990) | **.985** (.965-.998) |
+| lines wholly on one winding | .781 | .953 | .867 | .953 |
+| lines, points | 1,053, 18,938 | 852, 12,427 | 705, 13,387 | 698, 10,744 |
+
+On the crown, a development region, the pairs beyond 200 voxels go from .985 to .998 and 57% of the points stay.
+
+The steps gain less. A stricter trust also leaves out steps, so the last row is the trust level that keeps as many:
+
+| Steps that match the public numbers | mega1 kept | all | without gaps | mega2 kept | all | without gaps |
+|---|---:|---:|---:|---:|---:|---:|
+| trust .95 | 77.8% | .9582 | .9850 | 88.7% | .9444 | .9929 |
+| **trust .95 and sure** | 67.5% | .9616 | **.9909** | 82.1% | .9449 | **.9947** |
+| trust alone, same share | 67.5% | .9609 | .9850 | 82.1% | .9443 | .9935 |
+
+Against the last row the gain without gaps is +.0059 (+.0047 to +.0071) on mega1 and +.0012 (+.0006 to +.0018) on mega2. With the gaps counted it is +.0006 in both, inside the noise. So `--sure` is worth its loss for lines. For steps it helps a little.
+
+These shares are of the steps that face the same way, so they are higher than in the first table. A jump over a front wider than about 30 voxels, where the wrong sheet is firmly tied, is not cut.
+
 ### Beside the organizers' winding model
 
 [winding_model_9um](https://huggingface.co/scrollprize/winding_model_9um) looks along a ray and says where each sheet crosses it. We gave it rays through public vertices, 150 or 100 voxels apart, along the public normal, and followed our own steps from the patch at the same vertex. One rule judges both, within 16 voxels of a clear public vertex and 3 across the sheet. The rule was fixed before the answers of the model were read. Points one to three windings from the start:

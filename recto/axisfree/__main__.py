@@ -7,11 +7,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .constraints import lines, write_doubtful, write_relative, write_same
+from .constraints import lines, split, write_doubtful, write_relative, write_same
 from .field import Field
 from .flatten import flatten
 from .order import windings
-from .run import run
+from .run import run, run_with_trust
 from .solve import next_sheets
 from .tifxyz import area, write
 
@@ -26,6 +26,11 @@ def main():
     a.add_argument("--smallest", type=float, default=0.01, help="skip sheets below this area in cm2 (default 0.01)")
     a.add_argument("--trusted", type=float, default=0.95, help="least trust of a relative winding (default 0.95)")
     a.add_argument(
+        "--sure",
+        action="store_true",
+        help="also write chains and lines without the places where a sheet may jump to its neighbour",
+    )
+    a.add_argument(
         "--workers",
         type=int,
         default=1,
@@ -36,7 +41,10 @@ def main():
         raise SystemExit(f"{a.out} exists")
     start = time.time()
     field = Field(a.tiles)
-    sheets = run(field, a.level, a.workers)
+    if a.sure:
+        sheets, piece, _ = run_with_trust(field, a.level, a.workers)
+    else:
+        sheets = run(field, a.level, a.workers)
     print(f"{len(sheets.label)} patches in {sheets.label.max() + 1} sheets, {time.time() - start:.0f} s", flush=True)
 
     unit = (a.microns * 1e-4) ** 2
@@ -47,7 +55,7 @@ def main():
         print(f"{(wanted & dark).sum()} sheets in air left out (CT below {air})")
         wanted &= ~dark
     a.out.mkdir(parents=True)
-    rows, along = [], []
+    rows, along, sure = [], [], []
     for k in np.flatnonzero(wanted):
         flat = flatten(sheets, k, a.step)
         if flat is None:
@@ -57,7 +65,12 @@ def main():
         facts = {"area_cm2": area(grid) * unit, "voxel_size_um": a.microns / field.scale, **facts}
         if not facts["area_cm2"]:
             continue
-        name, grid = f"sheet_{k:05d}", field.level_zero(grid)  # VC3D and the spiral fit count voxels of the full scan
+        name = f"sheet_{k:05d}"
+        if a.sure:
+            member = sheets[k][0]
+            own = sheets.patches.point[member], piece[member]
+            sure += [(name, field.level_zero(part)) for line in lines(grid, a.step) for part in split(line, *own)]
+        grid = field.level_zero(grid)  # VC3D and the spiral fit count voxels of the full scan
         write(a.out / f"{name}.tifxyz", grid, quality, a.step * field.scale, source="scroll-layers axisfree", **facts)
         rows.append({"name": name, **facts})
         along += [(name, line) for line in lines(grid, a.step)]
@@ -77,6 +90,10 @@ def main():
     chains, points = write_relative(a.out / "relative_windings.json", sheets, winding, field, a.trusted)
     print(f"{chains} chains of relative windings, {points} points")
     print("{} lines along the sheets, {} points".format(*write_same(a.out / "same_winding.json", along)))
+    if a.sure:
+        found = write_relative(a.out / "relative_windings_sure.json", sheets, winding, field, a.trusted, piece=piece)
+        print("{} sure chains, {} points".format(*found))
+        print("{} sure lines, {} points".format(*write_same(a.out / "same_winding_sure.json", sure)))
     print(
         "{} steps to check by eye".format(
             write_doubtful(a.out / "check_by_eye.json", sheets, winding, field, a.trusted)[0]

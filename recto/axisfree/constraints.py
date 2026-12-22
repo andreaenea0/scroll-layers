@@ -6,6 +6,7 @@ of trusted steps, and its points say how many windings lie between them. A line 
 hand, and says that all its points lie on one sheet. Steps with less trust go to a file of their own for a person to
 check."""
 
+import itertools
 import json
 
 import numpy as np
@@ -142,12 +143,15 @@ def _write(path, found):
     return len(collections), count
 
 
-def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0):
+def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0, piece=None):
     """Write the chains as VC3D point collections, steps below the trust left out. Returns how many chains and points.
 
-    Points are x, y, z in voxels of level zero. `spacing` counts voxels of the tiles."""
+    Points are x, y, z in voxels of level zero. `spacing` counts voxels of the tiles. With the pieces of trust.py, a
+    step also needs a piece at both ends."""
     outward, trust = steps(sheets, number, field)
     outward[trust < trusted] = -1
+    if piece is not None:
+        outward[(piece < 0) | (piece[outward] < 0)] = -1
     found = []
     for i, chain in enumerate(chains(sheets, outward, spacing), 1):
         own = [round(float(t), 3) for t in trust[chain[:-1]]]
@@ -196,6 +200,17 @@ def lines(grid, step, spacing=100.0, dense=40.0, shortest=4):
             if len(line) >= shortest:
                 out.append(line)
     return out
+
+
+def split(line, point, piece, near=8.0, shortest=4):
+    """Runs of a line that stay on one piece of its sheet (see trust.py), in voxels of the tiles.
+
+    `point` and `piece` are the patches of that sheet. A point belongs to the nearest one within `near` voxels."""
+    distance, at = cKDTree(point).query(line, distance_upper_bound=near)
+    found = np.isfinite(distance)
+    own = np.where(found, np.r_[piece, -1][at], -1)
+    cut = np.r_[0, np.flatnonzero(np.diff(own)) + 1, len(line)]
+    return [line[a:b] for a, b in itertools.pairwise(cut) if own[a] >= 0 and b - a >= shortest]
 
 
 def write_same(path, named):

@@ -56,6 +56,16 @@ The known gaps are pairs of public windings that coincide or skip a number. Erro
 
 Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public winding in 97 to 99% of the cases on these regions, and in 95 to 96% between 500 and 1,000. Beyond that it is 95% on mega1 and 84% on mega2, where two public windings coincide.
 
+**Fewer marks, surer ones.** With `--sure` the tool also writes `same_winding_sure.json` and `relative_windings_sure.json`. It looks for places where a sheet may jump to its neighbour: narrow necks, a weak crest, contact with other sheets. Lines are cut there and steps left out. We fixed the rule on the two development regions and then read mega1 and mega2 once:
+
+| Two points of one line, more than 200 voxels apart, on the same public winding | mega1 | mega2 |
+|---|---:|---:|
+| `same_winding.json` | 96.2% | 96.3% |
+| **`same_winding_sure.json`** | **99.4%** | **98.5%** |
+| points kept | 66% | 80% |
+
+For the steps the gain is small. Of the trusted steps 87% and 93% stay, and without the known gaps the wrong ones fall from 1.5% to 0.9% on mega1 and from 0.7% to 0.5% on mega2. With the gaps counted we cannot tell the two files apart. [All numbers](RESULTS.md#surer-lines-and-steps).
+
 The organizers have a [network that counts windings along a ray](https://huggingface.co/scrollprize/winding_model_9um). On the same rays through PHerc. 139, the scroll it was trained on, it is right as often as our trusted steps (95.2% and 95.5% on mega1, 99.3% and 99.8% on mega2) and says more: 2.2 times as many right points a ray on mega1, 1.4 times on mega2. We gave it the 2.4 µm scan, as its authors do. On PHerc. 500P2, which it has not seen, it is right in 74% and we in 99%, but that is one of the scrolls our trust was fitted on. [The full comparison](RESULTS.md#beside-the-organizers-winding-model).
 
 ## Run it
@@ -65,7 +75,7 @@ Linux, Python 3.10 or later and a C++17 compiler. No GPU.
 ```sh
 git clone --branch claude/axisfree-solver https://github.com/andreaenea0/scroll-layers.git && cd scroll-layers
 pip install numpy scipy tifffile
-python -m unittest recto.axisfree.test_axisfree
+python -m unittest recto.axisfree.test_axisfree recto.axisfree.test_trust
 ```
 
 Then two steps. [The network](#from-a-raw-scan) turns a box of the scan into tiles in a folder `field`. The solver turns the tiles into surfaces and constraints:
@@ -74,7 +84,7 @@ Then two steps. [The network](#from-a-raw-scan) turns a box of the scan into til
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from: a voxel of the tiles times `scale`, as VC3D and the spiral fit read them. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Winding numbers rise outward, like `wind_a`, from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from: a voxel of the tiles times `scale`, as VC3D and the spiral fit read them. `--trusted` sets how sure a step has to be to enter `relative_windings.json`, and `--sure` adds [the two surer files](#winding-constraints). `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Winding numbers rise outward, like `wind_a`, from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
 The tiles are `.npz` files, overlapping or not. Any network will do that can fill them:
 
@@ -117,7 +127,7 @@ Nothing is fitted to the scroll at hand. All constants are in the code. They wer
 
 ## Limits
 
-- A sheet can come out in several pieces, and two sheets can come out as one. The table says how often. Nothing marks these places yet; compare a long surface with its neighbours in `sheets.json` before trusting it.
+- A sheet can come out in several pieces, and two sheets can come out as one. The table says how often. The surfaces do not mark these places, only the lines and chains of `--sure` avoid them; compare a long surface with its neighbours in `sheets.json` before trusting it.
 - Where two sheets are pressed so hard that the network sees one crest, one of them is missing and the other can jump. Follow `quality.tif` there and look at the scan.
 - Surfaces go on for 20 voxels past the last patch, along its plane. About 3% of the area on PHerc. 139 has no evidence of its own. `python -m recto.axisfree.support out field/*.npz` marks it.
 - `z` has to run roughly along the scroll, within about 40°. The tool needs no centre line, but it counts turns about z.
