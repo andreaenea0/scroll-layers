@@ -2,7 +2,22 @@
 
 **[Download Point Patch](https://github.com/andreaenea0/scroll-layers/raw/refs/heads/main/recto/winding/point-patch.html)** · [Source](point-patch.html) · [One-point results](point-128-results.md) · [Additional marks](point-marks-results.md)
 
-Save the single HTML file and open it locally in a current desktop browser. If GitHub shows the code, use **Download raw file**. There is no server, installation, model or account. Computation runs on your CPU. Choosing a sample sends a request to the pinned public GitHub repository. You can also disconnect from the network and open an existing file.
+Save the single HTML file and open it locally in a current desktop browser. If GitHub shows the code, use **Download raw file**. There is no server, installation, model or account. Computation runs on your CPU. Network use starts when you request public data.
+
+## Trace from a VC3D Focus
+
+1. Save **[the HTML tool](https://github.com/andreaenea0/scroll-layers/raw/refs/heads/main/recto/winding/point-patch.html)** and open it. In **Trace from VC3D Focus**, choose **PHerc. 841** or **PHerc. 1447** to fill the fields. Check the planned block count. Only **Download & trace** starts the CT request.
+2. To use your own location, select L0 in VC3D, use [Copy URL](https://github.com/ScrollPrize/villa/blob/adbc99aab32a9b3c960b4da54c25d2ccc8247433/volume-cartographer/apps/VC3D/ProjectWorkspace.cpp#L894-L904) on the public CT, then [copy the Focus XYZ](https://github.com/ScrollPrize/villa/blob/adbc99aab32a9b3c960b4da54c25d2ccc8247433/volume-cartographer/apps/VC3D/CWindow.cpp#L5305-L5313) on the sheet you want. Paste both strings. An example is `3599, 4159, 14285` on 841. If you copied coordinates at [a coarser working level](https://github.com/ScrollPrize/villa/blob/adbc99aab32a9b3c960b4da54c25d2ccc8247433/volume-cartographer/docs/open_data_catalog_import.md#L23-L32), set **VC3D level** to match. Auto uses the level in the URL or L0. The viewer multiplies by 2 raised to that level before cropping. Use a Focus that yields integer native coordinates.
+3. **Download & trace** reads the header and 1 to 8 native blocks, 2 to 16 MiB uncompressed. The viewer puts the selected voxel at (64, 64, 64) of the cube. It locks the origin and scan ID for export. The first square is a hypothesis. Use **Find disagreement** and inspect the CT before adding a mark. Always check the layer in nearby slices. Choose **Download current fit** to save an editable 32 × 32 TIFXYZ. Open it against L0 of the same acquisition. Export your work before starting another cube.
+
+This mode reads public Vesuvius S3 Zarr v2 scans with uncompressed C-order uint8 data, slash-separated 128³ blocks and zero fill. Use a native point at least 64 voxels inside every edge. For compressed scans or a private source, open a local cube. Requests go to the public S3 bucket. The service sees your IP address and block keys, which identify the vicinity. Exact marks and edits stay local. The **9B** example and sample selector use the pinned public GitHub repository. You can also disconnect and open your own file.
+
+| Preset | XYZ in original scan | Blocks | First suggested disagreement |
+|---|---|---:|---:|
+| [841](hunt-demo.md) | 3599, 4159, 14285 | 8 | 12.8 voxels |
+| [1447](https://github.com/ScrollPrize/villa/pull/2997) | 4171, 4171, 12148 | 8 | 10.8 voxels |
+
+These are differences between algorithms at the first suggested inspection site. Neither measures distance to a correct surface. The 841 point is the rounded position of the top [Ink Hunt](ink-hunt.md) proposal. The 1447 coordinates come from a public VC3D test. We did not compare accuracy to GrowPatch at that point.
 
 ## First trace
 
@@ -48,6 +63,15 @@ Only the two projected coordinates select the end row. Neither the crosshair dep
 The numerical check parsed the PDF object table and all image lengths, recovered the rendered rasters and matched all 18 native sections point by point to their corresponding CT slices after display scaling. The PDF has no scripts or links to external images. Poppler also rendered all three pages of a synthetic example.
 
 ## Checks and credit
+
+The JavaScript fetcher and both tracers ran on live S3 data for both presets under Node. The two SHA-256 digests below cover the complete 128³ uint8 crops, ZYX order. A separate Chromium test used a local page and replayed the cached S3 responses for 841. The crop matched the independent NumPy reconstruction byte for byte. All three TIFFs loaded, with 1,024 finite vertices inside the crop, zero error at the seed, and the original volume ID. The browser test covered the exported files. Its direct S3 connection was unavailable in the test environment. Browser network policies may differ.
+
+```text
+0055bef65b92ad8a1d31b8b7f7e90fca96316718a3f13bbdf65c0b3e32fe4581  PHerc0841
+5a24b87229942a2f6b1eeb149b141846f207c700bdb548988e9ddaa13b1d0682  PHerc1447
+```
+
+Run `node recto/winding/test-focus.mjs` for the [offline integration test](test-focus.mjs) with synthetic data. It checks all 2,097,152 voxels across eight blocks, scale conversion, bounds, cancellation, and native TIFXYZ coordinates. [CT credits](../../DATA_SOURCES.md#native-scans) · [Public CT terms](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt). Keep attribution and CC BY-NC 4.0 with derived surfaces.
 
 We ran the embedded computation on all eight pinned NPZs in JavaScript. The test used stand-ins for browser events, canvas, compression streams, workers and downloads. It compared the original grids, four fitting modes after simulated marks, scores, saved volume IDs and all XYZ values read back from TIFF. We separately opened the released HTML in offline headless Chromium with a synthetic 128³ stack of curved layers. We tested the file picker, tracing, disagreement prompts, adding and undoing marks, switching estimates and both downloads. We verified zero HTTP requests and page errors, all three TIFF dimensions and data types, the translated seed, volume binding and the three-page PDF. Import of these specific files in VC3D and usability with an annotator remain untested. For the independent command-line comparison use [these commands](point-128.md#reproduce).
 

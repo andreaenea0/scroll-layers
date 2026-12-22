@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; worker-src blob:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com; worker-src blob:; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Point Patch · Scroll Layers</title>
 <style>
@@ -42,6 +42,13 @@ canvas{display:block;width:100%;aspect-ratio:1;cursor:crosshair;touch-action:man
 .coord{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
 .coord label{color:var(--dim);font-size:12px}.coord input{width:100%;padding:5px 6px}
 #originFields input,#volume{font:13px ui-monospace,monospace}
+#nativePanel{padding:7px 12px;border:1px solid var(--line);border-radius:6px;margin-bottom:12px;background:var(--slate)}
+#nativePanel summary{color:var(--sea);font-size:14px}
+#nativePanel input,#nativePanel select{width:100%;margin:3px 0 7px;font:13px ui-monospace,monospace}
+#nativePanel label{font-size:12px;color:var(--dim)}#nativePanel label input,#nativePanel select{color:var(--ink)}
+.focusRow{display:grid;grid-template-columns:minmax(0,1fr) 83px;gap:8px}
+#nativePlan{font-size:12px;margin:0 0 6px}#nativePlan:not(.warn){color:var(--sea)}
+#nativePanel .subtle{font-size:12px;margin:6px 0}
 summary{cursor:pointer;font-size:13px;font-weight:570;padding:5px 0}details p{font-size:13px;color:var(--dim)}
 footer{margin-top:15px;padding-top:15px;padding-bottom:24px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
 table{font-size:12px;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -59,8 +66,8 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:4px}th:first-
 <span class="brand">128³ native CT</span>
 <h2>Follow a papyrus sheet from one point</h2>
 <p>Inspect three linked CT sections. Trace a layer, compare three alternatives and add a mark where the two disagree. Save the surface for VC3D.</p>
-<div class="row"><button id="demo" class="primary">Try PHerc. 9B</button><button id="openStart">Open my cube</button></div>
-<p class="subtle">The example downloads about 2 MB of public CT from GitHub. Local cubes stay on this device. No account or model weights are needed.</p>
+<div class="row"><button id="nativeStart" class="primary">Use VC3D Focus</button><button id="demo">Try PHerc. 9B</button><button id="openStart">Open my cube</button></div>
+<p class="subtle">Try a point on PHerc. 841 or 1447 in the Focus panel, or paste your own. The 9B example downloads about 2 MB of public CT from GitHub. Local files stay on this device. No account or model weights are needed.</p>
 </div>
 </div>
 <div id="workspace" hidden>
@@ -96,14 +103,29 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:4px}th:first-
 <p class="subtle" id="coords"></p></div></div>
 <aside class="side">
 <section><h2>1 &nbsp; Open a cube</h2>
+<details id="nativePanel" open>
+<summary>Trace from VC3D Focus</summary>
+<p>Pick an example, or use <b>Copy URL</b> on a public CT volume and <b>Copy coordinates</b> at a point on the sheet.</p>
+<div class="btnline"><button id="native841">PHerc. 841</button><button id="native1447">PHerc. 1447</button></div>
+<label>Public CT URL<input type="text" id="nativeUrl" placeholder="s3://vesuvius-challenge-open-data/…" maxlength="768" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+<div class="focusRow">
+<label>Focus X, Y, Z<input type="text" id="nativeXYZ" placeholder="3599, 4159, 14285" maxlength="96" spellcheck="false" autocomplete="off"></label>
+<label>VC3D level<select id="nativeLevel" autocomplete="off"><option value="">Auto</option></select></label>
+</div>
+<p class="subtle">Match the L selector in VC3D. Auto uses the level in the URL or L0 if omitted. Only uncompressed native byte scans are supported.</p>
+<p id="nativePlan" aria-live="polite"></p>
+<button id="nativeFetch" class="primary full" disabled>Download &amp; trace</button>
+<button id="nativeCancel" class="full" hidden>Cancel download</button>
+<p class="subtle">Only the download button requests public CT from Amazon S3. The server sees your IP and block locations, which reveal the approximate region. No account or uploads. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.</p>
+</details>
 <div class="row"><select id="samples" aria-label="Public CT sample"></select><button id="load">Load sample</button></div>
 <input type="file" id="local" accept=".npz,.npy,.raw,.bin" hidden>
 <button id="open" class="full">Open local file…</button>
 <details><summary>Inputs and privacy</summary>
 <p>Use a 128 × 128 × 128 unsigned byte CT in ZYX order. Open raw bytes, a C-order NPY or a NumPy NPZ with <code>ct</code>. Optional entries are <code>origin_zyx</code> (int64 or int32), and binary <code>sup</code> and <code>ink</code> masks.</p>
-<p>The sample buttons fetch a fixed public NPZ. The local-file button reads only the file you choose. This page sends no cubes, coordinates, predictions or usage reports. Use a current browser with raw deflate support for compressed samples.</p>
+<p>The 9B demo and sample menu fetch fixed public NPZ files from GitHub. VC3D Focus downloads a scan header and one to eight CT blocks from the public Vesuvius bucket. The local-file button reads only the file you choose. Tracing runs locally. No exact Focus, edits, predictions or usage reports are sent. Use a current browser with raw deflate support for compressed samples.</p>
 </details>
-<div class="status" id="status" role="status">Choose a public example or a local cube.</div>
+<div class="status" id="status" role="status">Choose a public point, sample or local cube.</div>
 </section>
 <section>
 <h2>2 &nbsp; Place a point</h2>
@@ -134,7 +156,7 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:4px}th:first-
 <details id="exportSettings"><summary>Volume and cube origin</summary>
 <label class="subtle" for="volume">Original volume ID</label><input class="full" id="volume" type="text" placeholder="Leave empty for no binding">
 <div class="coord" id="originFields"><label>Origin X<input id="originX" type="number" min="0" max="8388607" step="1" value="0"></label><label>Origin Y<input id="originY" type="number" min="0" max="8388607" step="1" value="0"></label><label>Origin Z<input id="originZ" type="number" min="0" max="8388607" step="1" value="0"></label></div>
-<p>Set the level-zero XYZ offset before exporting. A raw cube defaults to local coordinates. Check that the ID matches your scan.</p></details>
+<p>VC3D Focus locks these fields to the native scan. For a local file, check the volume ID and level-zero XYZ offset before exporting. A raw cube defaults to local coordinates.</p></details>
 <label for="fitMode" class="subtle">Base for Current fit</label>
 <select id="fitMode" class="full" disabled><option value="auto">Reweight from marks</option><option value="patch">Keep Point Patch</option><option value="joint">Keep One Point · joint</option><option value="plane">Keep tangent plane</option></select>
 <p id="frame" class="subtle"></p>
@@ -146,6 +168,7 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:4px}th:first-
 <canvas hidden id="raster" width="128" height="128"></canvas>
 <footer><span id="dataCredit"></span>
 <details><summary>Data, credits and license</summary>
+<p>VC3D Focus crops native voxels from Vesuvius Challenge Open Data. Giorgio Angelotti et al., <i>Vesuvius Challenge – CT Scans of Herculaneum Papyri</i>. <a href="https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt" target="_blank" rel="noreferrer">Data license</a> · <a href="https://scrollprize.org/data#how-to-cite" target="_blank" rel="noreferrer">Full credits</a>. Keep the credits, source and CC BY-NC 4.0 license with cropped data and derived surfaces.</p>
 <p>Examples from <a href="https://github.com/Kaymue-commits/vesuvius-open-3d-ink-9um/tree/a6a2fde03cc93919e2978b3aa48a00f935891a20/data/samples" target="_blank" rel="noreferrer">Kaymue-commits</a>, derived from Vesuvius Challenge Open Data, CC BY-NC 4.0. Credit the scan and annotation teams, C. Thomas and S. Chicoineau. The samples contain model-assisted labels. Noncommercial research use. No sample data are embedded here.</p>
 <p>The joint comparison adapts <a href="https://github.com/Kapersky1337/one-point/tree/ba6eef2164b5d771637525a1cb017091282730b9" target="_blank" rel="noreferrer">Zeel Patel’s One Point</a> to native chunks. <a href="https://github.com/andreaenea0/scroll-layers" target="_blank" rel="noreferrer">Source and reproducible comparisons</a>. MIT license.</p><pre style="white-space:pre-wrap;font-size:11px">MIT License
 
@@ -903,7 +926,7 @@ function writeTiff(w,h,a) {
 
 
 
-// Input and output utilities. No data leaves this viewer.
+// Input and output utilities. Local files, marks and traces stay in the viewer.
 const datasets = [
   [
     "PHerc. 9B · A",
@@ -947,6 +970,120 @@ const datasets = [
   ]
 ];
 const release = "https://raw.githubusercontent.com/Kaymue-commits/vesuvius-open-3d-ink-9um/a6a2fde03cc93919e2978b3aa48a00f935891a20/data/samples/";
+
+// Public native CT. Construct every request from parsed identifiers on a single HTTPS origin.
+const ctBucket="https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/";
+const nativeExamples={
+    native841:["PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr","3599, 4159, 14285"],
+    native1447:["PHerc1447/volumes/20250521151220-8.640um-1.2m-116keV-masked.zarr","4171, 4171, 12148"]
+};
+function nativeSpec(url, focus, selected="") {
+    const m=/^(?:s3:\/\/vesuvius-challenge-open-data|https:\/\/vesuvius-challenge-open-data\.s3(?:\.us-east-1)?\.amazonaws\.com)\/(PHerc[A-Za-z0-9]+)\/volumes\/((\d{14})-(\d+(?:\.\d+)?)um-[A-Za-z0-9._-]+\.zarr)(?:\/0)?\/?(?:#vc-base-scale=(\d+))?$/.exec(url.trim());
+    if(!m || m[2].includes("..") || !(+m[4]>0 && Number.isFinite(+m[4]))) {
+        throw Error("Paste a public Vesuvius CT .zarr URL with scan ID and pitch, without credentials or a query string.");
+    }
+    const declared=m[5]===undefined?null:Number(m[5]);
+    const level=selected===""?(declared??0):Number(selected);
+    if(!Number.isInteger(level) || level<0 || level>12)throw Error("Use a VC3D working level from L0 to L12.");
+    if(declared!==null && declared!==level)throw Error("The selected level and the URL disagree. Check L in VC3D.");
+    const fields=focus.split(",").map(x=>x.trim());
+    if(fields.length!==3 || fields.some(x=>!/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(x))){
+        throw Error("Paste three nonnegative Focus coordinates in X, Y, Z order, separated by commas.");
+    }
+    const xyz=fields.map(x=>Number(x)*2**level);
+    if(!xyz.every(Number.isSafeInteger))throw Error("The Focus must give integer voxel coordinates at L0.");
+    const origin=xyz.slice().reverse().map(v=>v-64);
+    if(origin.some(v=>v<0 || v>=2**23))throw Error("Choose a point at least 64 native voxels inside the scan.");
+    let offsets=[[]];
+    for(const start of origin){
+        const a=Math.floor(start/128), b=Math.floor((start+127)/128);
+        offsets=offsets.flatMap(prefix=>a===b ? [[...prefix,a]] : [[...prefix,a],[...prefix,b]]);
+    }
+    return {url:ctBucket+m[1]+"/volumes/"+m[2],name:m[1],id:m[3],pitch:Number(m[4]),level,xyz,origin,keys:offsets};
+}
+
+function nativeLayout(bytes,origin) {
+    let a;
+    try{a=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));}
+    catch{throw Error("Cannot read the L0 .zarray header. Check the source CT URL.");}
+    const triple=x=>Array.isArray(x)&&x.length===3&&x.every(Number.isSafeInteger);
+    if(!a || a.zarr_format!==2 || a.dtype!=="|u1" || a.order!=="C" || a.fill_value!==0 ||
+        !triple(a.shape) || !triple(a.chunks) || !a.chunks.every(v=>v===128) || a.dimension_separator!=="/" ||
+        a.compressor!=null || !(a.filters==null || (Array.isArray(a.filters)&&!a.filters.length))){
+        throw Error("Use an uncompressed Zarr v2 CT with 128³ byte blocks, or open a local 128³ cube.");
+    }
+    if(origin.some((v,i)=>v+128>a.shape[i])){
+        throw Error("The centered cube extends outside this scan. Check the level and XYZ order, or move farther inside.");
+    }
+}
+
+// A missing sparse block has fill value zero only when S3 names that exact key.
+function emptyBlock(bytes,key) {
+    const xml=new TextDecoder().decode(bytes);
+    if(/<!DOCTYPE|<!ENTITY/i.test(xml))return false;
+    const root=new DOMParser().parseFromString(xml,"application/xml").documentElement;
+    return root?.nodeName==="Error" && root.querySelector("Code")?.textContent==="NoSuchKey" &&
+        root.querySelector("Key")?.textContent===key;
+}
+
+async function nativeBytes(url,block,signal) {
+    if(!url.startsWith(ctBucket))throw Error("Choose a public Vesuvius CT volume.");
+    const r=await fetch(url,{mode:"cors",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal});
+    const missing=block && r.status===404;
+    if(r.redirected || (!missing && r.status!==200) || !r.body){
+        throw Error("Cannot read "+(block?"a CT block":"the CT header")+" (HTTP "+r.status+"). Check the scan URL or retry.");
+    }
+    const limit=missing?16384:block?128**3:65536;
+    const reader=r.body.getReader(), out=new Uint8Array(limit);
+    let at=0;
+    for(;;){
+        const {value,done}=await reader.read();
+        if(done)break;
+        if(at+value.byteLength>limit){
+            await reader.cancel();
+            throw Error("Unexpectedly large CT response. Check the source volume.");
+        }
+        out.set(value,at);
+        at+=value.byteLength;
+    }
+    const bytes=out.subarray(0,at);
+    if(missing){
+        if(emptyBlock(bytes,url.slice(ctBucket.length)))return null;
+        throw Error("A CT block was unavailable. Check the volume or try again.");
+    }
+    if(block && at!==128**3)throw Error("Incomplete CT block. Retry the download.");
+    return bytes;
+}
+
+function copyBlock(out,origin,block,key) {
+    // All coordinates are ZYX. Copy contiguous portions of X rows only.
+    const delta=key.map((v,i)=>v*128-origin[i]);
+    const [z0,y0,x0]=delta.map(v=>Math.max(v,0));
+    const [z1,y1,x1]=delta.map(v=>Math.min(v+128,128));
+    for(let z=z0;z<z1;z++)for(let y=y0;y<y1;y++){
+        const src=((z-delta[0])*128+y-delta[1])*128+x0-delta[2];
+        out.set(block.subarray(src,src+x1-x0),(z*128+y)*128+x0);
+    }
+}
+
+async function nativeCube(spec,signal,progress) {
+    const base=spec.url+"/0/";
+    nativeLayout(await nativeBytes(base+".zarray",false,signal),spec.origin);
+    const ct=new Uint8Array(128**3);
+    let next=0,done=0;
+    async function read(){
+        while(next<spec.keys.length && !signal.aborted){
+            const key=spec.keys[next++];
+            const block=await nativeBytes(base+key.join("/"),true,signal);
+            if(block)copyBlock(ct,spec.origin,block,key);
+            if(!signal.aborted)progress(++done,spec.keys.length);
+        }
+    }
+    await Promise.all(Array.from({length:Math.min(3,spec.keys.length)},read));
+    if(signal.aborted)throw Error("Download cancelled.");
+    if(!ct.some(x=>x!==ct[0]))throw Error("The cube is uniform. Move the Focus onto visible papyrus.");
+    return {ct,origin:spec.origin,point:[64,64,64],mask:null,ink:null,native:spec};
+}
 
 async function unzipArray(part) {
     if (!part) throw Error("The NPZ needs a ct array");
@@ -1032,8 +1169,9 @@ function archive(entries) {
     return out;
 }
 
-function exportGrid(g, seed, origin, volume, uuid, credit, marks=[seed], weights=[1,0,0], base="auto") {
+function exportGrid(g, seed, origin, volume, uuid, credit, marks=[seed], weights=[1,0,0], base="auto",native=null) {
     if (!origin.every(n=>Number.isSafeInteger(n) && n>=0 && n<2**23)) throw Error("Check ZYX origin");
+    if(native && (volume!==native.id || origin.some((v,i)=>v!==native.origin[i])))throw Error("The scan frame has changed. Reopen this Focus.");
     const coords=[g.x,g.y,g.z].map((a,i)=>a.map(v=>v+origin[2-i]));
     if (!coords.every(c=>c.every(Number.isFinite))) throw Error("Nonfinite surface");
     const bbox=[coords.map(a=>Math.min(...a)),coords.map(a=>Math.max(...a))];
@@ -1051,6 +1189,7 @@ function exportGrid(g, seed, origin, volume, uuid, credit, marks=[seed], weights
         additional_marks_xyz:marks.slice(1).map(p=>p.map((v,k)=>v+origin[k]).reverse()),
         base,weights_patch_joint_plane:weights, units:"native scan voxels",
         status:"Inspect this full square in CT before use. Sheet identity unverified.",credit};
+    if(native)note.source={scan:native.url,voxel_um:native.pitch,working_level:native.level,focus_xyz_l0:native.xyz};
     files[name+"trace.json"]=JSON.stringify(note,null,2)+"\n";
     return archive(files);
 }
@@ -1183,11 +1322,73 @@ const tell=(message,error=false)=>{
     el("status").textContent=message;
     el("status").classList.toggle("warn",error);
 };
+let nativeRequest=null;
+function nativeFromForm(){
+    return nativeSpec(el("nativeUrl").value,el("nativeXYZ").value,el("nativeLevel").value);
+}
+function nativeMessage(text,error=false){
+    el("nativePlan").textContent=text;
+    el("nativePlan").classList.toggle("warn",error);
+}
+function updateNative(){
+    const button=el("nativeFetch");
+    button.disabled=true;
+    if(nativeRequest)return;
+    if(!el("nativeUrl").value.trim() || !el("nativeXYZ").value.trim()){
+        nativeMessage("Choose a point to preview the download (2–16 MiB plus header).");
+        return;
+    }
+    try{
+        const spec=nativeFromForm(), n=spec.keys.length;
+        nativeMessage("L0 XYZ "+spec.xyz.join(", ")+" · "+n+" block"+(n===1?"":"s")+" · "+2*n+" MiB plus header");
+        button.disabled=state.loading || !!state.worker;
+    } catch(e){nativeMessage(e.message,true);}
+}
+async function loadNative(){
+    if(state.worker || state.loading)return;
+    let spec;
+    try{spec=nativeFromForm();}
+    catch(e){nativeMessage(e.message,true);return;}
+    const controller=nativeRequest=new AbortController();
+    let timedOut=false,ok=false,error="";
+    const timer=setTimeout(()=>{timedOut=true;controller.abort();},90000);
+    state.loading=true;
+    enable();
+    el("nativeCancel").hidden=false;
+    nativeMessage("Checking the L0 scan header…");
+    tell("Opening "+spec.name+" from the public Vesuvius bucket…");
+    try{
+        const a=await nativeCube(spec,controller.signal,(i,n)=>nativeMessage("Read "+i+" of "+n+" CT blocks…"));
+        const credit="Vesuvius Challenge Open Data · Giorgio Angelotti et al. · CT Scans of Herculaneum Papyri · Cropped CT and derived trace · CC BY-NC 4.0 · https://creativecommons.org/licenses/by-nc/4.0/ · "+spec.url;
+        install(a,spec.name+" · L0",spec.id,credit);
+        ok=true;
+    } catch(e){
+        error=timedOut?"Download timed out. Check your connection and retry.":
+            controller.signal.aborted?"Download cancelled.":
+            e instanceof TypeError?"Cannot reach the public S3 scan. Check the URL and connection, or open a local cube.":e.message;
+        controller.abort();
+    } finally{
+        clearTimeout(timer);
+        nativeRequest=null;
+        el("nativeCancel").hidden=true;
+        state.loading=false;
+        enable();
+    }
+    if(ok){
+        startTrace();
+        el("workspace").scrollIntoView({block:"nearest"});
+    } else {
+        nativeMessage(error,true);
+        tell(error,true);
+    }
+}
+
 function enable() {
     const have=!!state.data, ready=!!state.grids.joint;
     const busy=state.loading || !!state.worker;
     el("busy").textContent=state.loading?"Opening cube…":state.worker?"Tracing…":"Local CPU";
-    for(const id of ["demo","load","open","openStart","samples"])el(id).disabled=busy;
+    for(const id of ["demo","load","open","openStart","samples","nativeStart","native841","native1447","nativeUrl","nativeXYZ","nativeLevel"])el(id).disabled=busy;
+    updateNative();
     for(const id of ["posX","posY","posZ"])el(id).disabled=!have;
     el("trace").disabled=!have || busy;
     el("first").disabled=!state.mark;
@@ -1241,6 +1442,9 @@ function install(a,label,volume="",credit="") {
     state.data={...a,credit,points:pointsIn(a.mask,a.ink)};
     el("caseName").textContent=label;
     el("dataCredit").textContent=credit;
+    el("nativePanel").open=false;
+    el("preset").textContent=a.native?"VC3D Focus":"Sample point";
+    for(const id of ["volume","originX","originY","originZ"])el(id).readOnly=!!a.native;
     el("welcome").hidden=true;
     el("workspace").hidden=false;
     el("labels").checked=false;
@@ -1250,7 +1454,7 @@ function install(a,label,volume="",credit="") {
     el("exportSettings").open=!volume;
     move(a.point || [64,64,64]);
     enable();
-    tell(a.point?"The crosshair starts on a labeled blank point. Trace now or choose a new point.":"Click the surface in two views, then trace from the crosshair.");
+    tell(a.native?"The crosshair is on your VC3D Focus.":a.point?"The crosshair starts on a labeled blank point. Trace now or choose a new point.":"Click the surface in two views, then trace from the crosshair.");
 }
 async function loadCube(file,index,auto=false) {
     if(state.loading || state.worker)return;
@@ -1388,7 +1592,7 @@ function save() {
         const origin=originZYX();
         if(!origin)throw Error("Check all three origin coordinates before export.");
         const id=uuid4(),v=el("volume").value.trim();
-        const data=exportGrid(state.grids.fit,state.mark,origin,v,id,state.data.credit,state.marks,state.weights,state.fitMode);
+        const data=exportGrid(state.grids.fit,state.mark,origin,v,id,state.data.credit,state.marks,state.weights,state.fitMode,state.data.native);
         const url=URL.createObjectURL(new Blob([data],{type:"application/zip"}));
         const link=document.createElement("a");
         link.href=url;link.download="point-"+id.slice(0,8)+".zip";
@@ -1415,6 +1619,24 @@ function addPoint() {
     }catch(e){tell(e.message,true);}
 }
 function initialize() {
+    for(let i=0;i<=12;i++){
+        const option=document.createElement("option");option.value=String(i);option.textContent="L"+i;
+        el("nativeLevel").append(option);
+    }
+    el("nativeStart").onclick=()=>{
+        el("nativePanel").open=true;
+        el("nativePanel").scrollIntoView({block:"nearest"});
+        el("nativeUrl").focus();
+    };
+    for(const [id,[path,xyz]] of Object.entries(nativeExamples))el(id).onclick=()=>{
+        el("nativeUrl").value=ctBucket+path;
+        el("nativeXYZ").value=xyz;
+        el("nativeLevel").value="";
+        updateNative();
+    };
+    el("nativeUrl").oninput=el("nativeXYZ").oninput=el("nativeLevel").onchange=updateNative;
+    el("nativeFetch").onclick=loadNative;
+    el("nativeCancel").onclick=()=>nativeRequest?.abort();
     datasets.forEach(([label],i)=>{
         const option=document.createElement("option");option.value=i;option.textContent=label;
         el("samples").append(option);
@@ -1566,7 +1788,9 @@ function sheetReview(ct,mark,routeA,routeB,target,token,source,gain=1.5) {
         word(34,81,10,note);
         line(34,728,578,728,0.65,"0.65 0.7 0.72");
         if(source){
-            word(34,745,8,"Vesuvius Challenge Open Data  /  Kaymue-commits  /  C. Thomas and S. Chicoineau  /  CC BY-NC 4.0",true);
+            word(34,745,8,source.startsWith(ctBucket)?
+                "Vesuvius Challenge Open Data  /  Giorgio Angelotti et al.  /  CT Scans of Herculaneum Papyri  /  CC BY-NC 4.0":
+                "Vesuvius Challenge Open Data  /  Kaymue-commits  /  C. Thomas and S. Chicoineau  /  CC BY-NC 4.0",true);
             word(34,758,7.5,"Adapted CT sections and route overlays. Code from Scroll Layers.   https://creativecommons.org/licenses/by-nc/4.0/");
             word(34,771,6.6,source);
         }else{

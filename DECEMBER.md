@@ -6,6 +6,10 @@ An annotator can now open a region of a scroll in VC3D with **3D ink scores and 
 
 ## Try a real crop
 
+**With a mark, no installation.** [Open Point Patch](recto/winding/point-web.md#trace-from-a-vc3d-focus) and choose **PHerc. 841 → Download & trace**. You can also paste a public VC3D scan URL and Focus XYZ. The browser reads up to 16 MiB of uncompressed CT blocks, compares two paths and saves a TIFXYZ in the original scan coordinates.
+
+**Without any marks, search for ink.**
+
 After [installing the CPU dependencies](recto/winding/hunt-demo.md#install), run this command from the repository root.
 
 ```sh
