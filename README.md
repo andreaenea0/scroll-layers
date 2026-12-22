@@ -80,7 +80,7 @@ Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447
 
 ## Trace a long strip between marked contours
 
-**Two ends and a known turn count.** [Turn Axis](recto/winding/turn-axis.md) estimates the winding center and spacing directly from CT. On PHerc. 211 it recovered at least 80% of eligible positions within four voxels in **28 of 36** new mark-placement trials, versus 3 with [Turn Pair](recto/winding/turn-pair.md). The nominal grid spans 2.18 cm². All trials use the same reference-informed CT window. Six failed or flagged reconstructions count as misses.
+**Two ends and a known turn count.** [Turn Axis](recto/winding/turn-axis.md) estimates the winding center and spacing directly from CT. On PHerc. 211 it recovered at least 80% of eligible positions within four voxels in **28 of 36** new mark-placement trials, versus 3 with [Turn Pair](recto/winding/turn-pair.md). The nominal grid spans 2.18 cm². All trials use the same reference-informed CT window. Six failed or flagged reconstructions count as misses. [Transfer to PHerc. 343 failed](recto/winding/turn-axis-343.md#transfer-result).
 
 [Folio](recto/winding/folio.md) fits a TIFXYZ to the raw CT between two sparsely marked XY slices. On a [published strip of PHerc. 211](recto/winding/folio-211.md) it produced a continuous 2.17 cm² grid from 56 simulated marks, including extra marks at difficult bends. Correlation with the published Argus prediction rose from 0.476 for a loft to **0.902**. With only 10 marks per band on [PHerc. 1203](recto/winding/folio-1203.md), only 28.4% of test positions fell within four voxels.
 

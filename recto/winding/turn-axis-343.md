@@ -6,6 +6,20 @@
 
 Require a strictly higher primary fraction than Turn Pair and at least 80% of these positions within four voxels. Record all four comparisons even if neither method reaches the target. We set these criteria after checking the mesh, CT availability and source hashes, before fitting either method here.
 
+## Transfer result
+
+**Both methods scored zero on the primary pair.** Neither passed the [fixed comparison](https://github.com/andreaenea0/scroll-layers/blob/d2d5e376f406d41cca9e9eeb58cc7e5d094ec6b7/recto/winding/turn-axis-343.md). With this geometry the two marks do not reliably select a continuous trace. The window includes all 540 raw CT blocks. See [the full measurements](turn-axis-343.json).
+
+| Starting and ending Z | Eligible | Turn Axis hits | Turn Pair hits | Raw hits before rejection, Axis / Pair |
+|---|---:|---:|---:|---:|
+| 10368 / 10368 | 47,580 | 0 flagged | 0 flagged | 2,044 / 415 |
+| 10272 / 10464 | 45,994 | 0 flagged | 0 flagged | 1,458 / 796 |
+| 10464 / 10272 | 45,994 | 4,184 (9.10%) | 0 flagged | 4,184 / 461 |
+| 10320 / 10416 | 17,446 | 0 flagged | 0 flagged | 1,077 / 956 |
+| Pooled | 157,014 | 4,184 (2.66%) | 0 | 8,763 / 2,628 |
+
+Turn Axis estimated a center of (5125.74, 4242.43) and an outward pitch of 23.27 voxels. Its nominal path gave 138 winding order warnings and 3,776 contact pairs. Even before rejection, only 4.30% of eligible positions were close to the reference. **The one unflagged result is also poor.** A clean contact check cannot prove the path stayed on the correct sheet. Use extra guidance and inspect the section views.
+
 ## Selection and scoring
 
 We chose this public segment by inspecting its geometry. A continuous region spans more than one revolution on every evaluated Z slice. The known mesh informed the window, simulated marks and scoring coordinates. The reconstruction methods were unchanged from PHerc. 211. This tests geometric transfer to one selected strip on another scroll. It cannot establish an ink reading or general performance across papyri.

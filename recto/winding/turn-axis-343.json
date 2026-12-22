@@ -1,0 +1,493 @@
+{
+  "volume": "PHerc0343/volumes/20250521140437-8.640um-1.2m-116keV-masked.zarr/0",
+  "mesh": "PHerc0343/segments/20261007213123-concat_w047-w048_R5B2_z9500-11000/mesh/20261007213123-on-20250521140437-8.64um.tifxyz",
+  "mesh_sha256": {
+    "x.tif": "7e61be9eaf18a4c77493051130ae0a37084e589de56a27f8f18382fb891f566b",
+    "y.tif": "46724e4b18353ab5203a1fa363e1bcdb3ebe02b3a27d95393e932859a5b7e522",
+    "z.tif": "3e2c49b79a1053918ac04e0d4d11888f94085ebeccfe3b93c8c044dba2f0250d"
+  },
+  "raw_block_count": 540,
+  "xy_box": [
+    3840,
+    3328,
+    6144,
+    5248
+  ],
+  "z_start_end_step": [
+    10272,
+    10464,
+    4
+  ],
+  "column_start_end_step": [
+    328,
+    11,
+    -0.2
+  ],
+  "scoring_center": [
+    4944,
+    4352
+  ],
+  "reference_turn_range": [
+    1.2540661812848735,
+    1.2607067282001911
+  ],
+  "reference_samples": 77714,
+  "cases": [
+    {
+      "case": "nominal",
+      "mark_z": [
+        10368,
+        10368
+      ],
+      "eligible": 47580,
+      "turn_axis": {
+        "n": 47580,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "status": "flagged",
+        "flags": {
+          "contact_pairs": 3776,
+          "order_warnings": 138,
+          "opposing_triangles": 0,
+          "opposing_neighbors": 0
+        },
+        "side": 1,
+        "pitch": -23.272727272727273,
+        "center": [
+          5125.741146028219,
+          4242.425163523846
+        ],
+        "strength": 0.35050758719444275,
+        "max_mark_error": 0,
+        "area_voxels2": 1484216.4077906609,
+        "shape": [
+          49,
+          1702
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            1564,
+            3197,
+            7262
+          ],
+          "mae": 41.410116087289055,
+          "p95": 93.49546249882938
+        },
+        "away": {
+          "n": 47580,
+          "hits": [
+            985,
+            2044,
+            4436
+          ],
+          "mae": 42.91945308042489,
+          "p95": 96.4691114922242
+        },
+        "fit_and_score_seconds": 14.622966937000456
+      },
+      "turn_pair": {
+        "n": 47580,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "status": "flagged",
+        "flags": {
+          "contact_pairs": 2936,
+          "order_warnings": 127,
+          "opposing_triangles": 0,
+          "opposing_neighbors": 0
+        },
+        "side": -1,
+        "pitch": -41,
+        "center": [
+          4447.614990234375,
+          4379.5010986328125
+        ],
+        "strength": 0.23125988245010376,
+        "max_mark_error": 0,
+        "area_voxels2": 1324739.6485209465,
+        "shape": [
+          49,
+          1541
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            263,
+            606,
+            1705
+          ],
+          "mae": 81.47349915344111,
+          "p95": 182.92547206797042
+        },
+        "away": {
+          "n": 47580,
+          "hits": [
+            177,
+            415,
+            1152
+          ],
+          "mae": 82.22300519050135,
+          "p95": 185.68267021994845
+        },
+        "fit_and_score_seconds": 18.92676367599961
+      }
+    },
+    {
+      "case": "low_to_high",
+      "mark_z": [
+        10272,
+        10464
+      ],
+      "eligible": 45994,
+      "turn_axis": {
+        "n": 45994,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "status": "flagged",
+        "flags": {
+          "contact_pairs": 7850,
+          "order_warnings": 164,
+          "opposing_triangles": 1,
+          "opposing_neighbors": 3
+        },
+        "side": 1,
+        "pitch": -23.272727272727273,
+        "center": [
+          5125.741146028219,
+          4242.425163523846
+        ],
+        "strength": 0.3539302945137024,
+        "max_mark_error": 0,
+        "area_voxels2": 1528040.5720787048,
+        "shape": [
+          49,
+          1747
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            1052,
+            2286,
+            5526
+          ],
+          "mae": 43.90310731695579,
+          "p95": 91.75198380593714
+        },
+        "away": {
+          "n": 45994,
+          "hits": [
+            693,
+            1458,
+            3503
+          ],
+          "mae": 42.35944292792976,
+          "p95": 87.30449108813157
+        },
+        "fit_and_score_seconds": 22.60198966200005
+      },
+      "turn_pair": {
+        "n": 45994,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "status": "flagged",
+        "flags": {
+          "contact_pairs": 9072,
+          "order_warnings": 352,
+          "opposing_triangles": 2,
+          "opposing_neighbors": 3
+        },
+        "side": 1,
+        "pitch": 26.5,
+        "center": [
+          4518.296142578125,
+          4332.227478027344
+        ],
+        "strength": 0.28331661224365234,
+        "max_mark_error": 0,
+        "area_voxels2": 1434294.0224022865,
+        "shape": [
+          49,
+          1665
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            897,
+            1709,
+            3306
+          ],
+          "mae": 52.124086158249135,
+          "p95": 102.47116748826129
+        },
+        "away": {
+          "n": 45994,
+          "hits": [
+            403,
+            796,
+            1634
+          ],
+          "mae": 51.6254564894205,
+          "p95": 101.81906895401248
+        },
+        "fit_and_score_seconds": 17.192373937999946
+      }
+    },
+    {
+      "case": "high_to_low",
+      "mark_z": [
+        10464,
+        10272
+      ],
+      "eligible": 45994,
+      "turn_axis": {
+        "n": 45994,
+        "hits": [
+          2532,
+          4184,
+          7195
+        ],
+        "status": "ok",
+        "flags": {
+          "contact_pairs": 0,
+          "order_warnings": 0,
+          "opposing_triangles": 0,
+          "opposing_neighbors": 0
+        },
+        "side": 1,
+        "pitch": -23.272727272727273,
+        "center": [
+          5125.741146028219,
+          4242.425163523846
+        ],
+        "strength": 0.36874520778656006,
+        "max_mark_error": 0,
+        "area_voxels2": 1512831.9076251984,
+        "shape": [
+          49,
+          1744
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            4064,
+            6918,
+            11845
+          ],
+          "mae": 37.212682079804466,
+          "p95": 81.83130454074472
+        },
+        "away": {
+          "n": 45994,
+          "hits": [
+            2532,
+            4184,
+            7195
+          ],
+          "mae": 35.825852930139234,
+          "p95": 79.43014202370736
+        },
+        "fit_and_score_seconds": 27.97933052100052
+      },
+      "turn_pair": {
+        "n": 45994,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "status": "flagged",
+        "flags": {
+          "contact_pairs": 3880,
+          "order_warnings": 271,
+          "opposing_triangles": 0,
+          "opposing_neighbors": 0
+        },
+        "side": -1,
+        "pitch": -33.5,
+        "center": [
+          4442.8968505859375,
+          4448.8074951171875
+        ],
+        "strength": 0.1754048764705658,
+        "max_mark_error": 0,
+        "area_voxels2": 1298893.436715126,
+        "shape": [
+          49,
+          1498
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            565,
+            993,
+            1875
+          ],
+          "mae": 111.8670409989371,
+          "p95": 272.72901908731524
+        },
+        "away": {
+          "n": 45994,
+          "hits": [
+            238,
+            461,
+            872
+          ],
+          "mae": 111.6976085348514,
+          "p95": 272.6982542482719
+        },
+        "fit_and_score_seconds": 18.70164854200084
+      }
+    },
+    {
+      "case": "interior",
+      "mark_z": [
+        10320,
+        10416
+      ],
+      "eligible": 17446,
+      "turn_axis": {
+        "n": 17446,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "status": "flagged",
+        "flags": {
+          "contact_pairs": 18,
+          "order_warnings": 0,
+          "opposing_triangles": 0,
+          "opposing_neighbors": 0
+        },
+        "side": 1,
+        "pitch": -23.272727272727273,
+        "center": [
+          5125.741146028219,
+          4242.425163523846
+        ],
+        "strength": 0.3516376316547394,
+        "max_mark_error": 0,
+        "area_voxels2": 1562464.6653871536,
+        "shape": [
+          49,
+          1787
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            2266,
+            4697,
+            9468
+          ],
+          "mae": 34.62770552583888,
+          "p95": 76.93184075354934
+        },
+        "away": {
+          "n": 17446,
+          "hits": [
+            501,
+            1077,
+            2030
+          ],
+          "mae": 35.13335551652444,
+          "p95": 78.06824785474075
+        },
+        "fit_and_score_seconds": 20.216631408999092
+      },
+      "turn_pair": {
+        "n": 17446,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "status": "flagged",
+        "flags": {
+          "contact_pairs": 6,
+          "order_warnings": 0,
+          "opposing_triangles": 0,
+          "opposing_neighbors": 0
+        },
+        "side": 1,
+        "pitch": -35,
+        "center": [
+          4457.9803466796875,
+          4346.617492675781
+        ],
+        "strength": 0.3118770122528076,
+        "max_mark_error": 0,
+        "area_voxels2": 1510248.9193181992,
+        "shape": [
+          49,
+          1738
+        ],
+        "all": {
+          "n": 77714,
+          "hits": [
+            2304,
+            4490,
+            9952
+          ],
+          "mae": 24.726580769576277,
+          "p95": 67.790716542981
+        },
+        "away": {
+          "n": 17446,
+          "hits": [
+            468,
+            956,
+            2095
+          ],
+          "mae": 24.913773114394072,
+          "p95": 65.95764665283697
+        },
+        "fit_and_score_seconds": 17.307472516000416
+      }
+    }
+  ],
+  "raw_sha256": "2b222de044e986d3d858b7c469b5aa427cbcdf211ac6b93ab6c42011983d13eb",
+  "prepare_seconds": 18.459755218000282,
+  "summary": {
+    "turn_axis": {
+      "cases": 4,
+      "eligible": 157014,
+      "hits": [
+        2532,
+        4184,
+        7195
+      ],
+      "rate_4": 0.026647305335829926,
+      "failed": 0,
+      "flagged": 3,
+      "at_70": 0,
+      "at_80": 0
+    },
+    "turn_pair": {
+      "cases": 4,
+      "eligible": 157014,
+      "hits": [
+        0,
+        0,
+        0
+      ],
+      "rate_4": 0,
+      "failed": 0,
+      "flagged": 4,
+      "at_70": 0,
+      "at_80": 0
+    }
+  }
+}
