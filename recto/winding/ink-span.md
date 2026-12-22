@@ -2,7 +2,7 @@
 
 **Ink Span** makes one editable TIFXYZ review surface over a box larger than one 256³ crop. Start from a single mark on the sheet you want, or let the [raw CT reader](ink-panels.md) propose a depth using evidence from all the tiles. You can also read the resulting surface with [Reader V4](ink-first.md). This is a downstream unwrapping experiment. Its surface fit and optional second reader use neighboring crops.
 
-[Implementation](ink_span.py) · [Test on two overlapping views](test_span.py) · [Panel evaluation](ink_span_testbed.py) · [Comparison plan](#three-panel-comparison)
+[Trace through several VC3D marks](ink-tie.md) · [Implementation](ink_span.py) · [Test on two overlapping views](test_span.py) · [Panel evaluation](ink_span_testbed.py) · [Comparison plan](#three-panel-comparison)
 
 ## Local use
 
