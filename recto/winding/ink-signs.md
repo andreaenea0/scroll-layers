@@ -14,10 +14,10 @@ Use the [HercuLabels signs](https://huggingface.co/datasets/Dreamskid/herculabel
 |---|---|---:|---:|---|
 | 306B | [David de Meij](https://github.com/daviddemeij/pherc0306b-partial-letters-w040) | 2 | 1 | CC BY-NC 4.0 |
 | 306B | [Warner and Bodill](https://github.com/SirProdigle/pherc0306b-first-letters) | 9 | 34 | CC BY-NC 4.0 |
-| 343 | [Erwin Nieuwlaar](https://github.com/Nieuwlaar/pherc343-first-letters) | 6 | 14 | MIT |
+| 343 | [Erwin Nieuwlaar](https://github.com/Nieuwlaar/pherc343-first-letters) | 6 | 14 | [CC BY-NC 4.0 for meshes and images](https://github.com/Nieuwlaar/pherc343-first-letters/blob/e8370f1f88a211166056df62ea6fcfffe4a1063e/README.md#licence) |
 | 211 | [Priyank Aranke](https://github.com/priyankaranke/vesuvius-studio-multiscroll-cpt) | 11 | 50 | CC BY-NC 4.0 |
 | 358 | [L. Pommeret](https://github.com/l-pommeret/PHerc0358-first-letters) | 10 | 43 | CC BY-NC 4.0 |
-| 846A | [Jeff and David Chen](https://github.com/jeff-j-chen/HercUeNet) | 14 | 87 | MIT |
+| 846A | [Jeff and David Chen](https://github.com/jeff-j-chen/HercUeNet) | 14 | 87 | Source scan terms apply. Separate asset license unverified. |
 
 Some names come from the Vesuvius Challenge announcements. Some boxes were placed by the compiler from the published figures or derived from the author's tracing. In the results also separate the 17 signs with author-supplied boxes (`published` or `published_box_linked_to_announcement`) and the 14 signs carrying the library's `prize_3d` flag. This is inference only.
 
@@ -41,5 +41,7 @@ Count ties as half a win. Pool pairs within a scroll, then take the unweighted m
 2. **Raw CT.** Run the same [axis-free predictor](ink-panels.md) on 256³ uint8 crops, stride 192, with tent blending. The evaluator maps each point to the source TIFXYZ and to probes ±12 voxels along the local normal. It can ask for just the leaves needed for those locations. The predictor receives no mesh, normal or labels. The evaluator does know the published location and orientation, so success would not establish automatic discovery or reading of unknown text.
 3. **Known surface.** Give the same Argus v3 reader the public mesh and written side. Render the 17 planes around that mesh with at least 48 canvas pixels of context around the box and use both orientations. This reference has access to geometry unavailable to the raw predictor.
 4. **Primary CT check.** Require the center score above chance with the same permutation test and above the mean of the two displaced scores. Report both displacements and the known-surface reference regardless of outcome. A displaced probe can encounter other papyrus. Neither control is a labelled blank.
+
+The [HercUeNet MIT license](https://github.com/jeff-j-chen/HercUeNet/blob/a68257843b676904ae260fd55d1b6f4a514761cc/LICENSE) covers software and associated documentation. We have not verified a separate grant for derived scan images. The PHerc. 343 authors also distinguish MIT code from scan-derived assets. Check the original terms before redistributing any data.
 
 The [open CT data](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt) are used for challenge research under CC BY-NC 4.0. [Credits and Argus reader terms](../../DATA_SOURCES.md#ink-from-raw-ct-crops). The test releases code and aggregate scores only.
