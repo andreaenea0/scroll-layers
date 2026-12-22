@@ -55,6 +55,24 @@ class Check(unittest.TestCase):
         np.testing.assert_array_equal(a, 1.0)
         self.assertEqual(len(t), 4)
 
+    def test_rounding_at_world_origin(self):
+        class LargeCoordinate:
+            def cut(self, p, n, depth):
+                self.low = np.floor((p - abs(n) * ((depth - 1) / 2)).min((0, 1))).astype(int)
+                return np.full((32, 32, 32), 80, "u1"), self.low
+
+        p = np.array([8618.699, 4020.0, 3412.0], "f")
+        normal = np.array([-0.08231291, 0.4, 0.9], "f")
+        from unittest.mock import patch
+
+        coord = (p[None, None, ::-1], normal[None, None, ::-1], np.ones((1, 1), bool))
+        src = LargeCoordinate()
+        with patch.object(up, "coordinates", return_value=coord):
+            a, mask = up.stack(src, chart(), 20, np.zeros(2), np.eye(2), True, size=1)
+        self.assertEqual(src.low[0], 8617)
+        self.assertTrue(mask.all())
+        np.testing.assert_array_equal(a, 80)
+
     def test_holes(self):
         q = chart()
         q[9, 9] = -1

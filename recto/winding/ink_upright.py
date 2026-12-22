@@ -92,7 +92,10 @@ def stack(source, xyz, step, center, affine, reverse, size=288):
             continue
         pos = p[sl][ok][:, None, :]
         norm = n[sl][ok][:, None, :]
-        raw, origin = source.cut(pos, norm, 18)
+        # Use a buffer at the cut boundary. For example 8618.699 minus
+        # 8.5 * 0.08231291 rounds up to 8618 in float32. At a local
+        # origin of 8618 the trilinear sample needs the preceding voxel.
+        raw, origin = source.cut(pos.astype(float), norm.astype(float), 20)
         z = pos[:, 0] - origin
         view = values[sl]
         for k, factor in enumerate(factors):
