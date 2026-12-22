@@ -8,6 +8,7 @@ from . import ribbon_scan as ct
 
 def fit(work, cache):
     ct.BOX["lower"] = ((3584, 2560, 2048), (5120, 4608, 5120))
+    cache.mkdir(parents=True, exist_ok=True)
     ct.init(cache, "lower")
     cfg = json.loads((work / "mid5.json").read_text())
     vol, o, s = ct.load(cache, "lower")

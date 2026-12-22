@@ -7,7 +7,6 @@ import json, time, hashlib
 from . import ribbon_graph as flow, ribbon_flat as flat, ribbon_scan as native
 from functools import lru_cache
 import sys, contextlib, io, gc
-from . import ink_argus as core
 
 SHIFTS = (0, -12, 12)
 DEPTHS = np.arange(20.5, -21, -1)
@@ -151,6 +150,8 @@ def check(band):
 
 
 def load_model(target):
+    from . import ink_argus as core
+
     t = core.torch
     t.set_num_threads(1)
     t.set_num_interop_threads(1)

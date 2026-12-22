@@ -35,14 +35,15 @@ def windows(field):
                 yield gray(v)
 
 
-def scan(src, script, judge, out):
+def scan(src, script, judge, out, *, ordinal=False):
+    expected = "75462b5c0016ff9d663225fb4a7338fc841154afb918a01bd2035ae39a509650" if ordinal else GRAPH
     if out.exists():
         raise FileExistsError(out)
     with np.load(src, allow_pickle=False) as f:
         summary = json.loads(str(f["summary"]))
         if (
             f["shifts"].tolist() != [0, -12, 12]
-            or hashlib.sha256(f["graph"].tobytes()).hexdigest() != GRAPH
+            or hashlib.sha256(f["graph"].tobytes()).hexdigest() != expected
         ):
             raise ValueError("Unexpected graph or shifts")
         if summary["valid"] != summary["sites"]:
@@ -84,8 +85,8 @@ def report(src, pred):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "scan":
-        scan(*map(Path, sys.argv[2:]))
+    if sys.argv[1] in ("scan", "scan-ordinal"):
+        scan(*map(Path, sys.argv[2:]), ordinal=sys.argv[1] == "scan-ordinal")
     elif sys.argv[1] == "score":
         report(*map(Path, sys.argv[2:]))
     else:
