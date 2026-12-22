@@ -68,7 +68,7 @@ def grid(root, k, t, online):
     return v, np.array(json.loads(obtain(root, top + "meta.json", online).read_bytes())["scale"])
 
 
-def points(root, k, online):
+def points(root, k, online, *, include_other=False):
     """Sample each public mask and map the two meshes by the half-cell rule."""
     a, s = grid(root, k, tags[0], online)
     b, _ = grid(root, k, tags[1], online)
@@ -77,7 +77,7 @@ def points(root, k, online):
     for j, (i, x) in enumerate(targets[k]):
         selected[i : i + 104, x : x + 104] = j + 1
 
-    r, c = np.where(selected)
+    r, c = np.indices((h, w)).reshape(2, -1) if include_other else np.where(selected)
     canvas_y = np.rint(r / s[1]).astype(int)
     canvas_x = np.rint(c / s[0]).astype(int)
     live = label(root, k, "supervision", canvas_y, canvas_x, online) & label(
