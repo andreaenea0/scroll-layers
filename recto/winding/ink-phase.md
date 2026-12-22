@@ -2,7 +2,7 @@
 
 A tracer supplies a scan, a point on one face and a crop size. The command estimates a connected sheet around that point, writes a VC3D TIFXYZ and renders a CT view. A registered M7 surface volume can help separate neighboring layers. Reader V4 is optional and runs after reconstruction.
 
-[Test three exported sheets](focus-rays.md) · [Transfer result and the four-voxel failure](ink-phase-results.md) · [Check for competing layers](ink-cycle.md) · [Reconstruction](ink_phase.py) · [CPU checks](test_phase.py) · [Panel experiment](ink_phase_testbed.py) · [Earlier three- and six-mark results](ink-slope-results.md)
+[Read the exported stack with V3](read-one.md#read-a-saved-patch) · [Test three exported sheets](focus-rays.md) · [Transfer result and the four-voxel failure](ink-phase-results.md) · [Check for competing layers](ink-cycle.md) · [Reconstruction](ink_phase.py) · [CPU checks](test_phase.py) · [Panel experiment](ink_phase_testbed.py) · [Earlier three- and six-mark results](ink-slope-results.md)
 
 ## Open a patch from a VC3D scan URL
 
