@@ -182,7 +182,28 @@ Against the last row the gain without gaps is +.0059 (+.0047 to +.0071) on mega1
 
 These shares are of the steps that face the same way, so they are higher than in the first table. A jump over a front wider than about 30 voxels, where the wrong sheet is firmly tied, is not cut.
 
-### Beside the organizers' winding model
+### Counts over many windings
+
+`--long` counts over 3 to 15 windings, see `rays.py`. Trust 0.98 and slides of up to 200 voxels were chosen on the crown of PHerc. 139 and on PHerc. 500P2. Then mega1 and mega2 were read. In brackets the 5 to 95% range over redrawn blocks of 300 voxels, known gaps left out:
+
+| | windings apart | chains, trust 0.95: patches with one | right | with slides: patches with one | right |
+|---|---:|---:|---:|---:|---:|
+| mega1 | 3 | .187 | .893 (.859 to .919) | .771 | .874 (.845 to .898) |
+| | 5 | .071 | .890 (.848 to .923) | .711 | .869 (.835 to .895) |
+| | 8 | .016 | .891 (.838 to .931) | .604 | .882 (.844 to .910) |
+| | 12 | .002 | .807 (.742 to .894) | .465 | .801 (.757 to .845) |
+| mega2 | 3 | .348 | .994 (.992 to .996) | .907 | .987 (.982 to .991) |
+| | 5 | .184 | .992 (.987 to .995) | .860 | .984 (.976 to .990) |
+| | 8 | .073 | .990 (.979 to .996) | .790 | .989 (.982 to .994) |
+| | 12 | .020 | .991 (.981 to .999) | .693 | .994 (.989 to .997) |
+
+We had set .95 at 3 to 5 windings on both regions as the mark to reach. mega1 missed it, with slides and without them. The count is off by at most one winding in 99.5% or more. On mega1 most misses sit in two places: every pair of four windings that starts at public winding 37 comes out one higher than the public numbers, and a quarter of those from 33 one lower. The winding model of the organizers, on rays through the same regions, is right in .897, .863 and .803 of the pairs 3 to 5, 6 to 10 and 11 to 15 windings apart on mega1, and in .989, .989 and 1.000 on mega2.
+
+After this reading we changed one thing in the code. A slide now also has to stay on the same turn of its sheet, and a pair whose path has turned by more than a quarter round the scroll is left out. A made-up spiral had shown that a path could otherwise slip on to the next winding. These regions hold no whole turn of the scroll, and a second reading gave the same shares to within .01.
+
+**Where the winding model and we differ.** We took two of our sheets on one ray and compared both counts between them, 3 to 15 windings apart. This was looked at after the reading. On mega1 18 of 141 rays differ, and the public numbers side with us on 16 of them and with the model on 2. On mega2 6 of 125 differ, all in our favour. On the crown, a development region, it is 11 and 6. This holds only where both speak. The model answers in more places, and over one to three windings the two are level.
+
+## Beside the organizers' winding model
 
 [winding_model_9um](https://huggingface.co/scrollprize/winding_model_9um) looks along a ray and says where each sheet crosses it. We gave it rays through public vertices, 150 or 100 voxels apart, along the public normal, and followed our own steps from the patch at the same vertex. One rule judges both, within 16 voxels of a clear public vertex and 3 across the sheet. The rule was fixed before the answers of the model were read. Points one to three windings from the start:
 

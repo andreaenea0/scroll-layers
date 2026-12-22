@@ -74,6 +74,23 @@ Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public wi
 
 For the steps the gain is small. Of the trusted steps 87% and 93% stay, and without the known gaps the wrong ones fall from 1.5% to 0.9% on mega1 and from 0.7% to 0.5% on mega2. With the gaps counted we cannot tell the two files apart. [All numbers](RESULTS.md#surer-lines-and-steps).
 
+**Counts over many windings, as rays.** A chain ends at the first step that is not trusted. A sheet does not. With `--long` the tool also counts over 3 to 15 windings: where a step is doubtful, the count goes on from another place of the same sheet, at most 200 voxels away. Two points of such a pair need not lie on one ray. This command writes the pairs of all boxes as the ray store that `fit_spiral.py` reads (`input_use_winding_inference`), so the fit needs neither a winding network nor an earlier fit to place its rays:
+
+```sh
+python -m recto.axisfree.rays store out_1 out_2 --umbilicus umbilicus.json --scale 4
+```
+
+`--scale` is the side of a voxel of the volume you fit on in voxels of level zero, 4 for level 2. With its default settings the fitter draws 128,000 pairs from such a store in every step, against 192 pairs on patches and 84 loose chains from point collections. For a short window it draws fewer of all of them.
+
+| Pairs this many windings apart | mega1, patches with one | right | mega2, patches with one | right |
+|---|---:|---:|---:|---:|
+| 3, single chain at trust 0.95 | 19% | 89% | 35% | 99% |
+| 3, with slides | **77%** | 87% | **91%** | 99% |
+| 8, single chain at trust 0.95 | 2% | 89% | 7% | 99% |
+| 8, with slides | **60%** | 88% | **79%** | 99% |
+
+Known gaps are left out. We chose trust 0.98 and 200 voxels on the two development regions and then read mega1 and mega2. We had hoped for 95% on both. On mega1 no source gets there: the winding model below is right in 86 to 90% of such pairs. [Details](RESULTS.md#counts-over-many-windings).
+
 The organizers have a [network that counts windings along a ray](https://huggingface.co/scrollprize/winding_model_9um). On the same rays through PHerc. 139, the scroll it was trained on, it is right as often as our trusted steps (95.2% and 95.5% on mega1, 99.3% and 99.8% on mega2) and says more: 2.2 times as many right points a ray on mega1, 1.4 times on mega2. We gave it the 2.4 µm scan, as its authors do. On PHerc. 500P2, which it has not seen, it is right in 74% of 147 points and we in 99% of 122. That comparison favours us twice: our trust was fitted on that scroll, and the network got the 9.4 µm scan there, not the 2.4 µm one it was made for. [The full comparison](RESULTS.md#beside-the-organizers-winding-model).
 
 ## Run it
@@ -83,7 +100,7 @@ Linux, Python 3.10 or later and a C++17 compiler. No GPU.
 ```sh
 git clone --branch claude/axisfree-solver https://github.com/andreaenea0/scroll-layers.git && cd scroll-layers
 pip install numpy scipy tifffile
-python -m unittest recto.axisfree.test_axisfree recto.axisfree.test_trust
+python -m unittest recto.axisfree.test_axisfree recto.axisfree.test_trust recto.axisfree.test_rays
 ```
 
 Try it without a scan. The first command makes up a small roll of 16 windings, the second follows its sheets and takes about a minute:

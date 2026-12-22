@@ -7,10 +7,11 @@ from pathlib import Path
 
 import numpy as np
 
-from .constraints import lines, split, write_doubtful, write_relative, write_same
+from .constraints import lines, split, steps, write_doubtful, write_relative, write_same
 from .field import Field
 from .flatten import flatten
 from .order import windings
+from .rays import pairs, paths
 from .run import run, run_with_trust
 from .solve import next_sheets
 from .tifxyz import area, write
@@ -29,6 +30,11 @@ def main():
         "--sure",
         action="store_true",
         help="also write chains and lines without the places where a sheet may jump to its neighbour",
+    )
+    a.add_argument(
+        "--long",
+        action="store_true",
+        help="also write counts over 3 to 15 windings, for `python -m recto.axisfree.rays`",
     )
     a.add_argument(
         "--workers",
@@ -94,6 +100,13 @@ def main():
         found = write_relative(a.out / "relative_windings_sure.json", sheets, winding, field, a.trusted, piece=piece)
         print("{} sure chains, {} points".format(*found))
         print("{} sure lines, {} points".format(*write_same(a.out / "same_winding_sure.json", sure)))
+    if a.long:
+        point, normal = sheets.patches.point, sheets.patches.normal
+        found = paths(point, normal, sheets.label, sheets.turn, *steps(sheets, winding, field))
+        first, last, apart = pairs(*found).T
+        ends = {"start": field.level_zero(point[first]), "end": field.level_zero(point[last])}
+        np.savez_compressed(a.out / "long_counts.npz", windings=apart, **ends)
+        print(f"{len(apart)} counts over 3 to 15 windings")
     print(
         "{} steps to check by eye".format(
             write_doubtful(a.out / "check_by_eye.json", sheets, winding, field, a.trusted)[0]
