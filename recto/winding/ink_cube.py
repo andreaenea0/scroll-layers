@@ -124,12 +124,15 @@ def main():
         help="Crop center minus umbilicus in y,x",
     )
     p.add_argument(
-        "--weights", type=Path, required=True, help="Path to the pinned Argus v3 checkpoint"
+        "--weights", type=Path, required=True, help="Path to the pinned checkpoint"
     )
     p.add_argument("--fetch-weights", action="store_true")
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
+    p.add_argument("--reader-v3", action="store_true", help="Use original Reader V3 instead of Argus v3")
     a = p.parse_args()
+    if a.reader_v3:
+        from .ink_reader_v3 import reader
     if a.output.exists():
         p.error("Use a new output file")
     raw = np.load(a.cube, allow_pickle=False)

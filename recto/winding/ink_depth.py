@@ -68,12 +68,12 @@ def key_for(q, base):
     return h.hexdigest()
 
 
-def infer(q, tiles, folder, count, cache, weights, online, threads, fp32):
+def infer(q, tiles, folder, count, cache, weights, online, threads, fp32, factory=reader):
     work = [i for i in range(len(tiles)) if not (folder / f"{i}.npz").is_file()][:count]
     if not work:
         return
     volume = scan(cache, "PHerc0841", online)
-    apply = reader(weights, fetch=online, threads=threads, fp32=fp32)
+    apply = factory(weights, fetch=online, threads=threads, fp32=fp32)
     for i in work:
         base, idx = tiles[i]
         raw = readcube(volume, base)
@@ -108,8 +108,8 @@ def assemble(q, tiles, folder):
     return (num / den).astype("f4")
 
 
-def export(manifest, scores, out, *, fp32=False):
-    method = METHOD + (" / float32" if fp32 else "")
+def export(manifest, scores, out, *, fp32=False, name=METHOD):
+    method = name + (" / float32" if fp32 else "")
     j = 0
     for i, row in enumerate(manifest):
         n = len(row["ink"])
@@ -132,6 +132,7 @@ def main():
     parser.add_argument("--limit", type=int, help="Compute at most this many missing crops")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
+    parser.add_argument("--reader-v3", action="store_true", help="Use original Reader V3 in a separate subdirectory")
     a = parser.parse_args()
     if a.threads < 1 or (a.limit is not None and a.limit < 0):
         parser.error("Use positive threads and a nonnegative crop limit")
@@ -142,14 +143,20 @@ def main():
     print(len(q), "queries,", len(tiles), "crops,", len(chunks), "raw blocks", flush=True)
     if a.prepare:
         return
+    factory, name = reader, METHOD
+    if a.reader_v3:
+        from .ink_reader_v3 import reader as original
+
+        a.out = a.out / "reader-v3"
+        factory, name = original, "Ink Cube axis-free / Reader V3"
     folder = a.out / ("crops-fp32" if a.fp32 else "crops")
     folder.mkdir(exist_ok=True, parents=True)
-    infer(q, tiles, folder, a.limit, cache, a.weights, online, a.threads, a.fp32)
+    infer(q, tiles, folder, a.limit, cache, a.weights, online, a.threads, a.fp32, factory)
     missing = sum(not (folder / f"{i}.npz").is_file() for i in range(len(tiles)))
     if missing:
         print(missing, "remaining. Rerun with the same output directory to resume.")
         return
-    export(manifest, assemble(q, tiles, folder), a.out, fp32=a.fp32)
+    export(manifest, assemble(q, tiles, folder), a.out, fp32=a.fp32, name=name)
 
 
 if __name__ == "__main__":

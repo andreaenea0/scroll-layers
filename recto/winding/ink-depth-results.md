@@ -27,6 +27,8 @@ All seven reference rows are reported by the benchmark author. FT2 is an unpubli
 
 This is a **cross-report comparison** on the six tiles of Villa PR 2877. We matched the segment counts and ink counts in the [default results CSV](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/results/default_v3_256.csv). We do not have a byte-level coordinate match against that project or a fresh run of its detector. The readers, local surface generation, output encoding and interpolation differ. ink3d uses Reader V3 by default and Ink Cube uses Argus v3.
 
+[Repeat with the same Reader V3 checkpoint as ink3d](ink-depth-v3.md).
+
 ### Additional depth summaries
 
 After completing the fixed test, we evaluated the other five summaries in that CSV on the same saved Ink Cube profiles. Each pair is **ink3d default / Ink Cube**, first by mesh, then the equal-mesh mean. The columns use the ink3d segment order. ink3d normalizes its weighted averages by valid support. We average all the sampled Ink Cube scores, including zeros. **ink3d leads on w00 for all four weighted or uniform averages**, while Ink Cube leads on the other two meshes. The largest observed advantage is on …52405. The archived ink3d variants report 0.8380 and 0.8400 for valid mean ±3.
