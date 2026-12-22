@@ -84,13 +84,13 @@ def gather(row, shape, locations, q, scores):
     return ndi.map_coordinates(box, np.moveaxis(locations, -1, 0), order=1, output="f") / 255
 
 
-def predict(raw, reader, local):
-    field = InkCube(raw, None, reader)
+def predict(raw, reader, local, face=False):
+    field = InkCube(raw, None, reader, face=face)
     scores = field.voxels(local)
     return scores, field.calls
 
 
-def run(row, source, reader, progress=None):
+def run(row, source, reader, progress=None, face=False):
     shape, loc, q = plan(row)
     tiles = blocks(q)
     num = np.zeros(len(q))
@@ -100,7 +100,7 @@ def run(row, source, reader, progress=None):
     for i, (base, index) in enumerate(tiles):
         raw = readcube(source, base)
         local = q[index] - base
-        val, count = predict(raw, reader, local)
+        val, count = predict(raw, reader, local, face=face)
         w = tent(local)
         num[index] += w * val
         den[index] += w
@@ -143,7 +143,11 @@ def main():
     parser.add_argument("--only", choices=list(PANEL))
     parser.add_argument("--output", type=Path, help="New directory for local panel predictions")
     parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
+    parser.add_argument("--face", action="store_true", help="Experimental automatic direction")
+    parser.add_argument("--reader-v3", action="store_true", help="Use original Reader V3")
     args = parser.parse_args()
+    if args.reader_v3:
+        from .ink_reader_v3 import reader
     if args.output:
         args.output.mkdir(parents=True, exist_ok=False)
     read = reader(args.weights, fetch=args.fetch, threads=args.threads, fp32=args.fp32)
@@ -157,7 +161,8 @@ def main():
         def progress(i, n, calls):
             print(name, i, n, calls, flush=True)
 
-        scores, stats = run(row, vol, read, progress)
+        scores, stats = run(row, vol, read, progress, face=args.face)
+        stats.update(face=args.face, reader='reader-v3' if args.reader_v3 else 'argus-v3')
         if args.output:
             np.save(args.output / (name + ".npy"), scores, allow_pickle=False)
         out = {k: assess(row, row[k]) for k in ("plain", "contrast")}

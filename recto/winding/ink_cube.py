@@ -11,6 +11,25 @@ from scipy import ndimage as ndi
 from .ink_field import Leaves
 
 
+def face_scores(reader, block, valid):
+    """Choose one reader direction softly, from the sheet response itself.
+
+    Rotate both reader frames a half turn in the page. Put each response
+    back on the same pixel centers before comparing their spatial spread.
+    No dependence on subsequent query points or adjacent crops.
+    """
+    forward = reader(np.ascontiguousarray(block[::-1, ::-1, 1:]))[::-1, ::-1]
+    reverse = reader(np.ascontiguousarray(block[::-1, :, 16::-1]))[::-1, :]
+    if forward.shape != valid.shape or reverse.shape != valid.shape:
+        raise ValueError("Invalid reader shape")
+    keep = valid & (block > 0).all(axis=2)
+    if keep.sum() < 10:
+        return 0.5 * (forward + reverse)
+    difference = float(forward[keep].std()) - float(reverse[keep].std())
+    weight = float(1 / (1 + np.exp(np.clip(-100 * difference, -60, 60))))
+    return weight * forward + (1 - weight) * reverse
+
+
 class InkCube:
     """Lazy voxel field. One result per integer voxel, independent of query order.
 
@@ -18,7 +37,10 @@ class InkCube:
     Only geometry computed from this crop selects the pixels rendered together.
     """
 
-    def __init__(self, cube, radial, reader):
+    def __init__(self, cube, radial, reader, *, face=False):
+        if face and radial is not None:
+            raise ValueError("Face selection compares both directions. Omit the radial hint.")
+        self.face = face
         self.both = radial is None
         self.leaves = Leaves(cube, radial)
         self.reader = reader
@@ -34,7 +56,9 @@ class InkCube:
             else:
                 region, block, valid = candidate
                 t0 = time.perf_counter()
-                if self.both:
+                if self.face:
+                    score = face_scores(self.reader, block, valid)
+                elif self.both:
                     # Opposite normals exchange the left and right columns. Sample
                     # the same physical center despite the half-step reader offset.
                     forward = self.reader(np.ascontiguousarray(block[..., 1:]))
@@ -129,10 +153,13 @@ def main():
     p.add_argument("--fetch-weights", action="store_true")
     p.add_argument("--threads", type=int, default=2)
     p.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
+    p.add_argument("--face", action="store_true", help="Experimental automatic direction with --axis-free")
     choice = p.add_mutually_exclusive_group()
     choice.add_argument("--reader-v3", action="store_true", help="Use original Reader V3")
     choice.add_argument("--reader-v4", action="store_true", help="Use original Reader V4")
     a = p.parse_args()
+    if a.face and not a.axis_free:
+        p.error("Use --face with --axis-free")
     if a.reader_v3:
         from .ink_reader_v3 import reader
     elif a.reader_v4:
@@ -142,7 +169,7 @@ def main():
     raw = np.load(a.cube, allow_pickle=False)
     read = reader(a.weights, fetch=a.fetch_weights, threads=a.threads, fp32=a.fp32)
     start = time.perf_counter()
-    field = InkCube(raw, None if a.axis_free else (0.0, *a.radial), read)
+    field = InkCube(raw, None if a.axis_free else (0.0, *a.radial), read, face=a.face)
     scores = field.dense()
     with a.output.open("xb") as h:
         np.save(h, scores, allow_pickle=False)

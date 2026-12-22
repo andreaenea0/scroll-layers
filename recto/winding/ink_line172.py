@@ -241,8 +241,8 @@ def digest(origin, index, loc):
     return h.hexdigest()
 
 
-def predict(model, raw, loc):
-    field = InkCube(raw, None, model)
+def predict(model, raw, loc, face=False):
+    field = InkCube(raw, None, model, face=face)
     values = np.empty(len(loc), dtype="f4")
     for start in range(0, len(loc), 65536):
         values[start:start+65536] = field.at(loc[start:start+65536])
@@ -279,9 +279,9 @@ def infer(p, n, folder, args):
         start = time.perf_counter()
         raw = vol.box(base, base + 256)
         begin = time.perf_counter()
-        score, calls, model_s = predict(model, raw, loc)
+        score, calls, model_s = predict(model, raw, loc, face=args.face)
         sec = time.perf_counter() - begin
-        save(path, scan=args.scan, reader=DIGEST, origin=base,
+        save(path, scan=args.scan, reader=DIGEST, origin=base, face=args.face,
              raw_sha256=hashlib.sha256(raw).hexdigest(),
              queries=digest(base, index, loc), score=score,
              calls=calls, model_s=model_s, cpu_wall_s=sec, io_s=begin-start)
@@ -293,7 +293,7 @@ def infer(p, n, folder, args):
             return
 
 
-def assemble(p, n, folder, scan):
+def assemble(p, n, folder, scan, face=False):
     from .ink_reader_v3 import DIGEST
 
     num = np.zeros(7 * len(p), dtype=float)
@@ -307,6 +307,7 @@ def assemble(p, n, folder, scan):
         with np.load(path, allow_pickle=False) as d:
             score = d["score"]
             if (int(d["scan"]) != scan or str(d["reader"]) != DIGEST
+                or bool(d.get("face", False)) != face
                 or not np.array_equal(d["origin"], base)
                 or str(d["queries"]) != digest(base, index, loc)
                 or score.shape != index.shape or not np.isfinite(score).all()):
@@ -419,6 +420,7 @@ def main():
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--limit", type=int, help="Maximum new 256-cubes in this run")
     parser.add_argument("--fetch", action="store_true")
+    parser.add_argument("--face", action="store_true", help="Use the experimental directional readout")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--plan", action="store_true")
     mode.add_argument("--align", action="store_true")
@@ -428,7 +430,8 @@ def main():
         parser.error("Use positive limits")
     cv2.setNumThreads(1)
     g = mesh(args.root, args.scan, args.fetch)
-    folder = args.root / f"axis-free-v3-{args.scan}"
+    tag = "face-v3" if args.face else "axis-free-v3"
+    folder = args.root / f"{tag}-{args.scan}"
     if args.align:
         alignment(g, Volume(args.scan, args.volume), args.scan, args.fetch)
         return
@@ -443,12 +446,13 @@ def main():
         print(json.dumps(dict(scan=args.scan, sites=len(p), crops=crops,
                               probes=int(count.sum()), histogram=np.bincount(count).tolist())))
     elif args.score:
-        y, stats = assemble(p, n, folder, args.scan)
+        y, stats = assemble(p, n, folder, args.scan, face=args.face)
         images = project(y, valid)
         refs = [reference(args.root, args.scan, j, args.fetch) for j in (0, 1)]
         results = evaluate(images, valid, refs)
-        save(args.root / f"w088-v3-{args.scan}.npz", valid=valid, **images)
-        print(json.dumps(dict(scan=args.scan, stats=stats, results=results),
+        kind = "face-v3" if args.face else "v3"
+        save(args.root / f"w088-{kind}-{args.scan}.npz", valid=valid, **images)
+        print(json.dumps(dict(scan=args.scan, stats=stats, results=results, face=args.face),
                          allow_nan=False, sort_keys=True))
     else:
         if not (args.fetch or args.volume):
