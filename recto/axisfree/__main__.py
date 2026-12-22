@@ -12,7 +12,7 @@ from .field import Field
 from .flatten import flatten
 from .graph import patches
 from .native import library
-from .solve import join, solve_slab
+from .solve import join, next_sheets, solve_slab
 from .tifxyz import area, write
 
 SLAB, MARGIN = 192, 16
@@ -79,6 +79,11 @@ def main():
         name = f"sheet_{k:05d}"
         write(a.out / f"{name}.tifxyz", grid, quality, a.step, source="scroll-layers axisfree", **facts)
         rows.append({"name": name, **facts})
+    exported, facing = {r["name"] for r in rows}, next_sheets(sheets)
+    for r in rows:
+        for side, word in ((1, "in_front"), (0, "behind")):
+            found = [(f"sheet_{j:05d}", x) for j, x in facing.get((int(r["name"][6:]), side), [])]
+            r[word] = [f for f in found if f[0] in exported]
     total = sum(r["area_cm2"] for r in rows)
     result = {"tiles": [Path(t).name for t in a.tiles], "level": a.level, "area_cm2": total, "sheets": rows}
     (a.out / "sheets.json").write_text(json.dumps(result, indent=1), encoding="utf-8")

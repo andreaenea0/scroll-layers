@@ -12,6 +12,7 @@ from recto.axisfree.flatten import clean, flatten
 from recto.axisfree.graph import turning
 from recto.axisfree.native import contract
 from recto.axisfree.score import match, score
+from recto.axisfree.solve import next_sheets
 from recto.axisfree.tifxyz import area, read, write
 
 
@@ -73,6 +74,11 @@ class AxisFree(unittest.TestCase):
             size = np.bincount(sheets.label[true == k], p.size[true == k])
             self.assertGreater(size.max() / size.sum(), 0.9)
             self.assertGreater((true[sheets.label == size.argmax()] == k).mean(), 0.98)
+        name = [np.bincount(sheets.label[true == k], p.size[true == k]).argmax() for k in range(4)]
+        facing = next_sheets(sheets)
+        for k in range(3):  # the recto side looks toward larger y
+            self.assertEqual(facing[name[k], 1][0][0], name[k + 1])
+            self.assertEqual(facing[name[k + 1], 0][0][0], name[k])
 
     def test_brightness_separates_air(self):
         ct = np.full((8, 8, 8), 40, np.uint8)

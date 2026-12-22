@@ -45,12 +45,13 @@ def predict(model, ct, device):
         crest[cube] += out["recto_crest_logit"].float().sigmoid()[0, 0].cpu().numpy() * window
         recto[cube] += out["s_recto"].float()[0, 0].cpu().numpy() * window
         total[cube] += window
-    seen = total > 0
-    total = np.maximum(total, 1e-5)
-    crest = (crest / total * 255).round().clip(0, 255).astype(np.uint8)
-    recto = ((recto / total * 25).round() + 128).clip(0, 255).astype(np.uint8)
-    recto[~seen | (crest < 8)] = 128  # the distance is only used on the sheet
-    return crest, recto
+    out = np.zeros(ct.shape, np.uint8), np.full(ct.shape, 128, np.uint8)
+    for z in range(len(ct)):  # slice by slice to save memory
+        seen, weight = total[z] > 0, np.maximum(total[z], 1e-5)
+        out[0][z] = (crest[z] / weight * 255).round().clip(0, 255)
+        distance = ((recto[z] / weight * 25).round() + 128).clip(0, 255)
+        out[1][z] = np.where(seen & (out[0][z] >= 8), distance, 128)  # only used on the sheet
+    return out
 
 
 def main():

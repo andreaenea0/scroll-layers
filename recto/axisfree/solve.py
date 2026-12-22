@@ -83,3 +83,23 @@ def join(slabs):
     rank = np.empty(len(pieces), int)
     rank[order] = np.arange(len(pieces))
     return Sheets(p, rank[label], at / (2 * np.pi), (u[used], v[used], weight[used]))
+
+
+def next_sheets(sheets, share=0.1):
+    """For both sides of every sheet, the sheets it faces there: {(sheet, side): [(other, share), ...]}.
+
+    Side 1 is in front of the written face, side 0 behind it. The share is that of the area facing anything.
+    """
+    p, out = sheets.patches, {}
+    for side in (0, 1):
+        seen = np.flatnonzero(p.facing[:, side] >= 0)
+        pair = sheets.label[seen].astype(np.int64) << 32 | sheets.label[p.facing[seen, side]]
+        key, which = np.unique(pair, return_inverse=True)
+        area = np.bincount(which, p.size[seen])
+        a, b = key >> 32, key & 0xFFFFFFFF
+        part = area / np.bincount(a, area)[a]
+        keep = (part >= share) & (a != b)
+        order = np.lexsort((-part[keep], a[keep]))
+        for i, j, x in zip(a[keep][order], b[keep][order], part[keep][order]):
+            out.setdefault((int(i), side), []).append((int(j), round(float(x), 2)))
+    return out
