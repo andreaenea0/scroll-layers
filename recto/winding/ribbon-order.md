@@ -33,6 +33,21 @@ The pair score held up when we removed the varying support and sign-specific win
 
 The [planner](ribbon_complete.py) projects all 42 samples per site and requests the native CT voxels needed for trilinear interpolation. It can reuse a previous band or stage everything from the public scan. It never pads an absent profile with another sheet. Of 4,175,457 sites inside the CT graph all now have full profiles. The 1,008 calls to the frozen reader took 1,181 seconds including sampling and flattening checks on a single CPU worker after staging. Each correction needs a new footprint, so assign it a fresh cache. Leave the rendering and class fields on local storage.
 
+## Order result with five marks and CT alone
+
+**The test failed.** The joint fraction was 9.63%, above the required 1%. It was smaller than for either displaced view, but neither line reached the top 5% on its own. A response to ink at known positions did not give reliable ordering without those positions.
+
+| View | Line 2 rank of 1,680 | Line 3 rank of 10,080 | Joint rank of 16,934,400 | Joint fraction |
+|---|---:|---:|---:|---:|
+| CT graph, center | 655 | 982 | 1,631,541 | 9.63% |
+| −12 voxels | 691 | 2,252 | 4,558,042 | 26.92% |
+| +12 voxels | 1,542 | 1,770 | 7,514,897 | 44.38% |
+| Constant | 1,680 | 10,080 | 16,934,400 | 100% |
+
+[Exact counts](ribbon-order-ct.json) · [Search fixed ahead of the run](https://github.com/andreaenea0/scroll-layers/blob/d1d1498da57d08d0167e7e62edefa493cb0be602/recto/winding/ribbon-order.md) · [Second graph and fixed test](ribbon-ordinal.md#fixed-downstream-question)
+
+The 918 classified windows came entirely from measured CT profiles. The constant control tied for every permutation. No sign-specific scores or proposed readings are published here.
+
 ## Run the search
 
 Use the [five-mark setup](ribbon-846b-results.md#reproduce-the-two-lines) and a completed native render `full.npz` over the same graph. The original narrow-band cache has missing samples and the [search](ribbon_order.py) will refuse it. Use the same reader and judge weights as in that setup. Drop the `--base band-cache` arguments if you have only staged the quarter-scale volume.
