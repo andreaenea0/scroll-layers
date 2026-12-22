@@ -2,6 +2,8 @@
 
 **Find ink before tracing the sheet.** Start with a raw 256³ CT crop. A CPU pipeline estimates a 3D ink field, ranks up to three candidate sheets and opens them over the original CT for editing in VC3D. No input mesh, axis or starting point is required.
 
+**[December results and demo](DECEMBER.md)** · [Three scrolls side by side](DECEMBER.md#can-it-locate-ink-before-a-surface-exists) · [Trace one sheet through six marks](recto/winding/ink-tie-results.md)
+
 **[Run the PHerc. 841 demo](recto/winding/hunt-demo.md)** · [Use your own scan](recto/winding/ink-hunt.md#local-use) · [Return saved edits](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) · [Compare real CT sections](#inspect-the-material) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 
 **[Trace one point in a local browser](recto/winding/point-web.md)** · [Download the HTML tool](https://github.com/andreaenea0/scroll-layers/raw/refs/heads/main/recto/winding/point-patch.html). Inspect eight public CT examples or your own 128³ block. Compare paths where they diverge, add marks on the same layer and export the corrected surface for VC3D. No installation or model weights.
@@ -27,13 +29,13 @@ On [526,496 labelled cells across three scrolls](recto/winding/ink-panels-result
 | Average precision on the reference surface | 0.53120 | **0.60895** |
 | Positives above the mean of both ±12-voxel probes | 77.91% | **88.07%** |
 
-The offset probes have no separate labels. The methods use different readers and tiling. [Protocol](recto/winding/ink-panels.md) · [Per-scroll results and local comparisons](recto/winding/ink-panels-results.md#all-regions-including-the-loss) · [Render the full comparisons locally](recto/winding/panel-board.md)
+The offset probes have no separate labels. The methods use different readers and tiling. With [the same Reader V4 checkpoint](recto/winding/ink-panels-v4-results.md) Ink Cube reaches 0.54620 AP and 82.31% on the center check. [Protocol](recto/winding/ink-panels.md) · [Per-scroll results and local comparisons](recto/winding/ink-panels-results.md#all-regions-including-the-loss) · [Render the full comparisons locally](recto/winding/panel-board.md)
 
 ![PHerc. 841. Full validation grid, reference labels and the two CT-only predictions on one scale.](recto/winding/panels/PHerc0841.png)
 
 [All three panels, including the loss on 9B](recto/winding/ink-panels-results.md#view-all-three-panels) · [Data and changes](recto/winding/panel-board.md). Angelotti et al. / Vesuvius Challenge, HTC682 and Scroll Layers, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-**Can the detector separate nearby ink and blank points?** On [PHerc. 841 with an external scoring script](recto/winding/ink-depth-results.md), Ink Cube ranked the ink point higher in **81.48%** of comparisons at about 0.19 mm, against **62.66%** for the best of seven reference settings. Centered AUC was **0.8572**. A separate [raw CT method reports 0.8257 by default and up to 0.8285 in development](recto/winding/ink-depth-results.md#a-stronger-comparison-with-another-raw-ct-predictor) for the same maximum ±4 metric. The two displaced bands still reached 0.725 and 0.785. This is one previously studied patch with overlapping meshes.
+**Can the detector separate nearby ink and blank points?** On [PHerc. 841 with an external scoring script](recto/winding/ink-depth-results.md), Ink Cube ranked the ink point higher in **81.48%** of comparisons at about 0.19 mm, against **62.66%** for the best of seven reference settings. Centered AUC was **0.8572**. Using [the same frozen Reader V3](recto/winding/ink-depth-v3-results.md) as ViewsEngineer’s ink3d, Ink Cube scored 0.85371 versus their reported 0.8257 by default and up to 0.8285 in development. The two displaced bands still reached 0.725 and 0.785. This is one previously studied patch with overlapping meshes.
 
 ### From an ink peak to a surface
 

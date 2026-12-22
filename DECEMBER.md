@@ -1,0 +1,60 @@
+# Scroll Layers · find ink in raw CT and follow the sheet
+
+An annotator can now open a region of a scroll in VC3D with **3D ink scores and up to three editable surface proposals**, starting from the CT alone. The difficult decision is which sheet carries a stroke. The scores stay attached to the original voxels while the annotator changes the surface. If a sheet is already known, a few marks can constrain one continuous grid across several crops.
+
+[Run PHerc. 841](recto/winding/hunt-demo.md) · [Open your own Zarr](recto/winding/ink-hunt.md#local-use) · [Use an existing set of marks](recto/winding/ink-tie.md#local-use) · [Return edits to the scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan)
+
+## Try a real crop
+
+After [installing the CPU dependencies](recto/winding/hunt-demo.md#install), run this command from the repository root.
+
+```sh
+python3 -m recto.winding.hunt_demo trial --cache cache --fetch
+```
+
+This checks the inputs, scores a native 256³ crop and writes TIFXYZ grids. Add [`--appimage "$app"`](recto/winding/hunt-demo.md#run-one-of-these) to open the editable Linux project. In XY, follow the proposed face across the bright response and check adjacent slices before extending. Inspect a second candidate if the first crosses a gap. Use [point-guided tracing](recto/winding/point-web.md) when you can identify the face yourself.
+
+**What ran.** The pinned VC3D executable [opened all three proposals](recto/winding/hunt-demo.md#reproduction-check) and showed intersections in all three views. The offscreen check took 205 seconds with cached inputs and a single CPU reader thread. A [controlled edit](recto/winding/ink-store.md#saved-edit-test-on-pherc-841) moved 81 vertices and removed 15. All 20,833 surviving vertices returned to the original scan with exactly the edited coordinates plus the crop origin. These are software checks. Human tracing time and reading accuracy remain unmeasured.
+
+## Can it locate ink before a surface exists?
+
+[Ink Cube](recto/winding/ink-panels.md) integrates local CT gradients into a depth coordinate. It samples a family of curved sheets, runs a frozen reader from both sides, then puts the scores back into the original cube. Overlapping cubes can be [blended over a larger volume](recto/winding/ink-region.md). The detector uses existing weights and needs no axis, mesh, mark or global position. The evaluator uses known surfaces to measure the predictions.
+
+On [HTC682’s public panels](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/CHECKS.md#native-ink-measurement), we scored **all 526,496 labelled cells**, including 136,910 positives. Each scroll gets equal weight in the mean. Higher average precision (AP) is better.
+
+| PHerc. | Ink in 3D plain | Ink in 3D contrast | Ink Cube · same Reader V4 | Ink Cube · Argus v3 |
+|---|---:|---:|---:|---:|
+| 841 | 0.45478 | 0.47793 | 0.51111 | **0.65486** |
+| 500P2 | 0.70185 | 0.68428 | 0.69701 | **0.78306** |
+| 9B | **0.43352** | 0.43139 | 0.43048 | 0.38893 |
+| Mean | 0.53005 | 0.53120 | 0.54620 | **0.60895** |
+
+The larger gain includes a different reader. With [the same V4 checkpoint](recto/winding/ink-panels-v4-results.md) we gain 1.50 AP points over contrast. V4 still trails plain on 500P2. **Both versions lose on 9B.** The following images show every scored location. From left to right, the published reference, Ink in 3D contrast and Ink Cube with Argus v3. Blue indicates unscored cells. The references include model-assisted labels.
+
+### PHerc. 841
+
+![PHerc. 841, reference and both raw CT predictions](recto/winding/panels/PHerc0841.png)
+
+### PHerc. 500P2
+
+![PHerc. 500P2, reference and both raw CT predictions](recto/winding/panels/PHerc0500P2.png)
+
+### PHerc. 9B
+
+![PHerc. 9B, where both Ink Cube versions lost](recto/winding/panels/PHerc0009B.png)
+
+[Full results and score files](recto/winding/ink-panels-results.md) · [Recreate the panels](recto/winding/panel-board.md) · [Short-range pairs and positional bias](recto/winding/ink-panel-pairs.md). CT and reference data from Angelotti et al. / Vesuvius Challenge and HTC682. Scroll Layers added predictions and comparisons. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+## Which sheet should the annotator follow?
+
+- **No marks.** On [55 selected crops](recto/winding/ink-hunt-results.md), up to three proposals reached 45.56% of labelled ink within four voxels, against 34.01% for the strongest control. On [12 PHerc. 139 crops](recto/winding/ink-hunt-139-results.md) we lost 44.25% to 45.69%. The [first choice can miss the intended sheet entirely](recto/winding/ink-first-results.md). Treat the grids as options for inspection.
+- **One mark.** On [Zeel Patel’s second group of 27 crops](recto/winding/point-patch-results.md), 7,057 of 13,697 distant cells passed the geometry test versus 4,942 for One Point joint. Requiring [a connected path of passing cells back to the mark](recto/winding/point-paths.md#results) left **6,546 versus 3,897**. A cell passes when all nine probes are supported and within two voxels of labelled material, and each edge is at most six voxels long. [Try the local browser tool](recto/winding/point-web.md).
+- **Six marks.** [Ink Tie](recto/winding/ink-tie-results.md) fits one connected surface across overlapping crops. On the same three scrolls it reached **77.27%** of labelled ink within four voxels versus 37.74% for interpolation of physical height. The mean largest connected area of correctly covered reference quads rose from 2.872 to 7.497 mm². The marks were simulated from the known geometry. The three tests here have different denominators.
+
+[Compare visible fibers and XY intersections](README.md#inspect-the-material) for a separate automatic surface method on PHerc. 1447, including a loss to HoloLock. For a winding that spans more than a full turn, [Turn Axis](recto/winding/turn-axis.md) uses two endpoints and the turn count. On PHerc. 211 it reached 80% coverage within four voxels on 28 of 36 additional placements versus 3 with Turn Pair. The repeated trials cover one strip in a reference-informed scan window.
+
+## Independent scoring code
+
+[Loganspitler’s depth scorer](recto/winding/ink-depth-results.md) tested 60,213 positions on three overlapping PHerc. 841 meshes. The centered maximum over ±4 voxels gave mean AUROC **0.85724** with Argus. At about 0.19 mm, ink outranked paired blank locations 81.48% of the time against 62.66% for the strongest of seven reference settings. Displaced slabs still carried signal. With [the same Reader V3 checkpoint as ViewsEngineer](recto/winding/ink-depth-v3-results.md), the centered AUROC was 0.85371 versus their reported 0.8257. That comparison is across reports.
+
+The tests measure agreement with annotations and known surfaces. No new reading is claimed. [Data, model and software credits](DATA_SOURCES.md) · [Original code under MIT](LICENSE) · [All methods](README.md)
