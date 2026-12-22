@@ -42,6 +42,17 @@ python3 -m recto.winding.ribbon_click_score reference first
 python3 -m recto.winding.ribbon_click_score ref-low second --lower
 ```
 
+## Transfer result on the sharper bend
+
+**The lower test failed.** With the [settings fixed in advance](https://github.com/andreaenea0/scroll-layers/blob/68fdb0bca002e7f560d370bd6e33b485eaa431b1/recto/winding/ribbon-click.md#transfer-decision-before-the-lower-one-mark-fit), within-four coverage rose from **31.70% to 40.98%**. The increase of 9.28 percentage points misses the 10-point requirement. The final coverage misses 50%. Of 161,812 reference vertices the method recovered 22,126 but lost 7,103, ending at 66,314. [All counts](ribbon-click-lower.json).
+
+| Lower rectangle | Far within 4 | Error ≥9 | Median | 90th percentile | Worst |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original, one mark | 32.09% | 61.42% | 20.64 | 158.80 | 538.15 |
+| Stack transport, one mark | 37.14% | 46.82% | 7.32 | 71.15 | 539.85 |
+
+A spatial check after scoring shows two different problems. A single projected column can meet more than one part of the sheet near one edge, and the graph also drifts where the projection looks simple. Across the first three of 16 equal column ranges the median signed errors were approximately +50, +52 and +25 voxels. One mark cannot be relied on here. Keep this failure in any downstream comparison.
+
 ## Transfer decision before the lower one-mark fit
 
 Use the exact same algorithm on the lower rectangle from the [five-point test](ribbon-ordinal.md). Keep only its central mark, XYZ (3585, 3688, 4351), and the previously fixed camera. Evaluate all 161,812 vertices, including any foldbacks. Require at least **50% within four**, at least **ten percentage points** improvement over the original single-mark CT estimator, improvement in the far subset and a reduction in errors ≥9. We know the extent, reference shape and anchor positions of this area. The five-point experiment is separate. This within-scan test does not establish transfer to other scrolls.
