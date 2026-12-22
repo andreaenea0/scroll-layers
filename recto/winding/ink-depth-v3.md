@@ -2,6 +2,8 @@
 
 Ink Cube can now use Domenico Russo’s original **Reader V3**. Argus v3 starts from this model. The [stronger cross-project comparison](ink-depth-results.md#a-stronger-comparison-with-another-raw-ct-predictor) uses different readers. This follow-up holds that part closer to the competitor and tests the effect of replacing our own reader. It fixes one default run before collecting any Reader V3 scores here.
 
+[Full matched-checkpoint results](ink-depth-v3-results.md)
+
 ## Test
 
 Use the identical coordinates, CT blocks, axis-free field, depth sampling, score blending, intensity preprocessing, precision setting and external evaluation as in the [Argus run](ink-depth.md). Change the checkpoint alone to the [original Reader V3](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46), whose SHA-256 digest matches [the one documented by ViewsEngineer](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/README.md).
