@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from recto.axisfree.__main__ import run
-from recto.axisfree.flatten import flatten
+from recto.axisfree.flatten import clean, flatten
 from recto.axisfree.graph import turning
 from recto.axisfree.native import contract
 from recto.axisfree.score import score
@@ -96,6 +96,23 @@ class AxisFree(unittest.TestCase):
             back = read(Path(folder) / "a.tifxyz")
         np.testing.assert_allclose(back, grid)
         self.assertAlmostEqual(area(back), (4 * 6 - 1) * 400)
+
+    def test_clean_removes_folds_and_crossings(self):
+        z, x = np.meshgrid(np.arange(6) * 20.0, np.arange(30) * 20.0, indexing="ij")
+        grid = np.stack([z, np.zeros_like(z), x], -1)
+        kept, _ = clean(grid, np.ones(z.shape), 20)
+        np.testing.assert_array_equal(kept, grid)
+        folded = grid.copy()
+        folded[2, 5, 2] += 45
+        quality = np.ones(z.shape)
+        quality[2, 5] = 0.1
+        kept, _ = clean(folded, quality, 20)
+        self.assertEqual(np.isnan(kept[..., 0]).sum(), 1)
+        t = np.arange(48)
+        y, x = 76 * np.sin(t * np.pi / 12), 76 * np.cos(t * np.pi / 12) + 3 * t  # loops that cross
+        loop = np.stack(np.broadcast_arrays(np.arange(6)[:, None] * 20.0, y, x), -1)
+        kept, _ = clean(loop, np.ones(loop.shape[:2]), 20)
+        self.assertTrue(np.isnan(kept[..., 0]).any(1).all())
 
     def test_score_counts_a_switch(self):
         """A surface that moves to the next winding halfway has half of its matches wrong."""

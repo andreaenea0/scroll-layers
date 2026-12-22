@@ -109,6 +109,63 @@ def sample(point, chart, axes, quality, step=20.0, hole=24.0, rim=12.0):
     return out[..., :3], out[..., 3]
 
 
+def _crossings(row):
+    """Pairs of segments of one polyline (n x 2, NaN breaks it) that cross, neighbours aside."""
+    first = np.flatnonzero(np.isfinite(row[:-1]).all(1) & np.isfinite(row[1:]).all(1))
+    p, r = row[first], row[first + 1] - row[first]
+    i, j = np.triu_indices(len(first), 2)
+    far = first[j] - first[i] > 1
+    i, j = i[far], j[far]
+
+    def cross(a, b):
+        return a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]
+
+    d, base = p[j] - p[i], cross(r[i], r[j])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        s, t = cross(d, r[j]) / base, cross(d, r[i]) / base
+    hit = (s >= 0) & (s <= 1) & (t >= 0) & (t <= 1)
+    return first[i[hit]], first[j[hit]]
+
+
+def clean(grid, quality, step):
+    """Drop vertices until no cell is folded or far from square and no part of the sheet meets another part."""
+    grid = grid.copy()
+    rank = np.where(np.isfinite(quality), quality, 0)
+
+    def drop(rows, cols):
+        """Of the vertices of every group, a column each, drop the one with the least support."""
+        worst = rank[rows, cols].argmin(0)
+        k = np.arange(rows.shape[1])
+        grid[rows[worst, k], cols[worst, k]] = np.nan
+
+    for _ in range(200):
+        a, b, c, d = grid[:-1, :-1], grid[1:, :-1], grid[:-1, 1:], grid[1:, 1:]
+        n1, n2 = np.cross(b - a, c - a), np.cross(c - d, b - d)
+        sides = np.stack([np.linalg.norm(x, axis=-1) for x in (b - a, d - c, c - a, d - b)])
+        with np.errstate(invalid="ignore"):
+            size = np.minimum(np.linalg.norm(n1, axis=-1), np.linalg.norm(n2, axis=-1))
+            bad = ((n1 * n2).sum(-1) <= 0) | (size < 0.4 * step**2)
+            bad |= (sides.max(0) > 1.6 * step) | (sides.min(0) < 0.5 * step)
+        i, j = np.nonzero(bad)
+        if not len(i):
+            break
+        drop(np.stack([i, i + 1, i, i + 1]), np.stack([j, j, j + 1, j + 1]))
+
+    at = np.argwhere(np.isfinite(grid).all(-1))
+    pairs = cKDTree(grid[tuple(at.T)]).query_pairs(0.35 * step, output_type="ndarray")
+    a, b = at[pairs[:, 0]], at[pairs[:, 1]]
+    far = abs(a - b).sum(1) >= 4
+    drop(np.stack([a[far, 0], b[far, 0]]), np.stack([a[far, 1], b[far, 1]]))
+    for r in range(len(grid)):
+        while True:
+            i, j = _crossings(grid[r, :, 1:])
+            if not len(i):
+                break
+            cols = np.stack([i, i + 1, j, j + 1])
+            drop(np.full_like(cols, r), cols)
+    return grid, np.where(np.isfinite(grid).all(-1), quality, np.nan)
+
+
 def flatten(sheets, index, step=20.0):
     """Grid, quality and facts of one sheet, or None if it is too small to hold a cell."""
     p = sheets.patches
@@ -131,7 +188,7 @@ def flatten(sheets, index, step=20.0):
     chart, axes, stretch = unroll(point, p.normal[member], u, v, w)
     if np.linalg.matrix_rank(chart - chart.mean(0), tol=2.0) < 2:
         return None
-    grid, quality = sample(point, chart, axes, quality, step)
+    grid, quality = clean(*sample(point, chart, axes, quality, step), step)
     facts = {
         "patches": int(n),
         "turns": float(np.ptp(sheets.turn[member])),
