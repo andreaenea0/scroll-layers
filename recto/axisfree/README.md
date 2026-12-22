@@ -175,7 +175,7 @@ python -m recto.axisfree.atlas_field field \
   --box 6400 4160 2560 6768 4448 3904
 ```
 
-The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. A larger box is cut into tiles that share 32 voxels, and a stopped run goes on where it stopped. Use a new folder for every box. For a scan with finer voxels choose the level near 9.4 µm, such as `--level 2`, give the box in voxels of that level and its voxel size as `--microns`. The tiles remember their level in `scale`. Tiles of different levels in one call are refused.
+The box is Z0 Y0 X0 Z1 Y1 X1. This one, about 135 cubes, takes about 15 minutes on four CPU cores that compute in bfloat16 (AMX), over an hour on others and a few minutes on a GPU. A larger box is cut into tiles that share 32 voxels, and a stopped run goes on where it stopped. Use a new folder for every box. For a scan with finer voxels choose the level near 9.4 µm, such as `--level 2`, give the box in voxels of that level and its voxel size as `--microns`. The tiles remember their level in `scale`. Tiles of different levels in one call are refused.
 
 ## How it works
 

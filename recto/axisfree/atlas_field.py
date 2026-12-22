@@ -8,6 +8,7 @@ command. The box counts voxels of the chosen level, and the tiles remember the s
 import argparse
 import itertools
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -51,6 +52,15 @@ def shrink(ct, f=4):
     return ct.reshape(a, f, b, f, c, f).mean((1, 3, 5)).round().astype(np.uint8)
 
 
+def short_floats():
+    """Whether this processor computes in bfloat16. Those that only imitate it are faster in float32."""
+    try:
+        flags = Path("/proc/cpuinfo").read_text().split()
+    except OSError:
+        return False
+    return "amx_bf16" in flags or "avx512_bf16" in flags
+
+
 def predict(model, ct, device):
     """Crest and signed distance as uint8, blended with squared sine windows."""
     import torch
@@ -59,13 +69,18 @@ def predict(model, ct, device):
     window = np.maximum(window, 1e-3).astype(np.float32)
     window = window[:, None, None] * window[:, None] * window
     crest, recto, total = (np.zeros(ct.shape, np.float32) for _ in range(3))
-    kind = torch.bfloat16 if device == "cpu" or torch.cuda.is_bf16_supported() else torch.float16
-    for corner in itertools.product(*map(starts, ct.shape)):
+    if device == "cpu":
+        kind = torch.bfloat16 if short_floats() else None
+    else:
+        kind = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    corners = list(itertools.product(*map(starts, ct.shape)))
+    for i, corner in enumerate(corners, 1):
+        print(f"cube {i} of {len(corners)}", end="\r", file=sys.stderr, flush=True)
         cube = tuple(slice(a, a + CUBE) for a in corner)
         if (ct[cube][::4, ::4, ::4] > 0).mean() < EMPTY:
             continue
         x = torch.from_numpy(ct[cube].astype(np.float32))[None, None].to(device)
-        with torch.inference_mode(), torch.autocast(device, dtype=kind):
+        with torch.inference_mode(), torch.autocast(device, dtype=kind, enabled=kind is not None):
             out = model(x)
         crest[cube] += out["recto_crest_logit"].float().sigmoid()[0, 0].cpu().numpy() * window
         recto[cube] += out["s_recto"].float()[0, 0].cpu().numpy() * window
