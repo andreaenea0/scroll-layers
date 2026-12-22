@@ -21,6 +21,26 @@ Method | Window side | AUC | 0.19 mm | 0.38 mm | 0.77 mm | 1.54 mm | −9 AUC | 
 
 All seven reference rows are reported by the benchmark author. FT2 is an unpublished checkpoint with public measurements. The best setting for local ranking differs from the best for AUC. The new method also exceeds all seven **on each of the three individual meshes** for centered AUC and each of the four distances. This compares complete pipelines with different models, window sizes and blending.
 
+## A stronger comparison with another raw CT predictor
+
+[ViewsEngineer’s ink3d](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/RESULTS.md) also fits local surfaces in the crop and runs a frozen reader. Its submitted 256³ default reports **0.8257** centered AUC using maximum ±4. Its two 224³ development configurations report **0.8277** and **0.8285**. Ink Cube scores **0.8572**. The difference from the strongest of these three reports is **0.0287**. The seven settings above are only the published ink-depth-check comparison set.
+
+This is a **cross-report comparison** on the six tiles of Villa PR 2877. We matched the segment counts and ink counts in the [default results CSV](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/results/default_v3_256.csv). We do not have a byte-level coordinate match against that project or a fresh run of its detector. The readers, local surface generation, output encoding and interpolation differ. ink3d uses Reader V3 by default and Ink Cube uses Argus v3.
+
+### Additional depth summaries
+
+After completing the fixed test, we evaluated the other five summaries in that CSV on the same saved Ink Cube profiles. Each pair is **ink3d default / Ink Cube**, first by mesh, then the equal-mesh mean. The columns use the ink3d segment order. ink3d normalizes its weighted averages by valid support. We average all the sampled Ink Cube scores, including zeros. **ink3d leads on w00 for all four weighted or uniform averages**, while Ink Cube leads on the other two meshes. The largest observed advantage is on …52405. The archived ink3d variants report 0.8380 and 0.8400 for valid mean ±3.
+
+Summary | w00 | …52896 | …52405 | Mean
+---|---:|---:|---:|---:
+Peak ±2 | 0.87050 / 0.87443 | 0.87036 / 0.88853 | 0.75202 / 0.82603 | 0.83096 / 0.86299
+Mean ±2 | 0.87695 / 0.87467 | 0.87148 / 0.89088 | 0.75340 / 0.82852 | 0.83394 / 0.86469
+Mean ±3 | 0.87773 / 0.87627 | 0.87152 / 0.89040 | 0.75376 / 0.83084 | 0.83434 / 0.86584
+Mean ±4 | 0.87747 / 0.87744 | 0.87075 / 0.88944 | 0.75328 / 0.83270 | 0.83383 / 0.86653
+Gaussian σ 2, ±4 | 0.87740 / 0.87595 | 0.87147 / 0.89063 | 0.75356 / 0.83016 | 0.83414 / 0.86558
+
+These are descriptive follow-ups to an existing result. We retain maximum ±4 as the main endpoint. To reproduce the additional values after the [fixed run](ink-depth.md#reproduce), execute `python3 -m recto.winding.ink_depth_extra trial-841`. [Source](ink_depth_extra.py) · [Unrounded measurements](ink-depth-extra.json) · [ink3d benchmark code](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/benchmark.py)
+
 ## What was measured
 
 Inference takes a 256³ uint8 CT block, infers local sheets and applies the frozen Argus v3 reader from both sides. No scan axis, mesh, marks or labels go into the field predictor. The evaluation uses public geometry to choose which blocks to process and where to sample the field. The mesh is needed to evaluate this test.

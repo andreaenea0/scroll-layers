@@ -33,7 +33,7 @@ The offset probes have no separate labels. The methods use different readers and
 
 [All three panels, including the loss on 9B](recto/winding/ink-panels-results.md#view-all-three-panels) · [Data and changes](recto/winding/panel-board.md). Angelotti et al. / Vesuvius Challenge, HTC682 and Scroll Layers, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-**Can the detector separate nearby ink and blank points?** On [PHerc. 841 with an external scoring script](recto/winding/ink-depth-results.md), Ink Cube ranked the ink point higher in **81.48%** of comparisons at about 0.19 mm, against **62.66%** for the best of seven reference settings. Centered AUC was **0.857** against **0.673**. The two displaced bands still reached 0.725 and 0.785. This is one previously studied patch with overlapping meshes.
+**Can the detector separate nearby ink and blank points?** On [PHerc. 841 with an external scoring script](recto/winding/ink-depth-results.md), Ink Cube ranked the ink point higher in **81.48%** of comparisons at about 0.19 mm, against **62.66%** for the best of seven reference settings. Centered AUC was **0.8572**. A separate [raw CT method reports 0.8257 by default and up to 0.8285 in development](recto/winding/ink-depth-results.md#a-stronger-comparison-with-another-raw-ct-predictor) for the same maximum ±4 metric. The two displaced bands still reached 0.725 and 0.785. This is one previously studied patch with overlapping meshes.
 
 ### From an ink peak to a surface
 
