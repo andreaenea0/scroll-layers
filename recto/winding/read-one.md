@@ -12,3 +12,9 @@ Keep the original three fitted surfaces, one simulated mark and the 36 CT tiles 
 * **Input firewall.** All predictions are made at the locations of the reconstructed sheet before consulting the supplied reference correspondences. The mark and the tile layout are derived from public geometry as before. No reference coordinates or labels are supplied to the reader, and no new training takes place. Overlap with training data of the frozen models is unknown.
 
 Sources and licenses are listed with [the input panels](ink-panels.md) and [the models](../../DATA_SOURCES.md). Original code under MIT, derived measurements under CC BY-NC 4.0. No images, weights, grids or new readings distributed.
+
+## Additional control with the same reader at every mark count
+
+The V3 primary result on the three fixed one-mark phase grids is known (**0.71272** mean adjusted AP). The older 1, 3, 6 and 12 mark Ink Slope baselines used V4 with equal weights. We will apply the same direction-aware **Reader V3** to every baseline too, before changing any solver. Use the original nested selection, CT tensors, geometry and evaluation, all three panels and the same CPU readout as above. Require identical reach counts to the earlier grids. Compare with every mark count separately. Claim an improvement against all mark counts only if both mean adjusted AP and mean fraction of correctly ordered eligible four-step pairs, counting missing endpoints as failures, exceed every one of those baselines. Show every loss and ties.
+
+This is a test of the combined workflow with the reader held fixed. Only the phase pipeline has access to registered M7 on 841 and 500P2. Grid differences and the use of M7 both contribute.
