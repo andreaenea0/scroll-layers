@@ -10,6 +10,13 @@ from scipy.spatial import cKDTree
 
 from .native import find_patches, sample_normal
 
+TOUCH = 4.0  # weight of a full contact between two coplanar patches
+SLACK, BEND = 0.2, 8.0  # tolerated offset per unit of distance, and the penalty beyond it
+TILT = 4.0  # penalty for normals that disagree by more than about 18 degrees
+SPACING = 2.0  # penalty for a sudden change in the distance to the neighbouring sheets
+ACROSS, DECAY, OFFSET = 2.0, 12.0, 1.0  # weight of a link across a gap, its decay with distance and with offset
+RISE = 0.12  # largest offset per unit of distance across a gap
+
 
 @dataclass
 class Patches:
@@ -63,9 +70,9 @@ def links(p, reach=32.0, edge=9):
     u, v = p.pairs[:, 0], p.pairs[:, 1]
     dot = (p.normal[u] * p.normal[v]).sum(1)
     off, length = _offsets(p, u, v)
-    weight = 4 * np.minimum(p.pairs[:, 2] / 20, 1)
-    weight *= np.exp(-8 * np.maximum(off / np.maximum(length, 4) - 0.2, 0) - 4 * np.maximum(0.95 - dot, 0))
-    weight *= np.exp(-2 * _spacing(p, u, v))
+    weight = TOUCH * np.minimum(p.pairs[:, 2] / 20, 1)
+    weight *= np.exp(-BEND * np.maximum(off / np.maximum(length, 4) - SLACK, 0) - TILT * np.maximum(0.95 - dot, 0))
+    weight *= np.exp(-SPACING * _spacing(p, u, v))
     keep = dot > 0
     touching = u[keep], v[keep], weight[keep]
 
@@ -75,10 +82,10 @@ def links(p, reach=32.0, edge=9):
     keep = (p.normal[a] * p.normal[b]).sum(1) > 0.93
     a, b = a[keep], b[keep]
     off, length = _offsets(p, a, b)
-    keep = off < 1 + 0.12 * length
+    keep = off < 1 + RISE * length
     keep &= ~np.isin(a * len(p) + b, u * len(p) + v)
     a, b, off, length = a[keep], b[keep], off[keep], length[keep]
-    across = 2 * np.exp(-length / 12 - off - 2 * _spacing(p, a, b))
+    across = ACROSS * np.exp(-length / DECAY - OFFSET * off - SPACING * _spacing(p, a, b))
 
     u, v = np.r_[touching[0], a], np.r_[touching[1], b]
     return u, v, turning(p.normal, u, v), np.r_[touching[2], across]
@@ -95,8 +102,8 @@ def crossing(p, q, reach=26.0, edge=16):
     off, length = _offsets(both, u, v)
     keep = ((both.normal[u] * both.normal[v]).sum(1) > 0.9) & (off < 1 + 0.15 * length)
     u, v, off, length = u[keep], v[keep], off[keep], length[keep]
-    weight = np.where(length < 11, 4.0, 2 * np.exp(-length / 12))
-    weight *= np.exp(-0.7 * off - 2 * _spacing(both, u, v))
+    weight = np.where(length < 11, TOUCH, ACROSS * np.exp(-length / DECAY))
+    weight *= np.exp(-0.7 * off - SPACING * _spacing(both, u, v))
     return u, v - len(p), turning(both.normal, u, v), weight
 
 

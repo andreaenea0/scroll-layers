@@ -45,10 +45,3 @@ def read(folder):
     grid = np.stack([tifffile.imread(Path(folder) / f"{c}.tif") for c in "zyx"], -1).astype(np.float64)
     grid[~(np.isfinite(grid) & (grid > 0)).all(-1)] = np.nan
     return grid
-
-
-def dense(grid, parts):
-    """Points on every cell, `parts` by `parts` by bilinear interpolation."""
-    _, (a, b, c, d) = cells(grid)
-    t = np.arange(parts) / parts
-    return np.concatenate([a * (1 - i) * (1 - j) + b * i * (1 - j) + c * (1 - i) * j + d * i * j for i in t for j in t])

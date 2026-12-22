@@ -1,0 +1,43 @@
+# Carry sheets through a whole block, without an axis
+
+Give this tool the output of a surface network over a block of a scroll. It returns one VC3D surface per sheet, already flattened, over every winding in the block. It asks for no umbilicus, no centre, no seed and no mesh, so it also runs on flat stacks and crushed rolls where a radius means nothing.
+
+RESULTS_TABLE
+
+## Run it
+
+Linux, Python 3.10 or later and a C++17 compiler. No GPU. From the root of this checkout:
+
+```sh
+pip install numpy scipy tifffile
+python -m unittest recto.axisfree.test_axisfree
+python -m recto.axisfree out field/*.npz --microns 9.362
+```
+
+Open `out/*.tifxyz` in VC3D on the level-zero scan. `sheets.json` lists area, turns and stretch, largest sheet first. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+
+The input is one or more `.npz` tiles, overlapping or not:
+
+| Array | Meaning |
+|---|---|
+| `origin_zyx` | native voxel of the first element |
+| `crest` | uint8, probability of the recto surface × 255 |
+| `s_recto` | uint8, signed distance to the recto surface, (value − 128) / 25 voxels |
+
+FIELD_RECIPE
+
+## How it works
+
+1. **Patches.** The crest above 0.4 is thinned to its medial surface and cut into patches about eight voxels wide. The sign of `s_recto` turns every normal toward the written side.
+2. **Links.** Patches that touch attract each other, less when they are not coplanar. Patches at the rim of a hole also link across gaps of up to 32 voxels when they lie in one plane. A link loses weight when the distance to the sheets in front and behind changes suddenly, which is what happens when a trace jumps to its neighbour.
+3. **Conflicts.** From every patch we walk along the normal through up to six facing sheets. Two patches met this way belong to one sheet only if that sheet has turned in between. We add up the rotation of the normal along the walk and forbid a join at that relative turn. This replaces the axis: a spiral can close on itself after 360°, and two neighbours in a flat stack never can.
+4. **Joining.** Links and conflicts are contracted greedily, strongest first. Every pair of pieces keeps separate sums for each relative turn. Slabs of 192 slices are solved on their own up to the strong joins, then all pieces of all slabs are joined together, with conflicts counted twice.
+5. **Flattening.** Every sheet is unrolled by least squares on its links, first the angle of the vertical, then the positions, with a few rounds of rigid correction. The grid follows the patches and stops 12 voxels after the last one. Folded cells and crossings are dropped.
+
+Nothing is fitted to the scroll at hand. All constants are in the code and were set on two slabs of PHerc. 500P2, z 4992 to 5375.
+
+LIMITS
+
+## Credits
+
+The surface network is [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/tree/6082f4f13c2c7aee7c3f3815cb5cfb3a5e6c1b48) by stephen-side, MIT, built on the DINOvol backbone of the Vesuvius Challenge team. We use its crest and signed distance as they are and replace its tracing and stitching. CT and reference meshes come from the Vesuvius Challenge open data.

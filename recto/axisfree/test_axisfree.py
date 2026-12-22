@@ -7,10 +7,11 @@ from pathlib import Path
 import numpy as np
 
 from recto.axisfree.__main__ import run
+from recto.axisfree.field import Field
 from recto.axisfree.flatten import clean, flatten
 from recto.axisfree.graph import turning
 from recto.axisfree.native import contract
-from recto.axisfree.score import score
+from recto.axisfree.score import match, score
 from recto.axisfree.tifxyz import area, read, write
 
 
@@ -39,7 +40,7 @@ class AxisFree(unittest.TestCase):
         """Six windings over two slabs come out as one sheet with the right turns, area and flat metric."""
         pitch, shape = 14, (384, 230, 230)
         with tempfile.TemporaryDirectory() as folder:
-            sheets = run([tile(folder, roll(shape, pitch))])
+            sheets = run(Field([tile(folder, roll(shape, pitch))]))
         p = sheets.patches
         main = sheets.label == 0
         self.assertGreater(p.size[main].sum() / p.size.sum(), 0.95)
@@ -64,7 +65,7 @@ class AxisFree(unittest.TestCase):
         d = y[None] - height[:, None, :]
         closest = np.take_along_axis(d, abs(d).argmin(0)[None], 0)[0]
         with tempfile.TemporaryDirectory() as folder:
-            sheets = run([tile(folder, np.broadcast_to(closest, shape))])
+            sheets = run(Field([tile(folder, np.broadcast_to(closest, shape))]))
         p = sheets.patches
         px, py = p.point[:, 2] - 700, p.point[:, 1] - 500
         true = abs(py - height[:, np.clip(px.round().astype(int), 0, shape[2] - 1)]).argmin(0)
@@ -72,6 +73,17 @@ class AxisFree(unittest.TestCase):
             size = np.bincount(sheets.label[true == k], p.size[true == k])
             self.assertGreater(size.max() / size.sum(), 0.9)
             self.assertGreater((true[sheets.label == size.argmax()] == k).mean(), 0.98)
+
+    def test_brightness_separates_air(self):
+        ct = np.full((8, 8, 8), 40, np.uint8)
+        ct[:, 4:] = 100
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "field.npz"
+            empty = np.zeros((32, 32, 32), np.uint8)
+            np.savez(path, origin_zyx=np.array([10, 20, 30]), crest=empty, s_recto=empty, ct4=ct)
+            value, air = Field([path]).brightness(np.array([[12.0, 21, 31], [12, 40, 31]]))
+        self.assertEqual(value.tolist(), [40, 100])
+        self.assertTrue(40 <= air < 100)
 
     def test_conflict_blocks_drifted_turns(self):
         """A conflict must stop a join even when its turn falls in another bin than the links."""
@@ -116,12 +128,27 @@ class AxisFree(unittest.TestCase):
 
     def test_score_counts_a_switch(self):
         """A surface that moves to the next winding halfway has half of its matches wrong."""
-        x = np.arange(100.0)
-        reference = np.r_[np.c_[x, x * 0, x * 0, x * 0 + 1], np.c_[x, x * 0 + 20, x * 0, x * 0 + 2]]
-        points = np.c_[x, np.where(x < 50, 0, 20), x * 0]
-        result = score(points, np.zeros(100, int), np.zeros(100), reference)
-        self.assertAlmostEqual(result["within4"], 0.5, delta=0.05)
-        self.assertAlmostEqual(result["wrong"], 0.5, delta=0.05)
+        winding, sheet = np.repeat([1, 2], 50), np.zeros(100, int)
+        result = score(np.r_[np.zeros(75), np.full(25, 3.0)], sheet, np.zeros(100), winding)
+        self.assertEqual((result["within2"], result["within4"], result["wrong"]), (0.75, 1, 0.5))
+        self.assertEqual(score(np.zeros(100), np.repeat([0, 1], 50), np.zeros(100), winding)["wrong"], 0)
+
+    def test_score_follows_the_turns(self):
+        """One surface over two and a half turns of a spiral is right on every winding."""
+        t = np.linspace(0, 5 * np.pi, 400)
+        r = 60 + 5 * t
+        z = np.arange(5) * 6.0
+        grid = np.stack(np.broadcast_arrays(z[:, None], r * np.sin(t), r * np.cos(t)), -1) + 500
+        winding = np.broadcast_to(np.floor((t - 1) / (2 * np.pi)), grid.shape[:2]).ravel()
+        reference = np.c_[grid[..., ::-1].reshape(-1, 3), winding]
+        reference[:, 2] += 1
+        for face in (grid, grid[::-1]):  # facing inward and outward
+            with tempfile.TemporaryDirectory() as folder:
+                write(Path(folder) / "a.tifxyz", face, np.ones(face.shape[:2]), 6)
+                distance, sheet, turn = match(folder, reference)
+            self.assertTrue((distance <= 1.001).all())
+            self.assertLess(score(distance, sheet, turn, winding)["wrong"], 0.04)
+            self.assertGreater(score(distance, sheet, 0 * turn, winding)["wrong"], 0.5)
 
 
 if __name__ == "__main__":

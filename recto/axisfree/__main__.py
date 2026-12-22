@@ -26,9 +26,8 @@ def one_slab(job):
     return solve_slab(p) if len(p) else None
 
 
-def run(paths, level=0.4, workers=1):
+def run(field, level=0.4, workers=1):
     """Sheets over all tiles. Slabs of 192 slices are solved one by one, then joined."""
-    field = Field(paths)
     library()
     starts = range(field.low[0], field.high[0], SLAB)
     jobs = [(field, z, min(z + SLAB, field.high[0]), level) for z in starts]
@@ -56,13 +55,20 @@ def main():
     if a.out.exists():
         raise SystemExit(f"{a.out} exists")
     start = time.time()
-    sheets = run(a.tiles, a.level, a.workers)
+    field = Field(a.tiles)
+    sheets = run(field, a.level, a.workers)
     print(f"{len(sheets.label)} patches in {sheets.label.max() + 1} sheets, {time.time() - start:.0f} s", flush=True)
 
     unit = (a.microns * 1e-4) ** 2
     size = np.bincount(sheets.label, sheets.patches.size) * unit
+    wanted, light = size >= a.smallest, field.brightness(sheets.patches.point)
+    if light:
+        value, air = light
+        mean = np.bincount(sheets.label, sheets.patches.size * value) / np.bincount(sheets.label, sheets.patches.size)
+        print(f"{(wanted & (mean <= air)).sum()} sheets in air left out (CT below {air})")
+        wanted &= mean > air
     rows = []
-    for k in np.flatnonzero(size >= a.smallest):
+    for k in np.flatnonzero(wanted):
         flat = flatten(sheets, k, a.step)
         if flat is None:
             continue

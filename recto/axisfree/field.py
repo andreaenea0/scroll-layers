@@ -6,7 +6,10 @@ import numpy as np
 
 
 class Field:
-    """Tiles are .npz files with origin_zyx, crest (probability * 255) and s_recto ((value - 128) / 25 voxels)."""
+    """Tiles are .npz files with origin_zyx, crest (probability * 255) and s_recto ((value - 128) / 25 voxels).
+
+    An optional array ct4 holds the CT averaged over 4 x 4 x 4 voxels, from the same origin.
+    """
 
     def __init__(self, paths):
         self.tiles = []
@@ -42,6 +45,25 @@ class Field:
                 recto[here] = np.where(better, f["s_recto"][rows], recto[here])
             depth[here] = np.maximum(depth[here], mine)
         return crest, recto
+
+    def brightness(self, points):
+        """CT at every point and the level between air and papyrus (Otsu), or None if a tile has no ct4."""
+        value, count = np.full(len(points), np.nan), np.zeros(256)
+        for path, low, high in self.tiles:
+            with np.load(path) as f:
+                if "ct4" not in f:
+                    return None
+                ct = f["ct4"]
+            count += np.bincount(ct.ravel(), minlength=256)
+            here = ((points >= low) & (points < high)).all(1)
+            cell = np.minimum(((points[here] - low) // 4).astype(int), np.array(ct.shape) - 1)
+            value[here] = ct[tuple(cell.T)]
+        count[0] = 0  # outside the scan
+        level = np.arange(256)
+        below, mass = np.cumsum(count), np.cumsum(count * level)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            split = (mass[-1] * below - mass * below[-1]) ** 2 / (below * (below[-1] - below))
+        return value, int(np.nanargmax(split))
 
 
 def _shape(archive, name):
