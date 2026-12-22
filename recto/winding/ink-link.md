@@ -18,3 +18,32 @@ Use the [same normal-ray evaluation and per-scroll averages](ink-box.md#test) at
 For a **gain over independent selection**, require a higher equal-scroll mean adjusted AP, higher equal-scroll mean positive coverage, improvement in AP on at least two scrolls and fewer severe cases overall. To attribute the result to combining ink with overlap, also require higher mean AP than both graph controls. We will report negative outcomes. A joined single-grid export needs a separate evaluation.
 
 [Credits and data](../../DATA_SOURCES.md) · [Code for generating the requests](ink_box_testbed.py). Original code MIT. Data and derived measurements CC BY-NC 4.0.
+
+## Try a group of boxes
+
+Use the [Ink Box installation](ink-box.md#try-the-coarse-search). For example these are the three 9B requests. Run the searches once. Use output directories outside the cache.
+
+```sh
+python3 -m recto.winding.ink_box PHerc0009B a --cell 125 64 62 --cache cache --fetch
+python3 -m recto.winding.ink_box PHerc0009B b --cell 124 66 65 --cache cache --fetch
+python3 -m recto.winding.ink_box PHerc0009B c --cell 122 65 62 --cache cache --fetch
+python3 -m recto.winding.ink_link group a b c
+```
+
+The last step needs only the local proposal folders. A layer in a disconnected box is chosen by its own ink score. Run on small groups of nearby locations. An exact solve can be expensive in densely overlapping groups. The solver stops if an intermediate table would exceed six million entries.
+
+Inspect `group/box-0/surface.tifxyz` over the scan in VC3D together with `group/box-1/surface.tifxyz` and `group/box-2/surface.tifxyz`. The output includes an ink score and a validity mask for each grid. `group/selection.json` records offsets under all rules, the edges and how closely each pair agrees. Check winding identity in the CT near every seam. An empty box exports only its selection record. The outputs remain separate, editable grids.
+
+## Reproduce the comparison
+
+Keep the output of the [17-box test](ink-box.md#reproduce-the-17-locations) under `all-boxes` with the same environment, input cache and compiled ray scorer.
+
+```sh
+python3 -m unittest recto.winding.test_link
+for name in PHerc0009B PHerc0841 PHerc0500P2
+do
+    python3 -m recto.winding.ink_link_testbed "$name" all-boxes "$name-linked" --cache cache
+done
+```
+
+The [solver](ink_link.py) runs without the annotations. The [testbed](ink_link_testbed.py) reopens the reference after selecting and exporting the grids. The unit tests include exhaustive comparisons on small random graphs and checks for holes, disconnected locations and empty candidate lists.
