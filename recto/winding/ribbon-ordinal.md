@@ -90,6 +90,21 @@ Line 2 increased from 15 to 20 of 22 pairs. Line 3 fell from 24 to 23 of 26. The
 
 Each ordinal center rank missed the best 5%, and the joint rank missed 1%. The search knows the set of signs, including repetitions, in each line. These tests give no transcription and no evidence for a new letter.
 
+### Lower rectangle, lines 6 and 7
+
+**The known-center test passed.** Reconstructing the surface from five simulated marks missed its separate 70% geometry target. The measured ink on that estimate still gave 78 correct assignments out of 97, 80.4%, including 13 of 15 among the six signs also credited to Koenders. The judge picked 4 of 15 first out of 24. It needed at least four. These are [all results and sample counts](ribbon-ordinal-lower-signs.json) for the [fixed test](https://github.com/andreaenea0/scroll-layers/blob/5f58066a633494e4e4ef272d8435880e022352bf/recto/winding/ribbon-ordinal.md#fixed-downstream-question).
+
+| View | Correct pairs of 97 | Line 6 of 27 | Line 7 of 20 | Confirmed pairs of 15 | First of 24, all / confirmed | Permutation p |
+|---|---:|---:|---:|---:|---:|---:|
+| Center | 78 | 23 | 17 | 13 | 4 / 2 | 0.0030 |
+| −12 voxels | 54 | 14 | 12 | 6 | 3 / 1 | 0.3307 |
+| +12 voxels | 60 | 17 | 11 | 11 | 1 / 1 | 0.1640 |
+| Constant | 48.5 | 13.5 | 10 | 7.5 | 1 / 1 | 1 |
+
+All fifteen 352 × 352 windows fit. We sampled all 3,811,834 requested chart positions from 444 native CT blocks in 960 Argus calls. The centered view won the three-way comparison on 8 signs, the −12 control on 3, and the +12 control on 4. Total pair counts include between-line comparisons. A tie earns half a point. The pairs reuse the same 15 signs. The one-sided permutation test shuffles labels among signs 10,000 times and includes the observed assignment.
+
+The five simulated marks locate a sheet. Scoring still uses the two published lines and the reference position of every sign. No box size is used to size a window. The evaluator is frozen, but visual annotation involved other ink maps from this scan. This measures association with known shapes in a second part of one scroll. It cannot establish independent transcription.
+
 ### Run the two reading tests
 
 After both geometry tests, follow the [full CT setup](ribbon-order.md#how-to-complete-the-scan) with separate caches and outputs. The order search uses the exact same locations as the original test. The `scan-ordinal` option changes only the accepted graph digest. The lower chart has its own CT footprint.
