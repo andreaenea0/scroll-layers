@@ -1,5 +1,7 @@
 # Geometric reach at 104 existing ink strokes
 
+[HercuLabels corrected four input files](https://github.com/dreamskid/herculabels/commit/051174c4b1c7f9b4cf33deff6b9d87c002763bdc) after this run. They affect 55 of 104 windows. The [49-window sensitivity analysis](disk-revision.md) excludes those files.
+
 [Fixed plan before scoring](https://github.com/andreaenea0/scroll-layers/blob/b671b7a1714e1d4e1dbdc1a5c423058fef9896f7/recto/winding/strokes-plan.md) · [Every stroke](strokes.csv) · [Reproduce](strokes-plan.md#run) · [Run the tool](disk.md) · [Original annotations and terms](strokes-plan.md#sources)
 
 Starting from one nearby point on unmarked papyrus, **Scroll Layers Disk reached 55.35% of the annotated positions within two voxels per stroke, versus 42.68% for Vesuvius Seed Surface**. The pre-specified difference is 12.66 percentage points before rounding. Each positive stroke counts equally. The improvement held in both groups, with a large increase in hits far from the reference as well.

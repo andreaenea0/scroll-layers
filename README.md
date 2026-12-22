@@ -100,6 +100,8 @@ Open `demo/review.tifxyz` as a separate segment on volume `20250728140407`. Step
 
 ## Does the extra surface help a reader?
 
+**Reference update.** HercuLabels replaced four files used in the original test below. [Excluding all 55 affected windows](recto/winding/disk-revision.md) leaves 49 on three scrolls. The primary score is 51.07% for Disk versus 39.02% for Seed Surface. Distant mesh hits also increase, from 2 to 534. The revised labels still need a new run.
+
 We started at the same non-ink XYZ in [Vesuvius Seed Surface](https://github.com/guge1930702070-ui/vesuvius-seed-surface) and Scroll Layers Disk. We used the same public M7 input, raw CT, frozen Reader V4 and labels. Across 104 windows on **five scrolls**, Disk supplied predictions at 9,137 of 9,437 ink positions, up from 6,355. The [primary score fixed before evaluation](recto/winding/disk-reader-plan.md) gives missed ink zero credit.
 
 | Mean per window | Seed Surface | Disk | Disk wins / ties / losses |

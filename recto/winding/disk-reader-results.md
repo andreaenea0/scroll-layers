@@ -1,5 +1,7 @@
 # Can a reader use more of the ink near one seed?
 
+[HercuLabels corrected four input files](https://github.com/dreamskid/herculabels/commit/051174c4b1c7f9b4cf33deff6b9d87c002763bdc) after this run. They affect 55 of 104 windows. The [49-window sensitivity analysis](disk-revision.md) excludes those files.
+
 [Protocol fixed before scoring](https://github.com/andreaenea0/scroll-layers/blob/729a214f773faf7c9d18991e8510fdd4092708ac/recto/winding/disk-reader-plan.md) · [104 paired windows](disk-reader.csv) · [Trace and score](disk_reader.py) · [Summarize](disk_report.py) · [Sample a disk](disk-reader-plan.md#get-a-ct-stack)
 
 **Starting from one non-ink XYZ, Disk supplied a Reader V4 score at 9,137 of 9,437 labeled ink positions. Vesuvius Seed Surface supplied 6,355.** Using the same frozen reader on the matching CT, the mean score that gives missed positives zero credit rose from **38.19% to 50.28%**. Disk won 70 windows, tied three and lost 31. It cleared both criteria set in advance. The mean rose on each of five scrolls. PHerc. 139 contributes only two windows.
