@@ -99,10 +99,13 @@ A step goes from a patch along its normal to the next sheet outward. It is judge
 | Trust at least | mega1 kept | mega1 right | without gaps | mega2 kept | mega2 right | without gaps |
 |---|---:|---:|---:|---:|---:|---:|
 | no limit | 100% | .903 | .925 | 100% | .927 | .971 |
+| no limit, facing the same way | 94.7% | .939 | .964 | 98.3% | .936 | .981 |
 | .80 | 89.5% | .951 | .978 | 96.3% | .943 | .989 |
 | .90 | 85.9% | .955 | .983 | 93.8% | .944 | .991 |
 | **.95** | 73.7% | **.958** | **.985** | 87.3% | **.944** | **.992** |
 | .98 | 28.0% | .967 | .986 | 44.9% | .944 | .995 |
+
+We added the row *facing the same way* after this reading. The recto side of every sheet faces the centre, so two sheets that face each other cannot be a step. The first version of the code left that to the trust. That was enough here, where 168 of 665,944 trusted steps had two such sheets, and not on another scroll, where whole chains went to and fro between two sheets. Such steps are now left out before the trust. The other rows are as we first read them; the change moves none by more than .002.
 
 *Without gaps* leaves out the pairs 41/42, 45/46/47 and 49/51, where the public numbers of this region coincide or skip one. We had listed them before this test, but our own numbering on mega2 is what led us to them, see above. Read the columns side by side.
 

@@ -137,6 +137,23 @@ class AxisFree(unittest.TestCase):
         self.assertTrue(seen.all())
         self.assertEqual((len(found), len(set(found))), (6, 6))
 
+    def test_sheets_that_face_each_other_are_no_step(self):
+        """Half of a stack faces the other way. No step goes to and fro between the two sheets in the middle."""
+        shape = (200, 72, 100)
+        distance = (np.arange(shape[1]) % 18) - 9.0
+        distance = np.broadcast_to(np.where(np.arange(shape[1]) < 36, -distance, distance)[:, None], shape)
+        with tempfile.TemporaryDirectory() as folder:
+            field = Field([tile(folder, distance)])
+            sheets = run(field)
+            number, _ = windings(sheets)
+            outward, _ = steps(sheets, number, field)
+        normal, behind = sheets.patches.normal, sheets.patches.facing[:, 0]
+        met = np.flatnonzero(behind >= 0)
+        against = met[np.einsum("ij,ij->i", normal[met], normal[behind[met]]) < 0]
+        self.assertGreater(len(against), 100)
+        self.assertTrue((outward[against] < 0).all())
+        self.assertGreater((outward >= 0).sum(), 100)
+
     def test_coarser_level_gives_level_zero_positions(self):
         """The same stack as level 0 and as a level 4 times coarser: same windings, positions at the same place."""
         self.assertEqual(pyramid_scale((33592, 15761, 15761), (8398, 3941, 3941)), 4)

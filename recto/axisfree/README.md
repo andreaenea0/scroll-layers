@@ -35,11 +35,12 @@ The spiral fit unrolls a scroll as a whole. It needs to know which points lie on
 
 `vc_object_ingest` of the spiral fit reads them and the surfaces with `--derive-uuids`. Give every region a UUID namespace of its own, because the names start again in each. The fit itself still needs an umbilicus and the outward sense of the scroll. **We have not yet shown that these constraints improve a fit.** That test is under way.
 
-The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. Fitted on one of the two scrolls it also holds on the other. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. 81% of them had a trust of 0.95 or more. The plain rule beside it takes every next crest for the next winding:
+The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. Fitted on one of the two scrolls it also holds on the other. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. 81% of them had a trust of 0.95 or more. Two plain rules stand beside it. One takes every next crest for the next winding, the other only if its sheet faces the same way:
 
 | Steps that match the public numbers | mega1 | mega2 | mega1, known gaps left out | mega2, known gaps left out |
 |---|---:|---:|---:|---:|
 | every next crest | 90.3% | 92.7% | 92.5% | 97.1% |
+| every next crest that faces the same way | 93.9% | 93.6% | 96.4% | 98.1% |
 | **trust 0.95 or more** | **95.8%** | **94.4%** | **98.5%** | **99.2%** |
 
 The known gaps are pairs of public windings that coincide or skip a number. Many of the remaining disagreements are not ours either. We drew 104 of them from four regions together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
