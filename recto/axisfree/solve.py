@@ -45,7 +45,7 @@ def _merge(u, v, turn, weight):
     """Sum the edges between the same two pieces, keeping half-turn bins apart."""
     swap = u > v
     u, v, turn = np.where(swap, v, u), np.where(swap, u, v), np.where(swap, -turn, turn)
-    bins = np.round(turn / np.pi).astype(np.int64) + 64
+    bins = np.clip(np.round(turn / np.pi) + 64, 0, 127).astype(np.int64)
     key = u.astype(np.int64) << 38 | v.astype(np.int64) << 7 | bins
     _, first, which = np.unique(key, return_index=True, return_inverse=True)
     size = np.bincount(which, abs(weight)) + 1e-9

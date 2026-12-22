@@ -49,7 +49,7 @@ class Field:
         return crest, recto, origin
 
     def brightness(self, points):
-        """CT at every point and the level between air and papyrus (Otsu), or None if a tile has no ct4."""
+        """CT at every point and the level between air and papyrus (Otsu). None if a tile has no ct4 or all of it is alike."""
         value, count = np.full(len(points), np.nan), np.zeros(256)
         for path, low, high in self.tiles:
             with np.load(path) as f:
@@ -63,9 +63,11 @@ class Field:
         count[0] = 0  # outside the scan
         level = np.arange(256)
         below, mass = np.cumsum(count), np.cumsum(count * level)
-        with np.errstate(divide="ignore", invalid="ignore"):
-            split = (mass[-1] * below - mass * below[-1]) ** 2 / (below * (below[-1] - below))
-        return value, int(np.nanargmax(split))
+        both = below * (below[-1] - below)
+        if not both.any():
+            return None
+        split = (mass[-1] * below - mass * below[-1]) ** 2 / np.maximum(both, 1)
+        return value, int(split.argmax())
 
 
 def _header(f):

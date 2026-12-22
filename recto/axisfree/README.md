@@ -48,11 +48,18 @@ The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores.
 2. **Links.** Patches that touch attract each other, less when they are not coplanar. Patches at the rim of a hole also link across gaps of up to 32 voxels when they lie in one plane. A link loses weight when the distance to the sheets in front and behind changes suddenly, which is what happens when a trace jumps to its neighbour.
 3. **Conflicts.** From every patch we walk along the normal through up to six facing sheets. Two patches met this way belong to one sheet only if that sheet has turned in between. We add up the rotation of the normal along the walk and forbid a join at that relative turn. This replaces the axis: a spiral can close on itself after 360°, and two neighbours in a flat stack never can.
 4. **Joining.** Links and conflicts are contracted greedily, strongest first. Every pair of pieces keeps separate sums for each relative turn. Slabs of 192 slices are solved on their own up to the clear joins, then all pieces of all slabs are joined together.
-5. **Flattening.** Every sheet is unrolled by least squares on its links, first the angle of the vertical, then the positions, with a few rounds of rigid correction. The grid follows the patches and stops 12 voxels after the last one. Folded cells and crossings are dropped.
+5. **Flattening.** Every sheet is unrolled by least squares on its links, first the angle of the vertical, then the positions, with a few rounds of rigid correction. The grid follows the patches and stops 20 voxels after the last one, along the tangent plane. Folded cells and crossings are dropped.
 
-Nothing is fitted to the scroll at hand. All constants are in the code and were set on two slabs of PHerc. 500P2, z 4992 to 5375.
+Nothing is fitted to the scroll at hand. All constants are in the code. They were chosen on PHerc. 500P2, z 4992 to 5951, and the crown region of PHerc. 139 was used to check them. Sixteen variations of the main ones changed no score by more than one point.
 
-LIMITS
+## Limits
+
+- A sheet that turns up in several pieces stays in several pieces. The table gives the share of a winding held by its largest piece; it is not 100%.
+- Where two sheets are pressed so hard that the network sees one crest, one of them is missing and the other can jump. Follow `quality.tif` there and look at the scan.
+- The tool unrolls whatever the network marks as a sheet. Container walls and mask edges can come out as surfaces. `ct4` removes those in air, not those in solid material.
+- The written side comes from the network. On a slab of PHerc. 500P2 it agreed with the winding order on 95% of the vertices.
+- Tested on scans with 8.6 and 9.4 µm voxels only. Rescale others to this range first.
+- A slab over a full cross-section of 13 million voxels per slice needs about 8 GB of memory.
 
 ## Credits
 

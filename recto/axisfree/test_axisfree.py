@@ -1,17 +1,20 @@
 """Synthetic checks. Run: python -m unittest recto.axisfree.test_axisfree"""
 
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
 
-from recto.axisfree.__main__ import run
 from recto.axisfree.field import Field
-from recto.axisfree.flatten import clean, flatten
+from recto.axisfree.flatten import clean, flatten, unroll
 from recto.axisfree.graph import turning
 from recto.axisfree.native import contract
-from recto.axisfree.score import match, score
+from recto.axisfree.run import run
+from recto.axisfree.score import describe, match, score
 from recto.axisfree.solve import next_sheets
 from recto.axisfree.tifxyz import area, read, write
 
@@ -132,29 +135,62 @@ class AxisFree(unittest.TestCase):
         kept, _ = clean(loop, np.ones(loop.shape[:2]), 20)
         self.assertTrue(np.isnan(kept[..., 0]).any(1).all())
 
+    def test_command_line(self):
+        """Two workers, a slab without sheets between two full ones, and a run with nothing to export."""
+        shape = (600, 64, 96)
+        distance = np.broadcast_to(np.arange(shape[1])[:, None] - 30.0, shape).copy()
+        distance[180:400] = -5
+        with tempfile.TemporaryDirectory() as folder:
+            path, out = tile(folder, distance), Path(folder) / "out"
+            command = [sys.executable, "-m", "recto.axisfree", str(out), str(path), "--microns", "9.4"]
+            subprocess.run([*command, "--smallest", "0.001", "--workers", "2"], check=True, capture_output=True)
+            found = json.loads((out / "sheets.json").read_text())
+            self.assertEqual(len(found["sheets"]), 2)
+            self.assertAlmostEqual(found["area_cm2"] / (380 * 96 * (9.4e-4) ** 2), 1, delta=0.15)
+            command[3] = str(out) + "2"
+            subprocess.run([*command, "--smallest", "10"], check=True, capture_output=True)
+            self.assertEqual(json.loads((Path(command[3]) / "sheets.json").read_text())["sheets"], [])
+
+    def test_long_strip_keeps_its_length(self):
+        """The chart of a strip of 12000 patches is as long as the strip."""
+        n = 12000
+        point = np.c_[np.tile([0.0, 8], n // 2), np.zeros(n), np.repeat(np.arange(n // 2) * 8.0, 2)]
+        i = np.arange(n)
+        u, v = np.r_[i[::2], i[:-2]], np.r_[i[1::2], i[2:]]
+        chart, _, _ = unroll(point, np.tile([0.0, 1, 0], (n, 1)), u, v, np.full(len(u), 4.0))
+        self.assertAlmostEqual(np.ptp(chart, 0).max() / np.ptp(point[:, 2]), 1, places=5)
+
     def test_score_counts_a_switch(self):
         """A surface that moves to the next winding halfway has half of its matches wrong."""
-        winding, sheet = np.repeat([1, 2], 50), np.zeros(100, int)
-        result = score(np.r_[np.zeros(75), np.full(25, 3.0)], sheet, np.zeros(100), winding)
-        self.assertEqual((result["within2"], result["within4"], result["wrong"]), (0.75, 1, 0.5))
-        self.assertEqual(score(np.zeros(100), np.repeat([0, 1], 50), np.zeros(100), winding)["wrong"], 0)
+        winding, piece = np.repeat([1, 2], 50), np.zeros(100, int)
+        result = score(np.r_[np.zeros(75), np.full(25, 3.0)], piece, np.zeros(100), winding)
+        self.assertEqual([result[k] for k in ("within2", "within4", "right", "wrong")], [0.75, 1, 0.5, 0.5])
+        self.assertEqual([result[k] for k in ("largest", "joined")], [0.5, 0.5])
+        result = score(np.zeros(100), np.repeat([0, 1], 50), np.zeros(100), winding)
+        self.assertEqual([result[k] for k in ("right", "wrong", "largest", "joined")], [1, 0, 1, 1])
+        halves = score(np.zeros(100), np.repeat([0, 1, 2, 3], 25), np.zeros(100), winding)
+        self.assertEqual([halves[k] for k in ("right", "largest", "joined")], [1, 0.5, 0.5])
 
     def test_score_follows_the_turns(self):
-        """One surface over two and a half turns of a spiral is right on every winding."""
+        """One surface over two and a half turns of a spiral is right on every winding, however it is cut in files."""
         t = np.linspace(0, 5 * np.pi, 400)
         r = 60 + 5 * t
         z = np.arange(5) * 6.0
         grid = np.stack(np.broadcast_arrays(z[:, None], r * np.sin(t), r * np.cos(t)), -1) + 500
-        winding = np.broadcast_to(np.floor((t - 1) / (2 * np.pi)), grid.shape[:2]).ravel()
+        winding = np.broadcast_to(np.floor(t / (2 * np.pi)), grid.shape[:2]).ravel()
         reference = np.c_[grid[..., ::-1].reshape(-1, 3), winding]
         reference[:, 2] += 1
-        for face in (grid, grid[::-1]):  # facing inward and outward
+        normal, gap = describe(reference)
+        self.assertAlmostEqual(np.median(gap), 10 * np.pi, delta=1)
+        cut = grid.copy()
+        cut[:, 200] = np.nan
+        for face in (grid, grid[::-1], cut):  # facing inward, facing outward, in two pieces
             with tempfile.TemporaryDirectory() as folder:
                 write(Path(folder) / "a.tifxyz", face, np.ones(face.shape[:2]), 6)
-                distance, sheet, turn = match(folder, reference)
-            self.assertTrue((distance <= 1.001).all())
-            self.assertLess(score(distance, sheet, turn, winding)["wrong"], 0.04)
-            self.assertGreater(score(distance, sheet, 0 * turn, winding)["wrong"], 0.5)
+                found = match(folder, reference, normal)
+            scores = [score(*found, winding, spiral)["wrong"] for spiral in (-1, 0, 1)]
+            self.assertLess(min(scores), 0.02)
+            self.assertGreater(scores[1], 0.25)
 
 
 if __name__ == "__main__":

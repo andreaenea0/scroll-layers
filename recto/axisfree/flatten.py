@@ -9,7 +9,7 @@ from scipy.spatial import Delaunay, cKDTree
 
 def _system(n, u, v, w):
     lap = coo_matrix((np.r_[w, w, -w, -w], (np.r_[u, v, u, v], np.r_[u, v, v, u])), (n, n))
-    return splu((lap + diags(np.r_[1.0, np.full(n - 1, 1e-9)])).tocsc())
+    return splu((lap + diags(np.r_[1.0, np.zeros(n - 1)])).tocsc())
 
 
 def _divergence(n, u, v, flow):
