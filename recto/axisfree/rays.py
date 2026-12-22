@@ -11,6 +11,7 @@ the start and one at the end."""
 
 import argparse
 import hashlib
+import itertools
 import json
 from pathlib import Path
 
@@ -26,7 +27,8 @@ SHORTEST, LONGEST, EACH = 3, 15, 2  # windings of a pair, as the fitter draws th
 def paths(point, normal, label, turn, outward, trust):
     """Row k holds, for every start, the patch k windings outward, or -1 where the path has ended.
 
-    The second result says how far the path has turned round the scroll by then, in turns. The normals tell."""
+    The second result says how far the path has turned round the scroll by then, in turns. The normals tell. A path
+    that meets a sheet again has to find it gone round as often as the path has counted. If not, it is left out."""
     ok = (outward >= 0) & (trust >= TRUSTED)
     onward, angle = np.where(ok, outward, -1), np.arctan2(normal[:, 1], normal[:, 2]) / (2 * np.pi)
     need, have = np.flatnonzero(~ok), np.flatnonzero(ok)
@@ -42,9 +44,13 @@ def paths(point, normal, label, turn, outward, trust):
     turned = [np.zeros(len(rows[0]))]
     for _ in range(LONGEST):
         rows.append(np.where(rows[-1] >= 0, onward[rows[-1]], -1))
-        turn = angle[rows[-1]] - angle[rows[-2]]
-        turned.append(turned[-1] + turn - np.round(turn))
-    return np.array(rows), np.array(turned)
+        more = angle[rows[-1]] - angle[rows[-2]]
+        turned.append(turned[-1] + more - np.round(more))
+    rows, sound = np.array(rows), np.ones(len(rows[0]), bool)
+    for i, j in itertools.combinations(range(len(rows)), 2):
+        again = (rows[j] >= 0) & (label[rows[i]] == label[rows[j]])
+        sound &= ~(again & (np.abs(np.abs(turn[rows[j]] - turn[rows[i]]) - (j - i)) >= 0.5))
+    return rows[:, sound], np.array(turned)[:, sound]
 
 
 def pairs(rows, turned, seed=0):

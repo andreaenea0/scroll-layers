@@ -53,6 +53,16 @@ class LongCounts(unittest.TestCase):
         self.assertEqual(lone, [-1])  # another winding of the same sheet
         self.assertEqual(sorted(map(tuple, pairs(rows, turned))), [(0, 4, 3)])
 
+    def test_a_path_that_contradicts_a_sheet(self):
+        """0 to 3 lead round in a ring. 4 to 7 count three windings, but the sheet of 4 and 7 has gone round once."""
+        point = np.stack([np.zeros(12), np.zeros(12), 1000.0 * np.arange(12)], 1)
+        label, turn = np.array([0, 1, 2, 3, 4, 5, 6, 4, 8, 9, 10, 8]), np.zeros(12)
+        turn[7], turn[11] = 1, 3
+        outward = np.array([1, 2, 3, 0, 5, 6, 7, -1, 9, 10, 11, -1])
+        rows, _ = paths(point, np.tile([0.0, 0, 1], (12, 1)), label, turn, outward, np.ones(12))
+        long = rows[:, (rows >= 0).sum(0) > 3]
+        self.assertEqual(long[:4].T.tolist(), [[8, 9, 10, 11]])
+
     def test_what_the_fitter_can_use(self):
         centre = np.array([[0, 0, 0], [100, 0, 0.0]])
         start = np.array([[5, 0, 50], [5, 0, 80], [5, 0, 50], [5, 0, 10.0]])
