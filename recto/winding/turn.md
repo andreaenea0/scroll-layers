@@ -58,6 +58,8 @@ Ten marks | 0.81180 / 0.79157 | 0.66306 / 0.65359 | 0.48026 / 0.46919
 
 The S43 overall correlation is slightly lower with the two-mark pitch constraint than with ten marks. Argus shares a reader with the rendering. These tests establish neither new text nor human reading accuracy.
 
+[Project the marks to the middle plane](turn-mid.md) when the endpoint heights differ.
+
 ## Sensitivity
 
 Keep the rest of the reconstruction fixed. Shift the chosen center in X or Y, adjust pitch, or take the two endpoints at a different Z from the same reference columns. We use the original scoring center throughout, and score at least 40 voxels away from the actual guide.
