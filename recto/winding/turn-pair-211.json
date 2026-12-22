@@ -1,0 +1,1953 @@
+{
+  "thresholds_voxels": [
+    2,
+    4,
+    8
+  ],
+  "cases": [
+    {
+      "case": "bottom_to_top",
+      "n": 121468,
+      "away": {
+        "n": 121468,
+        "hits": [
+          75382,
+          100138,
+          109274
+        ],
+        "mae": 2.709420675896252,
+        "p95": 11.415382570591744
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          90302,
+          120444,
+          133735
+        ],
+        "mae": 2.884424745485487,
+        "p95": 11.51568955856485
+      },
+      "side": 1,
+      "pitch": 14,
+      "strength": 0.6676886081695557,
+      "max_mark_error": 0,
+      "area_voxels2": 2477149.977853775,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "nominal",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          82810,
+          107576,
+          117204
+        ],
+        "mae": 2.184407489491705,
+        "p95": 7.543884335406957
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          101730,
+          132117,
+          143370
+        ],
+        "mae": 2.143809103166776,
+        "p95": 7.369716235916237
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6826602220535278,
+      "max_mark_error": 0,
+      "area_voxels2": 2478629.041768551,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_0",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          48940,
+          90999,
+          114645
+        ],
+        "mae": 3.2352061029124424,
+        "p95": 8.963691509995483
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          59164,
+          110777,
+          140909
+        ],
+        "mae": 3.20008733252568,
+        "p95": 8.689349315625957
+      },
+      "side": 1,
+      "pitch": 16.5,
+      "strength": 0.6818317174911499,
+      "max_mark_error": 0.00015012671383374254,
+      "area_voxels2": 2485063.3832912445,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_1",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          49321,
+          91247,
+          114500
+        ],
+        "mae": 3.212663112951892,
+        "p95": 9.062079116717854
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          59752,
+          111372,
+          140787
+        ],
+        "mae": 3.173773943887586,
+        "p95": 8.761832048806436
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6811490654945374,
+      "max_mark_error": 0.00005688667124559288,
+      "area_voxels2": 2486271.1964240074,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_10",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          83198,
+          107935,
+          117365
+        ],
+        "mae": 2.139243910451926,
+        "p95": 7.494168505068274
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          102271,
+          132542,
+          143588
+        ],
+        "mae": 2.100435932532542,
+        "p95": 7.28666236225066
+      },
+      "side": 1,
+      "pitch": 17,
+      "strength": 0.685810387134552,
+      "max_mark_error": 0.00015914168943709228,
+      "area_voxels2": 2484048.6652145386,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_11",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          80615,
+          104776,
+          114566
+        ],
+        "mae": 2.455888617048662,
+        "p95": 9.912586292468134
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          98750,
+          128583,
+          140077
+        ],
+        "mae": 2.430541338639161,
+        "p95": 9.873276688472975
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6815974116325378,
+      "max_mark_error": 0.00014335745026983204,
+      "area_voxels2": 2473507.55804348,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_2",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          48955,
+          91184,
+          114529
+        ],
+        "mae": 3.242759764888763,
+        "p95": 9.228596868423574
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          59359,
+          111034,
+          140785
+        ],
+        "mae": 3.2036918373638996,
+        "p95": 8.903983263612322
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6852174401283264,
+      "max_mark_error": 0.00014249895275497693,
+      "area_voxels2": 2483899.155327797,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_3",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          83199,
+          107901,
+          117347
+        ],
+        "mae": 2.158595768858767,
+        "p95": 7.477507096676857
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          102264,
+          132484,
+          143536
+        ],
+        "mae": 2.1191629202792184,
+        "p95": 7.292177779311355
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6836165189743042,
+      "max_mark_error": 0.00016066935313574504,
+      "area_voxels2": 2479650.7499279976,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_4",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          82980,
+          107900,
+          117320
+        ],
+        "mae": 2.148550901772118,
+        "p95": 7.457901552267689
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          101941,
+          132544,
+          143542
+        ],
+        "mae": 2.1104001872253924,
+        "p95": 7.25932839124851
+      },
+      "side": 1,
+      "pitch": 17,
+      "strength": 0.6817600131034851,
+      "max_mark_error": 0.00014553513210557867,
+      "area_voxels2": 2481382.444979191,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_5",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          80939,
+          104789,
+          114660
+        ],
+        "mae": 2.4443084339773633,
+        "p95": 9.826971412431917
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          99186,
+          128570,
+          140195
+        ],
+        "mae": 2.4180627581532907,
+        "p95": 9.79320107559116
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6835354566574097,
+      "max_mark_error": 0.00015465300066352938,
+      "area_voxels2": 2472897.297165394,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_6",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          49579,
+          91728,
+          114855
+        ],
+        "mae": 3.1916517249427896,
+        "p95": 9.048658234373663
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          60146,
+          111808,
+          141139
+        ],
+        "mae": 3.1549409177102845,
+        "p95": 8.687960877785105
+      },
+      "side": 1,
+      "pitch": 17,
+      "strength": 0.6849461197853088,
+      "max_mark_error": 0.00014409127970793634,
+      "area_voxels2": 2483915.9133110046,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_7",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          83257,
+          107898,
+          117319
+        ],
+        "mae": 2.166021395531497,
+        "p95": 7.44893080746002
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          102254,
+          132413,
+          143489
+        ],
+        "mae": 2.127450092373342,
+        "p95": 7.285733634723487
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6815965175628662,
+      "max_mark_error": 0.00014170657777867746,
+      "area_voxels2": 2476702.39752388,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_8",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          48580,
+          90573,
+          114755
+        ],
+        "mae": 3.250510962479663,
+        "p95": 8.965178150322366
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          59075,
+          110264,
+          141008
+        ],
+        "mae": 3.212699293299718,
+        "p95": 8.67132390500676
+      },
+      "side": 1,
+      "pitch": 16.5,
+      "strength": 0.6784747242927551,
+      "max_mark_error": 0.00016010856597858947,
+      "area_voxels2": 2485426.709157467,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_2_9",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          80473,
+          104769,
+          114697
+        ],
+        "mae": 2.4472066875605014,
+        "p95": 9.765756924606812
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          98753,
+          128558,
+          140220
+        ],
+        "mae": 2.4196663698624485,
+        "p95": 9.738252959347001
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6827609539031982,
+      "max_mark_error": 0.00009422750918020029,
+      "area_voxels2": 2472574.9570355415,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_0",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          82089,
+          107248,
+          117293
+        ],
+        "mae": 2.1858000141235934,
+        "p95": 7.575268656264741
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          101015,
+          131786,
+          143479
+        ],
+        "mae": 2.1443151945408436,
+        "p95": 7.392275008068673
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6793698668479919,
+      "max_mark_error": 0.0001499239297118038,
+      "area_voxels2": 2485602.6393942833,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_1",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          83079,
+          107910,
+          117264
+        ],
+        "mae": 2.158373662588239,
+        "p95": 7.4791553617258835
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          102075,
+          132451,
+          143473
+        ],
+        "mae": 2.1203169755554834,
+        "p95": 7.2803241324142025
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.68267422914505,
+      "max_mark_error": 0.00014030822057975456,
+      "area_voxels2": 2480511.7720389366,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_10",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          83140,
+          107748,
+          117151
+        ],
+        "mae": 2.1754396345777494,
+        "p95": 7.587371468293368
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          102002,
+          132334,
+          143305
+        ],
+        "mae": 2.1376661387730076,
+        "p95": 7.408525849755636
+      },
+      "side": 1,
+      "pitch": 16.5,
+      "strength": 0.6842340230941772,
+      "max_mark_error": 0.00022617161994276103,
+      "area_voxels2": 2480622.990067482,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_11",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          83290,
+          107949,
+          117354
+        ],
+        "mae": 2.141295876759837,
+        "p95": 7.480889307501141
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          102351,
+          132560,
+          143575
+        ],
+        "mae": 2.1033928039228855,
+        "p95": 7.271191069404032
+      },
+      "side": 1,
+      "pitch": 17,
+      "strength": 0.6834346652030945,
+      "max_mark_error": 0.00014518401667373837,
+      "area_voxels2": 2481934.9419465065,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_2",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          49099,
+          92050,
+          115332
+        ],
+        "mae": 3.1916291480633823,
+        "p95": 8.759990070374467
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          59462,
+          112100,
+          141604
+        ],
+        "mae": 3.160652094217808,
+        "p95": 8.452174662033768
+      },
+      "side": 1,
+      "pitch": 16.5,
+      "strength": 0.684151291847229,
+      "max_mark_error": 0.00006840406513219932,
+      "area_voxels2": 2484305.588148594,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_3",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          80457,
+          104555,
+          114610
+        ],
+        "mae": 2.458764532808315,
+        "p95": 9.871764024660239
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          98437,
+          128272,
+          140126
+        ],
+        "mae": 2.4349303130957347,
+        "p95": 9.831230357178885
+      },
+      "side": 1,
+      "pitch": 14.5,
+      "strength": 0.6743553280830383,
+      "max_mark_error": 0.0001585007480571221,
+      "area_voxels2": 2476114.117652416,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_4",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          38553,
+          73072,
+          96290
+        ],
+        "mae": 4.926903587895757,
+        "p95": 14.880130963327105
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          46616,
+          89207,
+          118449
+        ],
+        "mae": 4.87426263214996,
+        "p95": 14.683109527945474
+      },
+      "side": 1,
+      "pitch": 17,
+      "strength": 0.6779384613037109,
+      "max_mark_error": 0.00016281609578072676,
+      "area_voxels2": 2492059.0956425667,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_5",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          82461,
+          107496,
+          117390
+        ],
+        "mae": 2.169504061613721,
+        "p95": 7.463338044185094
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          101410,
+          132060,
+          143589
+        ],
+        "mae": 2.1298719503959296,
+        "p95": 7.279627904170353
+      },
+      "side": 1,
+      "pitch": 17.5,
+      "strength": 0.6808544397354126,
+      "max_mark_error": 0.00006989404482737882,
+      "area_voxels2": 2478781.0302648544,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_6",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          49048,
+          90961,
+          114690
+        ],
+        "mae": 3.2251404751979056,
+        "p95": 8.888633126488367
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          59537,
+          110779,
+          140959
+        ],
+        "mae": 3.187633655698708,
+        "p95": 8.615813393989217
+      },
+      "side": 1,
+      "pitch": 18,
+      "strength": 0.6779665946960449,
+      "max_mark_error": 0.00007708091061431332,
+      "area_voxels2": 2488347.3626904488,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_7",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          45436,
+          82993,
+          105224
+        ],
+        "mae": 4.232287925901814,
+        "p95": 15.39558771072373
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          55443,
+          101413,
+          129421
+        ],
+        "mae": 4.166805747792188,
+        "p95": 15.204388253503756
+      },
+      "side": 1,
+      "pitch": 16.5,
+      "strength": 0.6775161027908325,
+      "max_mark_error": 0.00014664089349025744,
+      "area_voxels2": 2490899.4224567413,
+      "flags": {
+        "contact_pairs": 4906,
+        "order_warnings": 65,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": true
+    },
+    {
+      "case": "offset_4_8",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          48434,
+          90812,
+          114589
+        ],
+        "mae": 3.2308211265794786,
+        "p95": 9.144873556157492
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          58611,
+          110433,
+          140836
+        ],
+        "mae": 3.2009046729006667,
+        "p95": 8.822755265098886
+      },
+      "side": 1,
+      "pitch": 14,
+      "strength": 0.6759635806083679,
+      "max_mark_error": 0.00010056141445602407,
+      "area_voxels2": 2489495.9743332863,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_4_9",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          48198,
+          88609,
+          111756
+        ],
+        "mae": 3.4741137661700514,
+        "p95": 10.793573464749928
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          58410,
+          107894,
+          137370
+        ],
+        "mae": 3.442407094736883,
+        "p95": 10.557749047443698
+      },
+      "side": 1,
+      "pitch": 17,
+      "strength": 0.6773321032524109,
+      "max_mark_error": 0.0001331135517830262,
+      "area_voxels2": 2483869.5944066048,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_0",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          82760,
+          107582,
+          117353
+        ],
+        "mae": 2.1642284945076806,
+        "p95": 7.507058977530209
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          101447,
+          131953,
+          143550
+        ],
+        "mae": 2.1325390389660352,
+        "p95": 7.312733508488122
+      },
+      "side": 1,
+      "pitch": 14.5,
+      "strength": 0.6742615103721619,
+      "max_mark_error": 0.00012841745046898723,
+      "area_voxels2": 2482078.816304207,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_1",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          82435,
+          107544,
+          117198
+        ],
+        "mae": 2.1767503851558248,
+        "p95": 7.571807240315599
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          101332,
+          131988,
+          143395
+        ],
+        "mae": 2.1382596986377083,
+        "p95": 7.380605935725747
+      },
+      "side": 1,
+      "pitch": 15.5,
+      "strength": 0.6765750050544739,
+      "max_mark_error": 0.00007625200260008569,
+      "area_voxels2": 2481119.96760273,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_10",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          7306,
+          16927,
+          39569
+        ],
+        "mae": 23.296664008880335,
+        "p95": 75.50009025285372
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          8892,
+          20510,
+          49235
+        ],
+        "mae": 23.20744263466951,
+        "p95": 74.6866867290991
+      },
+      "side": -1,
+      "pitch": -13,
+      "strength": 0.5441144108772278,
+      "max_mark_error": 0.00011736328406186658,
+      "area_voxels2": 2360176.470401764,
+      "flags": {
+        "contact_pairs": 22986,
+        "order_warnings": 233,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": true
+    },
+    {
+      "case": "offset_8_11",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          46550,
+          88479,
+          111638
+        ],
+        "mae": 3.5128253889952625,
+        "p95": 10.79403354910602
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          56227,
+          107379,
+          137144
+        ],
+        "mae": 3.488973714358027,
+        "p95": 10.532664929727671
+      },
+      "side": 1,
+      "pitch": 22.5,
+      "strength": 0.6777508854866028,
+      "max_mark_error": 0.00021642624415108003,
+      "area_voxels2": 2476409.771531105,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_2",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          62867,
+          83513,
+          94886
+        ],
+        "mae": 4.595812761991385,
+        "p95": 16.834301456333275
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          77117,
+          102690,
+          116090
+        ],
+        "mae": 4.540536968329406,
+        "p95": 16.664213357315138
+      },
+      "side": 1,
+      "pitch": 15,
+      "strength": 0.6781342029571533,
+      "max_mark_error": 0.00017162791391456267,
+      "area_voxels2": 2456771.6539092064,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_3",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          79666,
+          103832,
+          114231
+        ],
+        "mae": 2.5111219041539687,
+        "p95": 10.162396778086219
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          97353,
+          127371,
+          139699
+        ],
+        "mae": 2.486624300878495,
+        "p95": 10.091815485131578
+      },
+      "side": 1,
+      "pitch": 15,
+      "strength": 0.6630364060401917,
+      "max_mark_error": 0.00017459282162235468,
+      "area_voxels2": 2472514.20183897,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_4",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          7232,
+          16731,
+          40109
+        ],
+        "mae": 21.643280413238905,
+        "p95": 68.91876418402202
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          8783,
+          20276,
+          49903
+        ],
+        "mae": 21.557801581875147,
+        "p95": 68.30405754905726
+      },
+      "side": -1,
+      "pitch": -13.5,
+      "strength": 0.5377334952354431,
+      "max_mark_error": 0.0002713794174269424,
+      "area_voxels2": 2370712.3590221405,
+      "flags": {
+        "contact_pairs": 21940,
+        "order_warnings": 235,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": true
+    },
+    {
+      "case": "offset_8_5",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          24033,
+          53754,
+          91740
+        ],
+        "mae": 5.790198172257059,
+        "p95": 14.23624860320417
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          26357,
+          61121,
+          111565
+        ],
+        "mae": 5.922361603672346,
+        "p95": 14.112773293358746
+      },
+      "side": -1,
+      "pitch": 16,
+      "strength": 0.5553497076034546,
+      "max_mark_error": 0.00008791103937255684,
+      "area_voxels2": 2540671.1985092163,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_6",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          6969,
+          15191,
+          33594
+        ],
+        "mae": 12.091321897461018,
+        "p95": 26.67699690163136
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          7414,
+          16642,
+          39959
+        ],
+        "mae": 12.324818885512295,
+        "p95": 26.7095392339706
+      },
+      "side": -1,
+      "pitch": 17,
+      "strength": 0.5866199135780334,
+      "max_mark_error": 0.00008084459386736853,
+      "area_voxels2": 2421030.3217930794,
+      "flags": {
+        "contact_pairs": 4678,
+        "order_warnings": 51,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": true
+    },
+    {
+      "case": "offset_8_7",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          22972,
+          53164,
+          90930
+        ],
+        "mae": 5.890162615946334,
+        "p95": 14.971200341659507
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          25283,
+          60227,
+          110210
+        ],
+        "mae": 6.032979532335541,
+        "p95": 14.722754819641855
+      },
+      "side": -1,
+      "pitch": 25,
+      "strength": 0.5559885501861572,
+      "max_mark_error": 0.00017856907197710825,
+      "area_voxels2": 2541794.56781435,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_8",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          23756,
+          53321,
+          91748
+        ],
+        "mae": 5.7965737038314735,
+        "p95": 14.280542851409912
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          25996,
+          60559,
+          111493
+        ],
+        "mae": 5.933007544397838,
+        "p95": 14.137301331564606
+      },
+      "side": -1,
+      "pitch": 16,
+      "strength": 0.5548754334449768,
+      "max_mark_error": 0.00012927675379614811,
+      "area_voxels2": 2544267.107723236,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "offset_8_9",
+      "n": 122778,
+      "away": {
+        "n": 122778,
+        "hits": [
+          82466,
+          107188,
+          117059
+        ],
+        "mae": 2.1901556567844698,
+        "p95": 7.715452803929281
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          100941,
+          131505,
+          143212
+        ],
+        "mae": 2.1604334800302936,
+        "p95": 7.523644703919299
+      },
+      "side": 1,
+      "pitch": 15.5,
+      "strength": 0.6667595505714417,
+      "max_mark_error": 0.0001754080576574779,
+      "area_voxels2": 2480502.8820118904,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_0_1",
+      "n": 119338,
+      "away": {
+        "n": 119338,
+        "hits": [
+          78233,
+          101869,
+          110966
+        ],
+        "mae": 2.4804873010836337,
+        "p95": 10.227809745027374
+      },
+      "all": {
+        "n": 145767,
+        "hits": [
+          95573,
+          124883,
+          135694
+        ],
+        "mae": 2.4583876080406952,
+        "p95": 10.163524386279512
+      },
+      "side": 1,
+      "pitch": 14,
+      "strength": 0.6879693865776062,
+      "max_mark_error": 0,
+      "area_voxels2": 2407988.0246829987,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_0_2",
+      "n": 115898,
+      "away": {
+        "n": 115898,
+        "hits": [
+          24302,
+          40787,
+          51986
+        ],
+        "mae": 14.821729690894974,
+        "p95": 45.263712908986285
+      },
+      "all": {
+        "n": 141567,
+        "hits": [
+          27914,
+          48549,
+          63294
+        ],
+        "mae": 14.80421983988836,
+        "p95": 44.724767085091955
+      },
+      "side": -1,
+      "pitch": 19,
+      "strength": 0.553737223148346,
+      "max_mark_error": 0,
+      "area_voxels2": 2333255.141376257,
+      "flags": {
+        "contact_pairs": 23450,
+        "order_warnings": 306,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 2
+      },
+      "rejected": true
+    },
+    {
+      "case": "short_0_3",
+      "n": 112458,
+      "away": {
+        "n": 112458,
+        "hits": [
+          44911,
+          57951,
+          62069
+        ],
+        "mae": 18.42287101784348,
+        "p95": 54.21490283950321
+      },
+      "all": {
+        "n": 137367,
+        "hits": [
+          54629,
+          70611,
+          75788
+        ],
+        "mae": 18.11961722852614,
+        "p95": 53.221632684388084
+      },
+      "side": 1,
+      "pitch": 16.5,
+      "strength": 0.7069443464279175,
+      "max_mark_error": 0,
+      "area_voxels2": 2189368.769744873,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_1_0",
+      "n": 119338,
+      "away": {
+        "n": 119338,
+        "hits": [
+          54374,
+          68770,
+          74184
+        ],
+        "mae": 14.28800422001665,
+        "p95": 52.15197007868718
+      },
+      "all": {
+        "n": 145767,
+        "hits": [
+          66312,
+          84016,
+          90395
+        ],
+        "mae": 14.081842983665595,
+        "p95": 51.35663254097512
+      },
+      "side": 1,
+      "pitch": 19.5,
+      "strength": 0.6921573281288147,
+      "max_mark_error": 0,
+      "area_voxels2": 2403942.6752557755,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_1_1",
+      "n": 115898,
+      "away": {
+        "n": 115898,
+        "hits": [
+          57055,
+          72432,
+          76782
+        ],
+        "mae": 14.935881077515788,
+        "p95": 53.645016170290894
+      },
+      "all": {
+        "n": 141567,
+        "hits": [
+          70141,
+          88492,
+          93744
+        ],
+        "mae": 14.699246632994457,
+        "p95": 52.33452547675042
+      },
+      "side": 1,
+      "pitch": 16,
+      "strength": 0.7194139361381531,
+      "max_mark_error": 0,
+      "area_voxels2": 2333375.6353929043,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_1_2",
+      "n": 112458,
+      "away": {
+        "n": 112458,
+        "hits": [
+          3213,
+          7884,
+          17415
+        ],
+        "mae": 30.844808528760275,
+        "p95": 79.16476294461295
+      },
+      "all": {
+        "n": 137367,
+        "hits": [
+          4137,
+          9881,
+          21592
+        ],
+        "mae": 30.659014686372203,
+        "p95": 77.95137962742518
+      },
+      "side": -1,
+      "pitch": -21.5,
+      "strength": 0.5237550139427185,
+      "max_mark_error": 0,
+      "area_voxels2": 2110034.665823221,
+      "flags": {
+        "contact_pairs": 8148,
+        "order_warnings": 243,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": true
+    },
+    {
+      "case": "short_1_3",
+      "n": 109018,
+      "away": {
+        "n": 109018,
+        "hits": [
+          41652,
+          53762,
+          56777
+        ],
+        "mae": 21.847307889726743,
+        "p95": 61.02807893499178
+      },
+      "all": {
+        "n": 133167,
+        "hits": [
+          51225,
+          65776,
+          69469
+        ],
+        "mae": 21.49888027702727,
+        "p95": 59.93064044088711
+      },
+      "side": 1,
+      "pitch": 18.5,
+      "strength": 0.6891518235206604,
+      "max_mark_error": 0,
+      "area_voxels2": 2058347.8358197212,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_2_0",
+      "n": 115898,
+      "away": {
+        "n": 115898,
+        "hits": [
+          70234,
+          91803,
+          102705
+        ],
+        "mae": 3.1596310947093444,
+        "p95": 13.859551250829366
+      },
+      "all": {
+        "n": 141567,
+        "hits": [
+          86347,
+          113141,
+          125890
+        ],
+        "mae": 3.0987576474563707,
+        "p95": 13.81455649186674
+      },
+      "side": 1,
+      "pitch": 18,
+      "strength": 0.6453166007995605,
+      "max_mark_error": 0,
+      "area_voxels2": 2304897.7228446007,
+      "flags": {
+        "contact_pairs": 1268,
+        "order_warnings": 91,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": true
+    },
+    {
+      "case": "short_2_1",
+      "n": 112458,
+      "away": {
+        "n": 112458,
+        "hits": [
+          32749,
+          44042,
+          50297
+        ],
+        "mae": 20.64921001823612,
+        "p95": 63.49771993296217
+      },
+      "all": {
+        "n": 137367,
+        "hits": [
+          39679,
+          53834,
+          61186
+        ],
+        "mae": 20.382409877697597,
+        "p95": 60.50867583868983
+      },
+      "side": -1,
+      "pitch": 24,
+      "strength": 0.5494797229766846,
+      "max_mark_error": 0,
+      "area_voxels2": 2172644.7659020424,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_2_2",
+      "n": 109018,
+      "away": {
+        "n": 109018,
+        "hits": [
+          11738,
+          16369,
+          19915
+        ],
+        "mae": 35.66791501940002,
+        "p95": 99.90794247576626
+      },
+      "all": {
+        "n": 133167,
+        "hits": [
+          14631,
+          20371,
+          24394
+        ],
+        "mae": 35.41408974421383,
+        "p95": 99.13841000345127
+      },
+      "side": 1,
+      "pitch": -16.5,
+      "strength": 0.6468513607978821,
+      "max_mark_error": 0,
+      "area_voxels2": 1977786.0259981155,
+      "flags": {
+        "contact_pairs": 7818,
+        "order_warnings": 354,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": true
+    },
+    {
+      "case": "short_2_3",
+      "n": 105578,
+      "away": {
+        "n": 105578,
+        "hits": [
+          30720,
+          39974,
+          42387
+        ],
+        "mae": 62.69422820013624,
+        "p95": 171.10613066140962
+      },
+      "all": {
+        "n": 128967,
+        "hits": [
+          37355,
+          48456,
+          51691
+        ],
+        "mae": 61.947409241800386,
+        "p95": 170.45794826435306
+      },
+      "side": 1,
+      "pitch": 17,
+      "strength": 0.6718136668205261,
+      "max_mark_error": 0,
+      "area_voxels2": 1836739.7572836876,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_3_0",
+      "n": 112458,
+      "away": {
+        "n": 112458,
+        "hits": [
+          16600,
+          21490,
+          24956
+        ],
+        "mae": 40.89198333758305,
+        "p95": 118.15790183833315
+      },
+      "all": {
+        "n": 137367,
+        "hits": [
+          20710,
+          26552,
+          30582
+        ],
+        "mae": 40.74975941150886,
+        "p95": 118.81125552523197
+      },
+      "side": 1,
+      "pitch": -32,
+      "strength": 0.5136004090309143,
+      "max_mark_error": 0,
+      "area_voxels2": 2146644.875747204,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_3_1",
+      "n": 109018,
+      "away": {
+        "n": 109018,
+        "hits": [
+          15272,
+          19023,
+          20681
+        ],
+        "mae": 45.35976994839821,
+        "p95": 133.37786711452335
+      },
+      "all": {
+        "n": 133167,
+        "hits": [
+          19043,
+          23330,
+          25231
+        ],
+        "mae": 45.23625594659526,
+        "p95": 132.5331994340415
+      },
+      "side": 1,
+      "pitch": -24,
+      "strength": 0.5632457733154297,
+      "max_mark_error": 0,
+      "area_voxels2": 1942270.2873301506,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_3_2",
+      "n": 105578,
+      "away": {
+        "n": 105578,
+        "hits": [
+          26263,
+          34034,
+          37579
+        ],
+        "mae": 67.99605436787284,
+        "p95": 216.86931246186046
+      },
+      "all": {
+        "n": 128967,
+        "hits": [
+          31743,
+          41329,
+          45760
+        ],
+        "mae": 67.25124899444712,
+        "p95": 216.35792796532823
+      },
+      "side": 1,
+      "pitch": 19.5,
+      "strength": 0.5779021978378296,
+      "max_mark_error": 0,
+      "area_voxels2": 1746728.7537722588,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "short_3_3",
+      "n": 102138,
+      "away": {
+        "n": 102138,
+        "hits": [
+          10461,
+          13265,
+          15088
+        ],
+        "mae": 149.39392055954536,
+        "p95": 424.99712142338234
+      },
+      "all": {
+        "n": 124767,
+        "hits": [
+          12958,
+          16306,
+          18407
+        ],
+        "mae": 149.30001730885405,
+        "p95": 428.1455095226954
+      },
+      "side": 1,
+      "pitch": -24,
+      "strength": 0.543957531452179,
+      "max_mark_error": 0,
+      "area_voxels2": 1534187.9077222347,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    },
+    {
+      "case": "top_to_bottom",
+      "n": 121468,
+      "away": {
+        "n": 121468,
+        "hits": [
+          80100,
+          102761,
+          109545
+        ],
+        "mae": 2.9671402907144975,
+        "p95": 15.19891865519699
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          95516,
+          123642,
+          134066
+        ],
+        "mae": 3.1281563043851315,
+        "p95": 15.237191605242531
+      },
+      "side": 1,
+      "pitch": 22.5,
+      "strength": 0.6881506443023682,
+      "max_mark_error": 0,
+      "area_voxels2": 2518317.8986320496,
+      "flags": {
+        "contact_pairs": 0,
+        "order_warnings": 0,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      "rejected": false
+    }
+  ]
+}

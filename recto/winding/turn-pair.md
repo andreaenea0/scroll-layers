@@ -2,6 +2,8 @@
 
 **Turn Pair** traces a spiral in raw CT. Supply two opposite XYZ marks on the same face, an enclosing box, the Z range and the number of whole turns before the final half-turn. The marks can be at different heights. The program estimates the winding center, radius limits, edge polarity, layer spacing and winding direction, then writes a continuous TIFXYZ review surface. It assumes the face advances clockwise in XY with +Y down and is approximately star-shaped around the midpoint. It can fail badly when either assumption is wrong.
 
+**Use only with opposite endpoints.** [The shorter arcs failed often](#results). In the worst unflagged case only 12.99% of eligible positions were close to the requested face.
+
 [Code](turn_pair.py) · [Synthetic tests](test_turn_pair.py) · [Real CT tests](turn_pair_testbed.py) · [Explicit winding geometry](turn-mid.md)
 
 ## Local use
@@ -36,3 +38,21 @@ python3 -m recto.winding.turn_pair_testbed cache/211
 - Measure within four voxels at positions at least 40 voxels in Z from both endpoints, with the [original fixed scoring frame](turn.md#pherc-211-development-comparison). Count missing, failed or rejected outputs as zero. Report all fits, including internal flags. At each perturbation scale and for the shortened arcs, check whether at least **10 of 12** or **12 of 15** respectively exceed 80% away coverage. These are sensitivity tests on the same underlying material.
 
 [Angelotti et al. and the Vesuvius teams](https://scrollprize.org/data#how-to-cite) supply the CT and reference mesh. See [data sources](../../DATA_SOURCES.md). Our code is MIT. Derived measurements are CC BY-NC 4.0.
+
+## Results
+
+**None of the four robustness targets passed.** Even a displacement by two voxels met the 80% criterion only 7 times out of 12. All 54 attempted fits returned internal geometry. The standalone command would reject eight outputs, all with self-contacts. In the table, rejected outputs receive zero for the pass count, median and mean. The last column is the worst rate among accepted outputs only.
+
+| Test | Pairs | Rejected | Over 80% | Median | Mean | Worst accepted |
+|---|---:|---:|---:|---:|---:|---:|
+| Original Z 8816 | 1 | 0 | 1 | 87.62% | 87.62% | 87.62% |
+| Z 8608 then 9024 | 1 | 0 | 1 | 82.44% | 82.44% | 82.44% |
+| Z 9024 then 8608 | 1 | 0 | 1 | 84.60% | 84.60% | 84.60% |
+| XY radius 2 | 12 | 0 | 7 | 85.33% | 81.56% | 73.77% |
+| XY radius 4 | 12 | 1 | 6 | 80.07% | 73.20% | 59.52% |
+| XY radius 8 | 12 | 3 | 4 | 55.90% | 51.47% | 43.30% |
+| Shorter arcs | 15 | 4 | 1 | 32.24% | 31.01% | 12.99% |
+
+The original 2.17 cm² development case worked with the midpoint approximation. Shortening both ends by 24 reference columns moved the inferred center enough to select an outward winding with pitch −24. Only 13,265 of 102,138 away positions were then within four voxels. All contact, orientation and ordering checks were clean. Those checks cannot tell that the path is on a different layer. Prefer [explicit winding geometry](turn-mid.md) if the ends are off-center, and compare the entire path against CT.
+
+[All 54 measurements](turn-pair-211.json) include raw hit counts even when the final mesh was rejected. The order of counts is within 2, 4 and 8 voxels. See the [fixed test](https://github.com/andreaenea0/scroll-layers/blob/cf4882f1357362122199ab61258d298e1b1483bb/recto/winding/turn-pair.md#stress-test).
