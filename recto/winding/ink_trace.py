@@ -68,10 +68,16 @@ def anchored(chart, seed, *, plane=False):
     return np.where(keep[..., None], points, np.nan).astype("f4")
 
 
-def trace(raw, seed):
+def trace(raw, seed, *, align=False):
     if raw.max() == raw.min():
         raise ValueError("No intensity variation in the CT")
-    return anchored(coarse(Leaves(raw, None)), seed)
+    chart = coarse(Leaves(raw, None))
+    mesh = anchored(chart, seed)
+    if align:
+        from .ink_register import register
+
+        return register(chart, seed, mesh)
+    return mesh
 
 
 def read_box(path, xyz=None, peak=None):
@@ -144,11 +150,12 @@ def main():
     )
     choice.add_argument("--peak", type=int, help="Rank from peaks.csv, starts at one")
     parser.add_argument("--volume-id", help="Optional ID of the matching CT in the local project")
+    parser.add_argument("--align", action="store_true", help="Register neighboring CT depth profiles")
     args = parser.parse_args()
     if args.output.exists() or args.output.resolve().is_relative_to(args.input.resolve()):
         parser.error("Choose a new directory outside the input")
     raw, start, seed = read_box(args.input, args.xyz, args.peak)
-    mesh = trace(raw, seed)
+    mesh = trace(raw, seed, align=args.align)
     summary = export(args.output, mesh, start, args.volume_id)
     summary.update(seed_xyz=(seed + start)[::-1].tolist(), origin_zyx=start.tolist())
     print(json.dumps(summary, allow_nan=False))
