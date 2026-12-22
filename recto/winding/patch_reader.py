@@ -61,9 +61,9 @@ def interpolate(a, uv, extent):
                      for v in np.moveaxis(a, -1, 0)], -1)
 
 
-def render(mark, sample, read, method="curved"):
+def native(mark, sample, read, method="curved"):
     """Read both directions on the estimated patch. Never see the originating canvas."""
-    _, _, _, size, full, shape = frame(mark)
+    _, _, _, _, full, _ = frame(mark)
     p, d = grid(mark, sample, method)
     raw = np.empty((*full, 18), dtype="f4")
     offsets = np.arange(8.5, -9, -1)
@@ -81,6 +81,13 @@ def render(mark, sample, read, method="curved"):
     value = 0.5 * (f + g[:, ::-1])
     if value.shape != tuple(full) or not np.isfinite(value).all():
         raise ValueError("Check reader output")
+    return value, raw, p
+
+
+def render(mark, sample, read, method="curved"):
+    """Read the fixed-size view used for the sign comparisons."""
+    _, _, _, size, full, shape = frame(mark)
+    value, _, p = native(mark, sample, read, method)
     view = positions(shape, size)
     ij = np.moveaxis(view + 0.5 * (full - 1), -1, 0)
     return ndi.map_coordinates(value, ij, order=1), interpolate(p, view, full+16)

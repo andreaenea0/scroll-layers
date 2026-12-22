@@ -8,6 +8,8 @@ An annotator can now open a region of a scroll in VC3D with **3D ink scores and 
 
 ## Try a real crop
 
+**[One click on a sheet → curved ink view](recto/winding/ink-loupe.md).** Copy the CT URL and XYZ from VC3D. In 18 seconds on one CPU reader thread with cached data, Ink Loupe made an ink map, an 18-plane CT stack and a 12,769-point editable surface. On [eight clicks on PHerc. 211](recto/winding/loupe-211.md), 80.01% of nearby reference samples lay within four voxels of the curved grid against 29.78% for the tangent plane. Check edges carefully. The worst site had a 95th percentile error of 50 voxels.
+
 **With a mark, no installation.** [Open Point Patch](recto/winding/point-web.md#trace-from-a-vc3d-focus) and choose **PHerc. 841 → Download & trace**. You can also paste a public VC3D scan URL and Focus XYZ. The browser reads up to 16 MiB of uncompressed CT blocks, compares two paths and saves a TIFXYZ in the original scan coordinates.
 
 **[Paste a VC3D Focus](recto/winding/ink-focus.md)** to search a new region. Copy its public scan URL and XYZ. You get native-coordinate TIFXYZ files and a 3D score overlay. On 841 and 1447 the new Linux importer opened six grids for editing and preserved all **112,340** valid positions on re-export. Only the local CT blocks are needed.

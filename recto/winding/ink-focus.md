@@ -4,6 +4,8 @@ Choose a location in the public Vesuvius catalog. Copy the scan URL and the Focu
 
 [Browser tool for a marked face](point-web.md#trace-from-a-vc3d-focus) · [CPU runner](ink_focus.py) · [VC3D importer](ink_focus_view.py) · [Offline tests](test_focus.py) · [CT and weights](../../DATA_SOURCES.md)
 
+**To see an ink map around a point on one face**, use [Ink Loupe](ink-loupe.md). It fits a curved view, returns an 18-plane CT stack and opens a 3D grid using this same importer.
+
 ## Try PHerc. 841
 
 Use a fresh Python 3.12 environment at the repository root. For all modes including the ink search use the [CPU installation](hunt-demo.md#install). Install OpenCV too for the single-mark mode or the offline tests. If you only want to fit a marked sheet you can skip Torch and use the smaller environment below.
