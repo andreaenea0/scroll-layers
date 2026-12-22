@@ -1,0 +1,21 @@
+# Following the same sheet through a stack of ridges
+
+A high surface probability can land on the wrong side of a contact. The [CT graph](ribbon-846b.md) already decides which sheet the five marks request. We now let the neighboring sheets constrain that decision. The [ordinal solver](ribbon_ordinal.py) converts successive peaks into a local wave and estimates the number of cycles as well as the fraction of a cycle. It aligns nearby profiles, then enforces the five marks. The extra input is the public M7 surface prediction on the same scan.
+
+## What we optimized
+
+On the first rectangle in PHerc. 846B we explored several ways of integrating phases, matching displacements and anchoring a chart. We selected settings using geometric errors on this rectangle. Of 155,123 reference vertices, the fraction within four voxels along the chart's depth axis increased from **69.05% to 89.43%**. The correction gained 37,145 and lost 5,532, with 138,726 correct after the update. Errors of at least nine voxels fell from 13.85% to 1.79%. The 90th percentile fell from 11.40 to 4.11 voxels. The largest remaining error is 26.30 voxels. Two runs returned the same array.
+
+This is a development result. It does not show generalization or measure reading. The estimator has no access to the mesh beyond five integer positions and the camera. We make no claim that the public M7 model has never seen this scan or similar surface labels.
+
+## Transfer decision fixed before scoring the lower rectangle
+
+- Keep the same CT estimator, the linked ordinal solver, all their parameters and the same public M7 volume. Work on 20250804142305, in native ZYX. The first rectangle covers the region of lines 2 and 3 of [the published page](sign-846b.md). Use a separate region of this page, around lines 6 and 7. We looked at sign positions and the shape and extent of this bend to choose a camera. We also know results with the entire published mesh.
+- Center at (4352, 3328, 3584). Down, right and depth are −Z, −X and +Y. Use chart coordinates from −576 to 576 and −1472 to 1472, inclusive, at pitch 4. Project all valid public vertices. Take the nearest projected vertex to each of five sites on the transverse center line at columns −1152, −576, 0, 576 and 1152, then round the three native coordinates. The five Z coordinates span one voxel.
+- Use level 2 CT from the full native box [3584, 5120) × [2560, 4608) × [2048, 5120). Sample the official 20260413222639 surface-m7-L0-th0.2 prediction from −64 to 64 at step 2 along each camera ray around the resulting CT graph. As on the top rectangle use the even Z and X lattice and interpolate in Y. These lower rays already lie on that lattice. Keep the 65 rounded uint8 scores.
+- Evaluate all 161,812 valid reference vertices whose projections are inside the rectangle. Include multiple depths at a single projected coordinate. Use absolute depth error with bilinear interpolation. Compare the CT graph with and without the ordinal correction. Count any missing position as a miss. Report within four voxels, at least nine voxels, median and 90th percentile, including the fraction within four for positions at least 160 voxels away from the transverse line.
+- Call this a useful transfer if the correction reaches **70% within four**, improves that fraction by **at least five percentage points**, improves the distant fraction and reduces errors of at least nine voxels. Report failures regardless of any later revision. This test is within one scan, on a curved surface that can fold back in the chosen projection. No ink prediction, sign identity or box enters either fit.
+
+## Inputs and terms
+
+Source volumes from [the Vesuvius Challenge](https://scrollprize.org/data), PHerc. 846B, under [CC BY-NC 4.0](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt). The reference comes from [David de Meij's published page](sign-846b.md). All derived measurements here use those terms. The source code is MIT. Cache files, meshes and sign identities remain local.
