@@ -4,6 +4,8 @@
 
 [Trace through several VC3D marks](ink-tie.md) · [Implementation](ink_span.py) · [Test on two overlapping views](test_span.py) · [Panel evaluation](ink_span_testbed.py) · [Comparison plan](#three-panel-comparison)
 
+[Three-panel results, including the automatic selection failures](ink-span-results.md)
+
 ## Local use
 
 Use the [Ink Hunt CPU setup](hunt-demo.md#install) from the repository root. Start small. These example coordinates show the format. Replace the filename, starting corner and mark with those from your scan.
