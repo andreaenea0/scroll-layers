@@ -261,14 +261,14 @@ def tiles(p, n, folder):
         yield path, base, ix
 
 
-def infer(p, n, folder, args):
+def infer(p, n, folder, args, iterator=tiles):
     from .ink_reader_v3 import reader, DIGEST
 
     vol = Volume(args.scan, args.volume)
     model = None
     count = 0
     folder.mkdir(parents=True, exist_ok=True)
-    for path, base, ix in tiles(p, n, folder):
+    for path, base, ix in iterator(p, n, folder):
         if path.is_file():
             continue
         index, loc = queries(p, n, base, ix)
@@ -293,14 +293,14 @@ def infer(p, n, folder, args):
             return
 
 
-def assemble(p, n, folder, scan, face=False):
+def assemble(p, n, folder, scan, face=False, iterator=tiles):
     from .ink_reader_v3 import DIGEST
 
     num = np.zeros(7 * len(p), dtype=float)
     den = np.zeros_like(num)
     stats = dict(crops=0, probes=0, calls=0, model_s=0., cpu_wall_s=0., io_s=0.)
     h = hashlib.sha256()
-    for path, base, ix in tiles(p, n, folder):
+    for path, base, ix in iterator(p, n, folder):
         index, loc = queries(p, n, base, ix)
         if not len(index):
             continue

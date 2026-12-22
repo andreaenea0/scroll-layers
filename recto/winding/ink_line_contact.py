@@ -137,13 +137,14 @@ def regions(m, valid):
                 unknown=(m == 0) & valid)
 
 
-def evaluate(root, scan, m, valid, fetch):
+def evaluate(root, scan, m, valid, fetch, face=False):
     """Reuse the full-support filtered maps from the primary comparison."""
     masks = regions(m, valid)
     refs = {}
     for j, k in enumerate(("july", "november")):
         refs[k] = line.bandpass(line.reference(root, scan, j, fetch), valid)
-    with np.load(root / f"w088-v3-{scan}.npz") as f:
+    tag = "face-v3" if face else "v3"
+    with np.load(root / f"w088-{tag}-{scan}.npz") as f:
         if not np.array_equal(f["valid"], valid):
             raise ValueError("Check primary prediction support")
         maps = {k: line.bandpass(f[k], valid) for k in ("mean3", "max2")}
@@ -166,13 +167,14 @@ def main():
     parser.add_argument("--scan", type=int, choices=[0, 1], required=True)
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--geometry-only", action="store_true")
+    parser.add_argument("--face", action="store_true")
     a = parser.parse_args()
     cv2.setNumThreads(1)
     m, valid = classify(a.root, a.scan, a.fetch)
     if a.geometry_only:
         print(json.dumps({k: int(x.sum()) for k, x in regions(m, valid).items()}))
     else:
-        d = evaluate(a.root, a.scan, m, valid, a.fetch)
+        d = evaluate(a.root, a.scan, m, valid, a.fetch, a.face)
         print(json.dumps(d, allow_nan=False, sort_keys=True))
 
 

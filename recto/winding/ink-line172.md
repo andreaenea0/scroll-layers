@@ -2,6 +2,8 @@
 
 Can the same predictor that separates ink from blank on [PHerc. 841](ink-depth-v3-results.md) preserve fine structure across 4,800 pixels of a real flattened scroll? This is a fixed test on the strip studied by [ViewsEngineer in ink3d](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/RESULTS.md#pherc0172--a-line-of-text-from-ct-crops-alone). We set the comparison after checking **CT registration, file sizes, map support and value ranges**, before collecting ink predictions here.
 
+[Full results, both modes and neighboring traces](ink-line172-results.md)
+
 ## Test
 
 Use rows [10000, 10800) and columns [1600, 6400) of [PHerc. 172](https://scrollprize.org/data_browser/PHerc0172), segment 20250926153406 (w088). Include the entire first 480 columns and the entire right third. Use both published 7.91 µm, 53 keV reconstructions in the open bucket and both published TimeSformer maps per reconstruction. See the [complete file list and hashes](ink_line172.py). No model fitting.

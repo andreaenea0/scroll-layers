@@ -2,7 +2,7 @@
 
 With the same Reader V3, the two sides of a single CT layer can give very different scores. In a development test on nine 192² windows on PHerc. 172 we saw a large difference between reading the two sides. After a half turn in the page, one orientation correlated at **0.7865** with the November map and the other at **0.2918**. Those two figures use the **known** normal sign. Can we recover the useful direction from the CT alone?
 
-[Panel results and position controls](ink-face-panels.md) · [Test on 74 different sites](ink-9b-face.md)
+[Full-line results](ink-line172-results.md) · [Panel results and position controls](ink-face-panels.md) · [Test on 74 different sites](ink-9b-face.md)
 
 ## Method
 
