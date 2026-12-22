@@ -1,0 +1,114 @@
+# Scores in full
+
+Every number comes from [score.py](score.py). Reference vertices come from public meshes and nothing is fitted to them afterwards. *Clear* vertices have no other winding within 6 voxels along the normal. Below that distance the reference itself can sit on either sheet.
+
+| Column | Meaning |
+|---|---|
+| Within 2, within 4 | reference vertices this close (voxels) to a surface, whichever winding it is on |
+| Right | within 4 voxels of a surface that is on the right winding there |
+| Wrong | of the vertices within 4 voxels, those where the surface is on another winding |
+| Largest | share of a winding held by its largest connected piece |
+| Joined | chance that two vertices of one winding are both right and on one connected piece |
+
+*Atlas release* is the set of surfaces published with [atlas-phase-unwrap v2.0.0](https://github.com/stephen-side/atlas-phase-unwrap/releases/tag/v2.0.0). *HerculeX* is [HerculeX Trace](https://github.com/adambetka2/HerculeX/tree/d1d5c6cf2c4ebc9788efed03323bdba34d4bea52) by adambetka2 on the same network output as ours, crest threshold 0.4, with the public centre line and its own grid step of 8 voxels unless noted.
+
+## PHerc. 139, two regions kept aside
+
+Solver and scorer were fixed before the scores were read, and each region was run once. Voxels are 9.362 µm.
+
+**mega2**, z 5120 to 6143, y 2304 to 3327, x 3456 to 4479. 81,696 clear vertices.
+
+| | Within 2 | Within 4 | Right | Wrong | Largest | Joined |
+|---|---:|---:|---:|---:|---:|---:|
+| **This tool** | **.761** | **.934** | **.912** | .023 | **.891** | **.819** |
+| This tool, surfaces end 12 voxels past the last patch instead of 20 | .754 | .926 | .905 | .022 | .884 | .807 |
+| HerculeX | .705 | .918 | .897 | .023 | .820 | .721 |
+| HerculeX, grid step 16 | .718 | .908 | .888 | .023 | .814 | .711 |
+| Atlas release | .622 | .777 | .768 | **.012** | .337 | .194 |
+
+**mega1**, z 4864 to 6399, y 4032 to 4543, x 2560 to 3839. 94,270 clear vertices.
+
+| | Within 2 | Within 4 | Right | Wrong | Largest | Joined |
+|---|---:|---:|---:|---:|---:|---:|
+| **This tool** | **.686** | **.924** | **.887** | .040 | **.856** | **.750** |
+| This tool, surfaces end 12 voxels past the last patch instead of 20 | .677 | .915 | .878 | .041 | .850 | .741 |
+| HerculeX | .651 | .914 | .878 | .040 | .775 | .638 |
+| HerculeX, grid step 16 | .654 | .904 | .869 | .038 | .774 | .635 |
+| Atlas release | .577 | .798 | .772 | **.032** | .385 | .221 |
+
+All vertices, crowded places included:
+
+| | | Within 2 | Within 4 | Right | Wrong | Largest | Joined |
+|---|---|---:|---:|---:|---:|---:|---:|
+| mega2, 97,658 | This tool | .735 | .919 | .838 | .088 | .818 | .710 |
+| | Atlas release | .599 | .764 | .704 | .078 | .316 | .166 |
+| mega1, 127,570 | This tool | .658 | .915 | .786 | .140 | .752 | .615 |
+| | Atlas release | .541 | .771 | .675 | .125 | .322 | .172 |
+
+Difference between this tool and HerculeX, with 95% intervals from resampling cubes of 256 voxels:
+
+| | Within 2 | Right | Wrong | Largest | Joined |
+|---|---|---|---|---|---|
+| mega2 | +5.6 [5.1, 6.0] | +1.6 [1.4, 1.8] | −0.1 [−0.2, 0.0] | +7.1 [5.1, 9.4] | +9.9 [7.0, 13.6] |
+| mega1 | +3.5 [3.1, 3.8] | +0.8 [0.0, 1.5] | +0.2 [−0.6, 1.0] | +8.0 [6.3, 9.6] | +11.1 [8.3, 13.6] |
+
+On these regions our pieces are longer and more vertices lie within 2 voxels. The rates of wrong winding are the same. The lead in *right* comes mostly from the 20 voxels at the border: with 12 it is zero on mega1.
+
+## Development regions
+
+These were looked at while the method was built. They show where it is weak.
+
+| | | Within 2 | Within 4 | Right | Wrong | Largest | Joined |
+|---|---|---:|---:|---:|---:|---:|---:|
+| PHerc. 139 crown, 43,302 | This tool | **.631** | **.892** | **.849** | .048 | **.785** | **.754** |
+| | HerculeX | .604 | .880 | .818 | .071 | .705 | .669 |
+| | Atlas release | .542 | .776 | .748 | **.036** | .337 | .201 |
+| PHerc. 500P2, z 4992 to 5951, 59,844 | This tool | .669 | .875 | .822 | .061 | **.750** | **.651** |
+| | HerculeX, centre inside the roll | **.729** | **.896** | **.850** | **.051** | .691 | .584 |
+| | HerculeX, centre far outside | .716 | .883 | .812 | .081 | .709 | .636 |
+
+On PHerc. 500P2 HerculeX is closer to the reference, and it is about four times faster: 90 s against 349 s on four CPU cores and 2.3 GB of memory against 6.9 GB, ours measured at grid step 10 with an earlier version. Moving its centre by 1,000 voxels on PHerc. 139 changes the length of its pieces, sometimes for the better, and hardly anything else.
+
+## Winding numbers
+
+`sheets.json` gives a winding number to every sheet. It comes only from the order in which sheets are met along their normals. Up to one shift and one sign for the whole block, it agrees with the public number on 86.8% (crown) and 90.6% (500P2) of the matched vertices in development. On the regions kept aside it is 87.5% (mega1) and 66.4% (mega2).
+
+The last number led us to errors in the reference. In mega2 our count agrees on 94 to 100% of the vertices of windings 23 to 40. After that it moves by one, forth and back, at four places:
+
+- Public windings 41 and 42 lie within 4 voxels of each other on 15% of winding 41 and close together elsewhere. Our surface is on both.
+- Public windings 45 and 46 lie on the same sheet everywhere in this region.
+- The next sheet has no public winding, so from 46 to 47 the public count moves by one and ours by two. The scan below shows both.
+- No vertex in this region is numbered 50. Windings 49 and 51 are neighbours, 23 voxels apart in the median, and the network sees another sheet between them in one place out of ten.
+
+![PHerc. 139 at z 5632: the scan, the public windings and our numbers](../../docs/axisfree/pherc139-windings-45-46.png)
+
+The check is part of the reference download:
+
+```sh
+python -m recto.axisfree.reference mega2.npy --box 5120 2304 3456 6144 3328 4480
+# windings 41 and 42 coincide on 15% of winding 41
+# windings 45 and 46 coincide on 100% of winding 45
+```
+
+Over the whole scroll 45 and 46 are within 4 voxels of each other on 45% of winding 45. All tables above use the reference as published, so every tool pays for this in the same way.
+
+On PHerc. 500P2 public windings 12 and 13 are 7 voxels (68 µm) apart in the median, closer than any other pair, and they hold 44% of our wrong vertices. We do not know yet whether these are two sheets. Counted as one, *wrong* goes from .061 to .034.
+
+## What to know before trusting the tables
+
+- The network of atlas-phase-unwrap is the input of both this tool and HerculeX here. Its authors trained it. We changed nothing in it.
+- mega2 was read once with an older scorer before the final one was fixed. Nothing in the solver changed after that.
+- Surfaces go on for 20 voxels past the last patch along its plane. In mega2 2.6% and in mega1 3.2% of the area is farther than 4 voxels from any network crest, against 0.3% and 2.3% for HerculeX. `python -m recto.axisfree.support` marks these places.
+- Sheets without a public winding are not scored.
+- Largest and joined depend on the size of the region. Compare them only within one table.
+
+## Repeat it
+
+```sh
+python -m recto.axisfree.reference mega2.npy --box 5120 2304 3456 6144 3328 4480
+python -m recto.axisfree.atlas_field field/a.npz --volume VOLUME --box Z0 Y0 X0 Z1 Y1 X1    # tiles that share 32 voxels
+python -m recto.axisfree out field/*.npz --microns 9.362
+python -m recto.axisfree.score out --reference mega2.npy
+```
+
+VOLUME is the one in the [README](README.md). The counts of clear vertices can differ by a few from the tables, because there the spacing at the border used vertices just outside the box.

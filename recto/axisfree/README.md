@@ -7,8 +7,10 @@ Give this tool the output of a surface network over a block of a scroll. It retu
 | Region | Surfaces | Right sheet | Wrong sheet | Largest piece | Two points joined |
 |---|---|---:|---:|---:|---:|
 | mega2, 81,696 points | atlas release | 76.8% | **1.2%** | 33.7% | 19.4% |
+| | HerculeX, same network output | 89.7% | 2.3% | 82.0% | 72.1% |
 | | **this tool** | **91.2%** | 2.3% | **89.1%** | **81.9%** |
 | mega1, 94,270 points | atlas release | 77.2% | **3.2%** | 38.5% | 22.1% |
+| | HerculeX, same network output | 87.8% | 4.0% | 77.5% | 63.8% |
 | | **this tool** | **88.7%** | 4.0% | **85.6%** | **75.0%** |
 
 - *Right sheet*: reference points within 4 voxels of a surface that is on the right winding there.
@@ -16,7 +18,7 @@ Give this tool the output of a surface network over a block of a scroll. It retu
 - *Largest piece*: share of a winding held by its largest connected piece, on average.
 - *Two points joined*: take two points of the same winding. How often are both right and on one connected piece?
 
-Points closer than 6 voxels to another winding are left out, because the reference itself can be on either sheet there. [All points, development regions and HerculeX on the same input](RESULTS.md).
+Points closer than 6 voxels to another winding are left out, because the reference itself can be on either sheet there. [All scores, development regions and what to know before trusting them](RESULTS.md). On PHerc. 500P2, a development scroll, HerculeX is closer to the reference than this tool, and it is about four times faster.
 
 ## Run it
 
@@ -28,7 +30,7 @@ python -m unittest recto.axisfree.test_axisfree
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the level-zero scan. `sheets.json` lists area, turns and stretch, largest sheet first. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the level-zero scan. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
 The input is one or more `.npz` tiles, overlapping or not:
 
@@ -70,13 +72,13 @@ Nothing is fitted to the scroll at hand. All constants are in the code. They wer
 
 - A sheet can come out in several pieces, and two sheets can come out as one. The table says how often. Nothing marks these places yet; compare a long surface with its neighbours in `sheets.json` before trusting it.
 - Where two sheets are pressed so hard that the network sees one crest, one of them is missing and the other can jump. Follow `quality.tif` there and look at the scan.
-- Surfaces go on for 20 voxels past the last patch, along its plane. About 3% of the area on PHerc. 139 has no evidence of its own.
+- Surfaces go on for 20 voxels past the last patch, along its plane. About 3% of the area on PHerc. 139 has no evidence of its own. `python -m recto.axisfree.support out field/*.npz` marks it.
 - `z` has to run roughly along the scroll, within about 40°. The tool needs no centre line, but it counts turns about z.
 - The tool unrolls whatever the network marks as a sheet. Container walls and mask edges can come out as surfaces. `ct4` removes those in air, not those in solid material.
 - The written side comes from the network. On a slab of PHerc. 500P2 it agreed with the winding order on 95% of the vertices.
-- Tested on scans with 8.6 and 9.4 µm voxels only. Rescale others to this range first.
+- Tested on scans with 9.4 µm voxels only. Rescale others to this size first.
 - A slab over a full cross-section of 13 million voxels per slice needs about 8 GB of memory.
 
 ## Credits
 
-The surface network is [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/tree/6082f4f13c2c7aee7c3f3815cb5cfb3a5e6c1b48) by stephen-side, MIT, built on the DINOvol backbone of the Vesuvius Challenge team. We use its crest and signed distance as they are and replace its tracing and stitching. CT and reference meshes come from the Vesuvius Challenge open data.
+The surface network is [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/tree/6082f4f13c2c7aee7c3f3815cb5cfb3a5e6c1b48) by stephen-side, MIT, built on the DINOvol backbone of the Vesuvius Challenge team. We use its crest and signed distance as they are and replace its tracing and stitching. [HerculeX](https://github.com/adambetka2/HerculeX/tree/d1d5c6cf2c4ebc9788efed03323bdba34d4bea52) by adambetka2 traces sheets from the same evidence with its own method; we only compare with it. CT and reference meshes come from the Vesuvius Challenge open data.

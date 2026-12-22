@@ -17,6 +17,7 @@ from recto.axisfree.order import windings
 from recto.axisfree.run import run
 from recto.axisfree.score import describe, match, score
 from recto.axisfree.solve import next_sheets
+from recto.axisfree.support import distances
 from recto.axisfree.tifxyz import area, read, write
 
 
@@ -201,6 +202,15 @@ class AxisFree(unittest.TestCase):
             scores = [score(*found, winding, spiral)["wrong"] for spiral in (-1, 0, 1)]
             self.assertLess(min(scores), 0.02)
             self.assertGreater(scores[1], 0.25)
+
+    def test_support_measures_the_crest(self):
+        """Points beside a flat crest get their distance to it, also across a slab border; farther ones get -1."""
+        away = np.broadcast_to(np.arange(40, dtype=np.float32)[None, :, None] - 20, (230, 40, 40))
+        with tempfile.TemporaryDirectory() as folder:
+            z = np.array([1010, 1191, 1192, 1200, 1200])
+            points = np.c_[z, 520 + np.array([0, 3, -4, 7, 1]), np.full(5, 720)]
+            found = distances(Field([tile(folder, away)]), points)
+        self.assertEqual(found.tolist(), [0, 2, 3, -1, 0])
 
 
 if __name__ == "__main__":
