@@ -7,9 +7,11 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 import numpy as np
 
+from recto.axisfree.atlas_field import main as make_tiles
 from recto.axisfree.atlas_field import pyramid_scale, tiles
 from recto.axisfree.constraints import chains, lines, steps, write_doubtful, write_relative, write_same
 from recto.axisfree.field import Field
@@ -100,6 +102,14 @@ class AxisFree(unittest.TestCase):
             self.assertLess(np.ptp(np.hypot(y, x) / pitch - np.unwrap(np.arctan2(y, x)) / (2 * np.pi)), 0.5)
         self.assertEqual(len(same), len(along))
         self.assertNotIn("wind_a", str(same))
+
+    def test_tiles_of_unknown_origin_are_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "z00000_y00000_x00000.npz").touch()
+            line = ["atlas_field", folder, "--volume", "scan.zarr", "--box", "0", "0", "0", "300", "300", "300"]
+            with mock.patch("sys.argv", line), self.assertRaisesRegex(SystemExit, "unknown"):
+                make_tiles()
+            self.assertFalse((Path(folder) / "source.json").exists())
 
     def test_a_chain_never_meets_itself(self):
         """Patches 1 to 5 lead round in a ring and 0 leads into it; 6 to 10 are a sound row."""
