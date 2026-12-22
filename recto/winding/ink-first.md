@@ -2,6 +2,8 @@
 
 [Ink Hunt](ink-hunt.md) turns raw CT into editable TIFXYZ surfaces. With a single surface the original method reached [4,834 of 21,139](ink-hunt-results.md#is-one-proposal-enough) annotated ink locations in a previous test. With three attempts it reached 9,631. In 18 of 55 crops the first choice missed the target entirely and another candidate reached it. These are counts of geometric proximity. We want to know if a reader actually recovers ink from the first surface.
 
+[Results on all 36 crops](ink-first-results.md) · [Connect adjacent crops](ink-span.md)
+
 ## Reread a real surface
 
 Use the [Ink Hunt setup](ink-hunt.md#local-use). Supply a native 256³ uint8 CT block or a larger local scan. For the latter, specify the position with `--origin-zyx Z Y X`. A 256³ input uses this option for its original scan coordinates. For the matching VC3D volume, also supply `--volume-id ID`.

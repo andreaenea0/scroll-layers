@@ -10,6 +10,8 @@ python3 -m recto.winding.ink_ridges
 
 See the [setup, coordinate and map conventions](ink-first.md#reread-a-real-surface). Omit `--reread-v4` and its path to use only Argus. Ridges considers up to three hypotheses and overrides the normal output limit. It writes one proposal or returns an empty list in `candidates.json` if no supported candidate exists. Its `vote_rank` in the optional reading report is null because the hypotheses differ from Vote. The second command checks the solver on two artificial sheets 24 voxels apart, a compact distractor and both depth directions.
 
+[Compare all seven first choices](ink-first-results.md)
+
 ## How to choose a surface
 
 1. On the score grid, sample local maxima through depth with valid neighbors. Interpolate the maximum and use the physical positions of the smoothed surfaces that the model saw.
