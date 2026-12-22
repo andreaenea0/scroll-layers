@@ -33,7 +33,7 @@ The spiral fit unrolls a scroll as a whole. It needs to know which points lie on
 | `same_winding.json` | Lines along the sheets, a point every 40 voxels. No `wind_a`: all points of a line lie on one sheet |
 | `check_by_eye.json` | Single steps with a trust from 0.5 to 0.95, least sure first, for a person. Not for the fit |
 
-`vc_object_ingest` of the spiral fit reads them and the surfaces with `--derive-uuids`. Give every region a UUID namespace of its own, because the names start again in each. The fit itself still needs an umbilicus and the outward sense of the scroll. **We have not yet shown that these constraints improve a fit.** That test is under way, on the organizers' own benchmark, PHerc. 332.
+`vc_object_ingest` of the spiral fit reads them and the surfaces with `--derive-uuids`. Give every region a UUID namespace of its own, because the names start again in each. The fit itself still needs an umbilicus and the outward sense of the scroll. **We have not yet shown that these constraints improve a fit.** That test is under way.
 
 The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. Fitted on one of the two scrolls it also holds on the other. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. 81% of them had a trust of 0.95 or more. The plain rule beside it takes every next crest for the next winding:
 
@@ -63,13 +63,14 @@ Then two steps. [The network](#from-a-raw-scan) turns a box of the scan into til
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the same level of the scan as the tiles. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
 The tiles are `.npz` files, overlapping or not. Any network will do that can fill them:
 
 | Array | Meaning |
 |---|---|
-| `origin_zyx` | native voxel of the first element |
+| `origin_zyx` | voxel of the first element, counted at the level of the tile |
+| `scale` | optional, side of a tile voxel in voxels of level zero. 1 if missing |
 | `crest` | uint8, probability of the recto surface × 255 |
 | `s_recto` | uint8, signed distance to the recto surface, (value − 128) / 25 voxels |
 
@@ -91,7 +92,7 @@ python -m recto.axisfree.atlas_field field \
   --box 6400 4160 2560 6768 4448 3904
 ```
 
-The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. A larger box is cut into tiles that share 32 voxels, and a stopped run goes on where it stopped. For a scan with finer voxels choose the level near 9.4 µm with `--level 2`. All coordinates are then in voxels of that level, and the ingest needs the matching `--scale-factor`.
+The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. A larger box is cut into tiles that share 32 voxels, and a stopped run goes on where it stopped. For a scan with finer voxels choose the level near 9.4 µm, such as `--level 2`, give the box in voxels of that level and its voxel size as `--microns`. The tiles remember their level in `scale`. Tiles of different levels in one call are refused.
 
 ## How it works
 

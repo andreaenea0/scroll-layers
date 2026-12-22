@@ -1,7 +1,8 @@
 """Run the atlas-phase-unwrap network over a box of a scan and save the tiles that recto.axisfree reads.
 
 Needs torch and atlas-phase-unwrap (see README.md). The network looks at cubes of 144 voxels every 112. A large box is
-cut into tiles that share 32 voxels. Tiles already in the folder are kept, so a stopped run goes on with the same command.
+cut into tiles that share 32 voxels. Tiles already in the folder are kept, so a stopped run goes on with the same
+command. The box counts voxels of the chosen level, and the tiles remember the scale of that level.
 """
 
 import argparse
@@ -19,6 +20,14 @@ SIDE, SHARED = CUBE + 4 * STRIDE, 32  # longest side of a tile, and what two nei
 def starts(n):
     out = list(range(0, n - CUBE + 1, STRIDE))
     return out if out[-1] == n - CUBE else [*out, n - CUBE]
+
+
+def pyramid_scale(full, level):
+    """How many voxels of level zero lie along one voxel of a coarser level, from the two shapes."""
+    scale = max(1, round(full[0] / level[0]))
+    if any(abs(f / scale - n) >= 1 for f, n in zip(full, level, strict=True)):
+        raise SystemExit(f"Cannot tell the scale of a level of shape {tuple(level)} under {tuple(full)}")
+    return scale
 
 
 def tiles(low, high):
@@ -90,6 +99,7 @@ def main():
 
     device = a.device or ("cuda" if torch.cuda.is_available() else "cpu")
     volume = open_volume(a.volume, level=a.level)
+    scale = 1 if a.level == "0" else pyramid_scale(open_volume(a.volume, level="0").shape, volume.shape)
     model = AtlasPhaseField1x.from_pretrained(device=device).eval()
     for i, (lo, hi, path) in enumerate(todo, 1):
         start = time.time()
@@ -99,7 +109,7 @@ def main():
         crest, recto = predict(model, ct, device)
         part = path.with_suffix(".part")
         with part.open("wb") as f:
-            np.savez_compressed(f, origin_zyx=np.array(lo), crest=crest, s_recto=recto, ct4=shrink(ct))
+            np.savez_compressed(f, origin_zyx=np.array(lo), scale=scale, crest=crest, s_recto=recto, ct4=shrink(ct))
         part.rename(path)
         print(f"{i} of {len(todo)}: {path}, {time.time() - start:.0f} s on {device}", flush=True)
 

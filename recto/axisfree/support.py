@@ -1,7 +1,7 @@
 """Mark where surfaces have evidence of their own: python -m recto.axisfree.support SURFACES TILE.npz [TILE.npz ...]
 
-Writes support.tif into every *.tifxyz of the folder SURFACES: distance in voxels from the vertex to the nearest
-crest voxel at or above --level, 0 to 4, and -1 where there is none within 4 voxels or no vertex. The coordinates are not
+Writes support.tif into every *.tifxyz of the folder SURFACES: distance from the vertex to the nearest
+crest voxel at or above --level, 0 to 4 voxels of the tiles, and -1 where there is none within 4 voxels or no vertex. The coordinates are not
 touched. It looks only at the coordinates, so it treats the output of every tracer alike."""
 
 import argparse
@@ -55,7 +55,9 @@ def main():
         raise SystemExit(f"No .tifxyz in {a.surfaces}")
     grids = [read(f) for f in folders]
     known = [np.isfinite(g).all(-1) for g in grids]
-    found = distances(Field(a.tiles), np.concatenate([g[k] for g, k in zip(grids, known)]), a.level)
+    field = Field(a.tiles)
+    points = field.tile_voxels(np.concatenate([g[k] for g, k in zip(grids, known)]))
+    found = distances(field, points, a.level)
     for folder, k, part in zip(folders, known, np.split(found, np.cumsum([k.sum() for k in known])[:-1])):
         image = np.full(k.shape, -1, np.float32)
         image[k] = part

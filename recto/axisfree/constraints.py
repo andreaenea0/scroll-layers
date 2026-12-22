@@ -133,7 +133,9 @@ def _write(path, found):
 
 
 def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0):
-    """Write the chains as VC3D point collections, steps below the trust left out. Returns how many chains and points."""
+    """Write the chains as VC3D point collections, steps below the trust left out. Returns how many chains and points.
+
+    Points are x, y, z in voxels of level zero. `spacing` counts voxels of the tiles."""
     outward, trust = steps(sheets, number, field)
     outward[trust < trusted] = -1
     found = []
@@ -144,7 +146,7 @@ def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0):
                 f"axisfree_{i:05d}",
                 [0.1, 0.6, 0.9],
                 {"least_trust": min(own), "trust": own},
-                sheets.patches.point[chain][:, ::-1],
+                field.level_zero(sheets.patches.point[chain])[:, ::-1],
                 range(len(chain)),
             )
         )
@@ -164,7 +166,7 @@ def write_doubtful(path, sheets, number, field, trusted=0.95, least=0.5, spacing
             f"check_{i:05d}_{trust[a]:.2f}",
             [0.9, 0.5, 0.1],
             {"trust": round(float(trust[a]), 3)},
-            point[[a, outward[a]]][:, ::-1],
+            field.level_zero(point[[a, outward[a]]])[:, ::-1],
             (0, 1),
         )
         for i, a in enumerate(k[np.argsort(trust[k], kind="stable")], 1)
@@ -187,7 +189,9 @@ def lines(grid, step, spacing=100.0, dense=40.0, shortest=4):
 
 
 def write_same(path, named):
-    """Write lines as same-winding collections: they carry no winding. `named` holds pairs of a surface name and a line."""
+    """Write lines as same-winding collections: they carry no winding. `named` holds pairs of a surface name and a line.
+
+    The lines are written as they are, so take them from a surface in voxels of level zero."""
     found = [
         (f"line_{i:05d}_{n}", [0.2, 0.8, 0.3], {"surface": n}, x[:, ::-1], None) for i, (n, x) in enumerate(named, 1)
     ]

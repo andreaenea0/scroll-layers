@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from recto.axisfree.atlas_field import tiles
+from recto.axisfree.atlas_field import pyramid_scale, tiles
 from recto.axisfree.constraints import chains, lines, steps, write_doubtful, write_relative, write_same
 from recto.axisfree.field import Field
 from recto.axisfree.flatten import clean, flatten, unroll
@@ -23,12 +23,12 @@ from recto.axisfree.support import distances
 from recto.axisfree.tifxyz import area, read, write
 
 
-def tile(folder, distance, origin=(1000, 500, 700)):
+def tile(folder, distance, origin=(1000, 500, 700), **more):
     """Field of a stack from the signed distance of every voxel to its closest recto face."""
     path = Path(folder) / "field.npz"
     crest = (255 * np.exp(-((distance / 1.2) ** 2))).astype(np.uint8)
     recto = (np.clip(distance, -5, 5) * 25 + 128).astype(np.uint8)
-    np.savez(path, origin_zyx=np.array(origin), crest=crest, s_recto=recto)
+    np.savez(path, origin_zyx=np.array(origin), crest=crest, s_recto=recto, **more)
     return path
 
 
@@ -136,6 +136,51 @@ class AxisFree(unittest.TestCase):
             seen[tuple(slice(p - q, r - q) for p, r, q in zip(a, b, low, strict=True))] = 1
         self.assertTrue(seen.all())
         self.assertEqual((len(found), len(set(found))), (6, 6))
+
+    def test_coarser_level_gives_level_zero_positions(self):
+        """The same stack as level 0 and as a level 4 times coarser: same windings, positions at the same place."""
+        self.assertEqual(pyramid_scale((33592, 15761, 15761), (8398, 3941, 3941)), 4)
+        self.assertEqual(pyramid_scale((900, 500, 700), (900, 500, 700)), 1)
+        with self.assertRaises(SystemExit):
+            pyramid_scale((900, 500, 700), (225, 250, 175))
+        shape = (200, 72, 120)  # sheets every 18 voxels, facing down y; every axis has its own size and origin
+        distance = np.broadcast_to((np.arange(shape[1])[:, None] % 18) - 9.0, shape)
+        found = []
+        with tempfile.TemporaryDirectory() as folder:
+            for more in ({}, {"scale": 4}):
+                field, out = Field([tile(folder, distance, (40, 500, 1300), **more)]), Path(folder) / f"out{len(more)}"
+                command = [sys.executable, "-m", "recto.axisfree", str(out), str(field.tiles[0][0])]
+                command += ["--microns", "9.4", "--smallest", "0.001", "--trusted", "0.5"]
+                subprocess.run(command, check=True, capture_output=True)
+                marks = {
+                    n: [
+                        [(q["p"], q.get("wind_a")) for q in c["points"].values()]
+                        for c in json.loads((out / f"{n}.json").read_text())["collections"].values()
+                    ]
+                    for n in ("relative_windings", "same_winding")
+                }
+                facts = json.loads((out / "sheets.json").read_text())
+                grids = [read(out / f"{s['name']}.tifxyz") for s in facts["sheets"]]
+                far = distances(field, field.tile_voxels(np.concatenate([g[np.isfinite(g).all(-1)] for g in grids])))
+                found.append((marks, facts["area_cm2"], grids, (far >= 0).mean()))
+            mixed = Path(folder) / "mixed"
+            mixed.mkdir()
+            other = tile(mixed, distance)
+            with self.assertRaises(ValueError):
+                Field([other, field.tiles[0][0]])
+        (fine, area_fine, grid_fine, near_fine), (coarse, area_coarse, grid_coarse, near_coarse) = found
+        self.assertAlmostEqual(area_fine, area_coarse)
+        self.assertEqual(near_fine, near_coarse)
+        self.assertGreater(near_fine, 0.6)  # the rim of 20 voxels past the last patch has no crest
+        for a, b in zip(grid_fine, grid_coarse, strict=True):
+            np.testing.assert_allclose(b, (a + 0.5) * 4 - 0.5, atol=1e-2)
+        for n in fine:
+            self.assertGreater(len(fine[n]), 1)
+            for a, b in zip(fine[n], coarse[n], strict=True):
+                self.assertEqual([w for _, w in a], [w for _, w in b])
+                at, there = (np.array([p for p, _ in c]) for c in (a, b))
+                np.testing.assert_allclose(there, (at + 0.5) * 4 - 0.5, atol=0.05)
+                self.assertTrue((at > [1278, 498, 18]).all() and (at < [1442, 574, 262]).all())  # x, y, z and rim
 
     def test_brightness_separates_air(self):
         ct = np.full((8, 8, 8), 40, np.uint8)

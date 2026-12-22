@@ -20,7 +20,7 @@ def main():
     a = argparse.ArgumentParser(prog="python -m recto.axisfree", description=__doc__)
     a.add_argument("out", type=Path, help="new folder for the surfaces")
     a.add_argument("tiles", nargs="+", help=".npz tiles with origin_zyx, crest and s_recto")
-    a.add_argument("--microns", type=float, required=True, help="voxel size of the scan")
+    a.add_argument("--microns", type=float, required=True, help="voxel size of the tiles, not of level zero")
     a.add_argument("--level", type=float, default=0.4, help="crest probability kept as sheet (default 0.4)")
     a.add_argument("--step", type=float, default=20.0, help="grid pitch in voxels (default 20)")
     a.add_argument("--smallest", type=float, default=0.01, help="skip sheets below this area in cm2 (default 0.01)")
@@ -53,11 +53,11 @@ def main():
             continue
         grid, quality, facts = flat
         grid[(grid <= 0).any(-1)] = np.nan  # TIFXYZ marks missing vertices with coordinates below zero
-        facts = {"area_cm2": area(grid) * unit, "voxel_size_um": a.microns, **facts}
+        facts = {"area_cm2": area(grid) * unit, "voxel_size_um": a.microns / field.scale, **facts}
         if not facts["area_cm2"]:
             continue
-        name = f"sheet_{k:05d}"
-        write(a.out / f"{name}.tifxyz", grid, quality, a.step, source="scroll-layers axisfree", **facts)
+        name, grid = f"sheet_{k:05d}", field.level_zero(grid)  # VC3D and the spiral fit count voxels of the full scan
+        write(a.out / f"{name}.tifxyz", grid, quality, a.step * field.scale, source="scroll-layers axisfree", **facts)
         rows.append({"name": name, **facts})
         along += [(name, line) for line in lines(grid, a.step)]
     rows.sort(key=lambda r: -r["area_cm2"])
