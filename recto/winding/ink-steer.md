@@ -2,7 +2,7 @@
 
 A first click on a sheet is often enough to propose a local surface. At a tight contact the trace can follow a neighbouring face. The next click costs human time. Here the tracer receives a suggested inspection location and can confirm a point on the desired face or skip. The question is whether choosing **where** to ask helps at the same mark budget.
 
-[Guide](ink_steer.py) · [Evaluation](steer_score.py) · [Input panels](ink-panels.md)
+[Results and VC3D use](ink-steer-results.md) · [Guide](ink_steer.py) · [Evaluation](steer_score.py) · [Input panels](ink-panels.md)
 
 ## Rule before scoring
 

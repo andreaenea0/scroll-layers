@@ -43,6 +43,8 @@ python3 -m recto.winding.ink_focus "$url" search-v3 --cache cache --fetch \
 
 With a warm cache this took **179.5 s** on one CPU reader thread. It made 156 reader calls, selected 12 review points, and exported three proposals with 20,847, 19,896 and 15,252 vertices in rank order. The Linux VC3D build below imported and re-exported all **55,995** positions unchanged. On reopening, the largest Focus coordinate difference was 0.00049 voxel. The same 841 crop SHA-256 starts with `7616da5964dd`. This was a file and coordinate test. The [three-panel test](ink-face-panels.md) measures ink scores separately. No proposal is guaranteed to follow the intended face across a contact. Inspect its XY intersections first.
 
+**When two traces diverge**, [ask for a second inspection point](ink-steer-results.md#try-it-in-vc3d). VC3D opens at the suggested location. If you can follow the same face, supply one confirmed point to correct the grid without running the reader again.
+
 **When you have several marks on one face**, export one VC3D point collection. The code keeps subvoxel positions, checks the declared scan and scale, and fits a single [guided sheet](ink-tie.md). The optional [slope correction](ink-slope-results.md) can move the grid substantially between marks. Inspect it there. Use `--plan` first as distant marks can require many tiles.
 
 ```sh
