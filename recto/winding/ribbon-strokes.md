@@ -1,0 +1,16 @@
+# Do strokes on the recovered sheet coincide with published hand traces?
+
+We can test the reconstructed surface without asking a second model to recognize letters. Use the existing [five-mark charts on PHerc. 846B](ribbon-ordinal.md) and David de Meij's [hand-painted ink](https://github.com/daviddemeij/pherc0846b-wsmv3-herculabels/tree/537e19ab9586906bb44f9ac8c700082f15c91a6b). The charts, Argus v3 fields, character scores and failures are already known. This plan precedes the new **pixel** comparison. Neither surfaces nor scores will change. The traces were drawn with help from model outputs, so this measures agreement with an existing interpretation.
+
+## Fixed sample
+
+Use every native image pixel in each of the 31 sure-sign boxes from lines 2, 3, 6 and 7, with half-open bounds. Use the original dimensions, including overlaps, and report box counts. The reference hand image is positive where its grayscale value is nonzero. An unmarked pixel may be untraced writing. The primary metric compares each positive pixel to every unmarked pixel **in its own box** by AUROC. Ties count half. Every sign gets equal weight within a rectangle. Exclude no sign on account of difficulty.
+
+* The evaluator maps pixel centers to 3D with the published grid and then to the camera and flattened coordinates of the reconstruction. Require four valid reference corners. Sample the center, −12 and +12 maps at the same projected position. Those are independent Argus readings of CT sampled at the chart and at two normal offsets. No letter choices enter the comparison.
+* Count a missed endpoint as zero credit for the pair. For the primary comparison the endpoint needs reference support and a valid projection onto the flattened image. Separately report conditional results on that support and a stricter comparison requiring **both** endpoints within four voxels along their camera rays. The strict gate uses the center grid for all three views.
+* Compare to the [full published mesh read by Argus v3](sign-846b.md) as a diagnostic only. This uses a different geometry, tiling and score quantization. Report a closer test at horizontal and vertical separation 32 pixels inside each box. Also report the subset attributed to Koenders and the Vesuvius Papyrology Team.
+* Count success only if mean primary credit exceeds **0.65** and both displaced controls on **each** rectangle, and the centered map beats both controls on a majority of individual signs on each rectangle. Never select the best depth separately for a sign.
+
+This test uses the reference to locate comparisons on **already computed whole charts**. It does not show that the algorithm can locate characters, reconstruct pen order, or transcribe a passage. Adjacent measurements are dependent. Report the two rectangles and individual signs separately.
+
+Credits to David de Meij, Brian Koenders, the Vesuvius Papyrology Team, Vincent Lemonnier, [HercuLabels](https://github.com/dreamskid/herculabels), the Vesuvius Challenge, [ruiconte and the data and model authors](../../DATA_SOURCES.md). Use the [WSM v3 release terms](https://github.com/daviddemeij/pherc0846b-wsmv3-herculabels/blob/537e19ab9586906bb44f9ac8c700082f15c91a6b/LICENSE). Code MIT, numerical derivatives CC BY-NC 4.0. No images, individual predictions, interpreted text or geometry distributed.
