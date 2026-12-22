@@ -2,6 +2,10 @@
 
 Give this tool the output of a surface network over a block of a scroll. It returns one VC3D surface per sheet, already flattened, over every winding in the block. It asks for no umbilicus, no centre, no seed and no mesh, so it also runs on flat stacks and crushed rolls where a radius means nothing.
 
+![One slice through PHerc. 139, one colour per surface. Left this tool, right the atlas-phase-unwrap release](../../docs/axisfree/pherc139-mega2-z5632.jpg)
+
+*PHerc. 139, slice z 5632 of the region mega2 below, which we had not looked at before. One colour per surface. Both start from the same network.*
+
 **Two regions of PHerc. 139 that we had not looked at, one run each.** Both are from the v2.0.0 release of [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/releases/tag/v2.0.0), whose network we use. The reference is the 37 public windings of the scroll. The solver and the scoring code were fixed first.
 
 | Region | Surfaces | Right sheet | Wrong sheet | Largest piece | Two points joined |
@@ -19,6 +23,10 @@ Give this tool the output of a surface network over a block of a scroll. It retu
 - *Two points joined*: take two points of the same winding. How often are both right and on one connected piece?
 
 Points closer than 6 voxels to another winding are left out, because the reference itself can be on either sheet there. [All scores, development regions and what to know before trusting them](RESULTS.md). On PHerc. 500P2, a development scroll, HerculeX is closer to the reference than this tool, and it is about four times faster.
+
+![The two largest sheets of mega2, flattened, with the scan sampled along them](../../docs/axisfree/pherc139-mega2-largest.jpg)
+
+*The two largest sheets of mega2, 1.35 cm² each, with the scan sampled along the surface. Nothing was corrected by hand. Black is outside the sheet.*
 
 ## Run it
 
