@@ -1,0 +1,38 @@
+{
+  "region": "lower",
+  "ct": {
+    "vertices": 161812,
+    "hits4": 76023,
+    "within4": 0.46982300447432823,
+    "errors9": 64205,
+    "at_least9": 0.39678763008923934,
+    "far_vertices": 117480,
+    "far_hits": 49057,
+    "far_within4": 0.41757745999319035,
+    "median": 4.698646545410156,
+    "p90": 36.37240982055664,
+    "worst": 539.295654296875,
+    "missing": 0,
+    "anchor_residual": 0,
+    "graph_digest": "212dc80ab0b665595a84e40154586096212819696608362087d93dc8e9ad0ae1"
+  },
+  "ordinal": {
+    "vertices": 161812,
+    "hits4": 97311,
+    "within4": 0.6013830865448793,
+    "errors9": 25863,
+    "at_least9": 0.15983363409388673,
+    "far_vertices": 117480,
+    "far_hits": 68712,
+    "far_within4": 0.5848825331971399,
+    "median": 2.9258270263671875,
+    "p90": 12.560897827148438,
+    "worst": 539.9224853515625,
+    "missing": 0,
+    "anchor_residual": 0,
+    "graph_digest": "d3a8f77d19fda6169f5b32355a8fe0e7b5fffaaba907648ecaad58777c84449b"
+  },
+  "recovered": 38204,
+  "lost": 16916,
+  "transfer_pass": false
+}

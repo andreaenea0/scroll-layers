@@ -16,6 +16,19 @@ This is a development result. It does not show generalization or measure reading
 - Evaluate all 161,812 valid reference vertices whose projections are inside the rectangle. Include multiple depths at a single projected coordinate. Use absolute depth error with bilinear interpolation. Compare the CT graph with and without the ordinal correction. Count any missing position as a miss. Report within four voxels, at least nine voxels, median and 90th percentile, including the fraction within four for positions at least 160 voxels away from the transverse line.
 - Call this a useful transfer if the correction reaches **70% within four**, improves that fraction by **at least five percentage points**, improves the distant fraction and reduces errors of at least nine voxels. Report failures regardless of any later revision. This test is within one scan, on a curved surface that can fold back in the chosen projection. No ink prediction, sign identity or box enters either fit.
 
+## Lower rectangle result
+
+**60.14% within four voxels, short of the required 70%.** The correction helped on the sharper bend, but failed our [transfer test](https://github.com/andreaenea0/scroll-layers/blob/7a668023d9ebe5aef580a0ae8b52c77712cc00e3/recto/winding/ribbon-ordinal.md). These are [all 161,812 vertices](ribbon-ordinal-lower.json), including the multiple depths that project onto the same part of the chart.
+
+| Five marks on the same scan | Within 4 | Error ≥9 | Within 4 away from marks | Median absolute error | 90th percentile |
+|---|---:|---:|---:|---:|---:|
+| CT | 76,023 (46.98%) | 39.68% | 41.76% | 4.70 | 36.37 |
+| CT and M7 | 97,311 (60.14%) | 15.98% | 58.49% | 2.93 | 12.56 |
+
+The last two columns use native voxels. Of 117,480 points at least 160 voxels away from the transverse line, 49,057 and 68,712 were within four. In all we gained 38,204 correct depths and lost 16,916. Both fits honored all five marks. Both had an extreme error of about 540 voxels. A one-depth chart cannot represent both branches of a fold at once. These numbers include the cost of choosing that representation.
+
+Every one of 212,993 lower rays had all 65 M7 samples. No decoded all-zero blocks occurred in the 257 blocks. We regenerated the profile array from the cache with support tracking and checked exact equality. Its SHA-256 begins `fe01fa9f79f5`. The corrected height array begins `d3a8f77d19fd`. The geometry result and the following recognition test use different measurements.
+
 ## Reproduce the depth test
 
 Use the [environment and verified WSM files](ribbon-846b-results.md#reproduce-the-two-lines). Install numcodecs for the Blosc-compressed M7 volume. Each region has its own cache and its own directory containing only the mark file at the start of reconstruction. The [mark extractor](ribbon_marks_lower.py) also writes a separate reference file for evaluation. This example starts with the more difficult lower chart.
