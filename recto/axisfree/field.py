@@ -1,5 +1,6 @@
 """Network evidence on disk: overlapping tiles of the recto crest and of the distance to the recto face."""
 
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -14,27 +15,31 @@ class Field:
     """
 
     def __init__(self, paths):
-        self.tiles, scales = [], set()
+        self.tiles, scales, unknown = [], set(), []
         for path in sorted(map(Path, paths)):
             with np.load(path) as f:
                 low = f["origin_zyx"].astype(int)
+                if "scale" not in f:
+                    unknown.append(path.name)
                 scales.add(float(f["scale"]) if "scale" in f else 1.0)
                 self.tiles.append((path, low, low + _shape(f, "crest")))
         if not self.tiles:
             raise ValueError("No field tiles")
         if len(scales) > 1:
             raise ValueError(f"Tiles from different levels of the scan: voxel sides {sorted(scales)}")
+        if unknown:
+            warnings.warn(f"{len(unknown)} tiles do not say their scale, so level zero is assumed", stacklevel=2)
         self.scale = scales.pop()
         self.low = np.min([t[1] for t in self.tiles], 0)
         self.high = np.max([t[2] for t in self.tiles], 0)
 
     def level_zero(self, points):
-        """Centres of tile voxels in voxels of the full scan. Voxel 0 of a level that is 4 times coarser covers 0 to 3."""
-        return (np.asarray(points) + 0.5) * self.scale - 0.5
+        """Positions in voxels of the full scan. A plain product, as in VC3D and the spiral fit, without half voxels."""
+        return np.asarray(points) * self.scale
 
     def tile_voxels(self, points):
         """The way back from `level_zero`."""
-        return (np.asarray(points) + 0.5) / self.scale - 0.5
+        return np.asarray(points) / self.scale
 
     def read(self, z0, z1):
         """Both volumes for z0 <= z < z1 over the y, x extent of the tiles there, and their origin.

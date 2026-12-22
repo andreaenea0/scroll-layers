@@ -173,13 +173,13 @@ class AxisFree(unittest.TestCase):
         self.assertEqual(near_fine, near_coarse)
         self.assertGreater(near_fine, 0.6)  # the rim of 20 voxels past the last patch has no crest
         for a, b in zip(grid_fine, grid_coarse, strict=True):
-            np.testing.assert_allclose(b, (a + 0.5) * 4 - 0.5, atol=1e-2)
+            np.testing.assert_allclose(b, a * 4, atol=1e-2)
         for n in fine:
             self.assertGreater(len(fine[n]), 1)
             for a, b in zip(fine[n], coarse[n], strict=True):
                 self.assertEqual([w for _, w in a], [w for _, w in b])
                 at, there = (np.array([p for p, _ in c]) for c in (a, b))
-                np.testing.assert_allclose(there, (at + 0.5) * 4 - 0.5, atol=0.05)
+                np.testing.assert_allclose(there / 4, at, atol=0.02)  # what the spiral fit reads back
                 self.assertTrue((at > [1278, 498, 18]).all() and (at < [1442, 574, 262]).all())  # x, y, z and rim
 
     def test_brightness_separates_air(self):

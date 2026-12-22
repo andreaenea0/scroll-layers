@@ -63,7 +63,7 @@ Then two steps. [The network](#from-a-raw-scan) turns a box of the scan into til
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from: a voxel of the tiles times `scale`, as VC3D and the spiral fit read them. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
 The tiles are `.npz` files, overlapping or not. Any network will do that can fill them:
 
