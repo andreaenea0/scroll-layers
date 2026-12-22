@@ -41,8 +41,8 @@ class Field:
             mine = np.minimum(np.minimum.outer(inside[0][rows], inside[1])[:, :, None], inside[2]).astype(np.int16)
             better = mine > depth[here]
             with np.load(path) as f:
-                crest[here] = np.where(better, f["crest"][rows], crest[here])
-                recto[here] = np.where(better, f["s_recto"][rows], recto[here])
+                for out, name in ((crest, "crest"), (recto, "s_recto")):
+                    np.copyto(out[here], _slices(f, name, rows.start, rows.stop), where=better)
             depth[here] = np.maximum(depth[here], mine)
         return crest, recto
 
@@ -66,9 +66,25 @@ class Field:
         return value, int(np.nanargmax(split))
 
 
+def _header(f):
+    version = np.lib.format.read_magic(f)
+    read = np.lib.format.read_array_header_1_0 if version == (1, 0) else np.lib.format.read_array_header_2_0
+    shape, fortran, dtype = read(f)
+    if fortran or dtype != np.uint8:
+        raise ValueError(f"Expected uint8 arrays in C order, got {dtype}")
+    return shape
+
+
 def _shape(archive, name):
     """Shape of an array inside an .npz without reading it."""
     with archive.zip.open(name + ".npy") as f:
-        version = np.lib.format.read_magic(f)
-        read = np.lib.format.read_array_header_1_0 if version == (1, 0) else np.lib.format.read_array_header_2_0
-        return np.array(read(f)[0])
+        return np.array(_header(f))
+
+
+def _slices(archive, name, start, stop):
+    """Slices start <= z < stop of an array inside an .npz, without holding the rest in memory."""
+    with archive.zip.open(name + ".npy") as f:
+        _, ny, nx = _header(f)
+        for _ in range(start):
+            f.read(ny * nx)
+        return np.frombuffer(f.read((stop - start) * ny * nx), np.uint8).reshape(-1, ny, nx)
