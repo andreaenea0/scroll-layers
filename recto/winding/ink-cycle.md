@@ -33,3 +33,23 @@ done
 ```
 
 [Experiment code](ink_cycle_testbed.py). Reuse the [one-mark setup and data credits](ink-phase.md). Missing input data are errors. No image, new reading or mesh is distributed. Original source code under MIT and measurements under CC BY-NC 4.0.
+
+## Results at 16 other locations
+
+The guard changed **one** of 80 outputs. At site 58048 on 841 with displacement +4 it increased coverage within four from 27.63% to 91.72%. The other two split warnings were on successful fits and left the grids unchanged. No case got worse. All 80 trials completed, including all auxiliary fits.
+
+| Panel and method | Severe misses | Without warning | Within 4 | Ink within 4 | Largest region, mm² | Beyond 8 or missing |
+|---|---:|---:|---:|---:|---:|---:|
+| 841 original | 3/40 | 2 | 85.49% | 86.76% | 13.439 | 5.62% |
+| 841 guarded | 2/40 | 2 | 87.10% | 87.50% | 13.691 | 4.27% |
+| 500P2 either | 6/40 | 6 | 69.92% | 75.07% | 15.829 | 12.40% |
+| Both original | 9/80 | 8 | 77.71% | 80.92% | 14.634 | 9.01% |
+| Both guarded | 8/80 | 8 | 78.51% | 81.28% | 14.760 | 8.34% |
+
+Means over trials. The warning column uses the same split detector for both results. Across the 16 **unshifted** trials both methods reached 81.61% on average, with one severe miss. The three numerical conditions passed. The gain comes from just one location, and the detector missed **every remaining severe failure**.
+
+* On 841, site 83861 at −4 and 110539 at +4 admitted two crests roughly 8–10 voxels apart. The current detector intentionally compares only branches sharing the same local crest.
+* On 500P2, site 105171 failed at zero, −2, +2 and −4. Site 96788 failed at −2 and −4. In two of these failures, all five local crest selections lay within a single voxel.
+* A diagnostic after scoring flagged any trial where one auxiliary grid disagreed with the center on at least 25% of the support. It would have detected six of eight remaining misses and flagged 34 other outputs too. It is not used to select the result.
+
+[All 80 measurements](ink-cycle-results.json) retain the original eligible-site indices and both arms. The five shifts per location are correlated, as are different trials on the same panel. A mark may be accurate at the clicked position while the surface follows the wrong material elsewhere. Always check the chosen layer at a distance.
