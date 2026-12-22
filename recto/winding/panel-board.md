@@ -1,5 +1,7 @@
 # Compare the three complete ink panels locally
 
+[View the three complete panels](ink-panels-results.md#view-all-three-panels) · [841](panels/PHerc0841.png) · [500P2](panels/PHerc0500P2.png) · [9B](panels/PHerc0009B.png)
+
 The script uses two files per panel. The `.npz` files are HTC682's registered samples at [revision e6c80d4](https://github.com/HTC682/ink-in-3d/tree/e6c80d47f83d19d056ad8aad7da31a146c3afa03). The matching `.npy` files are the local output of [ink_panels.py](ink_panels.py). Keep the original names `PHerc0500P2`, `PHerc0841` and `PHerc0009B` with these extensions. The program checks the original archive hashes and uses all three panels.
 
 Run from the repository root using Python 3.11+ and NumPy. Only the final rendering requires Pillow 10.1 or later. No command in the comparison tool downloads anything or runs a model.
@@ -12,7 +14,7 @@ python3 -m recto.winding.panel_board cache/panels predicted comparison
 
 `comparison` must be a new directory. It receives one PNG per scroll, a numerical `provenance.json` with checksums, and `CREDITS.txt`. Add `--scale 2` for exactly two display pixels per cell along each axis on all three sheets. The default is one. The charts preserve row order and cell aspect ratio. They do not imply identical physical voxel pitch across scans.
 
-We repeated inference on a local CPU for every panel and rendered all three boards. All five metrics per method passed the default tolerance. The largest absolute change for Ink Cube was below 2 × 10⁻¹⁶. The PNGs were decoded again and their embedded measurements matched the saved report. The repository provides the renderer and numbers. Images remain on your machine.
+We repeated inference on a local CPU for every panel and rendered all three boards. All five metrics per method passed the default tolerance. The largest absolute change for Ink Cube was below 2 × 10⁻¹⁶. The PNGs were decoded again and their embedded measurements matched the saved report. The three linked PNGs are the complete comparisons. We checked all three embedded reports and every displayed panel pixel against the scored arrays. Your own rerun stays local.
 
 ## Reuse the evaluator's existing scores
 

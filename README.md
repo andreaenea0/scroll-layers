@@ -29,6 +29,10 @@ On [526,496 labelled cells across three scrolls](recto/winding/ink-panels-result
 
 The offset probes have no separate labels. The methods use different readers and tiling. [Protocol](recto/winding/ink-panels.md) · [Per-scroll results and local comparisons](recto/winding/ink-panels-results.md#all-regions-including-the-loss) · [Render the full comparisons locally](recto/winding/panel-board.md)
 
+![PHerc. 841. Full validation grid, reference labels and the two CT-only predictions on one scale.](recto/winding/panels/PHerc0841.png)
+
+[All three panels, including the loss on 9B](recto/winding/ink-panels-results.md#view-all-three-panels) · [Data and changes](recto/winding/panel-board.md). Angelotti et al. / Vesuvius Challenge, HTC682 and Scroll Layers, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
 ### From an ink peak to a surface
 
 **No starting point?** [Ink Hunt](recto/winding/ink-hunt.md) ranks candidate sheets directly from a CT crop. It writes up to three TIFXYZ grids for inspection. Across [55 selected contexts](recto/winding/ink-hunt-results.md), they came within four voxels of 45.56% of the labelled ink positions against 34.01% for the strongest control. On [12 CubeInk contexts on PHerc. 139](recto/winding/ink-hunt-139-results.md) the method lost the primary comparison, 44.25% vs 45.69%. [Open the CT, ink and editable surfaces together in VC3D](recto/winding/ink-store.md). On the PHerc. 841 example the full run from a raw Zarr crop to the first open project took 200 seconds with one CPU reader thread. [Return a corrected sheet to the original scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) with one command.

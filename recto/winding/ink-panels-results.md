@@ -2,7 +2,7 @@
 
 On [HTC682’s three native panels](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/CHECKS.md#native-ink-measurement), **axis-free Ink Cube scored 0.60895 average precision at the reference surface, compared with 0.53120 for Ink in 3D contrast**. The increase was 7.78 percentage points, giving each scroll equal weight. On labelled ink, the center outscored the mean of the two sides 88.07% of the time, up from 77.91%. Both measures improved on PHerc. 500P2 and 841. Both declined on PHerc. 9B.
 
-[Predict on a local cube](ink-panels.md#run-on-a-cube) · [Test fixed before scoring](https://github.com/andreaenea0/scroll-layers/blob/22bae2a660dfb692a6968c45b5ba15d8b17318c6/recto/winding/ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Reproduce the test](ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Full precision CSV](ink-panels.csv) · [Render all three side by side](panel-board.md)
+[Predict on a local cube](ink-panels.md#run-on-a-cube) · [Test fixed before scoring](https://github.com/andreaenea0/scroll-layers/blob/22bae2a660dfb692a6968c45b5ba15d8b17318c6/recto/winding/ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Reproduce the test](ink-panels.md#three-panel-test-fixed-before-measuring-ink-cube) · [Full precision CSV](ink-panels.csv) · [View all three panels](#view-all-three-panels) · [Reproduce the PNGs](panel-board.md)
 
 ## Equal weight per scroll
 
@@ -31,6 +31,24 @@ AP groups ties and weights precision by the increase in recall. The two side col
 | PHerc0841 | **Ink Cube, axis-free** | 0.65486 | 0.19456 | 0.15154 | 88.66% | 0.22660 |
 
 PHerc. 9B shows why two measures are needed. A high center-to-side contrast on positives coexists with weak ranking against blank cells. Ink in 3D plain actually ranks the center labels better at +12 voxels than on the surface. These observations cannot distinguish registration errors, actual neighboring ink, label issues or mistakes by the detectors.
+
+## View all three panels
+
+The left column is the published reference. The middle shows Ink in 3D contrast and the right shows axis-free Ink Cube. Every labelled cell is shown at native panel resolution on the same gray scale. Blue marks unscored cells. The references include pseudo-labels.
+
+### PHerc. 841
+
+![PHerc. 841 on 174,080 cells. Surface AP rises from 0.47793 to 0.65486.](panels/PHerc0841.png)
+
+### PHerc. 500P2
+
+![PHerc. 500P2 on 294,912 cells. Surface AP rises from 0.68428 to 0.78306.](panels/PHerc0500P2.png)
+
+### PHerc. 9B
+
+![PHerc. 9B on 57,504 cells. Surface AP falls from 0.43139 to 0.38893.](panels/PHerc0009B.png)
+
+[Angelotti et al., Vesuvius Challenge](https://scrollprize.org/data#how-to-cite) and [HTC682, Ink in 3D](https://github.com/HTC682/ink-in-3d/tree/e6c80d47f83d19d056ad8aad7da31a146c3afa03). Scroll Layers added the axis-free predictions, recomputed AP and rendered the aligned grids. All three PNGs use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). [Sources, credits and rendering instructions](panel-board.md).
 
 ## Are gains confined to differences between distant regions?
 
