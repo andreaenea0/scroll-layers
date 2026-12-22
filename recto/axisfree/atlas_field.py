@@ -1,6 +1,7 @@
-"""Run the atlas-phase-unwrap network over a box of a scan and save the field that recto.axisfree reads.
+"""Run the atlas-phase-unwrap network over a box of a scan and save the tiles that recto.axisfree reads.
 
-Needs torch and atlas-phase-unwrap (see README.md). The network looks at cubes of 144 voxels every 112.
+Needs torch and atlas-phase-unwrap (see README.md). The network looks at cubes of 144 voxels every 112. A large box is
+cut into tiles that share 32 voxels. Tiles already in the folder are kept, so a stopped run goes on with the same command.
 """
 
 import argparse
@@ -12,11 +13,25 @@ import numpy as np
 
 CUBE, STRIDE = 144, 112
 EMPTY = 0.02  # skip cubes with a smaller share of voxels inside the scan
+SIDE, SHARED = CUBE + 4 * STRIDE, 32  # longest side of a tile, and what two neighbours share
 
 
 def starts(n):
     out = list(range(0, n - CUBE + 1, STRIDE))
     return out if out[-1] == n - CUBE else [*out, n - CUBE]
+
+
+def tiles(low, high):
+    """Corners of the tiles that cover a box."""
+    sides = []
+    for a, b in zip(low, high, strict=True):
+        cut = [(a, min(a + SIDE, b))]
+        while cut[-1][1] < b:
+            start = min(cut[-1][1] - SHARED, b - CUBE)
+            cut.append((start, min(start + SIDE, b)))
+        sides.append(cut)
+    for part in itertools.product(*sides):
+        yield tuple(int(p[0]) for p in part), tuple(int(p[1]) for p in part)
 
 
 def shrink(ct, f=4):
@@ -56,7 +71,7 @@ def predict(model, ct, device):
 
 def main():
     a = argparse.ArgumentParser(prog="python -m recto.axisfree.atlas_field", description=__doc__)
-    a.add_argument("out", type=Path, help="new .npz file")
+    a.add_argument("out", type=Path, help="folder for the .npz tiles")
     a.add_argument("--volume", required=True, help="OME-Zarr scan, https, s3 or local")
     a.add_argument("--level", default="0", help="pyramid level with voxels near 9.4 um (default 0)")
     a.add_argument("--box", type=int, nargs=6, required=True, metavar=("Z0", "Y0", "X0", "Z1", "Y1", "X1"))
@@ -65,23 +80,28 @@ def main():
     low, high = np.array(a.box[:3]), np.array(a.box[3:])
     if (high - low < CUBE).any():
         raise SystemExit(f"Every side of the box must be at least {CUBE} voxels")
-    if a.out.exists():
-        raise SystemExit(f"{a.out} exists")
+    a.out.mkdir(parents=True, exist_ok=True)
+    todo = [(lo, hi, a.out / "z{:05d}_y{:05d}_x{:05d}.npz".format(*lo)) for lo, hi in tiles(low, high)]
+    todo = [t for t in todo if not t[2].exists()]
 
     import torch
     from atlas_phase_unwrap.model import AtlasPhaseField1x
     from atlas_phase_unwrap.zarr_io import open_volume
 
     device = a.device or ("cuda" if torch.cuda.is_available() else "cpu")
-    ct = np.asarray(open_volume(a.volume, level=a.level).read_bbox(tuple(a.box)))
-    if ct.dtype != np.uint8:
-        raise SystemExit(f"Expected a uint8 scan, got {ct.dtype}")
-    start = time.time()
+    volume = open_volume(a.volume, level=a.level)
     model = AtlasPhaseField1x.from_pretrained(device=device).eval()
-    crest, recto = predict(model, ct, device)
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(a.out, origin_zyx=low, crest=crest, s_recto=recto, ct4=shrink(ct))
-    print(f"{a.out}: {' x '.join(map(str, crest.shape))} voxels in {time.time() - start:.0f} s on {device}")
+    for i, (lo, hi, path) in enumerate(todo, 1):
+        start = time.time()
+        ct = np.asarray(volume.read_bbox((*lo, *hi)))
+        if ct.dtype != np.uint8:
+            raise SystemExit(f"Expected a uint8 scan, got {ct.dtype}")
+        crest, recto = predict(model, ct, device)
+        part = path.with_suffix(".part")
+        with part.open("wb") as f:
+            np.savez_compressed(f, origin_zyx=np.array(lo), crest=crest, s_recto=recto, ct4=shrink(ct))
+        part.rename(path)
+        print(f"{i} of {len(todo)}: {path}, {time.time() - start:.0f} s on {device}", flush=True)
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 # Carry sheets through a whole block, without an axis
 
-Give this tool the output of a surface network over a block of a scroll. It returns two things for every winding in the block, with no umbilicus, no centre, no seed and no mesh:
+Give this tool the output of a surface network over a block of a scroll. It follows the sheets through the whole block, with no umbilicus, no centre, no seed and no mesh, and returns:
 
 - **VC3D surfaces**, one per sheet, already flattened.
-- **Relative windings for the [spiral fit](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting)**: chains of points that say how many windings lie between them, each step with a trust from 0 to 1.
+- **Constraints for the [spiral fit](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting)**, of the two kinds that people draw by hand: chains of points that say how many windings lie between them, each step with a trust from 0 to 1, and lines that follow one sheet round the scroll.
 
 **Two regions of PHerc. 139 that we had not looked at, one run each.** Both are from the v2.0.0 release of [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/releases/tag/v2.0.0), whose network we use. The reference is the 37 public windings of the scroll. The solver and the scoring code were fixed first.
 
@@ -25,7 +25,15 @@ Points closer than 6 voxels to another winding are left out, because the referen
 
 ## Winding constraints
 
-The spiral fit unrolls a scroll as a whole. It needs to know which points lie on one winding and how many windings lie between others, and its authors [ask for a precise automatic source](https://scrollprize.org/open_problems/winding_annotations) of such marks. `relative_windings.json` holds them in the format of VC3D point collections, and the surfaces serve as same-winding patches. The object-store ingest of the spiral fit reads both without changes. **We have not yet shown that they improve a fit.** That test is under way.
+The spiral fit unrolls a scroll as a whole. It needs to know which points lie on one winding and how many windings lie between others, and its authors [ask for a precise automatic source](https://scrollprize.org/open_problems/winding_annotations) of such marks. The tool writes three files in the format of VC3D point collections:
+
+| File | What it says |
+|---|---|
+| `relative_windings.json` | Chains across the sheets. `wind_a` rises by one with every sheet outward. The trust of every step is in the metadata |
+| `same_winding.json` | Lines along the sheets, a point every 40 voxels. No `wind_a`: all points of a line lie on one sheet |
+| `check_by_eye.json` | Single steps with a trust from 0.5 to 0.95, least sure first, for a person. Not for the fit |
+
+`vc_object_ingest` of the spiral fit reads them and the surfaces with `--derive-uuids`. Give every region a UUID namespace of its own, because the names start again in each. The fit itself still needs an umbilicus and the outward sense of the scroll. **We have not yet shown that these constraints improve a fit.** That test is under way, on the organizers' own benchmark, PHerc. 332.
 
 The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. Fitted on one of the two scrolls it also holds on the other. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. 81% of them had a trust of 0.95 or more. The plain rule beside it takes every next crest for the next winding:
 
@@ -34,7 +42,11 @@ The trust of a step is a logistic fit on two development regions, PHerc. 500P2 a
 | every next crest | 90.3% | 92.7% | 92.5% | 97.1% |
 | **trust 0.95 or more** | **95.8%** | **94.4%** | **98.5%** | **99.2%** |
 
-The known gaps are pairs of public windings that coincide or skip a number. Many of the remaining disagreements are not ours either. We drew 104 of them from four regions together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. [Details and what this check cannot show](RESULTS.md#winding-constraints).
+The known gaps are pairs of public windings that coincide or skip a number. Many of the remaining disagreements are not ours either. We drew 104 of them from four regions together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
+
+Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public winding in 97 to 99% of the cases on these regions, and in 95 to 96% up to 1,000 voxels.
+
+The organizers have a [network that counts windings along a ray](https://huggingface.co/scrollprize/winding_model_9um). On the same rays through PHerc. 139, the scroll it was trained on, it is right as often as our trusted steps (95.2% and 95.5% on mega1, 99.3% and 99.8% on mega2) and says about twice as much. On PHerc. 500P2, which it has not seen, it is right in 74% and we in 99%, but that is one of the scrolls our trust was fitted on. [The full comparison](RESULTS.md#beside-the-organizers-winding-model).
 
 ## Run it
 
@@ -43,12 +55,17 @@ Linux, Python 3.10 or later and a C++17 compiler. No GPU. From the root of this 
 ```sh
 pip install numpy scipy tifffile
 python -m unittest recto.axisfree.test_axisfree
+```
+
+Then two steps. [The network](#from-a-raw-scan) turns a box of the scan into tiles in a folder `field`. The solver turns the tiles into surfaces and constraints:
+
+```sh
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the level-zero scan. `out/relative_windings.json` holds the winding constraints; `--trusted` sets how sure a step has to be. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the same level of the scan as the tiles. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
-The input is one or more `.npz` tiles, overlapping or not:
+The tiles are `.npz` files, overlapping or not. Any network will do that can fill them:
 
 | Array | Meaning |
 |---|---|
@@ -58,7 +75,9 @@ The input is one or more `.npz` tiles, overlapping or not:
 
 `ct4`, the CT averaged over 4 × 4 × 4 voxels, is optional. With it, sheets that lie in air are left out.
 
-To get tiles from a raw scan, install [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap) as its authors describe and point the command at a box of any OME-Zarr scan with voxels near 9.4 µm. It downloads the weights once.
+### From a raw scan
+
+Install [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap) as its authors describe and point the command at a box of any OME-Zarr scan with voxels near 9.4 µm. It downloads the weights once.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/ScrollPrize/villa.git villa
@@ -67,12 +86,12 @@ export DINOVOL_PATH=$PWD/villa/dinovol
 pip install torch safetensors huggingface-hub httpx numcodecs zarr einops timm
 pip install --no-deps git+https://github.com/stephen-side/atlas-phase-unwrap.git@6082f4f13c2c7aee7c3f3815cb5cfb3a5e6c1b48
 
-python -m recto.axisfree.atlas_field field/a.npz \
+python -m recto.axisfree.atlas_field field \
   --volume https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr \
   --box 6400 4160 2560 6768 4448 3904
 ```
 
-The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. Split larger regions into boxes that share 32 voxels and give all of them to the tool.
+The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. A larger box is cut into tiles that share 32 voxels, and a stopped run goes on where it stopped. For a scan with finer voxels choose the level near 9.4 µm with `--level 2`. All coordinates are then in voxels of that level, and the ingest needs the matching `--scale-factor`.
 
 ## How it works
 
@@ -92,7 +111,7 @@ Nothing is fitted to the scroll at hand. All constants are in the code. They wer
 - `z` has to run roughly along the scroll, within about 40°. The tool needs no centre line, but it counts turns about z.
 - The tool unrolls whatever the network marks as a sheet. Container walls and mask edges can come out as surfaces. `ct4` removes those in air, not those in solid material.
 - The written side comes from the network. On a slab of PHerc. 500P2 it agreed with the winding order on 95% of the vertices.
-- Tested on scans with 9.4 µm voxels only. Rescale others to this size first.
+- Tested on scans with 9.4 µm voxels only.
 - A slab over a full cross-section of 13 million voxels per slice needs about 8 GB of memory.
 
 ## Credits

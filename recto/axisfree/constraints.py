@@ -2,7 +2,9 @@
 
 A step goes from a patch along its normal to the next sheet outward. The recto side faces the centre of a scroll, so
 outward is away from the recto side: no centre line is needed. Every step gets a trust between 0 and 1. A chain is a row
-of trusted steps, and its points say how many windings lie between them."""
+of trusted steps, and its points say how many windings lie between them. A line follows one sheet, like a fibre traced by
+hand, and says that all its points lie on one sheet. Steps with less trust go to a file of their own for a person to
+check."""
 
 import json
 
@@ -105,24 +107,88 @@ def chains(sheets, outward, spacing=100.0, longest=60, shortest=3):
     return out
 
 
+def _points(xyz, first, winding=None):
+    """Points of one collection, numbered from `first`."""
+    out = {}
+    for i, c in enumerate(xyz):
+        out[str(first + i)] = {"creation_time": 0, "p": [round(float(v), 2) for v in c]}
+        if winding is not None:
+            out[str(first + i)]["wind_a"] = float(winding[i])
+    return out
+
+
+def _write(path, found):
+    """`found` holds name, colour, metadata, points in x, y, z and windings or None. Returns collections and points."""
+    collections, count = {}, 0
+    for i, (name, color, metadata, xyz, winding) in enumerate(found, 1):
+        collections[str(i)] = {
+            "name": name,
+            "color": color,
+            "metadata": {"winding_is_absolute": False, **metadata},
+            "points": _points(xyz, count + 1, winding),
+        }
+        count += len(xyz)
+    path.write_text(json.dumps({"vc_pointcollections_json_version": "1", "collections": collections}), encoding="utf-8")
+    return len(collections), count
+
+
 def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0):
     """Write the chains as VC3D point collections, steps below the trust left out. Returns how many chains and points."""
     outward, trust = steps(sheets, number, field)
     outward[trust < trusted] = -1
-    collections, identity = {}, 0
-    found = chains(sheets, outward, spacing)
-    for i, chain in enumerate(found, 1):
-        points = {}
-        for winding, k in enumerate(chain):
-            identity += 1
-            xyz = [round(float(c), 2) for c in sheets.patches.point[k][::-1]]
-            points[str(identity)] = {"creation_time": 0, "p": xyz, "wind_a": float(winding)}
-        least = round(float(trust[chain[:-1]].min()), 3)
-        collections[str(i)] = {
-            "name": f"axisfree_{i:05d}",
-            "color": [0.1, 0.6, 0.9],
-            "metadata": {"winding_is_absolute": False, "least_trust": least},
-            "points": points,
-        }
-    path.write_text(json.dumps({"vc_pointcollections_json_version": "1", "collections": collections}), encoding="utf-8")
-    return len(found), identity
+    found = []
+    for i, chain in enumerate(chains(sheets, outward, spacing), 1):
+        own = [round(float(t), 3) for t in trust[chain[:-1]]]
+        found.append(
+            (
+                f"axisfree_{i:05d}",
+                [0.1, 0.6, 0.9],
+                {"least_trust": min(own), "trust": own},
+                sheets.patches.point[chain][:, ::-1],
+                range(len(chain)),
+            )
+        )
+    return _write(path, found)
+
+
+def write_doubtful(path, sheets, number, field, trusted=0.95, least=0.5, spacing=100.0):
+    """Write single steps with a trust between `least` and `trusted`, for a person to check. One per `spacing` voxels."""
+    outward, trust = steps(sheets, number, field)
+    point = sheets.patches.point
+    k = np.flatnonzero((outward >= 0) & (trust >= least) & (trust < trusted))
+    cell = np.c_[sheets.label[k], sheets.label[outward[k]], (point[k] // spacing).astype(np.int64)]
+    order = np.argsort(trust[k], kind="stable")
+    k = k[order[np.unique(cell[order], axis=0, return_index=True)[1]]]
+    found = [
+        (
+            f"check_{i:05d}_{trust[a]:.2f}",
+            [0.9, 0.5, 0.1],
+            {"trust": round(float(trust[a]), 3)},
+            point[[a, outward[a]]][:, ::-1],
+            (0, 1),
+        )
+        for i, a in enumerate(k[np.argsort(trust[k], kind="stable")], 1)
+    ]
+    return _write(path, found)
+
+
+def lines(grid, step, spacing=100.0, dense=40.0, shortest=4):
+    """Rows of a flattened sheet, `spacing` voxels apart, with a point every `dense` voxels. Rows run round the scroll."""
+    ok = np.isfinite(grid).all(-1)
+    every, along = max(1, round(spacing / step)), max(1, round(dense / step))
+    out = []
+    for r in range(every // 2, len(grid), every):
+        edge = np.diff(np.r_[0, ok[r].astype(np.int8), 0])
+        for a, b in zip(np.flatnonzero(edge == 1), np.flatnonzero(edge == -1), strict=True):
+            line = grid[r, a:b:along]
+            if len(line) >= shortest:
+                out.append(line)
+    return out
+
+
+def write_same(path, named):
+    """Write lines as same-winding collections: they carry no winding. `named` holds pairs of a surface name and a line."""
+    found = [
+        (f"line_{i:05d}_{n}", [0.2, 0.8, 0.3], {"surface": n}, x[:, ::-1], None) for i, (n, x) in enumerate(named, 1)
+    ]
+    return _write(path, found)

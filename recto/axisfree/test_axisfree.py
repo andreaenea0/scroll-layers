@@ -9,7 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
-from recto.axisfree.constraints import chains, steps, write_relative
+from recto.axisfree.atlas_field import tiles
+from recto.axisfree.constraints import chains, lines, steps, write_doubtful, write_relative, write_same
 from recto.axisfree.field import Field
 from recto.axisfree.flatten import clean, flatten, unroll
 from recto.axisfree.graph import turning
@@ -54,6 +55,12 @@ class AxisFree(unittest.TestCase):
             count, points = write_relative(path, sheets, number, field, trusted=0.8)
             saved = json.loads(path.read_text())["collections"]
             outward, trust = steps(sheets, number, field)
+            unsure, _ = write_doubtful(path, sheets, number, field, trusted=1.0, least=0.0)
+            check = json.loads(path.read_text())["collections"]
+            grid = flatten(sheets, 0)[0]
+            along = lines(grid, 10.0)
+            write_same(path, [("sheet_00000", line) for line in along])
+            same = json.loads(path.read_text())["collections"]
         p = sheets.patches
         main = sheets.label == 0
         self.assertGreater(p.size[main].sum() / p.size.sum(), 0.95)
@@ -82,6 +89,16 @@ class AxisFree(unittest.TestCase):
         first = [saved["1"]["points"][str(i + 1)] for i in range(len(found[0]))]
         self.assertEqual([q["wind_a"] for q in first], list(range(len(first))))
         np.testing.assert_allclose(first[0]["p"][::-1], p.point[found[0][0]], atol=0.01)
+        self.assertEqual(len(saved["1"]["metadata"]["trust"]), len(first) - 1)
+        rising = [c["metadata"]["trust"] for c in check.values()]
+        self.assertEqual((len(rising), rising), (unsure, sorted(rising)))
+        self.assertEqual({len(c["points"]) for c in check.values()}, {2})
+        self.assertGreater(max(map(len, along)), 28)  # two turns at the rim are 26 points
+        for line in along:  # followed round the centre, a line stays on the one spiral sheet
+            y, x = line[:, 1] - 500 - shape[1] / 2, line[:, 2] - 700 - shape[2] / 2
+            self.assertLess(np.ptp(np.hypot(y, x) / pitch - np.unwrap(np.arctan2(y, x)) / (2 * np.pi)), 0.5)
+        self.assertEqual(len(same), len(along))
+        self.assertNotIn("wind_a", str(same))
 
     def test_touching_sheets_stay_apart(self):
         """Four flat sheets, two of them pressed together to four voxels in the middle."""
@@ -110,6 +127,15 @@ class AxisFree(unittest.TestCase):
         self.assertEqual(
             [number[sheets.label == n][0] - number[sheets.label == name[0]][0] for n in name], [0, 1, 2, 3]
         )
+
+    def test_tiles_cover_a_box(self):
+        low, high = (5, 1000, 0), (150, 2300, 593)
+        seen, found = np.zeros(np.subtract(high, low), np.uint8), list(tiles(low, high))
+        for a, b in found:
+            self.assertTrue((np.subtract(b, a) >= 144).all() and (np.subtract(b, a) <= 592).all())
+            seen[tuple(slice(p - q, r - q) for p, r, q in zip(a, b, low, strict=True))] = 1
+        self.assertTrue(seen.all())
+        self.assertEqual((len(found), len(set(found))), (6, 6))
 
     def test_brightness_separates_air(self):
         ct = np.full((8, 8, 8), 40, np.uint8)

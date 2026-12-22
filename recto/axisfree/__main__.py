@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .constraints import write_relative
+from .constraints import lines, write_doubtful, write_relative, write_same
 from .field import Field
 from .flatten import flatten
 from .order import windings
@@ -46,7 +46,7 @@ def main():
         print(f"{(wanted & dark).sum()} sheets in air left out (CT below {air})")
         wanted &= ~dark
     a.out.mkdir(parents=True)
-    rows = []
+    rows, along = [], []
     for k in np.flatnonzero(wanted):
         flat = flatten(sheets, k, a.step)
         if flat is None:
@@ -59,6 +59,7 @@ def main():
         name = f"sheet_{k:05d}"
         write(a.out / f"{name}.tifxyz", grid, quality, a.step, source="scroll-layers axisfree", **facts)
         rows.append({"name": name, **facts})
+        along += [(name, line) for line in lines(grid, a.step)]
     rows.sort(key=lambda r: -r["area_cm2"])
     exported, facing = {r["name"] for r in rows}, next_sheets(sheets)
     winding, share = windings(sheets)
@@ -74,6 +75,12 @@ def main():
     (a.out / "sheets.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     chains, points = write_relative(a.out / "relative_windings.json", sheets, winding, field, a.trusted)
     print(f"{chains} chains of relative windings, {points} points")
+    print("{} lines along the sheets, {} points".format(*write_same(a.out / "same_winding.json", along)))
+    print(
+        "{} steps to check by eye".format(
+            write_doubtful(a.out / "check_by_eye.json", sheets, winding, field, a.trusted)[0]
+        )
+    )
     print(f"{len(rows)} surfaces, {total:.1f} cm2, {time.time() - start:.0f} s")
 
 

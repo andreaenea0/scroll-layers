@@ -94,7 +94,7 @@ On PHerc. 500P2 public windings 12 and 13 are 7 voxels (68 µm) apart in the med
 
 ## Winding constraints
 
-A step goes from a patch along its normal to the next sheet outward. It is judged where both ends have a clear public winding within 3 voxels across the sheet. It is right if the public numbers differ by exactly one in the stated direction. The weights of the trust, the threshold of 0.95 and the test itself were fixed before mega1 and mega2 were read, once.
+A step goes from a patch along its normal to the next sheet outward. It is judged where both ends have a clear public winding within 3 voxels across the sheet. It is right if the public numbers differ by exactly one in the stated direction. The weights of the trust, the threshold of 0.95 and the test itself were fixed before any step was compared on mega1 and mega2. That was done once. The surfaces and the winding numbers of these two regions had been scored before, see above, with the same solver.
 
 | Trust at least | mega1 kept | mega1 right | without gaps | mega2 kept | mega2 right | without gaps |
 |---|---:|---:|---:|---:|---:|---:|
@@ -104,7 +104,7 @@ A step goes from a patch along its normal to the next sheet outward. It is judge
 | **.95** | 73.7% | **.958** | **.985** | 87.3% | **.944** | **.992** |
 | .98 | 28.0% | .967 | .986 | 44.9% | .944 | .995 |
 
-*Without gaps* leaves out the pairs 41/42, 45/46/47 and 49/51, where the public numbers coincide or skip one. We had listed them before this test, see above.
+*Without gaps* leaves out the pairs 41/42, 45/46/47 and 49/51, where the public numbers of this region coincide or skip one. We had listed them before this test, but our own numbering on mega2 is what led us to them, see above. Read the columns side by side.
 
 `relative_windings.json` holds chains of such steps, thinned to about one every 100 voxels along the sheets. All ordered pairs on one chain, by how many windings apart they are stated to be:
 
@@ -128,10 +128,47 @@ These rows leave out pairs whose stretch crosses a gap. With them the exact shar
 
 In the development regions the steps were drawn with an earlier version of the trust. The readers lean a little toward one, and they saw a single section of 1.3 mm. They cannot see a mistake that both sides share, or a sheet that the scan does not resolve. The readers were AI agents, not papyrologists.
 
+**Where a chain counts one sheet more than the public numbers.** The table above holds the opposite case only. So we drew 50 places where two trusted steps lie between public neighbours, with 20 places where both sides say one and 25 where both say two. Three new AI readers, same rules:
+
+| | places | one | two | the same sheet |
+|---|---:|---:|---:|---:|
+| both say one | 20 | 18 | 0 | 2 |
+| both say two | 25 | 3 | 22 | 0 |
+| we say two, the public numbers say one | 50 | 19 | **31** | 0 |
+
+Here the public numbers are right in about four places out of ten. The two layers of one sheet can come apart and pass for two sheets. Both steps are short there, often 9 to 11 voxels. Such places are 2% of the double steps in the crown region and 6% in mega1.
+
+**Lines along the sheets.** `same_winding.json` follows every exported surface in rows 100 voxels apart, with a point every 40 voxels, like a fibre traced by hand. The rule was tried on the crown and read once on the other two. Two points of one line that both have a clear public winding are on the same one in:
+
+| Distance along the line | crown (development) | mega1 | mega2 |
+|---|---:|---:|---:|
+| up to 200 voxels | .984 | .983 | .992 |
+| 200 to 500 | .984 | .968 | .981 |
+| 500 to 1,000 | .986 | .958 | .950 |
+| more than 1,000 | .984 | .948 | .837 |
+
+The doubled public windings of mega2 count against the lines there.
+
+### Beside the organizers' winding model
+
+[winding_model_9um](https://huggingface.co/scrollprize/winding_model_9um) looks along a ray and says where each sheet crosses it. We gave it rays through public vertices, 150 or 100 voxels apart, along the public normal, and followed our own steps from the patch at the same vertex. One rule judges both, within 16 voxels of a clear public vertex and 3 across the sheet. The rule was fixed before the answers of the model were read. Points one to three windings from the start:
+
+| Region | Rays | Winding model, right | Ours, trust 0.95, right | Difference, 95% interval | Right points per ray, model and ours |
+|---|---:|---:|---:|---:|---:|
+| mega1 | 250 | .952 of 624 | .955 of 287 | +.003 (-.030 to +.038) | 2.38 and 1.10 |
+| mega2 | 250 | .993 of 711 | .998 of 504 | +.005 (-.003 to +.014) | 2.82 and 2.01 |
+| crown (our development) | 232 | .951 of 493 | .968 of 340 | +.016 (-.014 to +.046) | 2.02 and 1.42 |
+| PHerc. 500P2 (our development) | 129 | .741 of 147 | .992 of 122 | +.250 (+.161 to +.341) | 0.84 and 0.94 |
+
+On PHerc. 139 the two are equally often right, and the model says about twice as much. It was trained on this scroll, and we gave it the finer 2.4 µm scan it was made for; on the 9.4 µm scan that we use it does the same. PHerc. 500P2 is new to the model and is one of the two scrolls our trust was fitted on. We gave the model our 9.4 µm scan there; finer public scans exist, and it may do better on them. Without the trust, taking every step, ours fall to .81 on mega1 and .94 on mega2.
+
+The spiral fit places the rays of the model along an existing fit. Our steps need none.
+
 ## What to know before trusting the tables
 
 - The network of atlas-phase-unwrap is the input of both this tool and HerculeX here. Its authors trained it. We changed nothing in it.
 - mega2 was read once with an older scorer before the final one was fixed. Nothing in the solver changed after that.
+- The regions were kept aside from us, not from the network. It was trained on ATLAS-15k, which holds 1,178 patches of PHerc. 139, some of them inside these regions.
 - Surfaces go on for 20 voxels past the last patch along its plane. In mega2 2.6% and in mega1 3.2% of the area is farther than 4 voxels from any network crest, against 0.3% and 2.3% for HerculeX. `python -m recto.axisfree.support` marks these places.
 - Sheets without a public winding are not scored.
 - Largest and joined depend on the size of the region. Compare them only within one table.
