@@ -68,7 +68,8 @@ class Field:
         return crest, recto, origin
 
     def brightness(self, points):
-        """CT at every point and the level between air and papyrus (Otsu). None if a tile has no ct4 or all of it is alike."""
+        """CT at every point and the level between air and papyrus (Otsu). None if a tile has no ct4, or if there is no air:
+        the darker part must be on average at most 0.7 times as bright as the rest (0.4 to 0.5 on real scans)."""
         value, count = np.full(len(points), np.nan), np.zeros(256)
         for path, low, high in self.tiles:
             with np.load(path) as f:
@@ -86,7 +87,22 @@ class Field:
         if not both.any():
             return None
         split = (mass[-1] * below - mass * below[-1]) ** 2 / np.maximum(both, 1)
-        return value, int(split.argmax())
+        air = int(split.argmax())
+        if mass[air] * (below[-1] - below[air]) > 0.7 * (mass[-1] - mass[air]) * below[air]:
+            return None
+        return value, air
+
+    def in_air(self, sheets):
+        """Which sheets lie in air on average, and the CT level used. None if that cannot be told."""
+        light = self.brightness(sheets.patches.point)
+        if light is None:
+            return None
+        value, air = light
+        known = np.isfinite(value)  # a patch at the corner of a missing tile can lie outside every tile
+        label, weight = sheets.label[known], sheets.patches.size[known]
+        count = sheets.label.max() + 1
+        total, seen = np.bincount(label, weight * value[known], count), np.bincount(label, weight, count)
+        return (seen > 0) & (total <= air * seen), air
 
 
 def _header(f):

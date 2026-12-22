@@ -7,6 +7,7 @@ command. The box counts voxels of the chosen level, and the tiles remember the s
 
 import argparse
 import itertools
+import json
 import time
 from pathlib import Path
 
@@ -90,6 +91,10 @@ def main():
     if (high - low < CUBE).any():
         raise SystemExit(f"Every side of the box must be at least {CUBE} voxels")
     a.out.mkdir(parents=True, exist_ok=True)
+    source, asked = a.out / "source.json", {"volume": a.volume, "level": a.level, "box": a.box}
+    if source.exists() and json.loads(source.read_text()) != asked:
+        raise SystemExit(f"{a.out} holds tiles of another box or scan, see {source}. Choose another folder.")
+    source.write_text(json.dumps(asked))
     todo = [(lo, hi, a.out / "z{:05d}_y{:05d}_x{:05d}.npz".format(*lo)) for lo, hi in tiles(low, high)]
     todo = [t for t in todo if not t[2].exists()]
 

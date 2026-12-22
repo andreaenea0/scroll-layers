@@ -207,8 +207,27 @@ class AxisFree(unittest.TestCase):
             empty = np.zeros((32, 32, 32), np.uint8)
             np.savez(path, origin_zyx=np.array([10, 20, 30]), crest=empty, s_recto=empty, ct4=ct)
             value, air = Field([path]).brightness(np.array([[12.0, 21, 31], [12, 40, 31]]))
+            ct[:, :4] = 90  # papyrus everywhere, a little darker on one side
+            np.savez(path, origin_zyx=np.array([10, 20, 30]), crest=empty, s_recto=empty, ct4=ct)
+            self.assertIsNone(Field([path]).brightness(np.array([[12.0, 21, 31]])))
         self.assertEqual(value.tolist(), [40, 100])
         self.assertTrue(40 <= air < 100)
+
+    def test_sheets_in_air_are_no_step(self):
+        """Eight sheets, the last three in air. No step starts or ends on one of those three."""
+        shape = (200, 144, 100)
+        distance = np.broadcast_to((np.arange(shape[1])[:, None] % 18) - 9.0, shape)
+        ct = np.full([n // 4 for n in shape], 100, np.uint8)
+        ct[:, 23:] = 10  # from y = 92 on
+        with tempfile.TemporaryDirectory() as folder:
+            field = Field([tile(folder, distance, ct4=ct)])
+            sheets = run(field)
+            outward, _ = steps(sheets, windings(sheets)[0], field)
+        y = sheets.patches.point[:, 1] - 500
+        a = np.flatnonzero(outward >= 0)
+        self.assertGreater(len(a), 100)
+        self.assertLess(max(y[a].max(), y[outward[a]].max()), 92)
+        self.assertGreater((y > 92).sum(), 100)
 
     def test_conflict_blocks_drifted_turns(self):
         """A conflict must stop a join even when its turn falls in another bin than the links."""

@@ -25,7 +25,12 @@ def main():
     a.add_argument("--step", type=float, default=20.0, help="grid pitch in voxels (default 20)")
     a.add_argument("--smallest", type=float, default=0.01, help="skip sheets below this area in cm2 (default 0.01)")
     a.add_argument("--trusted", type=float, default=0.95, help="least trust of a relative winding (default 0.95)")
-    a.add_argument("--workers", type=int, default=1, help="slabs solved at once; each needs about 2 GB")
+    a.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="slabs solved at once; each needs about 2 GB per 3 million voxels of a slice",
+    )
     a = a.parse_args()
     if a.out.exists():
         raise SystemExit(f"{a.out} exists")
@@ -36,13 +41,9 @@ def main():
 
     unit = (a.microns * 1e-4) ** 2
     size = np.bincount(sheets.label, sheets.patches.size) * unit
-    wanted, light = size >= a.smallest, field.brightness(sheets.patches.point)
+    wanted, light = size >= a.smallest, field.in_air(sheets)
     if light:
-        value, air = light
-        known = np.isfinite(value)  # a patch at the corner of a missing tile can lie outside every tile
-        label, weight = sheets.label[known], sheets.patches.size[known]
-        total, count = np.bincount(label, weight * value[known], len(size)), np.bincount(label, weight, len(size))
-        dark = (count > 0) & (total <= air * count)
+        dark, air = light
         print(f"{(wanted & dark).sum()} sheets in air left out (CT below {air})")
         wanted &= ~dark
     a.out.mkdir(parents=True)
@@ -65,7 +66,7 @@ def main():
     winding, share = windings(sheets)
     for r in rows:
         k = int(r["name"][6:])
-        own = winding[sheets[k][0]]
+        own = -winding[sheets[k][0]]  # rises outward, like wind_a
         r["windings"], r["winding_share"] = [int(own.min()), int(own.max())], round(float(share[k]), 2)
         for side, word in ((1, "in_front"), (0, "behind")):
             found = [(f"sheet_{j:05d}", x) for j, x in facing.get((k, side), [])]

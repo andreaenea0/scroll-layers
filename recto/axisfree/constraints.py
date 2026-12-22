@@ -42,11 +42,14 @@ def _between(field, start, end):
 def clues(sheets, number, field):
     """Every patch with a sheet behind it, that sheet's patch, and what tells a good step from a bad one.
 
-    Every recto side faces the centre, so two patches that face each other are not a step."""
+    Every recto side faces the centre, so two patches that face each other are not a step. A sheet in air is none either."""
     p, label = sheets.patches, sheets.label
     behind = p.facing[:, 0]
     a = np.flatnonzero(behind >= 0)
     a = a[np.einsum("ij,ij->i", p.normal[a], p.normal[behind[a]]) > 0]
+    light = field.in_air(sheets)
+    if light:
+        a = a[~light[0][label[a]] & ~light[0][label[behind[a]]]]
     b = behind[a]
     size = np.bincount(label, p.size)
     met = np.where(behind >= 0, label[behind], -1)

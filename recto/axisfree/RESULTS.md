@@ -1,6 +1,6 @@
 # Scores in full
 
-Every number comes from [score.py](score.py). Reference vertices come from public meshes and nothing is fitted to them afterwards. *Clear* vertices have no other winding within 6 voxels along the normal. Below that distance the reference itself can sit on either sheet.
+Every number comes from [score.py](score.py). Reference vertices come from public meshes. Every connected piece gets the winding number that suits them best, the same way for every tool. Nothing else is fitted to them. *Clear* vertices have no other winding within 6 voxels along the normal. Below that distance the reference itself can sit on either sheet.
 
 | Column | Meaning |
 |---|---|
@@ -14,7 +14,7 @@ Every number comes from [score.py](score.py). Reference vertices come from publi
 
 ## PHerc. 139, two regions kept aside
 
-Solver and scorer were fixed before the scores were read, and each region was run once. Voxels are 9.362 µm.
+Solver and scorer were fixed before the scores were read, and the solver ran once on each region. Voxels are 9.362 µm.
 
 **mega2**, z 5120 to 6143, y 2304 to 3327, x 3456 to 4479. 81,696 clear vertices.
 
@@ -121,7 +121,7 @@ We added the row *facing the same way* after this reading. The recto side of eve
 
 These rows leave out pairs whose stretch crosses a gap. With them the exact share falls to between .81 and .87 on mega1 and between .53 and .84 on mega2 beyond one winding, because one gap shifts every pair across it by one. The direction was reversed in at most 0.24% of the neighbouring pairs and in fewer than 0.06% of the others.
 
-**Who is wrong where we disagree?** We drew trusted steps that contradict the public numbers, at least 120 voxels apart, from the two development regions (44) and from mega1 and mega2 (60). We mixed them with 36 steps where both agree on one winding and 36 pairs where both agree on two. Three AI agents saw only a plain section of the scan with two marks and counted the sheets between them. The majority counted:
+**Who is wrong where we disagree?** We drew trusted steps that contradict the public numbers, at least 120 voxels apart, from the two development regions (44) and from mega1 and mega2 (60, of which 18 on the known gaps). We mixed them with 36 steps where both agree on one winding and 36 pairs where both agree on two. Three AI agents saw only a plain section of the scan with two marks and counted the sheets between them. The majority counted:
 
 | | places | one sheet on | two | the same sheet |
 |---|---:|---:|---:|---:|
@@ -165,7 +165,7 @@ The doubled public windings of mega2 count against the lines there.
 
 On PHerc. 139 the two are equally often right, and the model says about twice as much. It was trained on this scroll, and we gave it the finer 2.4 µm scan it was made for; on the 9.4 µm scan that we use it does the same. PHerc. 500P2 is new to the model and is one of the two scrolls our trust was fitted on. We gave the model our 9.4 µm scan there; finer public scans exist, and it may do better on them. Without the trust, taking every step, ours fall to .81 on mega1 and .94 on mega2.
 
-The spiral fit places the rays of the model along an existing fit. Our steps need none.
+The spiral fit places the rays of the model along an existing fit. Our steps need none. The organizers now keep this model among their earlier ones; the fitter still reads its output.
 
 ## What to know before trusting the tables
 
@@ -180,7 +180,7 @@ The spiral fit places the rays of the model along an existing fit. Our steps nee
 
 ```sh
 python -m recto.axisfree.reference mega2.npy --box 5120 2304 3456 6144 3328 4480
-python -m recto.axisfree.atlas_field field/a.npz --volume VOLUME --box Z0 Y0 X0 Z1 Y1 X1    # tiles that share 32 voxels
+python -m recto.axisfree.atlas_field field --volume VOLUME --box Z0 Y0 X0 Z1 Y1 X1
 python -m recto.axisfree out field/*.npz --microns 9.362
 python -m recto.axisfree.score out --reference mega2.npy
 ```

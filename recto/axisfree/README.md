@@ -5,7 +5,7 @@ Give this tool the output of a surface network over a block of a scroll. It foll
 - **VC3D surfaces**, one per sheet, already flattened.
 - **Constraints for the [spiral fit](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting)**, of the two kinds that people draw by hand: chains of points that say how many windings lie between them, each step with a trust from 0 to 1, and lines that follow one sheet round the scroll.
 
-**Two regions of PHerc. 139 that we had not looked at, one run each.** Both are from the v2.0.0 release of [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/releases/tag/v2.0.0), whose network we use. The reference is the 37 public windings of the scroll. The solver and the scoring code were fixed first.
+**Two regions of PHerc. 139 that we had kept aside.** Both are from the v2.0.0 release of [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/releases/tag/v2.0.0), whose network we use. The reference is the 37 public windings of the scroll. The solver was fixed before either was scored. mega2 was then scored twice, because the scoring code changed in between.
 
 | Region | Surfaces | Right sheet | Wrong sheet | Largest piece | Two points joined |
 |---|---|---:|---:|---:|---:|
@@ -14,9 +14,9 @@ Give this tool the output of a surface network over a block of a scroll. It foll
 | | **this tool** | **91.2%** | 2.3% | **89.1%** | **81.9%** |
 | mega1, 94,270 points | atlas release | 77.2% | **3.2%** | 38.5% | 22.1% |
 | | HerculeX, same network output | 87.8% | 4.0% | 77.5% | 63.8% |
-| | **this tool** | **88.7%** | 4.0% | **85.6%** | **75.0%** |
+| | **this tool** | 88.7% | 4.0% | **85.6%** | **75.0%** |
 
-- *Right sheet*: reference points within 4 voxels of a surface that is on the right winding there.
+- *Right sheet*: reference points within 4 voxels of a surface that is on the right winding there. Every connected piece gets the winding number that suits the reference best, for all three tools, so this says that a piece stays on its winding. The small lead on mega1 comes from the border of 20 voxels that we add.
 - *Wrong sheet*: of the points within 4 voxels of a surface, those where it is on another winding. Shorter pieces make this smaller.
 - *Largest piece*: share of a winding held by its largest connected piece, on average.
 - *Two points joined*: take two points of the same winding. How often are both right and on one connected piece?
@@ -29,31 +29,41 @@ The spiral fit unrolls a scroll as a whole. It needs to know which points lie on
 
 | File | What it says |
 |---|---|
-| `relative_windings.json` | Chains across the sheets. `wind_a` rises by one with every sheet outward. The trust of every step is in the metadata |
+| `relative_windings.json` | Chains across three sheets or more. `wind_a` rises by one with every sheet outward. The trust of every step is in the metadata |
 | `same_winding.json` | Lines along the sheets, a point every 40 voxels. No `wind_a`: all points of a line lie on one sheet |
 | `check_by_eye.json` | Single steps with a trust from 0.5 to 0.95, least sure first, for a person. Not for the fit |
 
-`vc_object_ingest` of the spiral fit reads them and the surfaces with `--derive-uuids`. Give every region a UUID namespace of its own, because the names start again in each. The fit itself still needs an umbilicus and the outward sense of the scroll. **We have not yet shown that these constraints improve a fit.** That test is under way.
+`vc_object_ingest` of the spiral fit reads them:
 
-The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. Fitted on one of the two scrolls it also holds on the other. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. 81% of them had a trust of 0.95 or more. Two plain rules stand beside it. One takes every next crest for the next winding, the other only if its sheet faces the same way:
+```sh
+vc_object_ingest --db scroll.vcobj --author NAME --derive-uuids $(uuidgen) --volume-uuid SCAN --scale-factor 1 \
+  --point-collections out/relative_windings.json --point-collections out/same_winding.json
+```
 
-| Steps that match the public numbers | mega1 | mega2 | mega1, known gaps left out | mega2, known gaps left out |
-|---|---:|---:|---:|---:|
-| every next crest | 90.3% | 92.7% | 92.5% | 97.1% |
-| every next crest that faces the same way | 93.9% | 93.6% | 96.4% | 98.1% |
-| **trust 0.95 or more** | **95.8%** | **94.4%** | **98.5%** | **99.2%** |
+SCAN is the volume id in `metadata.json` of the scan. The scale factor is 1 because every position is in voxels of level zero. Give every region a namespace of its own, because the names start again in each. The lines are meant for a store that has patches from elsewhere, which they tie together. If you add our surfaces (`--surface out`) instead, leave the lines out: each would only lie on its own surface. The fitter thins points that touch no patch to one every 16 voxels (`pcl_unattached_pcl_min_point_spacing`); at 9.4 µm many sheets are closer, and a value near 6 keeps them. The fit itself still needs an umbilicus and the outward sense of the scroll. Use that umbilicus also to drop a chain that ends nearer to it than it starts: where the network swaps the two sides of a small sheet, a chain runs the wrong way.
 
-The known gaps are pairs of public windings that coincide or skip a number. Many of the remaining disagreements are not ours either. We drew 104 of them from four regions together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
+**We have not yet shown that these constraints improve a fit.** That test is under way.
 
-Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public winding in 97 to 99% of the cases on these regions, and in 95 to 96% up to 1,000 voxels.
+The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. Two plain rules stand beside it. One takes every next crest for the next winding, the other only if its sheet faces the same way. We added the second after that reading:
 
-The organizers have a [network that counts windings along a ray](https://huggingface.co/scrollprize/winding_model_9um). On the same rays through PHerc. 139, the scroll it was trained on, it is right as often as our trusted steps (95.2% and 95.5% on mega1, 99.3% and 99.8% on mega2) and says about twice as much. On PHerc. 500P2, which it has not seen, it is right in 74% and we in 99%, but that is one of the scrolls our trust was fitted on. [The full comparison](RESULTS.md#beside-the-organizers-winding-model).
+| Steps that match the public numbers | steps kept | mega1 | mega2 | mega1, known gaps left out | mega2, known gaps left out |
+|---|---:|---:|---:|---:|---:|
+| every next crest | all | 90.3% | 92.7% | 92.5% | 97.1% |
+| every next crest that faces the same way | 97% | 93.9% | 93.6% | 96.4% | 98.1% |
+| **trust 0.95 or more** | 81% | **95.8%** | **94.4%** | **98.5%** | **99.2%** |
+
+The known gaps are pairs of public windings that coincide or skip a number. Errors add up along a chain: two points 2 to 10 windings apart are exactly right in 89 to 90% on mega1 and 99% on mega2 without the known gaps, and nearly always right within one winding. Where a single step and the public numbers disagree, the fault is often not ours. We drew 104 such places from four regions, at least 18 of them on the known gaps, together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
+
+Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public winding in 97 to 99% of the cases on these regions, and in 95 to 96% between 500 and 1,000. Beyond that it is 95% on mega1 and 84% on mega2, where two public windings coincide.
+
+The organizers have a [network that counts windings along a ray](https://huggingface.co/scrollprize/winding_model_9um). On the same rays through PHerc. 139, the scroll it was trained on, it is right as often as our trusted steps (95.2% and 95.5% on mega1, 99.3% and 99.8% on mega2) and says more: 2.2 times as many right points a ray on mega1, 1.4 times on mega2. We gave it the 2.4 µm scan, as its authors do. On PHerc. 500P2, which it has not seen, it is right in 74% and we in 99%, but that is one of the scrolls our trust was fitted on. [The full comparison](RESULTS.md#beside-the-organizers-winding-model).
 
 ## Run it
 
-Linux, Python 3.10 or later and a C++17 compiler. No GPU. From the root of this checkout:
+Linux, Python 3.10 or later and a C++17 compiler. No GPU.
 
 ```sh
+git clone --branch claude/axisfree-solver https://github.com/andreaenea0/scroll-layers.git && cd scroll-layers
 pip install numpy scipy tifffile
 python -m unittest recto.axisfree.test_axisfree
 ```
@@ -64,7 +74,7 @@ Then two steps. [The network](#from-a-raw-scan) turns a box of the scan into til
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from: a voxel of the tiles times `scale`, as VC3D and the spiral fit read them. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from: a voxel of the tiles times `scale`, as VC3D and the spiral fit read them. `--trusted` sets how sure a step has to be to enter `relative_windings.json`. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Winding numbers rise outward, like `wind_a`, from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
 The tiles are `.npz` files, overlapping or not. Any network will do that can fill them:
 
@@ -75,7 +85,7 @@ The tiles are `.npz` files, overlapping or not. Any network will do that can fil
 | `crest` | uint8, probability of the recto surface × 255 |
 | `s_recto` | uint8, signed distance to the recto surface, (value − 128) / 25 voxels |
 
-`ct4`, the CT averaged over 4 × 4 × 4 voxels, is optional. With it, sheets that lie in air are left out.
+`ct4`, the CT averaged over 4 × 4 × 4 voxels, is optional. With it, sheets that lie in air are left out of the surfaces and of the constraints.
 
 ### From a raw scan
 
@@ -93,7 +103,7 @@ python -m recto.axisfree.atlas_field field \
   --box 6400 4160 2560 6768 4448 3904
 ```
 
-The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. A larger box is cut into tiles that share 32 voxels, and a stopped run goes on where it stopped. For a scan with finer voxels choose the level near 9.4 µm, such as `--level 2`, give the box in voxels of that level and its voxel size as `--microns`. The tiles remember their level in `scale`. Tiles of different levels in one call are refused.
+The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. A larger box is cut into tiles that share 32 voxels, and a stopped run goes on where it stopped. Use a new folder for every box. For a scan with finer voxels choose the level near 9.4 µm, such as `--level 2`, give the box in voxels of that level and its voxel size as `--microns`. The tiles remember their level in `scale`. Tiles of different levels in one call are refused.
 
 ## How it works
 
@@ -103,7 +113,7 @@ The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores.
 4. **Joining.** Links and conflicts are contracted greedily, strongest first. Every pair of pieces keeps separate sums for each relative turn. Slabs of 192 slices are solved on their own up to the clear joins, then all pieces of all slabs are joined together.
 5. **Flattening.** Every sheet is unrolled by least squares on its links, first the angle of the vertical, then the positions, with a few rounds of rigid correction. The grid follows the patches and stops 20 voxels after the last one, along the tangent plane. Folded cells and crossings are dropped.
 
-Nothing is fitted to the scroll at hand. All constants are in the code. They were chosen on PHerc. 500P2, z 4992 to 5951, and checked on the crown region of PHerc. 139. Sixteen variations of the main ones changed no score by more than one point.
+Nothing is fitted to the scroll at hand. All constants are in the code. They were chosen on PHerc. 500P2, z 4992 to 5951, and checked on the crown region of PHerc. 139.
 
 ## Limits
 
