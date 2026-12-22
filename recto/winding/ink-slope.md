@@ -1,5 +1,7 @@
 # Follow the CT between Ink Tie marks
 
+[Results on three scrolls](ink-slope-results.md) · [Measurements](ink-slope-results.json)
+
 [Ink Tie](ink-tie.md) fits a layer through scattered XYZ marks. A single depth field for the whole volume can drift between marks, especially where neighboring sheets diverge. The optional `--slope` pass estimates the normals **on the moving sheet** and integrates their slopes while keeping every original mark fixed.
 
 Use the [same inputs and environment](ink-tie.md#local-use). To inspect both fits, use separate output folders.

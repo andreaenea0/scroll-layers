@@ -2,7 +2,7 @@
 
 **Six simulated XYZ marks per panel reached 77.27% of labelled ink within four voxels**, against 37.74% using direct height interpolation through the same points. The mean largest connected patch of correctly covered reference quads grew from **2.872 to 7.497 mm²**. Average precision adjusted for missed ink rose from **0.22230 to 0.46361**. We give each of the three panels equal weight. Both primary measures improved on **all three scrolls**, passing the [fixed comparison](https://github.com/andreaenea0/scroll-layers/blob/719db86edceb483f94ca6745a7ef8e85045be345/recto/winding/ink-tie.md#three-panel-test).
 
-[Use your own VC3D marks](ink-tie.md#local-use) · [Run the comparison](ink-tie.md#three-panel-test) · [Full measurements](ink-tie-results.json) · [Automatic and single-mark tests](ink-span-results.md)
+[Refine the same surfaces with CT normals](ink-slope-results.md) · [Use your own VC3D marks](ink-tie.md#local-use) · [Run the comparison](ink-tie.md#three-panel-test) · [Full measurements](ink-tie-results.json) · [Automatic and single-mark tests](ink-span-results.md)
 
 **Layer** interpolates the CT-derived layer coordinate, then solves for the actual surface. **Height** interpolates the physical depth directly. Both use the same global frame, thin plate interpolation, mark correction, connectivity and checks, and use Reader V4 on the whole surface. All 18 fitted grids were single components with less than 0.0005 voxel error at the supplied marks. No reader or ink labels chose the marked locations or entered either fit. The tile set and simulated points come from the reference, so placement information is available to both methods.
 

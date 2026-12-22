@@ -1,0 +1,530 @@
+{
+  "PHerc0841": {
+    "panel": "PHerc0841",
+    "cells": 171434,
+    "ink": 34162,
+    "tiles": 12,
+    "methods": {
+      "slope6": {
+        "mesh": {
+          "vertices": 88512,
+          "quads": 87716,
+          "components": 1,
+          "area_voxels2": 380359.3954885006,
+          "normal_refinement": {
+            "slope": 0.3883385138889098,
+            "max_shift": 9.78104074306777,
+            "p95_shift": 5.407170149292239
+          },
+          "max_mark_error": 0.00026728298152517
+        },
+        "metrics": {
+          "2": {
+            "reached": 73811,
+            "positive": 19828,
+            "blank": 53983,
+            "ap_reached": 0.4157916143894182,
+            "area_mm2": 6.573278280062368,
+            "largest_mm2": 5.645304298966948,
+            "components": 12,
+            "crossing_pairs": 2640,
+            "both_reached": 1041
+          },
+          "4": {
+            "reached": 122892,
+            "positive": 27411,
+            "blank": 95481,
+            "ap_reached": 0.5102196927855825,
+            "area_mm2": 11.186954046388564,
+            "largest_mm2": 11.186954046388564,
+            "components": 1,
+            "crossing_pairs": 2640,
+            "both_reached": 1668
+          },
+          "8": {
+            "reached": 164954,
+            "positive": 32647,
+            "blank": 132307,
+            "ap_reached": 0.56593091825508,
+            "area_mm2": 15.13927706379036,
+            "largest_mm2": 15.13927706379036,
+            "components": 1,
+            "crossing_pairs": 2640,
+            "both_reached": 2551
+          }
+        },
+        "far": {
+          "n": 131186,
+          "ink": 25319,
+          "hits": 90977,
+          "positive": 19365,
+          "ap_reached": 0.5312921725026818
+        }
+      },
+      "slope3": {
+        "mesh": {
+          "vertices": 88184,
+          "quads": 87389,
+          "components": 1,
+          "area_voxels2": 378737.5271997452,
+          "normal_refinement": {
+            "slope": 0.3907225799021875,
+            "max_shift": 14.349547207786244,
+            "p95_shift": 8.948009626172281
+          },
+          "max_mark_error": 0.00014210458374291142
+        },
+        "metrics": {
+          "2": {
+            "reached": 75709,
+            "positive": 15679,
+            "blank": 60030,
+            "ap_reached": 0.2912613359747104,
+            "area_mm2": 6.794407171510102,
+            "largest_mm2": 6.476682088847156,
+            "components": 8,
+            "crossing_pairs": 2640,
+            "both_reached": 956
+          },
+          "4": {
+            "reached": 125527,
+            "positive": 27324,
+            "blank": 98203,
+            "ap_reached": 0.46207041086165973,
+            "area_mm2": 11.437346539649297,
+            "largest_mm2": 11.437346539649297,
+            "components": 1,
+            "crossing_pairs": 2640,
+            "both_reached": 1649
+          },
+          "8": {
+            "reached": 166131,
+            "positive": 33446,
+            "blank": 132685,
+            "ap_reached": 0.5389124568596153,
+            "area_mm2": 15.259814078133786,
+            "largest_mm2": 15.259814078133786,
+            "components": 1,
+            "crossing_pairs": 2640,
+            "both_reached": 2574
+          }
+        },
+        "far": {
+          "n": 152980,
+          "ink": 31020,
+          "hits": 111554,
+          "positive": 25037,
+          "ap_reached": 0.5159317561794332
+        }
+      },
+      "slope12": {
+        "mesh": {
+          "vertices": 88549,
+          "quads": 87753,
+          "components": 1,
+          "area_voxels2": 381391.0946792364,
+          "normal_refinement": {
+            "slope": 0.38610090133359587,
+            "max_shift": 10.98490647154841,
+            "p95_shift": 4.460919281735431
+          },
+          "max_mark_error": 0.000407040154349918
+        },
+        "metrics": {
+          "2": {
+            "reached": 87008,
+            "positive": 19397,
+            "blank": 67611,
+            "ap_reached": 0.42432233982721573,
+            "area_mm2": 7.779558719805209,
+            "largest_mm2": 7.575226810040476,
+            "components": 5,
+            "crossing_pairs": 2640,
+            "both_reached": 1150
+          },
+          "4": {
+            "reached": 135149,
+            "positive": 28662,
+            "blank": 106487,
+            "ap_reached": 0.5509978075876578,
+            "area_mm2": 12.330742028316308,
+            "largest_mm2": 12.330742028316308,
+            "components": 1,
+            "crossing_pairs": 2640,
+            "both_reached": 1806
+          },
+          "8": {
+            "reached": 168023,
+            "positive": 33769,
+            "blank": 134254,
+            "ap_reached": 0.6146354176111191,
+            "area_mm2": 15.445870521944016,
+            "largest_mm2": 15.445870521944016,
+            "components": 1,
+            "crossing_pairs": 2640,
+            "both_reached": 2580
+          }
+        },
+        "far": {
+          "n": 89015,
+          "ink": 13920,
+          "hits": 65227,
+          "positive": 11588,
+          "ap_reached": 0.5994418201108964
+        }
+      }
+    }
+  },
+  "PHerc0009B": {
+    "panel": "PHerc0009B",
+    "cells": 56985,
+    "ink": 17631,
+    "tiles": 5,
+    "methods": {
+      "slope6": {
+        "mesh": {
+          "vertices": 49779,
+          "quads": 49283,
+          "components": 1,
+          "area_voxels2": 199632.55525827408,
+          "normal_refinement": {
+            "slope": 0.16082601851731626,
+            "max_shift": 6.537929340160616,
+            "p95_shift": 4.464932638679855
+          },
+          "max_mark_error": 0.00015876742163681103
+        },
+        "metrics": {
+          "2": {
+            "reached": 42263,
+            "positive": 15916,
+            "blank": 26347,
+            "ap_reached": 0.5820148503603874,
+            "area_mm2": 3.851499443902867,
+            "largest_mm2": 3.60207994801749,
+            "components": 2,
+            "crossing_pairs": 589,
+            "both_reached": 485
+          },
+          "4": {
+            "reached": 50811,
+            "positive": 17631,
+            "blank": 33180,
+            "ap_reached": 0.5149965598172365,
+            "area_mm2": 4.652636384496873,
+            "largest_mm2": 4.65254840576381,
+            "components": 2,
+            "crossing_pairs": 589,
+            "both_reached": 565
+          },
+          "8": {
+            "reached": 56985,
+            "positive": 17631,
+            "blank": 39354,
+            "ap_reached": 0.41302605638705314,
+            "area_mm2": 5.245756118143618,
+            "largest_mm2": 5.245756118143618,
+            "components": 1,
+            "crossing_pairs": 589,
+            "both_reached": 589
+          }
+        },
+        "far": {
+          "n": 30388,
+          "ink": 6543,
+          "hits": 25585,
+          "positive": 6543,
+          "ap_reached": 0.43101319474982824
+        }
+      },
+      "slope3": {
+        "mesh": {
+          "vertices": 49537,
+          "quads": 49042,
+          "components": 1,
+          "area_voxels2": 198277.04486477375,
+          "normal_refinement": {
+            "slope": 0.1500059610299559,
+            "max_shift": 8.258314763474537,
+            "p95_shift": 5.6412486025071065
+          },
+          "max_mark_error": 0.00017441826472880116
+        },
+        "metrics": {
+          "2": {
+            "reached": 22854,
+            "positive": 8099,
+            "blank": 14755,
+            "ap_reached": 0.441038297107601,
+            "area_mm2": 2.054188538706512,
+            "largest_mm2": 2.054188538706512,
+            "components": 1,
+            "crossing_pairs": 589,
+            "both_reached": 233
+          },
+          "4": {
+            "reached": 35430,
+            "positive": 14864,
+            "blank": 20566,
+            "ap_reached": 0.8093215877977783,
+            "area_mm2": 3.2564210982454824,
+            "largest_mm2": 3.2564210982454824,
+            "components": 1,
+            "crossing_pairs": 589,
+            "both_reached": 461
+          },
+          "8": {
+            "reached": 46709,
+            "positive": 17490,
+            "blank": 29219,
+            "ap_reached": 0.5905749198740683,
+            "area_mm2": 4.280669246763864,
+            "largest_mm2": 4.0826014570266125,
+            "components": 2,
+            "crossing_pairs": 589,
+            "both_reached": 550
+          }
+        },
+        "far": {
+          "n": 41263,
+          "ink": 12287,
+          "hits": 21464,
+          "positive": 9622,
+          "ap_reached": 0.7668168181337243
+        }
+      },
+      "slope12": {
+        "mesh": {
+          "vertices": 49815,
+          "quads": 49319,
+          "components": 1,
+          "area_voxels2": 199704.30863010883,
+          "normal_refinement": {
+            "slope": 0.15642375825256158,
+            "max_shift": 5.616405204396344,
+            "p95_shift": 4.06664133776215
+          },
+          "max_mark_error": 0.000265684357216503
+        },
+        "metrics": {
+          "2": {
+            "reached": 47051,
+            "positive": 17389,
+            "blank": 29662,
+            "ap_reached": 0.5111546273104476,
+            "area_mm2": 4.28111140911642,
+            "largest_mm2": 4.28111140911642,
+            "components": 1,
+            "crossing_pairs": 589,
+            "both_reached": 566
+          },
+          "4": {
+            "reached": 56092,
+            "positive": 17631,
+            "blank": 38461,
+            "ap_reached": 0.4133448306707107,
+            "area_mm2": 5.153144517295004,
+            "largest_mm2": 5.153144517295004,
+            "components": 1,
+            "crossing_pairs": 589,
+            "both_reached": 589
+          },
+          "8": {
+            "reached": 56985,
+            "positive": 17631,
+            "blank": 39354,
+            "ap_reached": 0.40861320397643497,
+            "area_mm2": 5.245756118143618,
+            "largest_mm2": 5.245756118143618,
+            "components": 1,
+            "crossing_pairs": 589,
+            "both_reached": 589
+          }
+        },
+        "far": {
+          "n": 2711,
+          "ink": 2657,
+          "hits": 2702,
+          "positive": 2657,
+          "ap_reached": 0.9997137901731751
+        }
+      }
+    }
+  },
+  "PHerc0500P2": {
+    "panel": "PHerc0500P2",
+    "cells": 294062,
+    "ink": 83517,
+    "tiles": 19,
+    "methods": {
+      "slope6": {
+        "mesh": {
+          "vertices": 152210,
+          "quads": 151261,
+          "components": 1,
+          "area_voxels2": 672589.3826576471,
+          "normal_refinement": {
+            "slope": 0.45616707011425567,
+            "max_shift": 28.77485900177588,
+            "p95_shift": 14.779276438109619
+          },
+          "max_mark_error": 0.0001972087173252011
+        },
+        "metrics": {
+          "2": {
+            "reached": 142965,
+            "positive": 44456,
+            "blank": 98509,
+            "ap_reached": 0.42794626374022776,
+            "area_mm2": 10.890989660299965,
+            "largest_mm2": 10.727206707451842,
+            "components": 5,
+            "crossing_pairs": 4228,
+            "both_reached": 2261
+          },
+          "4": {
+            "reached": 222318,
+            "positive": 71470,
+            "blank": 150848,
+            "ap_reached": 0.6786952939674153,
+            "area_mm2": 17.31982740424428,
+            "largest_mm2": 17.165503216092475,
+            "components": 3,
+            "crossing_pairs": 4228,
+            "both_reached": 3352
+          },
+          "8": {
+            "reached": 283538,
+            "positive": 82744,
+            "blank": 200794,
+            "ap_reached": 0.7617947370298503,
+            "area_mm2": 22.349782314660843,
+            "largest_mm2": 22.349782314660843,
+            "components": 1,
+            "crossing_pairs": 4228,
+            "both_reached": 3967
+          }
+        },
+        "far": {
+          "n": 252130,
+          "ink": 73145,
+          "hits": 191120,
+          "positive": 63342,
+          "ap_reached": 0.6940356709084485
+        }
+      },
+      "slope3": {
+        "mesh": {
+          "vertices": 150582,
+          "quads": 149585,
+          "components": 1,
+          "area_voxels2": 665788.3160295486,
+          "normal_refinement": {
+            "slope": 0.4703082770217968,
+            "max_shift": 34.97135005156066,
+            "p95_shift": 20.22683946386738
+          },
+          "max_mark_error": 0.00018887281289516343
+        },
+        "metrics": {
+          "2": {
+            "reached": 122543,
+            "positive": 43118,
+            "blank": 79425,
+            "ap_reached": 0.42037716490587923,
+            "area_mm2": 9.288761373056332,
+            "largest_mm2": 9.0044452052025,
+            "components": 7,
+            "crossing_pairs": 4228,
+            "both_reached": 1898
+          },
+          "4": {
+            "reached": 205384,
+            "positive": 70801,
+            "blank": 134583,
+            "ap_reached": 0.6860531572814412,
+            "area_mm2": 15.933662018484029,
+            "largest_mm2": 15.791040355827135,
+            "components": 3,
+            "crossing_pairs": 4228,
+            "both_reached": 3100
+          },
+          "8": {
+            "reached": 276798,
+            "positive": 82191,
+            "blank": 194607,
+            "ap_reached": 0.7642859703094832,
+            "area_mm2": 21.788014153520635,
+            "largest_mm2": 21.788014153520635,
+            "components": 1,
+            "crossing_pairs": 4228,
+            "both_reached": 3856
+          }
+        },
+        "far": {
+          "n": 273292,
+          "ink": 77299,
+          "hits": 191869,
+          "positive": 66846,
+          "ap_reached": 0.7150127698383322
+        }
+      },
+      "slope12": {
+        "mesh": {
+          "vertices": 152099,
+          "quads": 151148,
+          "components": 1,
+          "area_voxels2": 672146.74538064,
+          "normal_refinement": {
+            "slope": 0.4555187861860684,
+            "max_shift": 21.35445679722035,
+            "p95_shift": 13.208999905584111
+          },
+          "max_mark_error": 0.00020160280012529092
+        },
+        "metrics": {
+          "2": {
+            "reached": 140396,
+            "positive": 45252,
+            "blank": 95144,
+            "ap_reached": 0.4315619331182652,
+            "area_mm2": 10.699059718928766,
+            "largest_mm2": 10.501114095146477,
+            "components": 6,
+            "crossing_pairs": 4228,
+            "both_reached": 2238
+          },
+          "4": {
+            "reached": 223028,
+            "positive": 70287,
+            "blank": 152741,
+            "ap_reached": 0.6469724621747797,
+            "area_mm2": 17.37893323580647,
+            "largest_mm2": 17.226305233882158,
+            "components": 3,
+            "crossing_pairs": 4228,
+            "both_reached": 3365
+          },
+          "8": {
+            "reached": 284590,
+            "positive": 82790,
+            "blank": 201800,
+            "ap_reached": 0.7399572266236946,
+            "area_mm2": 22.434986481370288,
+            "largest_mm2": 22.434986481370288,
+            "components": 1,
+            "crossing_pairs": 4228,
+            "both_reached": 3964
+          }
+        },
+        "far": {
+          "n": 188852,
+          "ink": 55447,
+          "hits": 136024,
+          "positive": 46763,
+          "ap_reached": 0.6065387201590569
+        }
+      }
+    }
+  }
+}
