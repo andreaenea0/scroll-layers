@@ -1,5 +1,7 @@
 # Can Ink Cube tell ink from the blank space beside it?
 
+[Completed run with all reference settings, meshes and offsets](ink-depth-results.md)
+
 This plan fixes one run **before measuring the axis-free method on these queries**. We use [ink-depth-check by loganspitler-oss](https://github.com/loganspitler-oss/ink-depth-check/tree/79e2d7d865706bae8e18ef80bb6cbc4fe40121e4), including its unmodified scoring script. This is a comparison on an existing patch. We have seen labels, previously measured [our radial method](ink-841.md) here and used w00 in development. The seven external results are already public. The three meshes overlap. Treat the results as one case.
 
 ## Success criteria

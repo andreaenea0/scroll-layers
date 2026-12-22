@@ -33,6 +33,8 @@ The offset probes have no separate labels. The methods use different readers and
 
 [All three panels, including the loss on 9B](recto/winding/ink-panels-results.md#view-all-three-panels) · [Data and changes](recto/winding/panel-board.md). Angelotti et al. / Vesuvius Challenge, HTC682 and Scroll Layers, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
+**Can the detector separate nearby ink and blank points?** On [PHerc. 841 with an external scoring script](recto/winding/ink-depth-results.md), Ink Cube ranked the ink point higher in **81.48%** of comparisons at about 0.19 mm, against **62.66%** for the best of seven reference settings. Centered AUC was **0.857** against **0.673**. The two displaced bands still reached 0.725 and 0.785. This is one previously studied patch with overlapping meshes.
+
 ### From an ink peak to a surface
 
 **No starting point?** [Ink Hunt](recto/winding/ink-hunt.md) ranks candidate sheets directly from a CT crop. It writes up to three TIFXYZ grids for inspection. Across [55 selected contexts](recto/winding/ink-hunt-results.md), they came within four voxels of 45.56% of the labelled ink positions against 34.01% for the strongest control. On [12 CubeInk contexts on PHerc. 139](recto/winding/ink-hunt-139-results.md) the method lost the primary comparison, 44.25% vs 45.69%. [Open the CT, ink and editable surfaces together in VC3D](recto/winding/ink-store.md). On the PHerc. 841 example the full run from a raw Zarr crop to the first open project took 200 seconds with one CPU reader thread. [Return a corrected sheet to the original scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) with one command.
