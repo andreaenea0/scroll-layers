@@ -1,10 +1,9 @@
 # Carry sheets through a whole block, without an axis
 
-Give this tool the output of a surface network over a block of a scroll. It returns one VC3D surface per sheet, already flattened, over every winding in the block. It asks for no umbilicus, no centre, no seed and no mesh, so it also runs on flat stacks and crushed rolls where a radius means nothing.
+Give this tool the output of a surface network over a block of a scroll. It returns two things for every winding in the block, with no umbilicus, no centre, no seed and no mesh:
 
-![One slice through PHerc. 139, one colour per surface. Left this tool, right the atlas-phase-unwrap release](../../docs/axisfree/pherc139-mega2-z5632.jpg)
-
-*PHerc. 139, slice z 5632 of the region mega2 below, which we had not looked at before. One colour per surface. Both start from the same network.*
+- **VC3D surfaces**, one per sheet, already flattened.
+- **Relative windings for the [spiral fit](https://github.com/ScrollPrize/villa/tree/main/spiral-fitting)**: chains of points that say how many windings lie between them, each step with a trust from 0 to 1.
 
 **Two regions of PHerc. 139 that we had not looked at, one run each.** Both are from the v2.0.0 release of [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/releases/tag/v2.0.0), whose network we use. The reference is the 37 public windings of the scroll. The solver and the scoring code were fixed first.
 
@@ -24,9 +23,18 @@ Give this tool the output of a surface network over a block of a scroll. It retu
 
 Points closer than 6 voxels to another winding are left out, because the reference itself can be on either sheet there. [All scores, development regions and what to know before trusting them](RESULTS.md). On PHerc. 500P2, a development scroll, HerculeX is closer to the reference than this tool, and it is about four times faster.
 
-![The two largest sheets of mega2, flattened, with the scan sampled along them](../../docs/axisfree/pherc139-mega2-largest.jpg)
+## Winding constraints
 
-*The two largest sheets of mega2, 1.35 cm² each, with the scan sampled along the surface. Nothing was corrected by hand. Black is outside the sheet.*
+The spiral fit unrolls a scroll as a whole. It needs to know which points lie on one winding and how many windings lie between others, and its authors [ask for a precise automatic source](https://scrollprize.org/open_problems/winding_annotations) of such marks. `relative_windings.json` holds them in the format of VC3D point collections, and the surfaces serve as same-winding patches. The object-store ingest of the spiral fit reads both without changes. **We have not yet shown that they improve a fit.** That test is under way.
+
+The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. Fitted on one of the two scrolls it also holds on the other. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. 81% of them had a trust of 0.95 or more. The plain rule beside it takes every next crest for the next winding:
+
+| Steps that match the public numbers | mega1 | mega2 | mega1, known gaps left out | mega2, known gaps left out |
+|---|---:|---:|---:|---:|
+| every next crest | 90.3% | 92.7% | 92.5% | 97.1% |
+| **trust 0.95 or more** | **95.8%** | **94.4%** | **98.5%** | **99.2%** |
+
+The known gaps are pairs of public windings that coincide or skip a number. Many of the remaining disagreements are not ours either. We drew 104 of them from four regions together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. [Details and what this check cannot show](RESULTS.md#winding-constraints).
 
 ## Run it
 
@@ -38,7 +46,7 @@ python -m unittest recto.axisfree.test_axisfree
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the level-zero scan. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the level-zero scan. `out/relative_windings.json` holds the winding constraints; `--trusted` sets how sure a step has to be. `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Numbers count the sheets from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
 The input is one or more `.npz` tiles, overlapping or not:
 

@@ -77,10 +77,8 @@ The last number led us to errors in the reference. In mega2 our count agrees on 
 
 - Public windings 41 and 42 lie within 4 voxels of each other on 15% of winding 41 and close together elsewhere. Our surface is on both.
 - Public windings 45 and 46 lie on the same sheet everywhere in this region.
-- The next sheet has no public winding, so from 46 to 47 the public count moves by one and ours by two. The scan below shows both.
+- The next sheet has no public winding, so from 46 to 47 the public count moves by one and ours by two. We checked both on the scan.
 - No vertex in this region is numbered 50. Windings 49 and 51 are neighbours, 23 voxels apart in the median, and the network sees another sheet between them in one place out of ten.
-
-![PHerc. 139 at z 5632: the scan, the public windings and our numbers](../../docs/axisfree/pherc139-windings-45-46.png)
 
 The check is part of the reference download:
 
@@ -93,6 +91,42 @@ python -m recto.axisfree.reference mega2.npy --box 5120 2304 3456 6144 3328 4480
 Over the whole scroll 45 and 46 are within 4 voxels of each other on 45% of winding 45. All tables above use the reference as published, so every tool pays for this in the same way.
 
 On PHerc. 500P2 public windings 12 and 13 are 7 voxels (68 µm) apart in the median, closer than any other pair, and they hold 44% of our wrong vertices. We do not know yet whether these are two sheets. Counted as one, *wrong* goes from .061 to .034.
+
+## Winding constraints
+
+A step goes from a patch along its normal to the next sheet outward. It is judged where both ends have a clear public winding within 3 voxels across the sheet. It is right if the public numbers differ by exactly one in the stated direction. The weights of the trust, the threshold of 0.95 and the test itself were fixed before mega1 and mega2 were read, once.
+
+| Trust at least | mega1 kept | mega1 right | without gaps | mega2 kept | mega2 right | without gaps |
+|---|---:|---:|---:|---:|---:|---:|
+| no limit | 100% | .903 | .925 | 100% | .927 | .971 |
+| .80 | 89.5% | .951 | .978 | 96.3% | .943 | .989 |
+| .90 | 85.9% | .955 | .983 | 93.8% | .944 | .991 |
+| **.95** | 73.7% | **.958** | **.985** | 87.3% | **.944** | **.992** |
+| .98 | 28.0% | .967 | .986 | 44.9% | .944 | .995 |
+
+*Without gaps* leaves out the pairs 41/42, 45/46/47 and 49/51, where the public numbers coincide or skip one. We had listed them before this test, see above.
+
+`relative_windings.json` holds chains of such steps, thinned to about one every 100 voxels along the sheets. All ordered pairs on one chain, by how many windings apart they are stated to be:
+
+| Windings apart | mega1 pairs | exact | within one | mega2 pairs | exact | within one |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 3,535 | .986 | 1.000 | 4,633 | .994 | .998 |
+| 2 to 3 | 4,271 | .903 | .998 | 6,059 | .990 | .999 |
+| 4 to 6 | 3,242 | .886 | .997 | 4,801 | .992 | 1.000 |
+| 7 to 10 | 1,468 | .902 | .997 | 2,608 | .992 | 1.000 |
+| 11 and more | 320 | .791 | 1.000 | 903 | .988 | 1.000 |
+
+These rows leave out pairs whose stretch crosses a gap. With them the exact share falls to between .81 and .87 on mega1 and between .53 and .84 on mega2 beyond one winding, because one gap shifts every pair across it by one. The direction was reversed in at most 0.24% of the neighbouring pairs and in fewer than 0.06% of the others.
+
+**Who is wrong where we disagree?** We drew trusted steps that contradict the public numbers, at least 120 voxels apart, from the two development regions (44) and from mega1 and mega2 (60). We mixed them with 36 steps where both agree on one winding and 36 pairs where both agree on two. Three AI agents saw only a plain section of the scan with two marks and counted the sheets between them. The majority counted:
+
+| | places | one sheet on | two | the same sheet |
+|---|---:|---:|---:|---:|
+| both say one | 36 | 35 | 0 | 1 |
+| both say two | 36 | 5 | 31 | 0 |
+| we say one, the public numbers do not | 104 | **97** | 2 | 5 |
+
+In the development regions the steps were drawn with an earlier version of the trust. The readers lean a little toward one, and they saw a single section of 1.3 mm. They cannot see a mistake that both sides share, or a sheet that the scan does not resolve. The readers were AI agents, not papyrologists.
 
 ## What to know before trusting the tables
 
