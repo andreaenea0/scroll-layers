@@ -193,17 +193,24 @@ def fix_sheet(obj, mesh, marks, dis, width=11):
     return tie.connect(obj, obj.center + uv @ obj.ax[:2], move, valid, seeds, marks)
 
 
-def refine(obj, mesh, marks, get, m7=None):
+def refine(obj, mesh, marks, get, m7=None, *, stability=False):
     """Adjust a one-mark Ink Slope grid. No reference or ink model is used."""
     if np.shape(marks) != (1, 3):
         raise ValueError("Use exactly one native ZYX mark")
     seed = tie.chart(obj, marks)[1] / 2
     raw = band(obj, mesh, get, m7)
     if m7 is None:
+        if stability:
+            raise ValueError("The stability check requires M7")
         delta, info = contrast(raw, seed)
     else:
         graph = (mesh[::2, ::2].astype(float) - obj.center) @ obj.ax[2]
-        delta, info = branch(raw, graph, seed)
+        if stability:
+            from .ink_cycle import candidates
+            bank, winner, info = candidates(raw, graph, seed)
+            delta = bank[winner]
+        else:
+            delta, info = branch(raw, graph, seed)
     info.update(
         profile_sha256=hashlib.sha256(raw.tobytes()).hexdigest(),
         shape=list(raw.shape),
@@ -253,6 +260,7 @@ def main(argv=None):
     p.add_argument("--point-scale", type=float)
     p.add_argument("--volume-id")
     p.add_argument("--tiles", nargs=3, type=int, default=[2, 2, 2], metavar=("NZ", "NY", "NX"))
+    p.add_argument("--stability", action="store_true", help="Check neighboring phase choices with M7")
     p.add_argument("--m7", type=Path, help="Registered native M7 uint8 ZYX NPY or Zarr")
     p.add_argument("--v4", type=Path, help="Optional Reader V4 weights")
     p.add_argument("--fetch-weights", action="store_true")
@@ -271,6 +279,8 @@ def main(argv=None):
         xyz = np.asarray(a.at, float)
     ct = source(a.scan)
     m7 = None
+    if a.stability and not a.m7:
+        p.error("--stability requires --m7")
     if a.m7:
         predictions = source(a.m7)
         if ct.shape != predictions.shape:
@@ -291,7 +301,9 @@ def main(argv=None):
     tensor = slope.pack(obj, lambda i: slope.tensor(get(origins[i])))
     mesh, adjust = slope.refine(obj, start_mesh, marks, tensor)
     del tensor
-    sheet, meta = refine(obj, mesh, marks, get, m7)
+    sheet, meta = refine(obj, mesh, marks, get, m7, stability=a.stability)
+    if meta.get("stability", {}).get("split"):
+        print("Multiple layers are plausible. Inspect a second location before using this sheet.")
     seeds = tie.chart(obj, marks)[1]
     info = span.describe(sheet)
     info.update(
