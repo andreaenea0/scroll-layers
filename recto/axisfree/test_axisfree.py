@@ -1,0 +1,111 @@
+"""Synthetic checks. Run: python -m unittest recto.axisfree.test_axisfree"""
+
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+from recto.axisfree.__main__ import run
+from recto.axisfree.flatten import flatten
+from recto.axisfree.graph import turning
+from recto.axisfree.native import contract
+from recto.axisfree.score import score
+from recto.axisfree.tifxyz import area, read, write
+
+
+def tile(folder, distance, origin=(1000, 500, 700)):
+    """Field of a stack from the signed distance of every voxel to its closest recto face."""
+    path = Path(folder) / "field.npz"
+    crest = (255 * np.exp(-((distance / 1.2) ** 2))).astype(np.uint8)
+    recto = (np.clip(distance, -5, 5) * 25 + 128).astype(np.uint8)
+    np.savez(path, origin_zyx=np.array(origin), crest=crest, s_recto=recto)
+    return path
+
+
+def roll(shape, pitch):
+    """Archimedean spiral around the middle of the block, recto side toward the centre."""
+    _, y, x = np.meshgrid(*(np.arange(n, dtype=np.float32) for n in shape), indexing="ij", sparse=True)
+    y, x = y - shape[1] / 2, x - shape[2] / 2
+    phase = np.hypot(y, x) / pitch - np.arctan2(y, x) / (2 * np.pi)
+    distance = (np.round(phase) - phase) * pitch
+    radius = np.hypot(y, x)[0]
+    distance[:, (radius < 2 * pitch) | (radius > shape[1] / 2 - 4)] = -5  # leave the corners out
+    return np.broadcast_to(distance, shape)
+
+
+class AxisFree(unittest.TestCase):
+    def test_spiral_is_one_sheet(self):
+        """Six windings over two slabs come out as one sheet with the right turns, area and flat metric."""
+        pitch, shape = 14, (384, 230, 230)
+        with tempfile.TemporaryDirectory() as folder:
+            sheets = run([tile(folder, roll(shape, pitch))])
+        p = sheets.patches
+        main = sheets.label == 0
+        self.assertGreater(p.size[main].sum() / p.size.sum(), 0.95)
+        y, x = p.point[main, 1] - 500 - shape[1] / 2, p.point[main, 2] - 700 - shape[2] / 2
+        true = np.round(np.hypot(y, x) / pitch - np.arctan2(y, x) / (2 * np.pi)) + np.arctan2(y, x) / (2 * np.pi)
+        found = sheets.turn[main]
+        error = min(np.ptp(s * found - true) for s in (-1, 1))
+        self.assertLess(error, 0.2)
+        inward = -(p.normal[main, 1] * y + p.normal[main, 2] * x) / np.hypot(y, x)
+        self.assertGreater(np.quantile(inward, 0.01), 0.8)
+        grid, _, facts = flatten(sheets, 0)
+        self.assertLess(facts["median_stretch"], 0.02)
+        self.assertAlmostEqual(area(grid) / p.size[main].sum(), 1, delta=0.15)
+
+    def test_touching_sheets_stay_apart(self):
+        """Four flat sheets, two of them pressed together to four voxels in the middle."""
+        shape = (192, 80, 240)
+        x = np.arange(shape[2])
+        dip = 10 * np.exp(-(((x - 120) / 30) ** 2))
+        height = np.stack([np.full(shape[2], 12.0), 26 + 0 * dip, 40 - dip, 58 - dip])
+        y = np.arange(shape[1])[:, None]
+        d = y[None] - height[:, None, :]
+        closest = np.take_along_axis(d, abs(d).argmin(0)[None], 0)[0]
+        with tempfile.TemporaryDirectory() as folder:
+            sheets = run([tile(folder, np.broadcast_to(closest, shape))])
+        p = sheets.patches
+        px, py = p.point[:, 2] - 700, p.point[:, 1] - 500
+        true = abs(py - height[:, np.clip(px.round().astype(int), 0, shape[2] - 1)]).argmin(0)
+        for k in range(4):
+            size = np.bincount(sheets.label[true == k], p.size[true == k])
+            self.assertGreater(size.max() / size.sum(), 0.9)
+            self.assertGreater((true[sheets.label == size.argmax()] == k).mean(), 0.98)
+
+    def test_conflict_blocks_drifted_turns(self):
+        """A conflict must stop a join even when its turn falls in another bin than the links."""
+        u, v, turn = [0, 1, 2, 0], [1, 2, 3, 3], [1.5, -1.5, 0.0, 0.0]
+        label, _ = contract(4, u, v, turn, [5.0, 5.0, 5.0, -100.0])
+        self.assertNotEqual(label[0], label[3])
+        label, at = contract(4, u, v, turn, [5.0, 5.0, 5.0, 1.0])
+        self.assertEqual(len(set(label)), 1)
+        self.assertAlmostEqual(at[1] - at[0], 1.5, places=4)
+
+    def test_turning_sign(self):
+        a = np.deg2rad([0, 30, 60])
+        normal = np.c_[np.zeros(3), np.sin(a), np.cos(a)]
+        np.testing.assert_allclose(abs(turning(normal, np.array([0, 0]), np.array([1, 2]))), a[1:], atol=1e-9)
+
+    def test_surface_round_trip(self):
+        z, y = np.meshgrid(np.arange(5) * 20.0 + 100, np.arange(7) * 20.0 + 300, indexing="ij")
+        grid = np.stack([z, y, np.full_like(z, 50)], -1)
+        grid[0, 0] = np.nan
+        with tempfile.TemporaryDirectory() as folder:
+            write(Path(folder) / "a.tifxyz", grid, np.ones(z.shape), 20)
+            back = read(Path(folder) / "a.tifxyz")
+        np.testing.assert_allclose(back, grid)
+        self.assertAlmostEqual(area(back), (4 * 6 - 1) * 400)
+
+    def test_score_counts_a_switch(self):
+        """A surface that moves to the next winding halfway has half of its matches wrong."""
+        x = np.arange(100.0)
+        reference = np.r_[np.c_[x, x * 0, x * 0, x * 0 + 1], np.c_[x, x * 0 + 20, x * 0, x * 0 + 2]]
+        points = np.c_[x, np.where(x < 50, 0, 20), x * 0]
+        result = score(points, np.zeros(100, int), np.zeros(100), reference)
+        self.assertAlmostEqual(result["within4"], 0.5, delta=0.05)
+        self.assertAlmostEqual(result["wrong"], 0.5, delta=0.05)
+
+
+if __name__ == "__main__":
+    unittest.main()
