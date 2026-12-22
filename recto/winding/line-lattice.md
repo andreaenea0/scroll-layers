@@ -44,4 +44,26 @@ The smaller November margin is **0.00208**. The first 480 columns, including rin
 
 This test uses the same published footprint and count of 256³ CT crops as [ViewsEngineer's ink3d result](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/RESULTS.md#pherc0172--a-line-of-text-from-ct-crops-alone). Their exact mask, CT reconstruction, TimeSformer version and sampling details are not fully specified. The number of crops does not fix the compute budget. Our crop selection and final evaluation use the published mesh. Only the predictor itself is blind to geometry. Reader V3 has seen other segments of PHerc. 172. Our result is on one development strip and does not apply to the [2026 reconstruction](ink-line172-results.md). Agreement with a prediction cannot establish letter accuracy or superiority on independent labels.
 
+### Sensitivity to the 158-position difference
+
+The two evaluations differ by 158 positions in their **counts**. If the external mask were a subset of ours and the only operation were to exclude those pairs *after* filtering, **no choice of 158 positions can erase either November margin**. We checked the following conservative lower bounds on Pearson correlation, recomputing the means and variances after any such removal.
+
+| Reference | Mean ±3, lower bound | Max ±2, lower bound |
+|---|---:|---:|
+| July | 0.85433 | 0.84955 |
+| November | 0.78501 | 0.78165 |
+
+The bounds are rounded down. They do not address shifting the sample grid, choosing another reconstruction or map, substituting pixels or changing the weights used in smoothing.
+
+**Calculation.** Standardize both series over the full N pairs to unit population variance and zero mean. Write r for their correlation. Sum the m largest values of (x + y)² / 4 and divide by N − m to get h. The bound is (r − h) / (1 − h) when r > h.
+
+To see why, put u = (x + y) / 2 and v = (x − y) / 2. On the retained set denote the sums of squared, re-centered u and v by U and V. Removing up to m pairs reduces the original sum of squares of u by at most Nh. This includes the cost of re-centering, bounded by Cauchy–Schwarz applied to the removed u values. V can only decrease. The retained cross product is U − V, and the geometric mean of the sums of squares of x and y is at most their arithmetic mean U + V. Since U − V remains positive, the correlation is at least (U − V) / (U + V). This ratio increases with U and decreases with V. Substitute the original values N(1 + r)/2 and N(1 − r)/2, reducing only the first by Nh, to obtain the bound.
+
+[Code](line_mask.py) · [Unrounded numbers](line-mask.json). The test enumerates 16,728 small examples of deletion sets and checks the lower bounds against re-calculated correlations.
+
+```sh
+python3 -m recto.winding.line_mask test
+python3 -m recto.winding.line_mask line
+```
+
 [Planner and runner](line_budget.py). Credit to the tracers, Angelotti et al., the Vesuvius Challenge teams, the TimeSformer contributors, Domenico Russo, ViewsEngineer and EconLearn. Numerical measurements CC BY-NC 4.0, original code MIT.
