@@ -22,3 +22,34 @@ Take every known reference site at least 16 voxels inside **any** of the request
 * Publish losses and all failures. Verify that exported grids, scores and masks can be read back. Do not interpret absence of conflicting crossings as proof of winding identity.
 
 Original code MIT. [Data and source credits](../../DATA_SOURCES.md). Public measurements CC BY-NC 4.0. No imagery, coordinates of reconstructed surfaces or readings are released.
+
+## Try it on an existing set of Ink Box proposals
+
+Keep the output folders from [the three 9B searches](ink-link.md#try-a-group-of-boxes), including their `level-*.npz` files. No further model inference, download or reference data is required.
+
+```sh
+python3 -m recto.winding.ink_join joined a b c
+```
+
+Open `joined/surface.tifxyz` over the scan in VC3D. Check seams and both ends of the proposed surface on multiple CT slices. `owner.tif` identifies the source of each vertex, with −1 outside the surface. Its indices refer to `input_indices` in `diagnostics.json`. The latter also contains the overlap and seam statistics and the sources actually used. View `ink.tif` only where `valid.tif` is nonzero. These are the scores transported from the original reader patches. The method does not infer a new score across a gap.
+
+* The [selector](ink_link.py) runs on the input group first. It returns one choice per location or an empty result where no proposal could be made.
+* The [merger](ink_merge.py) projects the observed triangles into one orthographic chart. It selects a compatible connected subset, assigns each output point a single source, and uses graph cuts to choose seams. The default tests agreement to 3.5 native voxels and limits reader transfer to two. Unsupported triangles and ambiguous transitions are removed. A distant branch can be cut off. It retains one component.
+* A fold that comes back over itself can be impossible to represent in a single view. If the overlap is poor, the merged result can reduce to a single input. Use [the individual outputs](ink-link.md) to review those cases. A shared error on every input can survive the merge.
+* `--mode control` assigns the best interior margin before the common cell and reader checks. `--rule independent` changes the input selection only. Run these into separate new directories.
+
+## Reproduce the comparison
+
+Use the CPU setup from the [17-box test](ink-box.md#reproduce-the-17-locations), including the C99 ray scorer, and its original `all-boxes` folders.
+
+```sh
+python3 -m unittest recto.winding.test_link recto.winding.test_merge
+for name in PHerc0009B PHerc0841 PHerc0500P2
+do
+    python3 -m recto.winding.ink_join_testbed "$name" all-boxes "$name-joined" --cache cache
+done
+```
+
+The [testbed](ink_join_testbed.py) reopens and compares exported values before scoring the grids against the annotation. It writes the input scores, merged results and component diagnostics in `metrics.json`. The [synthetic checks](test_merge.py) include a shifted winding, a gradual departure from a shared layer, masks, cameras and exports.
+
+[Join command](ink_join.py) · [Evaluation fixed before the merge](https://github.com/andreaenea0/scroll-layers/blob/e9abdd76fc3267ca1dae031cacc504cd3a03a831/recto/winding/ink-merge.md)
