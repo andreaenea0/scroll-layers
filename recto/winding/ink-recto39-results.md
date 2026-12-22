@@ -44,6 +44,29 @@ All 39 native CT and label identities matched the pinned test. We streamed the c
 
 Ink Cube used the default axis-free stack, CPU bfloat16 reader, two reader threads and no M7. Its 5,890 reader calls took 4,094 s out of 4,806 s of prediction wall time on a shared machine, excluding data preparation and scoring. This is a feasibility measurement. Recto scores come from the original CSV on different hardware. [Attribution and data terms](ink-recto39.md#reproduce).
 
-## Follow-up
+## Follow-up with automatic direction
 
-We are testing the already published [automatic direction rule](ink-face.md) on the same 39 cubes. Use `--face` on both the predict and collect commands with a fresh output directory. Apply the same two primary conditions and report the same controls. This is development on a now known test set. It cannot change the result above.
+The [direction rule](ink-face.md) raised the average interior peak from 0.83706 to **0.84343**. It improved on the original Ink Cube in 23 of the 37 mixed cubes. It won only **18/37 against Recto**, missing the second of the [two conditions specified before this follow-up](https://github.com/andreaenea0/scroll-layers/blob/f1dd916a3d0f31e0b4c2b378a1752ec16d3846f4/recto/winding/ink-recto39-results.md#follow-up). Recto remained ahead on average in two of the three papyri. This is development on a known test set.
+
+| Measure | Recto | Ink Cube with direction | Wins / ties / losses vs Recto |
+|---|---:|---:|---:|
+| Interior peak ±4 | 0.83904 | 0.84343 | 18 / 0 / 19 |
+| Peak including edges | 0.83220 | 0.83399 | 16 / 0 / 21 |
+| Center only | 0.78393 | 0.85776 | 24 / 0 / 13 |
+| Interior mean ±4 | 0.83427 | 0.84850 | 18 / 0 / 19 |
+| Displaced peak at −13 | 0.53079 | 0.60668 | 24 / 0 / 13 |
+| Displaced peak at +13 | 0.50649 | 0.61640 | 25 / 0 / 12 |
+| Local order at 12 pixels | 0.85158 | 0.86010 | 15 / 6 / 11 |
+
+| Interior peak ±4 | Mixed | Recto | Ink Cube with direction | Wins vs Recto |
+|---|---:|---:|---:|---:|
+| B1 · PHerc. 846B | 10 | 0.85298 | 0.79436 | 4 |
+| C0 · PHerc. 306B | 13 | 0.94256 | 0.92940 | 5 |
+| H0 · PHerc. 500P2 | 14 | 0.73295 | 0.79864 | 9 |
+| Excluding two H0 crops near training surfaces, all groups | 35 | 0.83757 | 0.84067 | 17 |
+
+The nominal slab beat both offsets in 27/37 cases, unchanged in count. The direction rule gave 0.69730 at the nominal slab and 0.56305 at +13 in `H0_12_06_06`. In `H0_17_07_06` it gave 0.31285 and 0.33184. Low contrast and wrong-layer assignments remain risks.
+
+**Blank-crop warning.** On B1 19_14_11 and 19_14_12 the new background means were 0.33822 and 0.29749. At the 0.5 cutoff, false positives reached **13.774% and 6.871%**, compared with 0.451% and 0.472% for Recto. Please do not threshold these scores at 0.5 to declare ink.
+
+[Per-cube scores and hashes](ink-recto39-face.json). All 39 CT digests and reader hashes match the first run. On the shared CPU machine, 5,890 reader calls took 4,197 s out of 4,944 s for prediction. To rerun, use `--face` on both [predict and collect](ink-recto39.md#reproduce) with a fresh output directory.
