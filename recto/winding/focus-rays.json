@@ -1,0 +1,56 @@
+{
+  "PHerc0841": {
+    "n": 162854,
+    "reached": 151912,
+    "positive": 29530,
+    "ink": 30720,
+    "area_mm2": 14.992009415663361,
+    "largest": 13.960183977777872,
+    "vertices": 57026,
+    "sheet_digest": "7d484a356d58ee5c19d15027d5d3d18a9fb05570c22e34abe9110b222f925254",
+    "stack_shape": [
+      18,
+      645,
+      637
+    ],
+    "supported": 223999,
+    "readable": 151660,
+    "ap": 0.6503085018798321
+  },
+  "PHerc0500P2": {
+    "n": 170261,
+    "reached": 133247,
+    "positive": 29143,
+    "ink": 33489,
+    "area_mm2": 13.355455641427856,
+    "largest": 10.34243807044465,
+    "vertices": 45209,
+    "sheet_digest": "7e301b96c13d46b01d33b651c9fd9e85ffc38fa51cb54718c6660a25c0ed739d",
+    "stack_shape": [
+      18,
+      533,
+      497
+    ],
+    "supported": 177349,
+    "readable": 133237,
+    "ap": 0.6662251745586896
+  },
+  "PHerc0009B": {
+    "n": 57504,
+    "reached": 53665,
+    "positive": 17142,
+    "ink": 17650,
+    "area_mm2": 5.296481060298456,
+    "largest": 4.9154890390100245,
+    "vertices": 51014,
+    "sheet_digest": "17204d7cb1420ea8ec91e32472f6410c205a3b03bc442f3e6d06864b92d77326",
+    "stack_shape": [
+      18,
+      577,
+      621
+    ],
+    "supported": 200280,
+    "readable": 53665,
+    "ap": 0.40119315417582146
+  }
+}
