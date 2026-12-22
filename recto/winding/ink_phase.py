@@ -246,6 +246,34 @@ def centered(shape, point, count):
     return lo + 192 * np.array(list(np.ndindex(*count)))
 
 
+def reconstruct(origins, xyz, get, m7=None, *, stability=False):
+    """Fit one mark on a regular 192-stride array of 256-cube CT tiles."""
+    records = []
+    for i, o in enumerate(origins, 1):
+        records.append(span.tile(get(o)))
+        print("CT tiles", i, "/", len(origins), flush=True)
+    obj = span.Span(origins, records)
+    marks = xyz[None, ::-1] - obj.base
+    start_mesh = tie.solve(obj, marks)
+    tensor = slope.pack(obj, lambda i: slope.tensor(get(origins[i])))
+    mesh, adjust = slope.refine(obj, start_mesh, marks, tensor)
+    del tensor
+    sheet, meta = refine(obj, mesh, marks, get, m7, stability=stability)
+    if meta.get("stability", {}).get("split"):
+        print("Multiple layers are plausible. Inspect a second location before using this sheet.")
+    seeds = tie.chart(obj, marks)[1]
+    info = span.describe(sheet)
+    info.update(
+        origin_zyx=obj.base.tolist(),
+        tiles_zyx=list(map(int, np.ptp(origins, axis=0)//192 + 1)),
+        mark_xyz=xyz.tolist(),
+        normal_refinement=adjust,
+        phase=meta,
+        max_mark_error=float(tie.residual(sheet, seeds, marks).max()),
+    )
+    return obj, sheet, info
+
+
 def main(argv=None):
     import tifffile
     from .ink_region import source
@@ -291,29 +319,7 @@ def main(argv=None):
     def get(o):
         return np.asarray(ct[tuple(slice(k, k + 256) for k in o)])
 
-    records = []
-    for i, o in enumerate(origins, 1):
-        records.append(span.tile(get(o)))
-        print("CT tiles", i, "/", len(origins), flush=True)
-    obj = span.Span(origins, records)
-    marks = xyz[None, ::-1] - obj.base
-    start_mesh = tie.solve(obj, marks)
-    tensor = slope.pack(obj, lambda i: slope.tensor(get(origins[i])))
-    mesh, adjust = slope.refine(obj, start_mesh, marks, tensor)
-    del tensor
-    sheet, meta = refine(obj, mesh, marks, get, m7, stability=a.stability)
-    if meta.get("stability", {}).get("split"):
-        print("Multiple layers are plausible. Inspect a second location before using this sheet.")
-    seeds = tie.chart(obj, marks)[1]
-    info = span.describe(sheet)
-    info.update(
-        origin_zyx=obj.base.tolist(),
-        tiles_zyx=a.tiles,
-        mark_xyz=xyz.tolist(),
-        normal_refinement=adjust,
-        phase=meta,
-        max_mark_error=float(tie.residual(sheet, seeds, marks).max()),
-    )
+    obj, sheet, info = reconstruct(origins, xyz, get, m7, stability=a.stability)
     block, ok = obj.cut(sheet, get)
     a.out.mkdir(parents=True, exist_ok=False)
     span.export(a.out / "sheet.tifxyz", sheet, obj.base, a.volume_id)

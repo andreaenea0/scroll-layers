@@ -4,6 +4,41 @@ A tracer supplies a scan, a point on one face and a crop size. The command estim
 
 [Transfer result and the four-voxel failure](ink-phase-results.md) · [Check for competing layers](ink-cycle.md) · [Reconstruction](ink_phase.py) · [CPU checks](test_phase.py) · [Panel experiment](ink_phase_testbed.py) · [Earlier three- and six-mark results](ink-slope-results.md)
 
+## Open a patch from a VC3D scan URL
+
+Copy the public scan URL and the Focus coordinates on the face you want to follow. This [runner](ink_phase_focus.py) downloads just the blocks around the point. No input mesh, prior label or local copy of the full volume is required.
+
+For geometry only, install `numpy scipy tifffile numcodecs zarr opencv-python-headless`. For the **ink map**, use the [CPU installation](hunt-demo.md#install) and add `opencv-python-headless`. This example also requests a VC3D project. Use a new output directory.
+
+```sh
+python3 -m unittest recto.winding.test_phase_focus recto.winding.test_phase recto.winding.test_cycle
+url='https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0841/volumes/20250821151531-9.366um-1.2m-113keV-masked.zarr'
+python3 -m recto.winding.ink_phase_focus "$url" review-841 \
+    --xyz '3533,4034,14849' --cache cache --fetch --stability --v4 --threads 1 --project
+```
+
+Open `ink.tif` alongside `surface.tif`. Check the 18 CT planes in `stack.tif` for nearby faces. Black pixels outside `valid.tif` are missing evidence. The score at pixel (2r, 2c) belongs to grid vertex (r, c). Inspect `patch.tifxyz` in the same scan, or follow [the VC3D instructions](ink-focus.md#edit-in-vc3d) with `review-841` as the source directory. Use a freshly created workspace for each experiment.
+
+```sh
+python3 -m recto.winding.ink_focus_view review-841 editable-841 --appimage "$app"
+```
+
+* Omit `--v4` to skip the 138 MB [Reader V4](https://huggingface.co/domenicor046/reader-v4) checkpoint and Villa source. Omit `--project` to skip the sparse CT copy. A project stores metadata and diagnostics in `focus.json`, otherwise in `patch.json`. Only the cached blocks in the sparse volume are real observations.
+* Use `--plan` before running to estimate the CT footprint. It opens metadata only. For the 841 example the 448³ box uses 100 uncompressed blocks (200 MiB). The registered M7 field needs another 36 compressed blocks (15.31 MB). Remove `--fetch` to repeat offline with the same cache and a new output folder. Keep the network off for work with nonpublic data and use the local command below.
+* This path supports the [public native CT format and working levels](ink-focus.md#other-regions-and-levels). The default M7 release is `20260413222639` at L0, with the **same CT acquisition ID**. An absent block or a different shape stops the run. A split warning is a reason to check another point, and [the stability check can miss a jump](ink-cycle.md).
+* For CT alone, omit `--stability` and add `--ct-only`. This mode works on rolls without a matching M7 volume. The 211 example uses no neural model.
+
+```sh
+url='https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0211/volumes/20250821151803-9.362um-1.2m-113keV-masked.zarr'
+python3 -m recto.winding.ink_phase_focus "$url" review-211 \
+    --xyz '3440,3282,8928' --cache cache --fetch --project --ct-only --tiles 1 1 1
+url='https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0009B/volumes/20250521125136-8.640um-1.2m-116keV-masked.zarr'
+python3 -m recto.winding.ink_phase_focus "$url" review-9b \
+    --xyz '4082,4194,7955' --cache cache --fetch --project --ct-only --v4 --threads 1
+```
+
+On PHerc. 211 this took 4.93 s with 27 cached CT blocks. Linux VC3D adbc99a opened one editable grid at the supplied XYZ, rendered the three intersection views, exported the same 13,192 valid vertices and reopened the project. On 841 the CPU run took 50 s for geometry, stack and project with cached data, and 117 s with Reader V4. The two 841 grids were byte-identical in XYZ. We also verified the output stacks, scores, TIFXYZ and CT block hashes from the 9B example and a 500P2 run at XYZ 1657,1929,5692 on acquisition 20250820143440. These are individual timings on shared machines.
+
 ## Run on local data
 
 Use the [CPU setup](hunt-demo.md#install). Here is a smoke test with native **PHerc. 211** data. The working box for this example is just one 256³ crop. Its origin in Z,Y,X order is 8800,3154,3312. Input must use full scan coordinates. A crop reindexed from zero requires a correspondingly translated point and produces local coordinates.
