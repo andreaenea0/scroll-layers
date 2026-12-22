@@ -8,7 +8,7 @@ Give the predictor one **256 × 256 × 256 uint8** crop. With [the axis-free opt
 
 ## Quick check on PHerc. 841
 
-Use a fresh Python 3.12 environment. Install the pinned [Villa](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db/vesuvius) sources on the Python path. Run from the Scroll Layers root on Linux. We tested on CPU with two PyTorch threads and bfloat16 autocast. On CPUs without native bfloat16 this can be slow.
+Use a fresh Python 3.12 environment. Install the pinned [Villa](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db/vesuvius) sources on the Python path. Run from the Scroll Layers root on Linux. We tested on CPU with two PyTorch threads and bfloat16 autocast. On CPUs without native bfloat16 this can be slow. For local cube prediction and the Ink Hunt demo, try [the float32 switch](hunt-demo.md#cpus-without-fast-bfloat16).
 
 ```sh
 python3 -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu

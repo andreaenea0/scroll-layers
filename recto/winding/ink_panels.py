@@ -142,10 +142,11 @@ def main():
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--only", choices=list(PANEL))
     parser.add_argument("--output", type=Path, help="New directory for local panel predictions")
+    parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
     args = parser.parse_args()
     if args.output:
         args.output.mkdir(parents=True, exist_ok=False)
-    read = reader(args.weights, fetch=args.fetch, threads=args.threads)
+    read = reader(args.weights, fetch=args.fetch, threads=args.threads, fp32=args.fp32)
     results = []
     for name in PANEL:
         if args.only and args.only != name:

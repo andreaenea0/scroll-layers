@@ -132,7 +132,7 @@ def results(parts, label):
 def run(args):
     from .ink_argus import reader
 
-    folder = args.out / "crops"
+    folder = args.out / ("crops-fp32" if args.fp32 else "crops")
     folder.mkdir(exist_ok=True, parents=True)
     cache = args.fetch or args.offline
     fetch = bool(args.fetch)
@@ -154,7 +154,7 @@ def run(args):
                 if volume is None:
                     volume = scan(cache, name, fetch)
                 if argus is None:
-                    argus = reader(args.weights, fetch=fetch, threads=args.threads)
+                    argus = reader(args.weights, fetch=fetch, threads=args.threads, fp32=args.fp32)
                     check = ink_reread.v4(args.v4, fetch, args.threads)
                 field = InkCube(readcube(volume, base), None, argus)
                 scores, seq = sample(field)
@@ -203,6 +203,7 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--weights", type=Path, required=True, help="Argus v3")
     parser.add_argument("--v4", type=Path, required=True, help="Reader V4")
+    parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
     args = parser.parse_args()
     if args.threads < 1 or (args.limit is not None and args.limit < 0):
         parser.error("Choose positive threads and a nonnegative limit")

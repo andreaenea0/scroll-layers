@@ -29,6 +29,8 @@ python3 depth_score.py trial-841/profile-{0,1,2}.npz --out trial-841/results.jso
 
 The last command uses Bash brace expansion. Pass `--limit 8` to the prediction command for at most eight missing crops per run. Rerun in the same folder to resume. Keep software, CPU settings and weights fixed. Use `--offline cache` in place of `--fetch cache` when all inputs are available. Only the aggregate JSON is needed to compare results.
 
+The [float32 option](hunt-demo.md#cpus-without-fast-bfloat16) was added after the protocol was posted, before scoring our method. On hardware without fast bfloat16, run both prediction commands with `--fp32`. The external report records this mode in the checkpoint name. The queries, model, scoring and success criteria are unchanged. Compare one complete precision setting, without switching by segment.
+
 ## Credits
 
 [Angelotti et al., *Vesuvius Challenge – CT Scans of Herculaneum Papyri*](https://scrollprize.org/data#how-to-cite), the PHerc. 841 mesh and annotation contributors, DeepakEz for the [benchmark](https://github.com/DeepakEz/villa/blob/50f8c08abb7d54591c480c5f530b42198c31b09a/vesuvius/src/vesuvius/ink_detection/stos/surface_benchmark.py), ruiconte for Argus v3 and loganspitler-oss for the [evaluation and reference results](https://github.com/loganspitler-oss/ink-depth-check/tree/79e2d7d865706bae8e18ef80bb6cbc4fe40121e4/SOURCES.md). Scroll Layers supplies the CT predictor and samples its output at the published probes. Public scan data and derived measurements are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). New code is MIT. See [data sources](../../DATA_SOURCES.md).

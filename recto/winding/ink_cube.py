@@ -128,11 +128,12 @@ def main():
     )
     p.add_argument("--fetch-weights", action="store_true")
     p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
     a = p.parse_args()
     if a.output.exists():
         p.error("Use a new output file")
     raw = np.load(a.cube, allow_pickle=False)
-    read = reader(a.weights, fetch=a.fetch_weights, threads=a.threads)
+    read = reader(a.weights, fetch=a.fetch_weights, threads=a.threads, fp32=a.fp32)
     start = time.perf_counter()
     field = InkCube(raw, None if a.axis_free else (0.0, *a.radial), read)
     scores = field.dense()

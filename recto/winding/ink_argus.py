@@ -55,7 +55,7 @@ def model(target, *, fetch=False, threads=2):
         return argus(target, fetch)
 
 
-def apply(net, x):
+def apply(net, x, *, fp32=False):
     # x: H,W,17
     x = x.astype(np.float32)
     use = (x > 0).all(2)
@@ -68,11 +68,11 @@ def apply(net, x):
     z = (np.clip(x, lo, hi) - med) / max(scale, 1)
     z[~use] = 0.0
     z = np.ascontiguousarray(z.transpose((2, 0, 1))[None, None], dtype="f4")
-    with torch.inference_mode(), torch.autocast(device_type="cpu", dtype=torch.bfloat16):
+    with torch.inference_mode(), torch.autocast(device_type="cpu", dtype=torch.bfloat16, enabled=not fp32):
         ans = net(torch.from_numpy(z))
         return expit(ans[0, 0].float().numpy())
 
 
-def reader(target, *, fetch=False, threads=2):
+def reader(target, *, fetch=False, threads=2, fp32=False):
     net = model(target, fetch=fetch, threads=threads)
-    return lambda x: apply(net, x)
+    return lambda x: apply(net, x, fp32=fp32)

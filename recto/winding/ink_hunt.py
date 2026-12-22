@@ -149,6 +149,7 @@ def main():
         metavar="PITCH_UM",
         help="Also write an ink_volume review at this voxel pitch in micrometers",
     )
+    parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
     args = parser.parse_args()
     if (
         args.output.exists()
@@ -169,7 +170,7 @@ def main():
     raw = np.asarray(scan[slices(start, start + 256)])
     if raw.shape != (256,) * 3 or raw.min() == raw.max():
         parser.error("Choose a nonconstant 256³ uint8 crop within the scan")
-    model = reader(args.weights, fetch=args.fetch_weights, threads=args.threads)
+    model = reader(args.weights, fetch=args.fetch_weights, threads=args.threads, fp32=args.fp32)
     field = InkCube(raw, None, model)
     scores, seq = sample(field)
     candidates = propose(field.leaves, scores, seq, args.limit)

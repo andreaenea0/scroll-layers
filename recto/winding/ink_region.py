@@ -229,6 +229,7 @@ def main():
         action="store_true",
         help="Count crops and temporary storage without loading a model",
     )
+    parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
     args = parser.parse_args()
     scan = source(args.scan)
     lo = np.asarray(args.origin, dtype="i8")
@@ -260,12 +261,13 @@ def main():
         parser.error("Use --weights and at least one thread")
     from .ink_argus import reader
 
-    read = reader(args.weights, fetch=args.fetch_weights, threads=args.threads)
+    read = reader(args.weights, fetch=args.fetch_weights, threads=args.threads, fp32=args.fp32)
 
     def progress(i, n, calls, reused):
         print(f"{i}/{n} crops, {calls} reader calls, {reused} cached", flush=True, file=sys.stderr)
 
-    print(json.dumps(render(scan, lo, hi, line, read, args.output, args.cache, progress)))
+    cache = args.cache / "fp32" if args.fp32 and args.cache else args.cache
+    print(json.dumps(render(scan, lo, hi, line, read, args.output, cache, progress)))
 
 
 if __name__ == "__main__":

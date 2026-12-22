@@ -27,7 +27,7 @@ def get_source(cache, fetch):
     return raw
 
 
-def run(out, cache, fetch, threads, app=None, offscreen=False):
+def run(out, cache, fetch, threads, app=None, offscreen=False, fp32=False):
     """Use a fresh output folder, with an optional isolated viewer project."""
     from . import ink_hunt, ink_volume
     from .ink_cube import InkCube
@@ -49,7 +49,7 @@ def run(out, cache, fetch, threads, app=None, offscreen=False):
         headers = cache / "store-headers"
         ink_store.headers(headers, fetch)
     raw = get_source(cache, fetch)
-    net = reader(cache / "argus-v3.pth", fetch=fetch, threads=threads)
+    net = reader(cache / "argus-v3.pth", fetch=fetch, threads=threads, fp32=fp32)
     print("Computing 3D ink scores on CPU", flush=True)
     field = InkCube(raw, None, net)
     scores, levels = ink_hunt.sample(field)
@@ -95,6 +95,7 @@ def main():
     p.add_argument(
         "--offscreen", action="store_true", help="Prepare a VC3D project then close the viewer"
     )
+    p.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
     a = p.parse_args()
     if a.threads < 1 or a.output.exists():
         p.error("Use a new folder and positive thread count")
@@ -106,7 +107,7 @@ def main():
         libraries(app)
     if a.offscreen and not app:
         p.error("Use --offscreen with --appimage")
-    run(a.output.resolve(), a.cache.resolve(), a.fetch, a.threads, app, a.offscreen)
+    run(a.output.resolve(), a.cache.resolve(), a.fetch, a.threads, app, a.offscreen, fp32=a.fp32)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,16 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 Check the [credits and licenses](../../DATA_SOURCES.md) for the Vesuvius Challenge research data, [Villa](https://github.com/ScrollPrize/villa/tree/728f25be9a086c530cfaed82836b3da0036dc1db) and [Argus v3](https://huggingface.co/ruiconte/argus-v3). Use a dedicated cache and a new output directory. With `--fetch` the script downloads 38 pinned inference files from Villa, the model (about 273 MB) and the CT blocks for one crop. For VC3D it also fetches the matching C++ headers. It checks SHA-256 digests before use.
 
+### CPUs without fast bfloat16
+
+If a CPU lacks fast bfloat16 operations, add `--fp32`. It keeps the same checkpoint and uses float32 in Argus v3 in place of autocast. The original bfloat16 path remains the default. Keep the same setting throughout a run. Floating-point differences can change close scores, ties and the order of proposals. Record the setting when comparing results. Use separate output folders. The depth, first-surface and regional caches already separate the two paths.
+
+```sh
+python3 -m recto.winding.hunt_demo trial-f32 --cache cache --fetch --fp32
+```
+
+This switch is also available on `ink_cube`, `ink_hunt`, `ink_region`, `ink_panels`, `ink_depth` and `ink_first`. Reader V4 in the [optional reread](ink-first.md) already uses float32.
+
 ## Run one of these
 
 **Files only** works without VC3D.

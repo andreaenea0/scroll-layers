@@ -46,6 +46,8 @@ python3 -m recto.winding.ink_first first --fetch cache \
 
 Use a new output directory. Add `--limit 3` for three missing crops and repeat to resume. Keep code, CPU settings and weights fixed. Use `--offline cache` after populating the cache. Local crop files contain the sampled probabilities and distances. Only summary counts and measurements need to be shared.
 
+The optional [float32 mode](hunt-demo.md#cpus-without-fast-bfloat16) was added after fixing this comparison, before testing the real panels. It changes the precision used by Argus v3 on CPUs without fast bfloat16. Use `--fp32` consistently for both the standalone command and benchmark on such machines. Keep Reader V4 and all first-surface methods at the same settings across the three panels.
+
 ## Credits
 
 [Angelotti et al., *Vesuvius Challenge – CT Scans of Herculaneum Papyri*](https://scrollprize.org/data#how-to-cite), the label contributors and [HTC682](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/SOURCES.md) for registered evaluation panels. We generate candidate surfaces from the scans, resample their intensities and compare the predictions to the supplied labels. Scans, panel data and derived measurements are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). [Argus v3 by ruiconte](https://huggingface.co/ruiconte/argus-v3), [Reader V4 by Domenico Russo](https://huggingface.co/domenicor046/reader-v4/tree/56c942feb458384fc0c7848934f67f3c6d393aaf) and [Villa](https://github.com/ScrollPrize/villa) supply the model weights and inference components. See [data sources](../../DATA_SOURCES.md). New code is MIT.

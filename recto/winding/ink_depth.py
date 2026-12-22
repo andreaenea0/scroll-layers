@@ -68,12 +68,12 @@ def key_for(q, base):
     return h.hexdigest()
 
 
-def infer(q, tiles, folder, count, cache, weights, online, threads):
+def infer(q, tiles, folder, count, cache, weights, online, threads, fp32):
     work = [i for i in range(len(tiles)) if not (folder / f"{i}.npz").is_file()][:count]
     if not work:
         return
     volume = scan(cache, "PHerc0841", online)
-    apply = reader(weights, fetch=online, threads=threads)
+    apply = reader(weights, fetch=online, threads=threads, fp32=fp32)
     for i in work:
         base, idx = tiles[i]
         raw = readcube(volume, base)
@@ -108,12 +108,13 @@ def assemble(q, tiles, folder):
     return (num / den).astype("f4")
 
 
-def export(manifest, scores, out):
+def export(manifest, scores, out, *, fp32=False):
+    method = METHOD + (" / float32" if fp32 else "")
     j = 0
     for i, row in enumerate(manifest):
         n = len(row["ink"])
         end = j + n * len(OFFSETS)
-        save(out / f"profile-{i}.npz", **row, checkpoint=METHOD, side=256,
+        save(out / f"profile-{i}.npz", **row, checkpoint=method, side=256,
              prob=scores[j:end].reshape(len(OFFSETS), n), offsets=OFFSETS)
         j = end
     if j != len(scores):
@@ -130,6 +131,7 @@ def main():
     parser.add_argument("--prepare", action="store_true", help="Check all queries and stop")
     parser.add_argument("--limit", type=int, help="Compute at most this many missing crops")
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
     a = parser.parse_args()
     if a.threads < 1 or (a.limit is not None and a.limit < 0):
         parser.error("Use positive threads and a nonnegative crop limit")
@@ -140,14 +142,14 @@ def main():
     print(len(q), "queries,", len(tiles), "crops,", len(chunks), "raw blocks", flush=True)
     if a.prepare:
         return
-    folder = a.out / "crops"
+    folder = a.out / ("crops-fp32" if a.fp32 else "crops")
     folder.mkdir(exist_ok=True, parents=True)
-    infer(q, tiles, folder, a.limit, cache, a.weights, online, a.threads)
+    infer(q, tiles, folder, a.limit, cache, a.weights, online, a.threads, a.fp32)
     missing = sum(not (folder / f"{i}.npz").is_file() for i in range(len(tiles)))
     if missing:
         print(missing, "remaining. Rerun with the same output directory to resume.")
         return
-    export(manifest, assemble(q, tiles, folder), a.out)
+    export(manifest, assemble(q, tiles, folder), a.out, fp32=a.fp32)
 
 
 if __name__ == "__main__":
