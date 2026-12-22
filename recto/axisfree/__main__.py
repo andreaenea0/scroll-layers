@@ -22,7 +22,10 @@ def one_slab(job):
     field, z0, z1, level = job
     crest, recto = field.read(z0 - MARGIN, z1 + MARGIN)
     origin = np.array([z0 - MARGIN, *field.low[1:]])
-    p = patches(crest >= level * 255, recto, origin, MARGIN)
+    sheet = crest >= level * 255
+    del crest  # a full cross-section of a scroll fills the memory of a laptop
+    p = patches(sheet, recto, origin, MARGIN)
+    del sheet, recto
     return solve_slab(p) if len(p) else None
 
 
