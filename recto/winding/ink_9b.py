@@ -77,8 +77,8 @@ def get_ct(source, start, workers=4):
     return readcube(source, start)
 
 
-def evaluate_block(raw, read, q):
-    field = InkCube(raw, None, read)
+def evaluate_block(raw, read, q, *, face=False):
+    field = InkCube(raw, None, read, face=face)
     return dict(scores=field.voxels(q), calls=field.calls, reader_seconds=field.model_seconds)
 
 
@@ -170,7 +170,10 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--weights", type=Path)
-    parser.add_argument("--reader-v4", action="store_true")
+    model_choice = parser.add_mutually_exclusive_group()
+    model_choice.add_argument("--reader-v4", action="store_true")
+    model_choice.add_argument("--reader-v3", action="store_true")
+    parser.add_argument("--face", action="store_true", help="Automatic face selection")
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--workers", type=int, default=4)
@@ -180,7 +183,9 @@ def main():
     args = parser.parse_args()
     if args.workers < 1 or args.threads < 1 or (args.limit is not None and args.limit < 0):
         parser.error("Choose positive worker/thread counts and a nonnegative limit")
-    name = "v4" if args.reader_v4 else "argus"
+    name = "v4" if args.reader_v4 else ("v3" if args.reader_v3 else "argus")
+    if args.face:
+        name += "-face"
     folder = args.out / (name + ("-fp32" if args.fp32 else "-bf16"))
     d = data(args.cache, args.fetch)
     if args.score:
@@ -189,13 +194,18 @@ def main():
         return
     if not args.weights:
         parser.error("Supply --weights for inference")
-    if args.reader_v4:
+    if args.reader_v3:
+        from .ink_reader_v3 import reader
+    elif args.reader_v4:
         from .ink_reader_v4 import reader
     else:
         from .ink_argus import reader
     model = reader(args.weights, fetch=args.fetch, threads=args.threads, fp32=args.fp32)
     source = panels.scan(args.cache, NAME, args.fetch)
-    predict(source, d, model, folder, args.limit, args.workers)
+    def solve(raw, read, q):
+        return evaluate_block(raw, read, q, face=args.face)
+
+    predict(source, d, model, folder, args.limit, args.workers, solver=solve)
 
 
 if __name__ == "__main__":
