@@ -30,14 +30,16 @@ This checks the inputs, scores a native 256³ crop and writes TIFXYZ grids. Add 
 
 On [HTC682’s public panels](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/CHECKS.md#native-ink-measurement), we scored **all 526,496 labelled cells**, including 136,910 positives. Each scroll gets equal weight in the mean. Higher average precision (AP) is better.
 
-| PHerc. | Ink in 3D plain | Ink in 3D contrast | Ink Cube · same Reader V4 | Ink Cube · Argus v3 |
-|---|---:|---:|---:|---:|
-| 841 | 0.45478 | 0.47793 | 0.51111 | **0.65486** |
-| 500P2 | 0.70185 | 0.68428 | 0.69701 | **0.78306** |
-| 9B | **0.43352** | 0.43139 | 0.43048 | 0.38893 |
-| Mean | 0.53005 | 0.53120 | 0.54620 | **0.60895** |
+| PHerc. | Ink in 3D plain | Ink in 3D contrast | Ink Cube · same V4 | Ink Cube · Argus v3 | Ink Cube · Reader V3 |
+|---|---:|---:|---:|---:|---:|
+| 841 | 0.45478 | 0.47793 | 0.51111 | **0.65486** | 0.65291 |
+| 500P2 | 0.70185 | 0.68428 | 0.69701 | **0.78306** | 0.72682 |
+| 9B | 0.43352 | 0.43139 | 0.43048 | 0.38893 | **0.49732** |
+| Mean | 0.53005 | 0.53120 | 0.54620 | 0.60895 | **0.62568** |
 
-The larger gain includes a different reader. With [the same V4 checkpoint](recto/winding/ink-panels-v4-results.md) we gain 1.50 AP points over contrast. V4 still trails plain on 500P2. **Both versions lose on 9B.** The following images show every scored location. From left to right, the published reference, Ink in 3D contrast and Ink Cube with Argus v3. Blue indicates unscored cells. The references include model-assisted labels.
+With [the same V4 checkpoint](recto/winding/ink-panels-v4-results.md) we gain 1.50 AP points over contrast. V4 still trails plain on 500P2 and both supplied variants on 9B. With [Reader V3](recto/winding/ink-panels-v3-results.md), Ink Cube exceeds both on every panel. This includes a change of checkpoint. On 9B the Reader V3 score 12 voxels off the surface also ranks well, so the exact depth remains uncertain.
+
+The following images show every scored location. From left to right, the published reference, Ink in 3D contrast and Ink Cube with Argus v3. Blue indicates unscored cells. The references include model-assisted labels.
 
 ### PHerc. 841
 

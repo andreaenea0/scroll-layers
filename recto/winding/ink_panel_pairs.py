@@ -64,11 +64,13 @@ def main():
     parser.add_argument("cache", type=Path)
     parser.add_argument("original", type=Path)
     parser.add_argument("matched", type=Path)
+    parser.add_argument("--reader", choices=("v3", "v4", "v3-face", "argus-face"), default="v4",
+                        help="Label the second predictions directory in the output")
     args = parser.parse_args()
     for name in panels.PANEL:
         row = panels.record(args.cache / "panels", name, False)
         scores = {k: row[k][0] for k in ("plain", "contrast")}
-        for key, folder in (("argus", args.original), ("v4", args.matched)):
+        for key, folder in (("argus", args.original), (args.reader, args.matched)):
             scores[key] = np.load(folder / f"{name}.npy", allow_pickle=False)[0]
         print(json.dumps({name: report(row, scores)}, allow_nan=False))
 
