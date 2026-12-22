@@ -1,0 +1,3225 @@
+[
+  {
+    "chart": "ordinal",
+    "fields": "3efdc719dc5f0816b587795f342d65a43d81975b8990ae649396d65c845accf9",
+    "graph": "75462b5c0016ff9d663225fb4a7338fc841154afb918a01bd2035ae39a509650",
+    "overall": {
+      "signs": 16,
+      "wins": 16,
+      "primary": {
+        "center": {
+          "credit": 0.8054694573819277,
+          "conditional": 0.8293106157162897,
+          "conditional_signs": 16
+        },
+        "minus12": {
+          "credit": 0.42492560296512655,
+          "conditional": 0.43827036942290154,
+          "conditional_signs": 16
+        },
+        "plus12": {
+          "credit": 0.48507559521710514,
+          "conditional": 0.5008179253431908,
+          "conditional_signs": 16
+        },
+        "known_mesh": {
+          "credit": 0.8012242197330754,
+          "conditional": 0.8235979372792313,
+          "conditional_signs": 16
+        }
+      },
+      "near": {
+        "center": {
+          "credit": 0.730620936900491,
+          "conditional": 0.7354764229953457,
+          "conditional_signs": 16
+        },
+        "minus12": {
+          "credit": 0.4735503884946207,
+          "conditional": 0.4769658467661893,
+          "conditional_signs": 16
+        },
+        "plus12": {
+          "credit": 0.5053969112831207,
+          "conditional": 0.5090210319481554,
+          "conditional_signs": 16
+        },
+        "known_mesh": {
+          "credit": 0.7454381846677549,
+          "conditional": 0.7498793203321397,
+          "conditional_signs": 16
+        }
+      },
+      "strict": {
+        "center": {
+          "credit": 0.7169791539830626,
+          "conditional": 0.8313336650590246,
+          "conditional_signs": 16
+        },
+        "minus12": {
+          "credit": 0.3732458931322782,
+          "conditional": 0.43264743251173776,
+          "conditional_signs": 16
+        },
+        "plus12": {
+          "credit": 0.43215959841918095,
+          "conditional": 0.4993738008654459,
+          "conditional_signs": 16
+        }
+      },
+      "pass_rectangle": true
+    },
+    "confirmed": {
+      "signs": 11,
+      "wins": 11,
+      "primary": {
+        "center": {
+          "credit": 0.8240759560481414,
+          "conditional": 0.8240759560481414,
+          "conditional_signs": 11
+        },
+        "minus12": {
+          "credit": 0.40986706744068274,
+          "conditional": 0.40986706744068274,
+          "conditional_signs": 11
+        },
+        "plus12": {
+          "credit": 0.47178619275266875,
+          "conditional": 0.47178619275266875,
+          "conditional_signs": 11
+        },
+        "known_mesh": {
+          "credit": 0.8267772746009272,
+          "conditional": 0.8267947530667108,
+          "conditional_signs": 11
+        }
+      },
+      "near": {
+        "center": {
+          "credit": 0.7336351986423156,
+          "conditional": 0.7336351986423156,
+          "conditional_signs": 11
+        },
+        "minus12": {
+          "credit": 0.4603343372294267,
+          "conditional": 0.4603343372294267,
+          "conditional_signs": 11
+        },
+        "plus12": {
+          "credit": 0.49620515677332544,
+          "conditional": 0.49620515677332544,
+          "conditional_signs": 11
+        },
+        "known_mesh": {
+          "credit": 0.755525636908564,
+          "conditional": 0.7555417441957535,
+          "conditional_signs": 11
+        }
+      },
+      "strict": {
+        "center": {
+          "credit": 0.730757807013103,
+          "conditional": 0.8269465497581585,
+          "conditional_signs": 11
+        },
+        "minus12": {
+          "credit": 0.35627652570757257,
+          "conditional": 0.4039823913960341,
+          "conditional_signs": 11
+        },
+        "plus12": {
+          "credit": 0.41814716664634677,
+          "conditional": 0.46857493614267426,
+          "conditional_signs": 11
+        }
+      },
+      "pass_rectangle": true
+    },
+    "signs": [
+      {
+        "line": 2,
+        "position": 1,
+        "confirmed": false,
+        "pixels": 137250,
+        "positive": 17742,
+        "reference": 102475,
+        "support": 102475,
+        "strict": 97105,
+        "center": {
+          "primary": {
+            "pairs": 2120310936,
+            "supported": 1503332886,
+            "wins": 1265359690,
+            "credit": 0.5967802497812519,
+            "conditional": 0.8417029267328886
+          },
+          "near": {
+            "pairs": 43700,
+            "supported": 41319,
+            "wins": 27622,
+            "credit": 0.6320823798627002,
+            "conditional": 0.6685060141823375
+          },
+          "strict": {
+            "pairs": 2120310936,
+            "supported": 1373927016,
+            "wins": 1158807911,
+            "credit": 0.5465273471569738,
+            "conditional": 0.8434275602016403
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2120310936,
+            "supported": 1503332886,
+            "wins": 659092244.5,
+            "credit": 0.3108469768794326,
+            "conditional": 0.4384206922085519
+          },
+          "near": {
+            "pairs": 43700,
+            "supported": 41319,
+            "wins": 18414,
+            "credit": 0.42137299771167047,
+            "conditional": 0.44565454149422784
+          },
+          "strict": {
+            "pairs": 2120310936,
+            "supported": 1373927016,
+            "wins": 588334509.5,
+            "credit": 0.2774755812984214,
+            "conditional": 0.4282138007685846
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2120310936,
+            "supported": 1503332886,
+            "wins": 811070109.5,
+            "credit": 0.38252413630903426,
+            "conditional": 0.5395146457934933
+          },
+          "near": {
+            "pairs": 43700,
+            "supported": 41319,
+            "wins": 20920,
+            "credit": 0.47871853546910753,
+            "conditional": 0.5063046056293715
+          },
+          "strict": {
+            "pairs": 2120310936,
+            "supported": 1373927016,
+            "wins": 720615685.5,
+            "credit": 0.3398632121661613,
+            "conditional": 0.5244934244018097
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2120310936,
+            "supported": 1449061359,
+            "wins": 1196433285.5,
+            "credit": 0.5642725626634225,
+            "conditional": 0.8256608859721861
+          },
+          "near": {
+            "pairs": 43700,
+            "supported": 40501,
+            "wins": 27757.5,
+            "credit": 0.6351830663615561,
+            "conditional": 0.6853534480630108
+          }
+        }
+      },
+      {
+        "line": 2,
+        "position": 2,
+        "confirmed": true,
+        "pixels": 139552,
+        "positive": 26146,
+        "reference": 139552,
+        "support": 139552,
+        "strict": 128217,
+        "center": {
+          "primary": {
+            "pairs": 2965113276,
+            "supported": 2965113276,
+            "wins": 2421394499,
+            "credit": 0.8166279914494572,
+            "conditional": 0.8166279914494572
+          },
+          "near": {
+            "pairs": 56758,
+            "supported": 56758,
+            "wins": 39832,
+            "credit": 0.7017865322950069,
+            "conditional": 0.7017865322950069
+          },
+          "strict": {
+            "pairs": 2965113276,
+            "supported": 2576041712,
+            "wins": 2105751102,
+            "credit": 0.7101756007246719,
+            "conditional": 0.8174367255742635
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2965113276,
+            "supported": 2965113276,
+            "wins": 1268507480,
+            "credit": 0.4278107990906989,
+            "conditional": 0.4278107990906989
+          },
+          "near": {
+            "pairs": 56758,
+            "supported": 56758,
+            "wins": 29251,
+            "credit": 0.5153634729905916,
+            "conditional": 0.5153634729905916
+          },
+          "strict": {
+            "pairs": 2965113276,
+            "supported": 2576041712,
+            "wins": 1130925423,
+            "credit": 0.38141052895140726,
+            "conditional": 0.4390167355333569
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2965113276,
+            "supported": 2965113276,
+            "wins": 1704162291.5,
+            "credit": 0.5747376686394088,
+            "conditional": 0.5747376686394088
+          },
+          "near": {
+            "pairs": 56758,
+            "supported": 56758,
+            "wins": 36253,
+            "credit": 0.6387293421191726,
+            "conditional": 0.6387293421191726
+          },
+          "strict": {
+            "pairs": 2965113276,
+            "supported": 2576041712,
+            "wins": 1491948377.5,
+            "credit": 0.50316741339227,
+            "conditional": 0.5791631286675376
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2965113276,
+            "supported": 2965087130,
+            "wins": 2487376357,
+            "credit": 0.8388807190380001,
+            "conditional": 0.8388881162490494
+          },
+          "near": {
+            "pairs": 56758,
+            "supported": 56758,
+            "wins": 44813.5,
+            "credit": 0.7895538954860989,
+            "conditional": 0.7895538954860989
+          }
+        }
+      },
+      {
+        "line": 2,
+        "position": 3,
+        "confirmed": true,
+        "pixels": 189161,
+        "positive": 26400,
+        "reference": 189161,
+        "support": 189161,
+        "strict": 173803,
+        "center": {
+          "primary": {
+            "pairs": 4296890400,
+            "supported": 4296890400,
+            "wins": 3030983042,
+            "credit": 0.7053898889299108,
+            "conditional": 0.7053898889299108
+          },
+          "near": {
+            "pairs": 55800,
+            "supported": 55800,
+            "wins": 35508,
+            "credit": 0.6363440860215054,
+            "conditional": 0.6363440860215054
+          },
+          "strict": {
+            "pairs": 4296890400,
+            "supported": 3537317742,
+            "wins": 2602102785,
+            "credit": 0.6055781141171299,
+            "conditional": 0.7356146591255245
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 4296890400,
+            "supported": 4296890400,
+            "wins": 1659948364.5,
+            "credit": 0.38631387118926747,
+            "conditional": 0.38631387118926747
+          },
+          "near": {
+            "pairs": 55800,
+            "supported": 55800,
+            "wins": 24499,
+            "credit": 0.43905017921146955,
+            "conditional": 0.43905017921146955
+          },
+          "strict": {
+            "pairs": 4296890400,
+            "supported": 3537317742,
+            "wins": 1341938522,
+            "credit": 0.3123045730931373,
+            "conditional": 0.3793661242434127
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 4296890400,
+            "supported": 4296890400,
+            "wins": 1816869284.5,
+            "credit": 0.42283351804830765,
+            "conditional": 0.42283351804830765
+          },
+          "near": {
+            "pairs": 55800,
+            "supported": 55800,
+            "wins": 29744,
+            "credit": 0.5330465949820788,
+            "conditional": 0.5330465949820788
+          },
+          "strict": {
+            "pairs": 4296890400,
+            "supported": 3537317742,
+            "wins": 1476142335.5,
+            "credit": 0.3435373486603242,
+            "conditional": 0.4173055527280365
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 4296890400,
+            "supported": 4296837600,
+            "wins": 3429219321,
+            "credit": 0.7980699998771205,
+            "conditional": 0.798079806646637
+          },
+          "near": {
+            "pairs": 55800,
+            "supported": 55798,
+            "wins": 41059,
+            "credit": 0.7358243727598567,
+            "conditional": 0.7358507473386143
+          }
+        }
+      },
+      {
+        "line": 2,
+        "position": 4,
+        "confirmed": true,
+        "pixels": 160816,
+        "positive": 27608,
+        "reference": 160816,
+        "support": 160816,
+        "strict": 142387,
+        "center": {
+          "primary": {
+            "pairs": 3677606464,
+            "supported": 3677606464,
+            "wins": 3040379306,
+            "credit": 0.8267277469088111,
+            "conditional": 0.8267277469088111
+          },
+          "near": {
+            "pairs": 61960,
+            "supported": 61960,
+            "wins": 46967,
+            "credit": 0.7580213040671401,
+            "conditional": 0.7580213040671401
+          },
+          "strict": {
+            "pairs": 3677606464,
+            "supported": 3137659020,
+            "wins": 2566670870,
+            "credit": 0.6979188488831196,
+            "conditional": 0.8180209683842574
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 3677606464,
+            "supported": 3677606464,
+            "wins": 2004569433,
+            "credit": 0.5450744805412654,
+            "conditional": 0.5450744805412654
+          },
+          "near": {
+            "pairs": 61960,
+            "supported": 61960,
+            "wins": 34647,
+            "credit": 0.5591833440929632,
+            "conditional": 0.5591833440929632
+          },
+          "strict": {
+            "pairs": 3677606464,
+            "supported": 3137659020,
+            "wins": 1585526211,
+            "credit": 0.431129928261949,
+            "conditional": 0.5053213879817954
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 3677606464,
+            "supported": 3677606464,
+            "wins": 1894880980.5,
+            "credit": 0.5152484364623958,
+            "conditional": 0.5152484364623958
+          },
+          "near": {
+            "pairs": 61960,
+            "supported": 61960,
+            "wins": 31738,
+            "credit": 0.5122336991607489,
+            "conditional": 0.5122336991607489
+          },
+          "strict": {
+            "pairs": 3677606464,
+            "supported": 3137659020,
+            "wins": 1744086052.5,
+            "credit": 0.47424488443035323,
+            "conditional": 0.5558558279860506
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 3677606464,
+            "supported": 3677606464,
+            "wins": 3018571669.5,
+            "credit": 0.8207979018551127,
+            "conditional": 0.8207979018551127
+          },
+          "near": {
+            "pairs": 61960,
+            "supported": 61960,
+            "wins": 49875,
+            "credit": 0.8049548095545513,
+            "conditional": 0.8049548095545513
+          }
+        }
+      },
+      {
+        "line": 2,
+        "position": 5,
+        "confirmed": true,
+        "pixels": 172260,
+        "positive": 29073,
+        "reference": 172260,
+        "support": 172260,
+        "strict": 158249,
+        "center": {
+          "primary": {
+            "pairs": 4162875651,
+            "supported": 4162875651,
+            "wins": 3586931936,
+            "credit": 0.8616476293588909,
+            "conditional": 0.8616476293588909
+          },
+          "near": {
+            "pairs": 62793,
+            "supported": 62793,
+            "wins": 48933,
+            "credit": 0.7792747599254694,
+            "conditional": 0.7792747599254694
+          },
+          "strict": {
+            "pairs": 4162875651,
+            "supported": 3755533848,
+            "wins": 3199969777,
+            "credit": 0.7686921362235041,
+            "conditional": 0.8520678834259837
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 4162875651,
+            "supported": 4162875651,
+            "wins": 1885715727.5,
+            "credit": 0.45298391919225744,
+            "conditional": 0.45298391919225744
+          },
+          "near": {
+            "pairs": 62793,
+            "supported": 62793,
+            "wins": 30494,
+            "credit": 0.48562737884796076,
+            "conditional": 0.48562737884796076
+          },
+          "strict": {
+            "pairs": 4162875651,
+            "supported": 3755533848,
+            "wins": 1672260588,
+            "credit": 0.40170803266686383,
+            "conditional": 0.4452790616946664
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 4162875651,
+            "supported": 4162875651,
+            "wins": 1713240238,
+            "credit": 0.4115521052348628,
+            "conditional": 0.4115521052348628
+          },
+          "near": {
+            "pairs": 62793,
+            "supported": 62793,
+            "wins": 23667,
+            "credit": 0.37690506903635757,
+            "conditional": 0.37690506903635757
+          },
+          "strict": {
+            "pairs": 4162875651,
+            "supported": 3755533848,
+            "wins": 1443429943,
+            "credit": 0.3467386643300915,
+            "conditional": 0.3843474726685515
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 4162875651,
+            "supported": 4162502064,
+            "wins": 3555458730.5,
+            "credit": 0.854087181212322,
+            "conditional": 0.8541638360374396
+          },
+          "near": {
+            "pairs": 62793,
+            "supported": 62786,
+            "wins": 46201.5,
+            "credit": 0.7357746882614304,
+            "conditional": 0.7358567196508776
+          }
+        }
+      },
+      {
+        "line": 2,
+        "position": 6,
+        "confirmed": true,
+        "pixels": 131325,
+        "positive": 19903,
+        "reference": 131325,
+        "support": 131325,
+        "strict": 128887,
+        "center": {
+          "primary": {
+            "pairs": 2217632066,
+            "supported": 2217632066,
+            "wins": 1708998989,
+            "credit": 0.770641358953005,
+            "conditional": 0.770641358953005
+          },
+          "near": {
+            "pairs": 43669,
+            "supported": 43669,
+            "wins": 27095,
+            "credit": 0.6204630286931233,
+            "conditional": 0.6204630286931233
+          },
+          "strict": {
+            "pairs": 2217632066,
+            "supported": 2169108552,
+            "wins": 1682067809,
+            "credit": 0.7584972434286581,
+            "conditional": 0.7754650210793139
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2217632066,
+            "supported": 2217632066,
+            "wins": 1159886401,
+            "credit": 0.5230292341019929,
+            "conditional": 0.5230292341019929
+          },
+          "near": {
+            "pairs": 43669,
+            "supported": 43669,
+            "wins": 24109,
+            "credit": 0.5520850030914378,
+            "conditional": 0.5520850030914378
+          },
+          "strict": {
+            "pairs": 2217632066,
+            "supported": 2169108552,
+            "wins": 1123898435,
+            "credit": 0.5068011291102967,
+            "conditional": 0.5181384002030341
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2217632066,
+            "supported": 2217632066,
+            "wins": 771390732,
+            "credit": 0.3478443263094483,
+            "conditional": 0.3478443263094483
+          },
+          "near": {
+            "pairs": 43669,
+            "supported": 43669,
+            "wins": 18654,
+            "credit": 0.42716801392292014,
+            "conditional": 0.42716801392292014
+          },
+          "strict": {
+            "pairs": 2217632066,
+            "supported": 2169108552,
+            "wins": 751291385,
+            "credit": 0.33878089901320896,
+            "conditional": 0.3463595145145138
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2217632066,
+            "supported": 2217632066,
+            "wins": 1751671580.5,
+            "credit": 0.789883771684243,
+            "conditional": 0.789883771684243
+          },
+          "near": {
+            "pairs": 43669,
+            "supported": 43669,
+            "wins": 29625.5,
+            "credit": 0.6784103139526896,
+            "conditional": 0.6784103139526896
+          }
+        }
+      },
+      {
+        "line": 2,
+        "position": 7,
+        "confirmed": true,
+        "pixels": 161968,
+        "positive": 27086,
+        "reference": 161968,
+        "support": 161968,
+        "strict": 146225,
+        "center": {
+          "primary": {
+            "pairs": 3653413852,
+            "supported": 3653413852,
+            "wins": 3011786979,
+            "credit": 0.8243760770084254,
+            "conditional": 0.8243760770084254
+          },
+          "near": {
+            "pairs": 58404,
+            "supported": 58404,
+            "wins": 43725,
+            "credit": 0.7486644750359565,
+            "conditional": 0.7486644750359565
+          },
+          "strict": {
+            "pairs": 3653413852,
+            "supported": 3075725134,
+            "wins": 2511599256,
+            "credit": 0.6874663965663422,
+            "conditional": 0.8165876814660773
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 3653413852,
+            "supported": 3653413852,
+            "wins": 1774365761,
+            "credit": 0.48567335453350113,
+            "conditional": 0.48567335453350113
+          },
+          "near": {
+            "pairs": 58404,
+            "supported": 58404,
+            "wins": 31194,
+            "credit": 0.5341072529278816,
+            "conditional": 0.5341072529278816
+          },
+          "strict": {
+            "pairs": 3653413852,
+            "supported": 3075725134,
+            "wins": 1490517987,
+            "credit": 0.40797950831221624,
+            "conditional": 0.48460701852820376
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 3653413852,
+            "supported": 3653413852,
+            "wins": 1327603139.5,
+            "credit": 0.36338701096598347,
+            "conditional": 0.36338701096598347
+          },
+          "near": {
+            "pairs": 58404,
+            "supported": 58404,
+            "wins": 22774,
+            "credit": 0.38993904527087186,
+            "conditional": 0.38993904527087186
+          },
+          "strict": {
+            "pairs": 3653413852,
+            "supported": 3075725134,
+            "wins": 1086045223.5,
+            "credit": 0.29726860068301947,
+            "conditional": 0.3531021714178963
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 3653413852,
+            "supported": 3653278970,
+            "wins": 2737036336.5,
+            "credit": 0.7491722666463465,
+            "conditional": 0.74919992668942
+          },
+          "near": {
+            "pairs": 58404,
+            "supported": 58402,
+            "wins": 43225,
+            "credit": 0.7401034175741388,
+            "conditional": 0.7401287627136057
+          }
+        }
+      },
+      {
+        "line": 2,
+        "position": 9,
+        "confirmed": false,
+        "pixels": 133848,
+        "positive": 26074,
+        "reference": 123290,
+        "support": 123290,
+        "strict": 102997,
+        "center": {
+          "primary": {
+            "pairs": 2810099276,
+            "supported": 2534809984,
+            "wins": 2211019416,
+            "credit": 0.786811852123334,
+            "conditional": 0.8722623904577457
+          },
+          "near": {
+            "pairs": 58031,
+            "supported": 57108,
+            "wins": 45544,
+            "credit": 0.7848219055332495,
+            "conditional": 0.7975064789521609
+          },
+          "strict": {
+            "pairs": 2810099276,
+            "supported": 1729667490,
+            "wins": 1512497399,
+            "credit": 0.5382362864962356,
+            "conditional": 0.8744440233423131
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2810099276,
+            "supported": 2534809984,
+            "wins": 1187554184,
+            "credit": 0.4226022169901445,
+            "conditional": 0.46849830618309574
+          },
+          "near": {
+            "pairs": 58031,
+            "supported": 57108,
+            "wins": 26188,
+            "credit": 0.45127604211542105,
+            "conditional": 0.4585697275337956
+          },
+          "strict": {
+            "pairs": 2810099276,
+            "supported": 1729667490,
+            "wins": 802620597,
+            "credit": 0.28562001487096217,
+            "conditional": 0.46403172958983
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2810099276,
+            "supported": 2534809984,
+            "wins": 1488616701.5,
+            "credit": 0.5297381178713916,
+            "conditional": 0.5872695432384726
+          },
+          "near": {
+            "pairs": 58031,
+            "supported": 57108,
+            "wins": 28405,
+            "credit": 0.4894797608174941,
+            "conditional": 0.497390908454157
+          },
+          "strict": {
+            "pairs": 2810099276,
+            "supported": 1729667490,
+            "wins": 1074477626.5,
+            "credit": 0.38236287083403386,
+            "conditional": 0.6212047302224545
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2810099276,
+            "supported": 2504955254,
+            "wins": 2175243833.5,
+            "credit": 0.7740807778849448,
+            "conditional": 0.8683763233001845
+          },
+          "near": {
+            "pairs": 58031,
+            "supported": 56511,
+            "wins": 44683,
+            "credit": 0.7699850080129585,
+            "conditional": 0.7906956167825733
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 2,
+        "confirmed": false,
+        "pixels": 77572,
+        "positive": 12234,
+        "reference": 77572,
+        "support": 74172,
+        "strict": 71582,
+        "center": {
+          "primary": {
+            "pairs": 799345092,
+            "supported": 753866496,
+            "wins": 666586040,
+            "credit": 0.8339152221879158,
+            "conditional": 0.884222927450539
+          },
+          "near": {
+            "pairs": 28408,
+            "supported": 27388,
+            "wins": 21800,
+            "credit": 0.7673894677555618,
+            "conditional": 0.7959690375346867
+          },
+          "strict": {
+            "pairs": 799345092,
+            "supported": 722382456,
+            "wins": 637755844,
+            "credit": 0.7978479512575778,
+            "conditional": 0.8828506820769191
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 799345092,
+            "supported": 753866496,
+            "wins": 525078197,
+            "credit": 0.6568854957077788,
+            "conditional": 0.6965135070812326
+          },
+          "near": {
+            "pairs": 28408,
+            "supported": 27388,
+            "wins": 17599,
+            "credit": 0.6195085891298225,
+            "conditional": 0.6425806922739886
+          },
+          "strict": {
+            "pairs": 799345092,
+            "supported": 722382456,
+            "wins": 498799370,
+            "credit": 0.6240100489664356,
+            "conditional": 0.6904920874767202
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 799345092,
+            "supported": 753866496,
+            "wins": 488727215,
+            "credit": 0.6114095399987769,
+            "conditional": 0.6482941178486861
+          },
+          "near": {
+            "pairs": 28408,
+            "supported": 27388,
+            "wins": 17154,
+            "credit": 0.6038439876091242,
+            "conditional": 0.626332700452753
+          },
+          "strict": {
+            "pairs": 799345092,
+            "supported": 722382456,
+            "wins": 463943265,
+            "credit": 0.5804042204590155,
+            "conditional": 0.6422404934485286
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 799345092,
+            "supported": 799345092,
+            "wins": 727574521.5,
+            "credit": 0.9102132843270151,
+            "conditional": 0.9102132843270151
+          },
+          "near": {
+            "pairs": 28408,
+            "supported": 28408,
+            "wins": 23569,
+            "credit": 0.8296606589693044,
+            "conditional": 0.8296606589693044
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 3,
+        "confirmed": false,
+        "pixels": 123500,
+        "positive": 19516,
+        "reference": 123400,
+        "support": 123400,
+        "strict": 120584,
+        "center": {
+          "primary": {
+            "pairs": 2029351744,
+            "supported": 2027400144,
+            "wins": 1639341352,
+            "credit": 0.8078152823170708,
+            "conditional": 0.8085928951181923
+          },
+          "near": {
+            "pairs": 47257,
+            "supported": 47257,
+            "wins": 36143,
+            "credit": 0.7648179105740949,
+            "conditional": 0.7648179105740949
+          },
+          "strict": {
+            "pairs": 2029351744,
+            "supported": 1972443088,
+            "wins": 1593665231,
+            "credit": 0.7853075425252647,
+            "conditional": 0.8079651274582175
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2029351744,
+            "supported": 2027400144,
+            "wins": 882159055,
+            "credit": 0.4346999270127515,
+            "conditional": 0.43511837444162677
+          },
+          "near": {
+            "pairs": 47257,
+            "supported": 47257,
+            "wins": 23175,
+            "credit": 0.4904035381001756,
+            "conditional": 0.4904035381001756
+          },
+          "strict": {
+            "pairs": 2029351744,
+            "supported": 1972443088,
+            "wins": 860175024.5,
+            "credit": 0.4238668959401451,
+            "conditional": 0.43609624517592166
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2029351744,
+            "supported": 2027400144,
+            "wins": 992462580,
+            "credit": 0.48905399615139367,
+            "conditional": 0.48952476546731466
+          },
+          "near": {
+            "pairs": 47257,
+            "supported": 47257,
+            "wins": 23274,
+            "credit": 0.4924984658357492,
+            "conditional": 0.4924984658357492
+          },
+          "strict": {
+            "pairs": 2029351744,
+            "supported": 1972443088,
+            "wins": 951809261,
+            "credit": 0.4690213334450905,
+            "conditional": 0.48255347228553347
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2029351744,
+            "supported": 2023477428,
+            "wins": 1445455101,
+            "credit": 0.712274303985815,
+            "conditional": 0.7143420929724352
+          },
+          "near": {
+            "pairs": 47257,
+            "supported": 47257,
+            "wins": 33581,
+            "credit": 0.7106037200837971,
+            "conditional": 0.7106037200837971
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 4,
+        "confirmed": false,
+        "pixels": 132126,
+        "positive": 24669,
+        "reference": 132126,
+        "support": 132126,
+        "strict": 130248,
+        "center": {
+          "primary": {
+            "pairs": 2650856733,
+            "supported": 2650856733,
+            "wins": 2113669086,
+            "credit": 0.7973531951717135,
+            "conditional": 0.7973531951717135
+          },
+          "near": {
+            "pairs": 50446,
+            "supported": 50446,
+            "wins": 33841,
+            "credit": 0.6708361416167783,
+            "conditional": 0.6708361416167783
+          },
+          "strict": {
+            "pairs": 2650856733,
+            "supported": 2548224351,
+            "wins": 2028996120,
+            "credit": 0.7654114591488185,
+            "conditional": 0.7962392005255584
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2650856733,
+            "supported": 2650856733,
+            "wins": 1233277400,
+            "credit": 0.4652372890044073,
+            "conditional": 0.4652372890044073
+          },
+          "near": {
+            "pairs": 50446,
+            "supported": 50446,
+            "wins": 26765,
+            "credit": 0.5305673393331484,
+            "conditional": 0.5305673393331484
+          },
+          "strict": {
+            "pairs": 2650856733,
+            "supported": 2548224351,
+            "wins": 1171466518,
+            "credit": 0.44191996625718816,
+            "conditional": 0.459718751820373
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2650856733,
+            "supported": 2650856733,
+            "wins": 1481393147,
+            "credit": 0.55883561286373,
+            "conditional": 0.55883561286373
+          },
+          "near": {
+            "pairs": 50446,
+            "supported": 50446,
+            "wins": 28429,
+            "credit": 0.5635531062918765,
+            "conditional": 0.5635531062918765
+          },
+          "strict": {
+            "pairs": 2650856733,
+            "supported": 2548224351,
+            "wins": 1440165676,
+            "credit": 0.5432831046927801,
+            "conditional": 0.5651643959193922
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2650856733,
+            "supported": 2650733388,
+            "wins": 2025775613,
+            "credit": 0.7641965662578114,
+            "conditional": 0.7642321261620597
+          },
+          "near": {
+            "pairs": 50446,
+            "supported": 50446,
+            "wins": 33839,
+            "credit": 0.6707964952622606,
+            "conditional": 0.6707964952622606
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 5,
+        "confirmed": true,
+        "pixels": 124955,
+        "positive": 25199,
+        "reference": 124955,
+        "support": 124955,
+        "strict": 119488,
+        "center": {
+          "primary": {
+            "pairs": 2513751444,
+            "supported": 2513751444,
+            "wins": 1899764272,
+            "credit": 0.7557486546788434,
+            "conditional": 0.7557486546788434
+          },
+          "near": {
+            "pairs": 55542,
+            "supported": 55542,
+            "wins": 39226,
+            "credit": 0.7062403226387238,
+            "conditional": 0.7062403226387238
+          },
+          "strict": {
+            "pairs": 2513751444,
+            "supported": 2297923887,
+            "wins": 1753255003,
+            "credit": 0.6974655378855349,
+            "conditional": 0.762973487902996
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2513751444,
+            "supported": 2513751444,
+            "wins": 1060345090,
+            "credit": 0.42181779448835593,
+            "conditional": 0.42181779448835593
+          },
+          "near": {
+            "pairs": 55542,
+            "supported": 55542,
+            "wins": 27099,
+            "credit": 0.4879010478556768,
+            "conditional": 0.4879010478556768
+          },
+          "strict": {
+            "pairs": 2513751444,
+            "supported": 2297923887,
+            "wins": 952837775,
+            "credit": 0.37905011542581135,
+            "conditional": 0.4146515819738289
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2513751444,
+            "supported": 2513751444,
+            "wins": 1157991984,
+            "credit": 0.460662881671924,
+            "conditional": 0.460662881671924
+          },
+          "near": {
+            "pairs": 55542,
+            "supported": 55542,
+            "wins": 27320,
+            "credit": 0.49188001872456877,
+            "conditional": 0.49188001872456877
+          },
+          "strict": {
+            "pairs": 2513751444,
+            "supported": 2297923887,
+            "wins": 1044121071,
+            "credit": 0.41536368820082914,
+            "conditional": 0.454375828941457
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2513751444,
+            "supported": 2513726245,
+            "wins": 1915659793,
+            "credit": 0.7620720805839545,
+            "conditional": 0.762079720021382
+          },
+          "near": {
+            "pairs": 55542,
+            "supported": 55542,
+            "wins": 38316.5,
+            "credit": 0.6898653271398221,
+            "conditional": 0.6898653271398221
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 6,
+        "confirmed": true,
+        "pixels": 132930,
+        "positive": 18650,
+        "reference": 132930,
+        "support": 132930,
+        "strict": 132651,
+        "center": {
+          "primary": {
+            "pairs": 2131322000,
+            "supported": 2131322000,
+            "wins": 1773328281,
+            "credit": 0.8320320819660286,
+            "conditional": 0.8320320819660286
+          },
+          "near": {
+            "pairs": 44740,
+            "supported": 44740,
+            "wins": 33946,
+            "credit": 0.7587393831023692,
+            "conditional": 0.7587393831023692
+          },
+          "strict": {
+            "pairs": 2131322000,
+            "supported": 2113228040,
+            "wins": 1756086546,
+            "credit": 0.8239423916236026,
+            "conditional": 0.8309971819226855
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2131322000,
+            "supported": 2131322000,
+            "wins": 726430608,
+            "credit": 0.3408356916505343,
+            "conditional": 0.3408356916505343
+          },
+          "near": {
+            "pairs": 44740,
+            "supported": 44740,
+            "wins": 18855,
+            "credit": 0.4214349575324095,
+            "conditional": 0.4214349575324095
+          },
+          "strict": {
+            "pairs": 2131322000,
+            "supported": 2113228040,
+            "wins": 725316334,
+            "credit": 0.3403128828023171,
+            "conditional": 0.34322672246957314
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2131322000,
+            "supported": 2131322000,
+            "wins": 1282134835,
+            "credit": 0.6015678696133198,
+            "conditional": 0.6015678696133198
+          },
+          "near": {
+            "pairs": 44740,
+            "supported": 44740,
+            "wins": 25840,
+            "credit": 0.5775592311130979,
+            "conditional": 0.5775592311130979
+          },
+          "strict": {
+            "pairs": 2131322000,
+            "supported": 2113228040,
+            "wins": 1265234780,
+            "credit": 0.593638492916603,
+            "conditional": 0.598721366578119
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2131322000,
+            "supported": 2131210100,
+            "wins": 1776814923.5,
+            "credit": 0.8336679879905523,
+            "conditional": 0.8337117600465576
+          },
+          "near": {
+            "pairs": 44740,
+            "supported": 44740,
+            "wins": 33023,
+            "credit": 0.7381090746535539,
+            "conditional": 0.7381090746535539
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 7,
+        "confirmed": true,
+        "pixels": 127100,
+        "positive": 17502,
+        "reference": 127100,
+        "support": 127100,
+        "strict": 126863,
+        "center": {
+          "primary": {
+            "pairs": 1918184196,
+            "supported": 1918184196,
+            "wins": 1732331731,
+            "credit": 0.9031102094430977,
+            "conditional": 0.9031102094430977
+          },
+          "near": {
+            "pairs": 37928,
+            "supported": 37928,
+            "wins": 29634,
+            "credit": 0.781322505800464,
+            "conditional": 0.781322505800464
+          },
+          "strict": {
+            "pairs": 1918184196,
+            "supported": 1912933770,
+            "wins": 1727694329,
+            "credit": 0.9006926095016163,
+            "conditional": 0.9031647389444121
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 1918184196,
+            "supported": 1918184196,
+            "wins": 546238585.5,
+            "credit": 0.2847685778243165,
+            "conditional": 0.2847685778243165
+          },
+          "near": {
+            "pairs": 37928,
+            "supported": 37928,
+            "wins": 13419,
+            "credit": 0.35380194051887787,
+            "conditional": 0.35380194051887787
+          },
+          "strict": {
+            "pairs": 1918184196,
+            "supported": 1912933770,
+            "wins": 544335597.5,
+            "credit": 0.2837765000019842,
+            "conditional": 0.28455538086924986
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 1918184196,
+            "supported": 1918184196,
+            "wins": 904286252,
+            "credit": 0.47142826736124355,
+            "conditional": 0.47142826736124355
+          },
+          "near": {
+            "pairs": 37928,
+            "supported": 37928,
+            "wins": 17458,
+            "credit": 0.46029318709133094,
+            "conditional": 0.46029318709133094
+          },
+          "strict": {
+            "pairs": 1918184196,
+            "supported": 1912933770,
+            "wins": 901672162,
+            "credit": 0.4700654733159943,
+            "conditional": 0.4713556612051446
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 1918184196,
+            "supported": 1918166694,
+            "wins": 1746238402.5,
+            "credit": 0.9103601239867581,
+            "conditional": 0.9103684304196349
+          },
+          "near": {
+            "pairs": 37928,
+            "supported": 37927,
+            "wins": 29612,
+            "credit": 0.7807424593967517,
+            "conditional": 0.7807630447965829
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 8,
+        "confirmed": true,
+        "pixels": 80592,
+        "positive": 7231,
+        "reference": 80592,
+        "support": 80592,
+        "strict": 80291,
+        "center": {
+          "primary": {
+            "pairs": 530473391,
+            "supported": 530473391,
+            "wins": 485991048,
+            "credit": 0.9161459485910387,
+            "conditional": 0.9161459485910387
+          },
+          "near": {
+            "pairs": 18514,
+            "supported": 18514,
+            "wins": 16424,
+            "credit": 0.8871124554391272,
+            "conditional": 0.8871124554391272
+          },
+          "strict": {
+            "pairs": 530473391,
+            "supported": 528296860,
+            "wins": 483814517,
+            "credit": 0.9120429510855522,
+            "conditional": 0.9158004781629783
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 530473391,
+            "supported": 530473391,
+            "wins": 154364546,
+            "credit": 0.29099394732883027,
+            "conditional": 0.29099394732883027
+          },
+          "near": {
+            "pairs": 18514,
+            "supported": 18514,
+            "wins": 5832,
+            "credit": 0.3150048611861294,
+            "conditional": 0.3150048611861294
+          },
+          "strict": {
+            "pairs": 530473391,
+            "supported": 528296860,
+            "wins": 152753178,
+            "credit": 0.28795634350677546,
+            "conditional": 0.289142695264174
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 530473391,
+            "supported": 530473391,
+            "wins": 322814029,
+            "credit": 0.6085395318160266,
+            "conditional": 0.6085395318160266
+          },
+          "near": {
+            "pairs": 18514,
+            "supported": 18514,
+            "wins": 10343,
+            "credit": 0.5586583126282813,
+            "conditional": 0.5586583126282813
+          },
+          "strict": {
+            "pairs": 530473391,
+            "supported": 528296860,
+            "wins": 321090974,
+            "credit": 0.6052913858595407,
+            "conditional": 0.6077851267183378
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 530473391,
+            "supported": 530473391,
+            "wins": 496393128,
+            "credit": 0.9357550000090391,
+            "conditional": 0.9357550000090391
+          },
+          "near": {
+            "pairs": 18514,
+            "supported": 18514,
+            "wins": 17072.5,
+            "credit": 0.9221400021605272,
+            "conditional": 0.9221400021605272
+          }
+        }
+      },
+      {
+        "line": 3,
+        "position": 9,
+        "confirmed": true,
+        "pixels": 171700,
+        "positive": 26264,
+        "reference": 171700,
+        "support": 171700,
+        "strict": 124033,
+        "center": {
+          "primary": {
+            "pairs": 3819731104,
+            "supported": 3819731104,
+            "wins": 3255892686,
+            "credit": 0.8523879292420475,
+            "conditional": 0.8523879292420475
+          },
+          "near": {
+            "pairs": 60877,
+            "supported": 60877,
+            "wins": 42128,
+            "credit": 0.6920183320465857,
+            "conditional": 0.6920183320465857
+          },
+          "strict": {
+            "pairs": 3819731104,
+            "supported": 2093409912,
+            "wins": 1817672702,
+            "credit": 0.47586404710440056,
+            "conditional": 0.8682832213512516
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 3819731104,
+            "supported": 3819731104,
+            "wins": 1333987886.5,
+            "credit": 0.34923607190648986,
+            "conditional": 0.34923607190648986
+          },
+          "near": {
+            "pairs": 60877,
+            "supported": 60877,
+            "wins": 24358,
+            "credit": 0.4001182712682951,
+            "conditional": 0.4001182712682951
+          },
+          "strict": {
+            "pairs": 3819731104,
+            "supported": 2093409912,
+            "wins": 712808580,
+            "credit": 0.18661224065053977,
+            "conditional": 0.34050119659507944
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 3819731104,
+            "supported": 3819731104,
+            "wins": 1573142902,
+            "credit": 0.411846504156435,
+            "conditional": 0.411846504156435
+          },
+          "near": {
+            "pairs": 60877,
+            "supported": 60877,
+            "wins": 29942,
+            "credit": 0.4918442104571513,
+            "conditional": 0.4918442104571513
+          },
+          "strict": {
+            "pairs": 3819731104,
+            "supported": 2093409912,
+            "wins": 807957095,
+            "credit": 0.21152198230757974,
+            "conditional": 0.38595264614377156
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 3819731104,
+            "supported": 3819678576,
+            "wins": 3062671811.5,
+            "credit": 0.8018029877267507,
+            "conditional": 0.8018140140753037
+          },
+          "near": {
+            "pairs": 60877,
+            "supported": 60875,
+            "wins": 42328,
+            "credit": 0.6953036450547826,
+            "conditional": 0.6953264887063655
+          }
+        }
+      }
+    ]
+  },
+  {
+    "chart": "lower",
+    "fields": "5e28e32bde207ca7dd024eeaa9bd1bab178ced6bd0d720810e265dce711a2669",
+    "graph": "d3a8f77d19fda6169f5b32355a8fe0e7b5fffaaba907648ecaad58777c84449b",
+    "overall": {
+      "signs": 15,
+      "wins": 13,
+      "primary": {
+        "center": {
+          "credit": 0.7819809207308909,
+          "conditional": 0.7846451658269211,
+          "conditional_signs": 15
+        },
+        "minus12": {
+          "credit": 0.5748965107925189,
+          "conditional": 0.5769376741380092,
+          "conditional_signs": 15
+        },
+        "plus12": {
+          "credit": 0.5407281170541761,
+          "conditional": 0.5426683811735887,
+          "conditional_signs": 15
+        },
+        "known_mesh": {
+          "credit": 0.8188793873317199,
+          "conditional": 0.8235355779886573,
+          "conditional_signs": 15
+        }
+      },
+      "near": {
+        "center": {
+          "credit": 0.7088512984303217,
+          "conditional": 0.7093408977159353,
+          "conditional_signs": 15
+        },
+        "minus12": {
+          "credit": 0.5683640568334092,
+          "conditional": 0.5688064345725238,
+          "conditional_signs": 15
+        },
+        "plus12": {
+          "credit": 0.572109404729939,
+          "conditional": 0.5724814255340013,
+          "conditional_signs": 15
+        },
+        "known_mesh": {
+          "credit": 0.7481462097222719,
+          "conditional": 0.74920915568667,
+          "conditional_signs": 15
+        }
+      },
+      "strict": {
+        "center": {
+          "credit": 0.41354498789002175,
+          "conditional": 0.8389674894396326,
+          "conditional_signs": 15
+        },
+        "minus12": {
+          "credit": 0.2606387684374859,
+          "conditional": 0.5862150419428697,
+          "conditional_signs": 15
+        },
+        "plus12": {
+          "credit": 0.2610673287796917,
+          "conditional": 0.5482193902327429,
+          "conditional_signs": 15
+        }
+      },
+      "pass_rectangle": true
+    },
+    "confirmed": {
+      "signs": 6,
+      "wins": 6,
+      "primary": {
+        "center": {
+          "credit": 0.8328248592077294,
+          "conditional": 0.8338515889382533,
+          "conditional_signs": 6
+        },
+        "minus12": {
+          "credit": 0.5444725374401108,
+          "conditional": 0.5451112622301745,
+          "conditional_signs": 6
+        },
+        "plus12": {
+          "credit": 0.516118047970256,
+          "conditional": 0.5168025004920249,
+          "conditional_signs": 6
+        },
+        "known_mesh": {
+          "credit": 0.8373885655504094,
+          "conditional": 0.8396292213945555,
+          "conditional_signs": 6
+        }
+      },
+      "near": {
+        "center": {
+          "credit": 0.7484123355473562,
+          "conditional": 0.7484123355473562,
+          "conditional_signs": 6
+        },
+        "minus12": {
+          "credit": 0.5596323381914745,
+          "conditional": 0.5596323381914745,
+          "conditional_signs": 6
+        },
+        "plus12": {
+          "credit": 0.5812608647788583,
+          "conditional": 0.5812608647788583,
+          "conditional_signs": 6
+        },
+        "known_mesh": {
+          "credit": 0.7483178577149725,
+          "conditional": 0.7484396635862084,
+          "conditional_signs": 6
+        }
+      },
+      "strict": {
+        "center": {
+          "credit": 0.6930477503059196,
+          "conditional": 0.8507410391257392,
+          "conditional_signs": 6
+        },
+        "minus12": {
+          "credit": 0.4421941309530622,
+          "conditional": 0.5423870676541434,
+          "conditional_signs": 6
+        },
+        "plus12": {
+          "credit": 0.4233634334551597,
+          "conditional": 0.5225909814599663,
+          "conditional_signs": 6
+        }
+      },
+      "pass_rectangle": true
+    },
+    "signs": [
+      {
+        "line": 6,
+        "position": 2,
+        "confirmed": false,
+        "pixels": 134680,
+        "positive": 43297,
+        "reference": 134680,
+        "support": 134680,
+        "strict": 59036,
+        "center": {
+          "primary": {
+            "pairs": 3956609751,
+            "supported": 3956609751,
+            "wins": 2930377606.5,
+            "credit": 0.7406284144549186,
+            "conditional": 0.7406284144549186
+          },
+          "near": {
+            "pairs": 86547,
+            "supported": 86547,
+            "wins": 62877,
+            "credit": 0.7265069846441817,
+            "conditional": 0.7265069846441817
+          },
+          "strict": {
+            "pairs": 3956609751,
+            "supported": 758803875,
+            "wins": 569728380.5,
+            "credit": 0.14399407987002152,
+            "conditional": 0.7508242897415357
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 3956609751,
+            "supported": 3956609751,
+            "wins": 2101809768.5,
+            "credit": 0.5312148280402901,
+            "conditional": 0.5312148280402901
+          },
+          "near": {
+            "pairs": 86547,
+            "supported": 86547,
+            "wins": 44478,
+            "credit": 0.5139172934937086,
+            "conditional": 0.5139172934937086
+          },
+          "strict": {
+            "pairs": 3956609751,
+            "supported": 758803875,
+            "wins": 378109080,
+            "credit": 0.09556390541281866,
+            "conditional": 0.4982961901716699
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 3956609751,
+            "supported": 3956609751,
+            "wins": 2385197642.5,
+            "credit": 0.6028387413990377,
+            "conditional": 0.6028387413990377
+          },
+          "near": {
+            "pairs": 86547,
+            "supported": 86547,
+            "wins": 55669,
+            "credit": 0.643222757576808,
+            "conditional": 0.643222757576808
+          },
+          "strict": {
+            "pairs": 3956609751,
+            "supported": 758803875,
+            "wins": 422752542.5,
+            "credit": 0.10684716691939428,
+            "conditional": 0.557130184001762
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 3956609751,
+            "supported": 3954714660,
+            "wins": 2953623108.5,
+            "credit": 0.746503520533835,
+            "conditional": 0.7468612434607356
+          },
+          "near": {
+            "pairs": 86547,
+            "supported": 86491,
+            "wins": 61479.5,
+            "credit": 0.7103596889551342,
+            "conditional": 0.7108196228509325
+          }
+        }
+      },
+      {
+        "line": 6,
+        "position": 3,
+        "confirmed": false,
+        "pixels": 109862,
+        "positive": 24236,
+        "reference": 109862,
+        "support": 109862,
+        "strict": 72151,
+        "center": {
+          "primary": {
+            "pairs": 2075231736,
+            "supported": 2075231736,
+            "wins": 1768235094,
+            "credit": 0.8520663323163442,
+            "conditional": 0.8520663323163442
+          },
+          "near": {
+            "pairs": 52140,
+            "supported": 52140,
+            "wins": 40115,
+            "credit": 0.7693709244342156,
+            "conditional": 0.7693709244342156
+          },
+          "strict": {
+            "pairs": 2075231736,
+            "supported": 853420978,
+            "wins": 766083493,
+            "credit": 0.3691556367948683,
+            "conditional": 0.8976618957683977
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2075231736,
+            "supported": 2075231736,
+            "wins": 952980261,
+            "credit": 0.4592163103851068,
+            "conditional": 0.4592163103851068
+          },
+          "near": {
+            "pairs": 52140,
+            "supported": 52140,
+            "wins": 26495,
+            "credit": 0.508151131568853,
+            "conditional": 0.508151131568853
+          },
+          "strict": {
+            "pairs": 2075231736,
+            "supported": 853420978,
+            "wins": 423406964,
+            "credit": 0.20402876298341266,
+            "conditional": 0.4961290792174551
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2075231736,
+            "supported": 2075231736,
+            "wins": 1332385922.5,
+            "credit": 0.6420419943404335,
+            "conditional": 0.6420419943404335
+          },
+          "near": {
+            "pairs": 52140,
+            "supported": 52140,
+            "wins": 34278,
+            "credit": 0.6574223245109321,
+            "conditional": 0.6574223245109321
+          },
+          "strict": {
+            "pairs": 2075231736,
+            "supported": 853420978,
+            "wins": 547380951.5,
+            "credit": 0.26376859123939306,
+            "conditional": 0.6413961756398259
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2075231736,
+            "supported": 2075231736,
+            "wins": 1826048517,
+            "credit": 0.8799251116502779,
+            "conditional": 0.8799251116502779
+          },
+          "near": {
+            "pairs": 52140,
+            "supported": 52140,
+            "wins": 43253.5,
+            "credit": 0.8295646336785577,
+            "conditional": 0.8295646336785577
+          }
+        }
+      },
+      {
+        "line": 6,
+        "position": 4,
+        "confirmed": false,
+        "pixels": 55440,
+        "positive": 7961,
+        "reference": 54855,
+        "support": 54855,
+        "strict": 32654,
+        "center": {
+          "primary": {
+            "pairs": 377980319,
+            "supported": 373323134,
+            "wins": 336536478,
+            "credit": 0.8903545001770317,
+            "conditional": 0.9014616222524265
+          },
+          "near": {
+            "pairs": 17986,
+            "supported": 17986,
+            "wins": 13500,
+            "credit": 0.7505837873901924,
+            "conditional": 0.7505837873901924
+          },
+          "strict": {
+            "pairs": 377980319,
+            "supported": 120281904,
+            "wins": 104811057,
+            "credit": 0.2772923661139087,
+            "conditional": 0.8713784327856998
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 377980319,
+            "supported": 373323134,
+            "wins": 218657134,
+            "credit": 0.5784881460984216,
+            "conditional": 0.5857047530303868
+          },
+          "near": {
+            "pairs": 17986,
+            "supported": 17986,
+            "wins": 10604,
+            "credit": 0.5895696652952296,
+            "conditional": 0.5895696652952296
+          },
+          "strict": {
+            "pairs": 377980319,
+            "supported": 120281904,
+            "wins": 63129420,
+            "credit": 0.16701774358786126,
+            "conditional": 0.524845532874172
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 377980319,
+            "supported": 373323134,
+            "wins": 272122655,
+            "credit": 0.7199386881304791,
+            "conditional": 0.7289198825808636
+          },
+          "near": {
+            "pairs": 17986,
+            "supported": 17986,
+            "wins": 13216,
+            "credit": 0.7347937284554653,
+            "conditional": 0.7347937284554653
+          },
+          "strict": {
+            "pairs": 377980319,
+            "supported": 120281904,
+            "wins": 92560117,
+            "credit": 0.24488078438814165,
+            "conditional": 0.7695265365935677
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 377980319,
+            "supported": 369820294,
+            "wins": 340035787,
+            "credit": 0.8996124134177473,
+            "conditional": 0.9194622158836963
+          },
+          "near": {
+            "pairs": 17986,
+            "supported": 17986,
+            "wins": 15457,
+            "credit": 0.8593906371622373,
+            "conditional": 0.8593906371622373
+          }
+        }
+      },
+      {
+        "line": 6,
+        "position": 5,
+        "confirmed": false,
+        "pixels": 137655,
+        "positive": 26505,
+        "reference": 137655,
+        "support": 137655,
+        "strict": 38932,
+        "center": {
+          "primary": {
+            "pairs": 2946030750,
+            "supported": 2946030750,
+            "wins": 2191468640,
+            "credit": 0.7438716109802995,
+            "conditional": 0.7438716109802995
+          },
+          "near": {
+            "pairs": 60899,
+            "supported": 60899,
+            "wins": 43724,
+            "credit": 0.7179756646250349,
+            "conditional": 0.7179756646250349
+          },
+          "strict": {
+            "pairs": 2946030750,
+            "supported": 216515620,
+            "wins": 165413489,
+            "credit": 0.05614791665022505,
+            "conditional": 0.7639794717812969
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2946030750,
+            "supported": 2946030750,
+            "wins": 1887596747,
+            "credit": 0.6407254055308146,
+            "conditional": 0.6407254055308146
+          },
+          "near": {
+            "pairs": 60899,
+            "supported": 60899,
+            "wins": 36301,
+            "credit": 0.5960853215980558,
+            "conditional": 0.5960853215980558
+          },
+          "strict": {
+            "pairs": 2946030750,
+            "supported": 216515620,
+            "wins": 105157769,
+            "credit": 0.035694728916186635,
+            "conditional": 0.48568213692850426
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2946030750,
+            "supported": 2946030750,
+            "wins": 1554000135,
+            "credit": 0.5274894483026017,
+            "conditional": 0.5274894483026017
+          },
+          "near": {
+            "pairs": 60899,
+            "supported": 60899,
+            "wins": 30890,
+            "credit": 0.5072332879029212,
+            "conditional": 0.5072332879029212
+          },
+          "strict": {
+            "pairs": 2946030750,
+            "supported": 216515620,
+            "wins": 122590047,
+            "credit": 0.041611937349941105,
+            "conditional": 0.5661949331877303
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2946030750,
+            "supported": 2945924730,
+            "wins": 2360285985,
+            "credit": 0.8011749317280548,
+            "conditional": 0.8012037649719584
+          },
+          "near": {
+            "pairs": 60899,
+            "supported": 60894,
+            "wins": 45397.5,
+            "credit": 0.7454555904037833,
+            "conditional": 0.745516799684698
+          }
+        }
+      },
+      {
+        "line": 6,
+        "position": 6,
+        "confirmed": true,
+        "pixels": 192355,
+        "positive": 29244,
+        "reference": 192355,
+        "support": 192355,
+        "strict": 179974,
+        "center": {
+          "primary": {
+            "pairs": 4770018084,
+            "supported": 4770018084,
+            "wins": 3628627216,
+            "credit": 0.7607156098991427,
+            "conditional": 0.7607156098991427
+          },
+          "near": {
+            "pairs": 67067,
+            "supported": 67067,
+            "wins": 48871,
+            "credit": 0.7286892212265347,
+            "conditional": 0.7286892212265347
+          },
+          "strict": {
+            "pairs": 4770018084,
+            "supported": 4180026888,
+            "wins": 3205339576,
+            "credit": 0.6719763991569806,
+            "conditional": 0.7668227171461199
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 4770018084,
+            "supported": 4770018084,
+            "wins": 2079984763.5,
+            "credit": 0.43605385280966996,
+            "conditional": 0.43605385280966996
+          },
+          "near": {
+            "pairs": 67067,
+            "supported": 67067,
+            "wins": 27508,
+            "credit": 0.41015700717193254,
+            "conditional": 0.41015700717193254
+          },
+          "strict": {
+            "pairs": 4770018084,
+            "supported": 4180026888,
+            "wins": 1859703644.5,
+            "credit": 0.38987349979614877,
+            "conditional": 0.4449023162599331
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 4770018084,
+            "supported": 4770018084,
+            "wins": 2524149729,
+            "credit": 0.5291698447573433,
+            "conditional": 0.5291698447573433
+          },
+          "near": {
+            "pairs": 67067,
+            "supported": 67067,
+            "wins": 36051,
+            "credit": 0.5375370897758958,
+            "conditional": 0.5375370897758958
+          },
+          "strict": {
+            "pairs": 4770018084,
+            "supported": 4180026888,
+            "wins": 2222336789,
+            "credit": 0.465896931597461,
+            "conditional": 0.5316560990025861
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 4770018084,
+            "supported": 4769988840,
+            "wins": 3809533964,
+            "credit": 0.7986414090919828,
+            "conditional": 0.7986463054282533
+          },
+          "near": {
+            "pairs": 67067,
+            "supported": 67067,
+            "wins": 50354,
+            "credit": 0.7508014373686015,
+            "conditional": 0.7508014373686015
+          }
+        }
+      },
+      {
+        "line": 6,
+        "position": 7,
+        "confirmed": true,
+        "pixels": 189164,
+        "positive": 19234,
+        "reference": 189164,
+        "support": 189164,
+        "strict": 182206,
+        "center": {
+          "primary": {
+            "pairs": 3268433620,
+            "supported": 3268433620,
+            "wins": 3072652789,
+            "credit": 0.9400994929797595,
+            "conditional": 0.9400994929797595
+          },
+          "near": {
+            "pairs": 48111,
+            "supported": 48111,
+            "wins": 39023,
+            "credit": 0.8111034898463969,
+            "conditional": 0.8111034898463969
+          },
+          "strict": {
+            "pairs": 3268433620,
+            "supported": 2970902608,
+            "wins": 2782325750,
+            "credit": 0.8512719159950386,
+            "conditional": 0.9365253988830858
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 3268433620,
+            "supported": 3268433620,
+            "wins": 2220459421.5,
+            "credit": 0.6793650046654458,
+            "conditional": 0.6793650046654458
+          },
+          "near": {
+            "pairs": 48111,
+            "supported": 48111,
+            "wins": 30245,
+            "credit": 0.6286504125875579,
+            "conditional": 0.6286504125875579
+          },
+          "strict": {
+            "pairs": 3268433620,
+            "supported": 2970902608,
+            "wins": 1982239017.5,
+            "credit": 0.6064798150925886,
+            "conditional": 0.6672177715157198
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 3268433620,
+            "supported": 3268433620,
+            "wins": 1245102539,
+            "credit": 0.38094778225907494,
+            "conditional": 0.38094778225907494
+          },
+          "near": {
+            "pairs": 48111,
+            "supported": 48111,
+            "wins": 26703,
+            "credit": 0.5550289954480264,
+            "conditional": 0.5550289954480264
+          },
+          "strict": {
+            "pairs": 3268433620,
+            "supported": 2970902608,
+            "wins": 1138695003,
+            "credit": 0.3483916564901814,
+            "conditional": 0.3832825081285869
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 3268433620,
+            "supported": 3266821116,
+            "wins": 3007449259,
+            "credit": 0.9201500194457062,
+            "conditional": 0.9206042058043316
+          },
+          "near": {
+            "pairs": 48111,
+            "supported": 48066,
+            "wins": 36874.5,
+            "credit": 0.7664463428322006,
+            "conditional": 0.7671638996379978
+          }
+        }
+      },
+      {
+        "line": 6,
+        "position": 8,
+        "confirmed": true,
+        "pixels": 181545,
+        "positive": 21275,
+        "reference": 181545,
+        "support": 181545,
+        "strict": 168334,
+        "center": {
+          "primary": {
+            "pairs": 3409744250,
+            "supported": 3409744250,
+            "wins": 2710361397.5,
+            "credit": 0.7948870058216243,
+            "conditional": 0.7948870058216243
+          },
+          "near": {
+            "pairs": 51353,
+            "supported": 51353,
+            "wins": 40247,
+            "credit": 0.7837322064923179,
+            "conditional": 0.7837322064923179
+          },
+          "strict": {
+            "pairs": 3409744250,
+            "supported": 2879858289,
+            "wins": 2401887090,
+            "credit": 0.704418546933542,
+            "conditional": 0.8340296115174576
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 3409744250,
+            "supported": 3409744250,
+            "wins": 1740528089,
+            "credit": 0.5104570787090557,
+            "conditional": 0.5104570787090557
+          },
+          "near": {
+            "pairs": 51353,
+            "supported": 51353,
+            "wins": 28026,
+            "credit": 0.545751952174167,
+            "conditional": 0.545751952174167
+          },
+          "strict": {
+            "pairs": 3409744250,
+            "supported": 2879858289,
+            "wins": 1463259863,
+            "credit": 0.42914064977160676,
+            "conditional": 0.5081013425518591
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 3409744250,
+            "supported": 3409744250,
+            "wins": 1831331842,
+            "credit": 0.5370877425777608,
+            "conditional": 0.5370877425777608
+          },
+          "near": {
+            "pairs": 51353,
+            "supported": 51353,
+            "wins": 33283,
+            "credit": 0.6481218234572469,
+            "conditional": 0.6481218234572469
+          },
+          "strict": {
+            "pairs": 3409744250,
+            "supported": 2879858289,
+            "wins": 1622479647,
+            "credit": 0.47583617070400513,
+            "conditional": 0.5633887102005247
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 3409744250,
+            "supported": 3409744250,
+            "wins": 2602991022,
+            "credit": 0.7633977304896108,
+            "conditional": 0.7633977304896108
+          },
+          "near": {
+            "pairs": 51353,
+            "supported": 51353,
+            "wins": 38258,
+            "credit": 0.7450002920958854,
+            "conditional": 0.7450002920958854
+          }
+        }
+      },
+      {
+        "line": 6,
+        "position": 9,
+        "confirmed": false,
+        "pixels": 112896,
+        "positive": 21771,
+        "reference": 112896,
+        "support": 112896,
+        "strict": 92783,
+        "center": {
+          "primary": {
+            "pairs": 1983882375,
+            "supported": 1983882375,
+            "wins": 1616580464.5,
+            "credit": 0.8148570121250258,
+            "conditional": 0.8148570121250258
+          },
+          "near": {
+            "pairs": 47841,
+            "supported": 47841,
+            "wins": 34383,
+            "credit": 0.718693171129366,
+            "conditional": 0.718693171129366
+          },
+          "strict": {
+            "pairs": 1983882375,
+            "supported": 1450583616,
+            "wins": 1142960489.5,
+            "credit": 0.5761231128937269,
+            "conditional": 0.7879314759198273
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 1983882375,
+            "supported": 1983882375,
+            "wins": 899044830.5,
+            "credit": 0.45317446327935645,
+            "conditional": 0.45317446327935645
+          },
+          "near": {
+            "pairs": 47841,
+            "supported": 47841,
+            "wins": 22669,
+            "credit": 0.47384042975690305,
+            "conditional": 0.47384042975690305
+          },
+          "strict": {
+            "pairs": 1983882375,
+            "supported": 1450583616,
+            "wins": 619929312,
+            "credit": 0.31248289707700033,
+            "conditional": 0.42736544461288056
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 1983882375,
+            "supported": 1983882375,
+            "wins": 818954822,
+            "credit": 0.4128041220185748,
+            "conditional": 0.4128041220185748
+          },
+          "near": {
+            "pairs": 47841,
+            "supported": 47841,
+            "wins": 22107,
+            "credit": 0.4620931836709099,
+            "conditional": 0.4620931836709099
+          },
+          "strict": {
+            "pairs": 1983882375,
+            "supported": 1450583616,
+            "wins": 604173898.5,
+            "credit": 0.3045411895954769,
+            "conditional": 0.4165040138575507
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 1983882375,
+            "supported": 1983791250,
+            "wins": 1694933551.5,
+            "credit": 0.8543518370135226,
+            "conditional": 0.8543910814708957
+          },
+          "near": {
+            "pairs": 47841,
+            "supported": 47838,
+            "wins": 35462,
+            "credit": 0.7412470475115487,
+            "conditional": 0.7412935323383084
+          }
+        }
+      },
+      {
+        "line": 7,
+        "position": 1,
+        "confirmed": false,
+        "pixels": 175950,
+        "positive": 27023,
+        "reference": 171890,
+        "support": 171890,
+        "strict": 70993,
+        "center": {
+          "primary": {
+            "pairs": 4024454321,
+            "supported": 3914740941,
+            "wins": 3188714324,
+            "credit": 0.7923345799605611,
+            "conditional": 0.8145403162196116
+          },
+          "near": {
+            "pairs": 57935,
+            "supported": 57350,
+            "wins": 41711,
+            "credit": 0.7199620264089065,
+            "conditional": 0.7273060156931125
+          },
+          "strict": {
+            "pairs": 4024454321,
+            "supported": 592166706,
+            "wins": 472581091,
+            "credit": 0.11742737109327474,
+            "conditional": 0.7980541395044253
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 4024454321,
+            "supported": 3914740941,
+            "wins": 2693769615.5,
+            "credit": 0.6693502772397352,
+            "conditional": 0.688109291546605
+          },
+          "near": {
+            "pairs": 57935,
+            "supported": 57350,
+            "wins": 37688,
+            "credit": 0.6505221368775351,
+            "conditional": 0.6571578029642545
+          },
+          "strict": {
+            "pairs": 4024454321,
+            "supported": 592166706,
+            "wins": 404846342,
+            "credit": 0.10059658023386471,
+            "conditional": 0.6836695442313503
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 4024454321,
+            "supported": 3914740941,
+            "wins": 2232008909.5,
+            "credit": 0.5546115650644007,
+            "conditional": 0.5701549459182975
+          },
+          "near": {
+            "pairs": 57935,
+            "supported": 57350,
+            "wins": 31694,
+            "credit": 0.5470613618710624,
+            "conditional": 0.5526416739319965
+          },
+          "strict": {
+            "pairs": 4024454321,
+            "supported": 592166706,
+            "wins": 355124564,
+            "credit": 0.08824166847836362,
+            "conditional": 0.5997036989783077
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 4024454321,
+            "supported": 3864476704,
+            "wins": 3271535437.5,
+            "credit": 0.81291404412986,
+            "conditional": 0.8465662204959691
+          },
+          "near": {
+            "pairs": 57935,
+            "supported": 56883,
+            "wins": 45879.5,
+            "credit": 0.791913351169414,
+            "conditional": 0.806559077404497
+          }
+        }
+      },
+      {
+        "line": 7,
+        "position": 2,
+        "confirmed": false,
+        "pixels": 121176,
+        "positive": 24394,
+        "reference": 121076,
+        "support": 121076,
+        "strict": 11111,
+        "center": {
+          "primary": {
+            "pairs": 2360900108,
+            "supported": 2358460708,
+            "wins": 1119460763,
+            "credit": 0.4741669328603377,
+            "conditional": 0.4746573725832027
+          },
+          "near": {
+            "pairs": 53030,
+            "supported": 53030,
+            "wins": 24369,
+            "credit": 0.45953234018480105,
+            "conditional": 0.45953234018480105
+          },
+          "strict": {
+            "pairs": 2360900108,
+            "supported": 1275420,
+            "wins": 1146457,
+            "credit": 0.0004856016551124661,
+            "conditional": 0.8988858572078218
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2360900108,
+            "supported": 2358460708,
+            "wins": 1847691538,
+            "credit": 0.7826216499965529,
+            "conditional": 0.7834311301996896
+          },
+          "near": {
+            "pairs": 53030,
+            "supported": 53030,
+            "wins": 32642,
+            "credit": 0.6155383745049972,
+            "conditional": 0.6155383745049972
+          },
+          "strict": {
+            "pairs": 2360900108,
+            "supported": 1275420,
+            "wins": 1250559,
+            "credit": 0.0005296958544592519,
+            "conditional": 0.980507597497295
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2360900108,
+            "supported": 2358460708,
+            "wins": 1078903303.5,
+            "credit": 0.4569881206934995,
+            "conditional": 0.4574607920497949
+          },
+          "near": {
+            "pairs": 53030,
+            "supported": 53030,
+            "wins": 23464,
+            "credit": 0.44246652838016215,
+            "conditional": 0.44246652838016215
+          },
+          "strict": {
+            "pairs": 2360900108,
+            "supported": 1275420,
+            "wins": 233148,
+            "credit": 0.00009875386053394175,
+            "conditional": 0.18280095968386884
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2360900108,
+            "supported": 2353581908,
+            "wins": 1876294225.5,
+            "credit": 0.7947368120921785,
+            "conditional": 0.7972079574211275
+          },
+          "near": {
+            "pairs": 53030,
+            "supported": 53030,
+            "wins": 37071.5,
+            "credit": 0.6990665660946634,
+            "conditional": 0.6990665660946634
+          }
+        }
+      },
+      {
+        "line": 7,
+        "position": 3,
+        "confirmed": false,
+        "pixels": 150360,
+        "positive": 35969,
+        "reference": 150360,
+        "support": 150360,
+        "strict": 7886,
+        "center": {
+          "primary": {
+            "pairs": 4114529879,
+            "supported": 4114529879,
+            "wins": 2766960338.5,
+            "credit": 0.6724851732447463,
+            "conditional": 0.6724851732447463
+          },
+          "near": {
+            "pairs": 80013,
+            "supported": 80013,
+            "wins": 48378,
+            "credit": 0.6046267481534251,
+            "conditional": 0.6046267481534251
+          },
+          "strict": {
+            "pairs": 4114529879,
+            "supported": 593560,
+            "wins": 547627,
+            "credit": 0.00013309588606829996,
+            "conditional": 0.9226143945009772
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 4114529879,
+            "supported": 4114529879,
+            "wins": 2884940451.5,
+            "credit": 0.7011591934778122,
+            "conditional": 0.7011591934778122
+          },
+          "near": {
+            "pairs": 80013,
+            "supported": 80013,
+            "wins": 52482,
+            "credit": 0.6559184132578456,
+            "conditional": 0.6559184132578456
+          },
+          "strict": {
+            "pairs": 4114529879,
+            "supported": 593560,
+            "wins": 540068,
+            "credit": 0.00013125873815048313,
+            "conditional": 0.9098793719253319
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 4114529879,
+            "supported": 4114529879,
+            "wins": 2366586270,
+            "credit": 0.575177806358567,
+            "conditional": 0.575177806358567
+          },
+          "near": {
+            "pairs": 80013,
+            "supported": 80013,
+            "wins": 45768,
+            "credit": 0.5720070488545611,
+            "conditional": 0.5720070488545611
+          },
+          "strict": {
+            "pairs": 4114529879,
+            "supported": 593560,
+            "wins": 501491,
+            "credit": 0.00012188294039606852,
+            "conditional": 0.8448867848237752
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 4114529879,
+            "supported": 4114529879,
+            "wins": 2966565896,
+            "credit": 0.7209975339202052,
+            "conditional": 0.7209975339202052
+          },
+          "near": {
+            "pairs": 80013,
+            "supported": 80013,
+            "wins": 52984,
+            "credit": 0.6621923937360179,
+            "conditional": 0.6621923937360179
+          }
+        }
+      },
+      {
+        "line": 7,
+        "position": 4,
+        "confirmed": false,
+        "pixels": 152424,
+        "positive": 30105,
+        "reference": 152424,
+        "support": 152424,
+        "strict": 116483,
+        "center": {
+          "primary": {
+            "pairs": 3682413495,
+            "supported": 3682413495,
+            "wins": 2769175315,
+            "credit": 0.7520000995977232,
+            "conditional": 0.7520000995977232
+          },
+          "near": {
+            "pairs": 65615,
+            "supported": 65615,
+            "wins": 44293,
+            "credit": 0.6750438162005639,
+            "conditional": 0.6750438162005639
+          },
+          "strict": {
+            "pairs": 3682413495,
+            "supported": 2353653922,
+            "wins": 1856411932,
+            "credit": 0.5041291355576025,
+            "conditional": 0.7887361496300729
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 3682413495,
+            "supported": 3682413495,
+            "wins": 1990941646,
+            "credit": 0.5406621631990299,
+            "conditional": 0.5406621631990299
+          },
+          "near": {
+            "pairs": 65615,
+            "supported": 65615,
+            "wins": 37015,
+            "credit": 0.5641240569991618,
+            "conditional": 0.5641240569991618
+          },
+          "strict": {
+            "pairs": 3682413495,
+            "supported": 2353653922,
+            "wins": 1253387382.5,
+            "credit": 0.3403711680401606,
+            "conditional": 0.5325283257595251
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 3682413495,
+            "supported": 3682413495,
+            "wins": 1923409196.5,
+            "credit": 0.5223229816835113,
+            "conditional": 0.5223229816835113
+          },
+          "near": {
+            "pairs": 65615,
+            "supported": 65615,
+            "wins": 34630,
+            "credit": 0.5277756610531129,
+            "conditional": 0.5277756610531129
+          },
+          "strict": {
+            "pairs": 3682413495,
+            "supported": 2353653922,
+            "wins": 1199425988,
+            "credit": 0.325717356192776,
+            "conditional": 0.5096016779649561
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 3682413495,
+            "supported": 3682413495,
+            "wins": 2756813867.5,
+            "credit": 0.7486432121876634,
+            "conditional": 0.7486432121876634
+          },
+          "near": {
+            "pairs": 65615,
+            "supported": 65615,
+            "wins": 45477.5,
+            "credit": 0.6930960908328888,
+            "conditional": 0.6930960908328888
+          }
+        }
+      },
+      {
+        "line": 7,
+        "position": 5,
+        "confirmed": true,
+        "pixels": 144992,
+        "positive": 23811,
+        "reference": 144992,
+        "support": 144992,
+        "strict": 136027,
+        "center": {
+          "primary": {
+            "pairs": 2885440791,
+            "supported": 2885440791,
+            "wins": 2474801648,
+            "credit": 0.8576858189983216,
+            "conditional": 0.8576858189983216
+          },
+          "near": {
+            "pairs": 54906,
+            "supported": 54906,
+            "wins": 44425,
+            "credit": 0.8091101154700762,
+            "conditional": 0.8091101154700762
+          },
+          "strict": {
+            "pairs": 2885440791,
+            "supported": 2595027022,
+            "wins": 2225606582,
+            "credit": 0.7713229080776518,
+            "conditional": 0.8576429313189633
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2885440791,
+            "supported": 2885440791,
+            "wins": 1233381565,
+            "credit": 0.42744996495753773,
+            "conditional": 0.42744996495753773
+          },
+          "near": {
+            "pairs": 54906,
+            "supported": 54906,
+            "wins": 28940,
+            "credit": 0.5270826503478673,
+            "conditional": 0.5270826503478673
+          },
+          "strict": {
+            "pairs": 2885440791,
+            "supported": 2595027022,
+            "wins": 1129126905,
+            "credit": 0.3913186881262191,
+            "conditional": 0.43511181017674966
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2885440791,
+            "supported": 2885440791,
+            "wins": 1607558108.5,
+            "credit": 0.5571273940238686,
+            "conditional": 0.5571273940238686
+          },
+          "near": {
+            "pairs": 54906,
+            "supported": 54906,
+            "wins": 30578,
+            "credit": 0.5569154555057735,
+            "conditional": 0.5569154555057735
+          },
+          "strict": {
+            "pairs": 2885440791,
+            "supported": 2595027022,
+            "wins": 1461002706.5,
+            "credit": 0.5063360548090345,
+            "conditional": 0.5630009607275681
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2885440791,
+            "supported": 2885440791,
+            "wins": 2364312819.5,
+            "credit": 0.8193939819782634,
+            "conditional": 0.8193939819782634
+          },
+          "near": {
+            "pairs": 54906,
+            "supported": 54906,
+            "wins": 42907,
+            "credit": 0.7814628638035916,
+            "conditional": 0.7814628638035916
+          }
+        }
+      },
+      {
+        "line": 7,
+        "position": 6,
+        "confirmed": true,
+        "pixels": 141327,
+        "positive": 24982,
+        "reference": 140427,
+        "support": 140427,
+        "strict": 110035,
+        "center": {
+          "primary": {
+            "pairs": 2906530790,
+            "supported": 2884046990,
+            "wins": 2296756398,
+            "credit": 0.7902054249354779,
+            "conditional": 0.7963658033186207
+          },
+          "near": {
+            "pairs": 51792,
+            "supported": 51792,
+            "wins": 29978,
+            "credit": 0.5788152610441767,
+            "conditional": 0.5788152610441767
+          },
+          "strict": {
+            "pairs": 2906530790,
+            "supported": 1671397000,
+            "wins": 1371903698,
+            "credit": 0.47200728191838626,
+            "conditional": 0.8208125885112872
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 2906530790,
+            "supported": 2884046990,
+            "wins": 1428803710,
+            "credit": 0.4915838892592636,
+            "conditional": 0.49541623799964507
+          },
+          "near": {
+            "pairs": 51792,
+            "supported": 51792,
+            "wins": 27758,
+            "credit": 0.535951498300896,
+            "conditional": 0.535951498300896
+          },
+          "strict": {
+            "pairs": 2906530790,
+            "supported": 1671397000,
+            "wins": 766606737.5,
+            "credit": 0.2637531796110785,
+            "conditional": 0.4586622672530823
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 2906530790,
+            "supported": 2884046990,
+            "wins": 1531094953,
+            "credit": 0.5267774758374398,
+            "conditional": 0.5308841909680535
+          },
+          "near": {
+            "pairs": 51792,
+            "supported": 51792,
+            "wins": 30228,
+            "credit": 0.5836422613531047,
+            "conditional": 0.5836422613531047
+          },
+          "strict": {
+            "pairs": 2906530790,
+            "supported": 1671397000,
+            "wins": 864314669,
+            "credit": 0.29736986512363767,
+            "conditional": 0.5171211082705066
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 2906530790,
+            "supported": 2861937920,
+            "wins": 2420295150.5,
+            "credit": 0.8327092762364992,
+            "conditional": 0.8456840148719927
+          },
+          "near": {
+            "pairs": 51792,
+            "supported": 51791,
+            "wins": 35617.5,
+            "credit": 0.687702734012975,
+            "conditional": 0.6877160124345929
+          }
+        }
+      },
+      {
+        "line": 7,
+        "position": 7,
+        "confirmed": true,
+        "pixels": 97350,
+        "positive": 9346,
+        "reference": 97350,
+        "support": 97350,
+        "strict": 88159,
+        "center": {
+          "primary": {
+            "pairs": 822485384,
+            "supported": 822485384,
+            "wins": 701872675,
+            "credit": 0.8533558026120498,
+            "conditional": 0.8533558026120498
+          },
+          "near": {
+            "pairs": 23989,
+            "supported": 23989,
+            "wins": 18688,
+            "credit": 0.7790237192046354,
+            "conditional": 0.7790237192046354
+          },
+          "strict": {
+            "pairs": 822485384,
+            "supported": 636143670,
+            "wins": 565285527,
+            "credit": 0.687289449753918,
+            "conditional": 0.8886129873775211
+          }
+        },
+        "minus12": {
+          "primary": {
+            "pairs": 822485384,
+            "supported": 822485384,
+            "wins": 593773118,
+            "credit": 0.7219254342396922,
+            "conditional": 0.7219254342396922
+          },
+          "near": {
+            "pairs": 23989,
+            "supported": 23989,
+            "wins": 17037,
+            "credit": 0.7102005085664262,
+            "conditional": 0.7102005085664262
+          },
+          "strict": {
+            "pairs": 822485384,
+            "supported": 636143670,
+            "wins": 470954270,
+            "credit": 0.5725989533207316,
+            "conditional": 0.7403268981675162
+          }
+        },
+        "plus12": {
+          "primary": {
+            "pairs": 822485384,
+            "supported": 822485384,
+            "wins": 465196128,
+            "credit": 0.5655980483660485,
+            "conditional": 0.5655980483660485
+          },
+          "near": {
+            "pairs": 23989,
+            "supported": 23989,
+            "wins": 14545,
+            "credit": 0.6063195631331026,
+            "conditional": 0.6063195631331026
+          },
+          "strict": {
+            "pairs": 822485384,
+            "supported": 636143670,
+            "wins": 367116287,
+            "credit": 0.44634992200663837,
+            "conditional": 0.577096502430025
+          }
+        },
+        "known_mesh": {
+          "primary": {
+            "pairs": 822485384,
+            "supported": 822476038,
+            "wins": 732044049,
+            "credit": 0.8900389760603941,
+            "conditional": 0.8900490897948811
+          },
+          "near": {
+            "pairs": 23989,
+            "supported": 23989,
+            "wins": 18195.5,
+            "credit": 0.7584934761765809,
+            "conditional": 0.7584934761765809
+          }
+        }
+      }
+    ]
+  }
+]
