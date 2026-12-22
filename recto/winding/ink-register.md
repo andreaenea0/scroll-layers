@@ -1,5 +1,7 @@
 # Follow a marked point by aligning neighboring CT profiles
 
+**[Transfer results](ink-register-results.md)** · The original trace is the default. Alignment lost on the two transfer panels pooled at two and four voxels.
+
 **Input** is a uint8 scan and one XYZ mark on a sheet. **Output** is an editable [TIFXYZ grid](ink-trace.md) with the mark fixed. No weights, labels or supplied direction are needed. To try it from the repo root, use a full-resolution scan on disk, an unused output path and your point in native XYZ voxels.
 
 ```sh
@@ -33,5 +35,7 @@ Use the [panel setup](ink-panels.md) with a new JSON file for each run. This geo
 python3 -m recto.winding.ink_register_test development.json --fetch cache --only PHerc0009B
 python3 -m recto.winding.ink_register_test transfer.json --fetch cache --only PHerc0500P2 PHerc0841
 ```
+
+## Credits
 
 Credit to [Angelotti et al. and the Vesuvius Challenge](https://scrollprize.org/data#how-to-cite), the CT, surface and annotation contributors and [HTC682](https://github.com/HTC682/ink-in-3d/tree/e6c80d47f83d19d056ad8aad7da31a146c3afa03) for the evaluation panels. Public scan data and derived measurements are [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). New code is MIT. See [data sources](../../DATA_SOURCES.md).

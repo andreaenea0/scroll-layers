@@ -2,6 +2,8 @@
 
 A high 3D score tells you where to inspect a scan. To follow the nearby papyrus, choose a point on the correct sheet in XY or pass a peak from [Ink Cube](ink-cube.md) directly. **Ink Trace** fits a local TIFXYZ to the raw CT. No surface prediction, scroll axis, reader weights or other marks are needed for tracing.
 
+The optional [profile alignment](ink-register-results.md) helped 9B and lost on the two transfer panels pooled. Use the original trace below for a new scan.
+
 ```sh
 # After generating the PHerc. 841 review in the Ink Cube example
 python3 -m recto.winding.ink_trace review candidate.tifxyz --peak 1 --volume-id 20250821151531
