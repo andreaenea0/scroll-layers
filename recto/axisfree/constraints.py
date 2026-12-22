@@ -87,7 +87,9 @@ def steps(sheets, number, field):
 
 
 def chains(sheets, outward, spacing=100.0, longest=60, shortest=3):
-    """Lists of patches, each one winding outward from the one before, about `spacing` voxels apart along the sheets."""
+    """Lists of patches, each one winding outward from the one before, about `spacing` voxels apart along the sheets.
+
+    A list that comes back to one of its own patches holds a wrong step somewhere, so it is left out."""
     point = sheets.patches.point
     length = np.ones(len(point), np.int32)
     for _ in range(longest - 1):
@@ -106,6 +108,8 @@ def chains(sheets, outward, spacing=100.0, longest=60, shortest=3):
         chain = [s]
         while len(chain) < longest and outward[chain[-1]] >= 0:
             chain.append(int(outward[chain[-1]]))
+        if len(set(chain)) < len(chain):
+            continue
         cells = {(int(sheets.label[k]), *(point[k] // spacing).astype(int).tolist()) for k in chain}
         if len(cells & taken) * 2 <= len(cells):
             taken |= cells

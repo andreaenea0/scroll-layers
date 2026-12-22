@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -99,6 +100,13 @@ class AxisFree(unittest.TestCase):
             self.assertLess(np.ptp(np.hypot(y, x) / pitch - np.unwrap(np.arctan2(y, x)) / (2 * np.pi)), 0.5)
         self.assertEqual(len(same), len(along))
         self.assertNotIn("wind_a", str(same))
+
+    def test_a_chain_never_meets_itself(self):
+        """Patches 1 to 5 lead round in a ring and 0 leads into it; 6 to 10 are a sound row."""
+        point = np.stack([np.zeros(11), np.zeros(11), 200.0 * np.arange(11)], 1)
+        sheets = SimpleNamespace(patches=SimpleNamespace(point=point), label=np.arange(11))
+        outward = np.array([1, 2, 3, 4, 5, 1, 7, 8, 9, 10, -1])
+        self.assertEqual(chains(sheets, outward), [[6, 7, 8, 9, 10]])
 
     def test_touching_sheets_stay_apart(self):
         """Four flat sheets, two of them pressed together to four voxels in the middle."""
