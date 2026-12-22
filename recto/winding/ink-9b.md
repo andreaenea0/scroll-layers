@@ -1,5 +1,7 @@
 # Does the loss on PHerc. 9B extend to other areas?
 
+[All 74 results](ink-9b-results.md) · [Per-site comparisons](ink-9b-sites.csv)
+
 On [HTC682’s 9B panel](ink-panels-results.md#all-regions-including-the-loss), a single coordinate orders the labels surprisingly well. Negative native Z alone reaches 0.769 AP. Even though our Argus v3 pipeline loses the full-panel AP comparison, it ranks nearby ink over background more often than either supplied baseline at offsets of 4, 8, 16, 32 and 64 grid sites. Those checks were exploratory. A test on more sites is warranted.
 
 [Additional comparison with the official STOS weights](ink-9b-stos.md)

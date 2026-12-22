@@ -1,5 +1,7 @@
 # Add the official STOS teacher to the PHerc. 9B test
 
+[All 74 results](ink-9b-results.md) · [Per-site comparisons](ink-9b-sites.csv)
+
 [OneSheet 74-site protocol](ink-9b.md) · [STOS adapter](ink_9b_stos.py) · [Villa model](https://github.com/ScrollPrize/villa/blob/728f25be9a086c530cfaed82836b3da0036dc1db/vesuvius/src/vesuvius/ink_detection/stos/model.py) · [Villa inference](https://github.com/ScrollPrize/villa/blob/728f25be9a086c530cfaed82836b3da0036dc1db/vesuvius/src/vesuvius/ink_detection/stos/infer.py)
 
 ## Comparison fixed before scoring

@@ -45,6 +45,8 @@ The larger gain includes a different reader. With [the same V4 checkpoint](recto
 
 [Full results and score files](recto/winding/ink-panels-results.md) · [Recreate the panels](recto/winding/panel-board.md) · [Short-range pairs and positional bias](recto/winding/ink-panel-pairs.md). CT and reference data from Angelotti et al. / Vesuvius Challenge and HTC682. Scroll Layers added predictions and comparisons. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
+**Additional 9B test.** On [74 different OneSheet sites](recto/winding/ink-9b-results.md), Argus reached mean within-site AP **0.47757** versus 0.27258 and 0.23905 for the official STOS teacher in 128³ and 256³ contexts. Argus won 55 and 58 sites respectively. The references are Reader v2 pseudo-labels from a public training kit. These sites do not resolve the HTC682 loss.
+
 ## Which sheet should the annotator follow?
 
 - **No marks.** On [55 selected crops](recto/winding/ink-hunt-results.md), up to three proposals reached 45.56% of labelled ink within four voxels, against 34.01% for the strongest control. On [12 PHerc. 139 crops](recto/winding/ink-hunt-139-results.md) we lost 44.25% to 45.69%. The [first choice can miss the intended sheet entirely](recto/winding/ink-first-results.md). Treat the grids as options for inspection.
