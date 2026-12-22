@@ -92,7 +92,7 @@ class Spiral:
             align = np.hypot(x, y)[:, None] - (x[:, None] * c2 + y[:, None] * s2)
             step = 1.0 - reward * self.strength[i, :, None] + orient * align
             old = prev[k]
-            dot = (old * dr + t2) / (np.sqrt(old * old + t2) * speed)
+            dot = (old * dr + t2) / np.maximum(np.sqrt(old * old + t2) * speed, 1e-12)
             total = cost[k] + step * factor + bend * (1.0 - dot)
             total[~valid] = np.inf
             choice = np.argmin(total, axis=1)

@@ -4,6 +4,8 @@ Two end marks can sit at different heights. [Project both through the CT](turn_m
 
 This addresses a failure in the [sensitivity test](turn.md#sensitivity). Choosing a different marked slice repeatedly produced self-contacts. In exploratory work on the same PHerc. 211 development strip we found that transporting the marks to the central plane first gave much more similar central contours. The choice of center, pitch and analysis window still matters. Small round-trip error is an internal consistency check and cannot establish sheet identity.
 
+[Estimate winding geometry directly from the two opposite marks](turn-pair.md) when you know the turn count but lack a measured center and pitch.
+
 ## Local use
 
 Follow [Turn setup](turn.md#reproduce). The syntax is the same. The two X,Y,Z rows now have independent Z values on the output lattice. Use a new directory and an XY box covering the full arc and its motion.

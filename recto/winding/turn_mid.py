@@ -45,6 +45,13 @@ def fit(w, velocity, charts, xyz, center, radii, pitch, turns=1, rays=1024, side
     ends = project(velocity, marks, rows, mid)
     polar = turn.Spiral(charts, ends, np.asarray(center) - w.lo, radii, turns, rays, side)
     q, metrics = polar.trace(pitch)
+    return finish(w, velocity, xyz, rows, ends, center, pitch, turns, q, metrics)
+
+
+def finish(w, velocity, xyz, rows, ends, center, pitch, turns, q, metrics):
+    """Transport a central contour, restore both marks and check the whole strip."""
+    mid = len(w.zs) // 2
+    marks = xyz[:, :2] - w.lo
     n = max(2, round(folio.arclen(q)[-1] / 4))
     cols = np.array([0, n])
     trace = folio.uniform(q, np.linspace(0, 1, n + 1))
