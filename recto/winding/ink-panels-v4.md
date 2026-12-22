@@ -2,6 +2,8 @@
 
 [Ink Cube](ink-panels-results.md) used Argus v3, while [HTC682's Ink in 3D](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/SOURCES.md#models-and-code) used Domenico Russo’s Reader V4. The earlier advantage on 500P2 and 841 could come from the reader, and we lost on 9B. Here we replace our checkpoint with the same [Reader V4](https://huggingface.co/domenicor046/reader-v4/tree/56c942feb458384fc0c7848934f67f3c6d393aaf) used by HTC682, SHA-256 `d3bf96b910916d0a9653aaaf11d6033cbc17b3db32c0130a56084917fab8fecb`.
 
+[Results on all panels](ink-panels-v4-results.md) · [Nearby pairs](ink-panel-pairs.md)
+
 ## Fixed comparison
 
 We know earlier [panel scores](ink-panels-results.md) and have used Reader V4 to reread selected editable surfaces in [Ink First](ink-first.md) and [Ink Span](ink-span.md). This protocol fixes the full raw-cube comparison before measuring its Reader V4 scores.

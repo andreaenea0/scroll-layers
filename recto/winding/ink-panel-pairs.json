@@ -1,0 +1,632 @@
+{
+  "PHerc0009B": {
+    "surface": {
+      "plain": {
+        "ap": 0.43351854397030004,
+        "auc": 0.7494278031244639
+      },
+      "contrast": {
+        "ap": 0.43139106554349593,
+        "auc": 0.7404467659648937
+      },
+      "argus": {
+        "ap": 0.3889274692756838,
+        "auc": 0.7009686602558262
+      },
+      "v4": {
+        "ap": 0.43048332419358915,
+        "auc": 0.7332732590101179
+      },
+      "increasing_z": {
+        "ap": 0.17803035680830512,
+        "auc": 0.055382421333618426
+      },
+      "decreasing_z": {
+        "ap": 0.769245308084626,
+        "auc": 0.9446175786663815
+      }
+    },
+    "along_grid": {
+      "4": {
+        "pairs": 2064,
+        "median_voxels": 4.54680501090909,
+        "results": {
+          "plain": {
+            "correct": 1874,
+            "ties": 11,
+            "order": 0.9106104651162791
+          },
+          "contrast": {
+            "correct": 1683,
+            "ties": 60,
+            "order": 0.8299418604651163
+          },
+          "argus": {
+            "correct": 1907,
+            "ties": 24,
+            "order": 0.9297480620155039
+          },
+          "v4": {
+            "correct": 1533,
+            "ties": 10,
+            "order": 0.7451550387596899
+          },
+          "increasing_z": {
+            "correct": 786,
+            "ties": 0,
+            "order": 0.3808139534883721
+          },
+          "decreasing_z": {
+            "correct": 1278,
+            "ties": 0,
+            "order": 0.6191860465116279
+          }
+        }
+      },
+      "8": {
+        "pairs": 3992,
+        "median_voxels": 9.091877452847914,
+        "results": {
+          "plain": {
+            "correct": 3689,
+            "ties": 7,
+            "order": 0.9249749498997996
+          },
+          "contrast": {
+            "correct": 3302,
+            "ties": 42,
+            "order": 0.8324148296593187
+          },
+          "argus": {
+            "correct": 3807,
+            "ties": 5,
+            "order": 0.9542835671342685
+          },
+          "v4": {
+            "correct": 2956,
+            "ties": 18,
+            "order": 0.7427354709418837
+          },
+          "increasing_z": {
+            "correct": 1447,
+            "ties": 0,
+            "order": 0.3624749498997996
+          },
+          "decreasing_z": {
+            "correct": 2545,
+            "ties": 0,
+            "order": 0.6375250501002004
+          }
+        }
+      },
+      "16": {
+        "pairs": 7120,
+        "median_voxels": 18.162582541440187,
+        "results": {
+          "plain": {
+            "correct": 6670,
+            "ties": 10,
+            "order": 0.9375
+          },
+          "contrast": {
+            "correct": 5905,
+            "ties": 81,
+            "order": 0.8350421348314607
+          },
+          "argus": {
+            "correct": 6771,
+            "ties": 0,
+            "order": 0.9509831460674157
+          },
+          "v4": {
+            "correct": 5475,
+            "ties": 7,
+            "order": 0.7694522471910112
+          },
+          "increasing_z": {
+            "correct": 2027,
+            "ties": 0,
+            "order": 0.2846910112359551
+          },
+          "decreasing_z": {
+            "correct": 5093,
+            "ties": 0,
+            "order": 0.7153089887640449
+          }
+        }
+      },
+      "32": {
+        "pairs": 12631,
+        "median_voxels": 36.294742248153064,
+        "results": {
+          "plain": {
+            "correct": 12000,
+            "ties": 0,
+            "order": 0.9500435436624178
+          },
+          "contrast": {
+            "correct": 11398,
+            "ties": 1,
+            "order": 0.9024226110363391
+          },
+          "argus": {
+            "correct": 12051,
+            "ties": 0,
+            "order": 0.9540812287229832
+          },
+          "v4": {
+            "correct": 10815,
+            "ties": 0,
+            "order": 0.8562267437257541
+          },
+          "increasing_z": {
+            "correct": 2816,
+            "ties": 2,
+            "order": 0.22302272187475258
+          },
+          "decreasing_z": {
+            "correct": 9813,
+            "ties": 2,
+            "order": 0.7769772781252474
+          }
+        }
+      },
+      "64": {
+        "pairs": 21466,
+        "median_voxels": 72.45627964421044,
+        "results": {
+          "plain": {
+            "correct": 18826,
+            "ties": 0,
+            "order": 0.8770148141246623
+          },
+          "contrast": {
+            "correct": 18613,
+            "ties": 2,
+            "order": 0.8671387310164912
+          },
+          "argus": {
+            "correct": 18901,
+            "ties": 0,
+            "order": 0.8805087114506661
+          },
+          "v4": {
+            "correct": 17941,
+            "ties": 0,
+            "order": 0.835786825677816
+          },
+          "increasing_z": {
+            "correct": 3339,
+            "ties": 1,
+            "order": 0.15557160160253425
+          },
+          "decreasing_z": {
+            "correct": 18126,
+            "ties": 1,
+            "order": 0.8444283983974658
+          }
+        }
+      }
+    }
+  },
+  "PHerc0500P2": {
+    "surface": {
+      "plain": {
+        "ap": 0.7018537634651301,
+        "auc": 0.8014669874529209
+      },
+      "contrast": {
+        "ap": 0.684276437401421,
+        "auc": 0.7780792237064936
+      },
+      "argus": {
+        "ap": 0.7830615515101511,
+        "auc": 0.9027577771010946
+      },
+      "v4": {
+        "ap": 0.6970098089642591,
+        "auc": 0.8470037053035927
+      },
+      "increasing_z": {
+        "ap": 0.40737825079069157,
+        "auc": 0.7248387350823228
+      },
+      "decreasing_z": {
+        "ap": 0.1963486289752717,
+        "auc": 0.27516126491767723
+      }
+    },
+    "along_grid": {
+      "4": {
+        "pairs": 9580,
+        "median_voxels": 3.8064030944516194,
+        "results": {
+          "plain": {
+            "correct": 6714,
+            "ties": 288,
+            "order": 0.7158663883089771
+          },
+          "contrast": {
+            "correct": 6647,
+            "ties": 441,
+            "order": 0.7168580375782881
+          },
+          "argus": {
+            "correct": 7758,
+            "ties": 87,
+            "order": 0.8143528183716076
+          },
+          "v4": {
+            "correct": 7295,
+            "ties": 53,
+            "order": 0.7642484342379958
+          },
+          "increasing_z": {
+            "correct": 5690,
+            "ties": 1,
+            "order": 0.5939979123173278
+          },
+          "decreasing_z": {
+            "correct": 3889,
+            "ties": 1,
+            "order": 0.4060020876826722
+          }
+        }
+      },
+      "8": {
+        "pairs": 19068,
+        "median_voxels": 7.611517175798738,
+        "results": {
+          "plain": {
+            "correct": 13819,
+            "ties": 244,
+            "order": 0.7311202013845186
+          },
+          "contrast": {
+            "correct": 13661,
+            "ties": 541,
+            "order": 0.73062198447661
+          },
+          "argus": {
+            "correct": 15436,
+            "ties": 217,
+            "order": 0.8152139710509755
+          },
+          "v4": {
+            "correct": 14707,
+            "ties": 41,
+            "order": 0.7723673169708412
+          },
+          "increasing_z": {
+            "correct": 11358,
+            "ties": 0,
+            "order": 0.5956576463184393
+          },
+          "decreasing_z": {
+            "correct": 7710,
+            "ties": 0,
+            "order": 0.40434235368156074
+          }
+        }
+      },
+      "16": {
+        "pairs": 37676,
+        "median_voxels": 15.21503456027025,
+        "results": {
+          "plain": {
+            "correct": 28197,
+            "ties": 337,
+            "order": 0.7528798173903811
+          },
+          "contrast": {
+            "correct": 28068,
+            "ties": 604,
+            "order": 0.7529992568213186
+          },
+          "argus": {
+            "correct": 30814,
+            "ties": 335,
+            "order": 0.8223139399086952
+          },
+          "v4": {
+            "correct": 29623,
+            "ties": 55,
+            "order": 0.7869864104469689
+          },
+          "increasing_z": {
+            "correct": 22592,
+            "ties": 0,
+            "order": 0.5996390274976112
+          },
+          "decreasing_z": {
+            "correct": 15084,
+            "ties": 0,
+            "order": 0.4003609725023888
+          }
+        }
+      },
+      "32": {
+        "pairs": 72531,
+        "median_voxels": 30.392795648011525,
+        "results": {
+          "plain": {
+            "correct": 55892,
+            "ties": 369,
+            "order": 0.7731383822089865
+          },
+          "contrast": {
+            "correct": 55956,
+            "ties": 346,
+            "order": 0.7738622106409673
+          },
+          "argus": {
+            "correct": 62184,
+            "ties": 348,
+            "order": 0.8597427306944617
+          },
+          "v4": {
+            "correct": 58344,
+            "ties": 76,
+            "order": 0.8049247907791152
+          },
+          "increasing_z": {
+            "correct": 44315,
+            "ties": 0,
+            "order": 0.6109801326329432
+          },
+          "decreasing_z": {
+            "correct": 28216,
+            "ties": 0,
+            "order": 0.38901986736705685
+          }
+        }
+      },
+      "64": {
+        "pairs": 128312,
+        "median_voxels": 60.59393351575268,
+        "results": {
+          "plain": {
+            "correct": 100363,
+            "ties": 143,
+            "order": 0.7827366107612694
+          },
+          "contrast": {
+            "correct": 98816,
+            "ties": 143,
+            "order": 0.7706800611010661
+          },
+          "argus": {
+            "correct": 112311,
+            "ties": 200,
+            "order": 0.8760755034603155
+          },
+          "v4": {
+            "correct": 108333,
+            "ties": 16,
+            "order": 0.8443559448843444
+          },
+          "increasing_z": {
+            "correct": 79008,
+            "ties": 0,
+            "order": 0.6157491115406197
+          },
+          "decreasing_z": {
+            "correct": 49304,
+            "ties": 0,
+            "order": 0.38425088845938027
+          }
+        }
+      }
+    }
+  },
+  "PHerc0841": {
+    "surface": {
+      "plain": {
+        "ap": 0.4547798472457659,
+        "auc": 0.6617440586293961
+      },
+      "contrast": {
+        "ap": 0.4779253720844847,
+        "auc": 0.7123741529229193
+      },
+      "argus": {
+        "ap": 0.6548579400327325,
+        "auc": 0.8837397203831288
+      },
+      "v4": {
+        "ap": 0.5111093534765107,
+        "auc": 0.7764049387168779
+      },
+      "increasing_z": {
+        "ap": 0.11631643856047895,
+        "auc": 0.12462770825264732
+      },
+      "decreasing_z": {
+        "ap": 0.5690049744814772,
+        "auc": 0.8753722917473528
+      }
+    },
+    "along_grid": {
+      "4": {
+        "pairs": 4720,
+        "median_voxels": 4.124381755968418,
+        "results": {
+          "plain": {
+            "correct": 2875,
+            "ties": 305,
+            "order": 0.6414194915254238
+          },
+          "contrast": {
+            "correct": 3063,
+            "ties": 287,
+            "order": 0.6793432203389831
+          },
+          "argus": {
+            "correct": 3176,
+            "ties": 169,
+            "order": 0.6907838983050848
+          },
+          "v4": {
+            "correct": 2936,
+            "ties": 43,
+            "order": 0.6265889830508474
+          },
+          "increasing_z": {
+            "correct": 1677,
+            "ties": 0,
+            "order": 0.35529661016949154
+          },
+          "decreasing_z": {
+            "correct": 3043,
+            "ties": 0,
+            "order": 0.6447033898305085
+          }
+        }
+      },
+      "8": {
+        "pairs": 9354,
+        "median_voxels": 8.243208168423394,
+        "results": {
+          "plain": {
+            "correct": 6015,
+            "ties": 277,
+            "order": 0.6578469104126576
+          },
+          "contrast": {
+            "correct": 6464,
+            "ties": 300,
+            "order": 0.7070771862304897
+          },
+          "argus": {
+            "correct": 6349,
+            "ties": 331,
+            "order": 0.6964400256574728
+          },
+          "v4": {
+            "correct": 5726,
+            "ties": 63,
+            "order": 0.6155120803934145
+          },
+          "increasing_z": {
+            "correct": 3300,
+            "ties": 0,
+            "order": 0.3527902501603592
+          },
+          "decreasing_z": {
+            "correct": 6054,
+            "ties": 0,
+            "order": 0.6472097498396407
+          }
+        }
+      },
+      "16": {
+        "pairs": 18382,
+        "median_voxels": 16.456156479451664,
+        "results": {
+          "plain": {
+            "correct": 12670,
+            "ties": 159,
+            "order": 0.6935861168534436
+          },
+          "contrast": {
+            "correct": 13432,
+            "ties": 230,
+            "order": 0.736970949842237
+          },
+          "argus": {
+            "correct": 12894,
+            "ties": 483,
+            "order": 0.7145849200304646
+          },
+          "v4": {
+            "correct": 11220,
+            "ties": 80,
+            "order": 0.6125557610706126
+          },
+          "increasing_z": {
+            "correct": 6398,
+            "ties": 0,
+            "order": 0.3480578827113481
+          },
+          "decreasing_z": {
+            "correct": 11984,
+            "ties": 0,
+            "order": 0.6519421172886519
+          }
+        }
+      },
+      "32": {
+        "pairs": 35151,
+        "median_voxels": 32.849430203721745,
+        "results": {
+          "plain": {
+            "correct": 25284,
+            "ties": 167,
+            "order": 0.7216722141617593
+          },
+          "contrast": {
+            "correct": 26703,
+            "ties": 150,
+            "order": 0.7617990953315695
+          },
+          "argus": {
+            "correct": 25513,
+            "ties": 199,
+            "order": 0.7286421438934881
+          },
+          "v4": {
+            "correct": 22569,
+            "ties": 78,
+            "order": 0.6431680464282666
+          },
+          "increasing_z": {
+            "correct": 11787,
+            "ties": 0,
+            "order": 0.335324741828113
+          },
+          "decreasing_z": {
+            "correct": 23364,
+            "ties": 0,
+            "order": 0.664675258171887
+          }
+        }
+      },
+      "64": {
+        "pairs": 61422,
+        "median_voxels": 65.39232046488355,
+        "results": {
+          "plain": {
+            "correct": 43550,
+            "ties": 87,
+            "order": 0.7097375533196575
+          },
+          "contrast": {
+            "correct": 45354,
+            "ties": 156,
+            "order": 0.7396698251440852
+          },
+          "argus": {
+            "correct": 46956,
+            "ties": 7,
+            "order": 0.7645387646120283
+          },
+          "v4": {
+            "correct": 42978,
+            "ties": 36,
+            "order": 0.7000097684868614
+          },
+          "increasing_z": {
+            "correct": 18950,
+            "ties": 0,
+            "order": 0.308521376705415
+          },
+          "decreasing_z": {
+            "correct": 42472,
+            "ties": 0,
+            "order": 0.691478623294585
+          }
+        }
+      }
+    }
+  }
+}
