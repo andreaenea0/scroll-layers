@@ -23,28 +23,30 @@ class Field:
         self.high = np.max([t[2] for t in self.tiles], 0)
 
     def read(self, z0, z1):
-        """Both volumes for z0 <= z < z1 over the whole y, x extent. Where tiles overlap, the tile
-        whose border is farther away wins."""
-        shape = (z1 - z0, *(self.high - self.low)[1:])
+        """Both volumes for z0 <= z < z1 over the y, x extent of the tiles there, and their origin.
+        Where tiles overlap, the tile whose border is farther away wins."""
+        tiles = [t for t in self.tiles if t[1][0] < z1 and z0 < t[2][0]]
+        if not tiles:
+            return None
+        origin = np.array([z0, *np.min([t[1][1:] for t in tiles], 0)])
+        shape = (z1 - z0, *(np.max([t[2][1:] for t in tiles], 0) - origin[1:]))
         crest, recto = np.zeros(shape, np.uint8), np.full(shape, 128, np.uint8)
-        depth = np.zeros(shape, np.int16)
-        for path, low, high in self.tiles:
-            a, b = max(z0, low[0]), min(z1, high[0])
-            if a >= b:
-                continue
-            here = (
-                slice(a - z0, b - z0),
-                *(slice(p, q) for p, q in zip(low[1:] - self.low[1:], high[1:] - self.low[1:])),
-            )
-            rows = slice(a - low[0], b - low[0])
-            inside = [np.minimum(np.arange(n), np.arange(n)[::-1]) + 1 for n in high - low]
-            mine = np.minimum(np.minimum.outer(inside[0][rows], inside[1])[:, :, None], inside[2]).astype(np.int16)
-            better = mine > depth[here]
-            with np.load(path) as f:
-                for out, name in ((crest, "crest"), (recto, "s_recto")):
-                    np.copyto(out[here], _slices(f, name, rows.start, rows.stop), where=better)
-            depth[here] = np.maximum(depth[here], mine)
-        return crest, recto
+        readers = [
+            [_slices(path, name, max(z0 - low[0], 0)) for name in ("crest", "s_recto")] for path, low, _ in tiles
+        ]
+        for z in range(z0, z1):
+            depth = np.zeros(shape[1:], np.int32)
+            for (_, low, high), pair in zip(tiles, readers):
+                if not low[0] <= z < high[0]:
+                    continue
+                here = tuple(slice(p, q) for p, q in zip(low[1:] - origin[1:], high[1:] - origin[1:]))
+                rows, cols = (np.minimum(np.arange(n), np.arange(n)[::-1]) + 1 for n in (high - low)[1:])
+                mine = np.minimum(np.minimum.outer(rows, cols), min(z - low[0], high[0] - 1 - z) + 1)
+                better = mine > depth[here]
+                for out, reader in zip((crest, recto), pair):
+                    np.copyto(out[z - z0][here], next(reader), where=better)
+                np.copyto(depth[here], mine, where=better, casting="unsafe")
+        return crest, recto, origin
 
     def brightness(self, points):
         """CT at every point and the level between air and papyrus (Otsu), or None if a tile has no ct4."""
@@ -81,10 +83,11 @@ def _shape(archive, name):
         return np.array(_header(f))
 
 
-def _slices(archive, name, start, stop):
-    """Slices start <= z < stop of an array inside an .npz, without holding the rest in memory."""
-    with archive.zip.open(name + ".npy") as f:
-        _, ny, nx = _header(f)
+def _slices(path, name, start):
+    """Slices of an array inside an .npz from z = start on, one by one."""
+    with np.load(path) as archive, archive.zip.open(name + ".npy") as f:
+        nz, ny, nx = _header(f)
         for _ in range(start):
             f.read(ny * nx)
-        return np.frombuffer(f.read((stop - start) * ny * nx), np.uint8).reshape(-1, ny, nx)
+        for _ in range(start, nz):
+            yield np.frombuffer(f.read(ny * nx), np.uint8).reshape(ny, nx)

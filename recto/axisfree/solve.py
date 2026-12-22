@@ -27,6 +27,19 @@ class Sheets:
     turn: np.ndarray  # turns of every patch along its sheet
     links: tuple  # u, v, weight of the links used inside sheets
 
+    def __post_init__(self):
+        sheet, count = self.label[self.links[0]], self.label.max() + 1
+        self._order, order = np.argsort(self.label, kind="stable"), np.argsort(sheet, kind="stable")
+        self.links = tuple(x[order] for x in self.links)
+        self._first = np.r_[0, np.cumsum(np.bincount(self.label, minlength=count))]
+        self._first_link = np.r_[0, np.cumsum(np.bincount(sheet, minlength=count))]
+
+    def __getitem__(self, k):
+        """Patches of sheet k, and its links as positions among them."""
+        member = self._order[self._first[k] : self._first[k + 1]]
+        u, v, w = (x[self._first_link[k] : self._first_link[k + 1]] for x in self.links)
+        return member, np.searchsorted(member, u), np.searchsorted(member, v), w.astype(float)
+
 
 def _merge(u, v, turn, weight):
     """Sum the edges between the same two pieces, keeping half-turn bins apart."""
@@ -39,8 +52,8 @@ def _merge(u, v, turn, weight):
     return u[first], v[first], np.bincount(which, turn * abs(weight)) / size, np.bincount(which, weight)
 
 
-def solve_slab(p, clear=CLEAR):
-    a, b, turn, weight = links(p)
+def solve_slab(p, pairs, clear=CLEAR):
+    a, b, turn, weight = links(p, pairs)
     c, d, across = conflicts(p)
     u, v, s = np.r_[a, c], np.r_[b, d], np.r_[turn, across]
     w = np.r_[weight, np.full(len(c), -CONFLICT)]
@@ -52,17 +65,16 @@ def solve_slab(p, clear=CLEAR):
 
 
 def join(slabs):
-    """`slabs` are consecutive in z and share no patches."""
+    """`slabs` are consecutive in z and share no patches. Their links are released on the way."""
     first = np.cumsum([0] + [len(s.patches) for s in slabs])
-    edges, inner = [], []
+    edges, between = [], []
     for k, s in enumerate(slabs):
         u, v, turn, weight = s.between
         edges.append((u + first[k], v + first[k], turn, weight))
-        inner.append((s.links[0] + first[k], s.links[1] + first[k], *s.links[2:]))
         if k + 1 < len(slabs):
             t = slabs[k + 1]
             u, v, turn, weight = crossing(s.patches, t.patches)
-            inner.append((u + first[k], v + first[k + 1], turn, weight))
+            between.append((u, v, turn, weight))
             shifted = turn + s.turn[u] - t.turn[v]
             edges.append((s.label[u] + first[k], t.label[v] + first[k + 1], shifted, weight))
     label = np.concatenate([s.label + a for s, a in zip(slabs, first)])
@@ -73,15 +85,19 @@ def join(slabs):
     at, label = at + shift[label], sheet[label]
 
     fields = {k: [getattr(s.patches, k) for s in slabs] for k in Patches.__dataclass_fields__}
-    fields["pairs"] = [x + [a, a, 0] for x, a in zip(fields["pairs"], first)]
-    fields["facing"] = [np.where(x < 0, -1, x + a) for x, a in zip(fields["facing"], first)]
+    fields["facing"] = [np.where(x < 0, -1, x + a) for x, a in zip(fields["facing"], first.astype(np.int32))]
     p = Patches(**{k: np.concatenate(x) for k, x in fields.items()})
-    u, v, turn, weight = (np.concatenate(x) for x in zip(*inner))
-    used = (label[u] == label[v]) & (abs(at[v] - at[u] - turn) < 0.5)
+    used = []
+    for k, s in enumerate(slabs):
+        for (u, v, turn, weight), step in ((s.links, k), *((e, k + 1) for e in between[k : k + 1])):
+            u, v = u + np.int32(first[k]), v + np.int32(first[step])
+            keep = (label[u] == label[v]) & (abs(at[v] - at[u] - turn) < 0.5)
+            used.append((u[keep], v[keep], weight[keep]))
+        s.links = None
     order = np.argsort(-np.bincount(label, p.size, len(pieces)))  # largest sheet first
     rank = np.empty(len(pieces), int)
     rank[order] = np.arange(len(pieces))
-    return Sheets(p, rank[label], at / (2 * np.pi), (u[used], v[used], weight[used]))
+    return Sheets(p, rank[label], at / (2 * np.pi), tuple(np.concatenate(x) for x in zip(*used)))
 
 
 def next_sheets(sheets, share=0.1):

@@ -20,11 +20,10 @@ RISE = 0.12  # largest offset per unit of distance across a gap
 
 @dataclass
 class Patches:
-    point: np.ndarray  # n x 3
+    point: np.ndarray  # n x 3, float32 like every real number here: a whole scroll has tens of millions of patches
     normal: np.ndarray  # n x 3, unit, toward the recto side
     size: np.ndarray  # voxels in the patch, close to its area in square voxels
     side: np.ndarray  # signed evidence for the recto side, in voxels; its size is a confidence
-    pairs: np.ndarray  # touching pairs: a, b, contacts
     facing: np.ndarray  # nearest sheet behind and in front, -1 if none
     gap: np.ndarray  # its distance
 
@@ -35,7 +34,7 @@ class Patches:
 def patches(sheet, recto, origin, margin=0):
     """Cut the binary `sheet` volume into patches and turn every normal toward the recto side.
 
-    `recto` holds the signed distance to the recto face as uint8, (value - 128) / 25 voxels.
+    Returns the patches and the touching pairs as rows of a, b, contacts. `recto` holds the signed distance to the recto face as uint8, (value - 128) / 25 voxels.
     """
     nodes, pairs, facing, gap = find_patches(sheet, margin)
     point, normal = nodes[:, :3] + [margin, 0, 0], nodes[:, 3:6].copy()
@@ -44,13 +43,18 @@ def patches(sheet, recto, origin, margin=0):
     back = side < 0
     normal[back] *= -1
     facing[back], gap[back] = facing[back][:, ::-1], gap[back][:, ::-1]
-    return Patches(point + origin, normal, nodes[:, 6], abs(side), pairs, facing, gap)
+    real = (x.astype(np.float32) for x in (point + origin, normal, nodes[:, 6], abs(side)))
+    return Patches(*real, facing, gap), pairs
 
 
 def turning(normal, u, v):
     """Signed rotation about z from u to v; it fades out as the normals approach the z axis."""
     a, b = normal[u], normal[v]
     return np.arctan2(a[:, 2] * b[:, 1] - a[:, 1] * b[:, 2], abs((a * b).sum(1)))
+
+
+def _edges(u, v, turn, weight):
+    return u.astype(np.int32), v.astype(np.int32), turn.astype(np.float32), weight.astype(np.float32)
 
 
 def _offsets(p, u, v):
@@ -65,18 +69,18 @@ def _spacing(p, u, v, cap=30.0):
     return abs(np.log(g[u] / g[v])).clip(0, 1.5).sum(1)
 
 
-def links(p, reach=32.0, edge=9):
+def links(p, pairs, reach=32.0, edge=9):
     """Attractive edges u, v, turn, weight: touching patches, then coplanar patches across small gaps."""
-    u, v = p.pairs[:, 0], p.pairs[:, 1]
+    u, v = pairs[:, 0], pairs[:, 1]
     dot = (p.normal[u] * p.normal[v]).sum(1)
     off, length = _offsets(p, u, v)
-    weight = TOUCH * np.minimum(p.pairs[:, 2] / 20, 1)
+    weight = TOUCH * np.minimum(pairs[:, 2] / 20, 1)
     weight *= np.exp(-BEND * np.maximum(off / np.maximum(length, 4) - SLACK, 0) - TILT * np.maximum(0.95 - dot, 0))
     weight *= np.exp(-SPACING * _spacing(p, u, v))
     keep = dot > 0
     touching = u[keep], v[keep], weight[keep]
 
-    rim = np.flatnonzero(np.bincount(p.pairs[:, :2].ravel(), minlength=len(p)) < edge)
+    rim = np.flatnonzero(np.bincount(pairs[:, :2].ravel(), minlength=len(p)) < edge)
     q = cKDTree(p.point[rim]).query_pairs(reach, output_type="ndarray")
     a, b = rim[q[:, 0]], rim[q[:, 1]]
     keep = (p.normal[a] * p.normal[b]).sum(1) > 0.93
@@ -88,7 +92,7 @@ def links(p, reach=32.0, edge=9):
     across = ACROSS * np.exp(-length / DECAY - OFFSET * off - SPACING * _spacing(p, a, b))
 
     u, v = np.r_[touching[0], a], np.r_[touching[1], b]
-    return u, v, turning(p.normal, u, v), np.r_[touching[2], across]
+    return _edges(u, v, turning(p.normal, u, v), np.r_[touching[2], across])
 
 
 def crossing(p, q, reach=26.0, edge=16):
@@ -104,7 +108,7 @@ def crossing(p, q, reach=26.0, edge=16):
     u, v, off, length = u[keep], v[keep], off[keep], length[keep]
     weight = np.where(length < 11, TOUCH, ACROSS * np.exp(-length / DECAY))
     weight *= np.exp(-0.7 * off - SPACING * _spacing(both, u, v))
-    return u, v - len(p), turning(both.normal, u, v), weight
+    return _edges(u, v - len(p), turning(both.normal, u, v), weight)
 
 
 def conflicts(p, hops=6):

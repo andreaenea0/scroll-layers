@@ -169,10 +169,7 @@ def clean(grid, quality, step):
 def flatten(sheets, index, step=20.0):
     """Grid, quality and facts of one sheet, or None if it is too small to hold a cell."""
     p = sheets.patches
-    member = np.flatnonzero(sheets.label == index)
-    u, v, w = sheets.links
-    inside = sheets.label[u] == index
-    u, v, w = np.searchsorted(member, u[inside]), np.searchsorted(member, v[inside]), w[inside].astype(float)
+    member, u, v, w = sheets[index]
     n = len(member)
     _, part = connected_components(coo_matrix((w, (u, v)), (n, n)), directed=False)
     main = part == np.bincount(part).argmax()
@@ -184,8 +181,9 @@ def flatten(sheets, index, step=20.0):
     n = len(member)
     support = np.bincount(u, w, n) + np.bincount(v, w, n)
     quality = np.minimum(support / 12, 1) * np.minimum(p.side[member] / 1.5, 1)
-    point = smooth(p.point[member], p.normal[member], u, v, w)
-    chart, axes, stretch = unroll(point, p.normal[member], u, v, w)
+    normal = p.normal[member].astype(float)
+    point = smooth(p.point[member].astype(float), normal, u, v, w)
+    chart, axes, stretch = unroll(point, normal, u, v, w)
     if np.linalg.matrix_rank(chart - chart.mean(0), tol=2.0) < 2:
         return None
     grid, quality = clean(*sample(point, chart, axes, quality, step), step)

@@ -20,13 +20,14 @@ SLAB, MARGIN = 192, 16
 
 def one_slab(job):
     field, z0, z1, level = job
-    crest, recto = field.read(z0 - MARGIN, z1 + MARGIN)
-    origin = np.array([z0 - MARGIN, *field.low[1:]])
-    sheet = crest >= level * 255
-    del crest  # a full cross-section of a scroll fills the memory of a laptop
-    p = patches(sheet, recto, origin, MARGIN)
-    del sheet, recto
-    return solve_slab(p) if len(p) else None
+    volumes = field.read(z0 - MARGIN, z1 + MARGIN)
+    if volumes is None:
+        return None
+    crest, recto, origin = volumes
+    np.greater_equal(crest, level * 255, out=crest, casting="unsafe")
+    p, pairs = patches(crest, recto, origin, MARGIN)
+    del volumes, crest, recto  # a full cross-section of a scroll fills the memory of a laptop
+    return solve_slab(p, pairs) if len(p) else None
 
 
 def run(field, level=0.4, workers=1):
