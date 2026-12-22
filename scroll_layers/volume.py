@@ -16,7 +16,6 @@ from xml.etree import ElementTree
 import numpy as np
 
 from ._geometry import blur, orthogonal, unit
-from .trace import validate
 
 
 _CHUNK = 128
@@ -53,6 +52,8 @@ def blocks_for(seed, advance, shape):
     box cannot be recovered in this mode.
     """
     shape = _check_shape(shape)
+    from .trace import validate
+
     p, v = validate(seed, advance)
     if (p > shape[::-1]-1).any():
         raise ValueError("Prompt outside the scan")

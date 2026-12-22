@@ -173,7 +173,7 @@ def cover(shape, points, margin=64):
     return low, count
 
 
-def main():
+def main(argv=None):
     import tifffile
     from .ink_region import source
     from .ink_reread import v4
@@ -193,7 +193,7 @@ def main():
     p.add_argument("--v4", type=Path)
     p.add_argument("--fetch-weights", action="store_true")
     p.add_argument("--threads", type=int, default=2)
-    a = p.parse_args()
+    a = p.parse_args(argv)
     if a.out.exists() or a.out.resolve().is_relative_to(a.scan.resolve()):
         p.error("Give a new output folder outside the scan")
     if a.collection:

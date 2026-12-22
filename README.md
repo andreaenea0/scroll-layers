@@ -4,7 +4,7 @@
 
 **[December results and demo](DECEMBER.md)** · [52 published signs on five scrolls](recto/winding/ink-signs-results.md) · [Three scrolls side by side](DECEMBER.md#can-it-locate-ink-before-a-surface-exists) · [Trace one sheet through six marks](recto/winding/ink-tie-results.md)
 
-**[Run the PHerc. 841 demo](recto/winding/hunt-demo.md)** · [Use your own scan](recto/winding/ink-hunt.md#local-use) · [Return saved edits](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) · [Compare real CT sections](#inspect-the-material) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
+**[Run the PHerc. 841 demo](recto/winding/hunt-demo.md)** · [Open a VC3D Focus in native coordinates](recto/winding/ink-focus.md) · [Local Zarr](recto/winding/ink-hunt.md#local-use) · [Return saved edits](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) · [Compare real CT sections](#inspect-the-material) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 
 **[Copy a point from VC3D to your browser](recto/winding/point-web.md#trace-from-a-vc3d-focus)** · [Download the HTML tool](https://github.com/andreaenea0/scroll-layers/raw/refs/heads/main/recto/winding/point-patch.html). Try **PHerc. 841 → Download & trace**, or paste a public scan URL and Focus XYZ. One 128³ cube needs at most 16 MiB of CT. Inspect the paths in linked sections, mark your preferred route and export an editable TIFXYZ in the original coordinates. No installation or model weights.
 

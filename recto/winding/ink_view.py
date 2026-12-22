@@ -146,7 +146,7 @@ class Viewer:
         return report
 
 
-def launch(command, ct, ink, tmp, offscreen, surfaces=None):
+def launch(command, ct, ink, tmp, offscreen, surfaces=None, viewer=Viewer):
     address = tmp / "viewer"
     settings = tmp / "config"
     settings.mkdir()
@@ -175,7 +175,7 @@ def launch(command, ct, ink, tmp, offscreen, surfaces=None):
             sock.settimeout(45)
             sock.connect(str(address))
             with sock.makefile("rb") as stream:
-                report = Viewer(sock, stream).show(proc.pid, ct, ink, surfaces)
+                report = viewer(sock, stream).show(proc.pid, ct, ink, surfaces)
         print(json.dumps(report), flush=True)
         if not offscreen:
             proc.wait()
