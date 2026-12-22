@@ -1,6 +1,6 @@
 # Two endpoints and a winding pitch
 
-On one PHerc. 211 development strip we recovered a **2.17 cm²** TIFXYZ review surface using two endpoints on one XY plane, a winding center, turn count, search box, bright side and layer spacing. Away from this plane **108,181 of 122,778** reference locations were within four voxels. Without spacing constraints the trace doubled back onto the same layer and reached only **48,134**. **Changing the guide plane broke the reconstruction in three of four trials.** Use this experiment to study where the winding assumption helps. Inspect the entire result in the CT.
+On one PHerc. 211 development strip we recovered a **2.17 cm²** TIFXYZ review surface using two endpoints on one XY plane, a winding center, turn count, search box, bright side and layer spacing. Away from this plane **108,181 of 122,778** reference locations were within four voxels. Without spacing constraints the trace doubled back onto the same layer and reached only **48,134**. **Changing the guide plane led to self-contacts in three of four trials.** [Transporting the two marks to the middle first](turn-mid.md#results-on-pherc-211) removed the detected contacts across 121 height combinations on this same strip. Use this experiment to study where the winding assumption helps. Inspect the entire result in the CT.
 
 [Solver](turn.py) · [Replay](turn_211.py) · [All measurements](turn-211.json) · [Sensitivity test](turn_probe.py) · [Free-form local alternative](geodesic.md)
 
