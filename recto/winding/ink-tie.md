@@ -2,7 +2,7 @@
 
 A volunteer can mark a difficult patch at **different heights, in any order**. This command uses their 3D points plus the original CT to produce one editable [TIFXYZ](ink-span.md). Neither an axis nor a reader is required. A second reader is optional. This is a local method for one face of a sheet that can be represented as a height graph.
 
-[Results on three scrolls](ink-tie-results.md) · [Solver](ink_tie.py) · [VC3D coordinate checks and overlap tests](test_tie.py) · [Evaluation](ink_tie_testbed.py) · [One-point and automatic variants](ink-span.md)
+[Optional refinement between marks](ink-slope.md) · [Results on three scrolls](ink-tie-results.md) · [Solver](ink_tie.py) · [VC3D coordinate checks and overlap tests](test_tie.py) · [Evaluation](ink_tie_testbed.py) · [One-point and automatic variants](ink-span.md)
 
 ## Local use
 

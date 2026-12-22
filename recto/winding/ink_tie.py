@@ -187,7 +187,9 @@ def main():
     p.add_argument("--volume-id")
     p.add_argument("--point-scale", type=float, help="VC3D stored units per native voxel")
     p.add_argument("--margin", type=int, default=64)
-    p.add_argument("--direct", action="store_true", help="Control: interpolate physical height")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--slope", action="store_true", help="Refine by the CT normals along the fitted sheet")
+    mode.add_argument("--direct", action="store_true", help="Control: interpolate physical height")
     p.add_argument("--v4", type=Path)
     p.add_argument("--fetch-weights", action="store_true")
     p.add_argument("--threads", type=int, default=2)
@@ -215,8 +217,16 @@ def main():
     obj = span.Span(origins, records)
     points = zyx - obj.base
     mesh = solve(obj, points, direct=a.direct)
+    change = {}
+    if a.slope:
+        from . import ink_slope
+        tensor = ink_slope.pack(obj, lambda i: ink_slope.tensor(get(origins[i])))
+        mesh, change = ink_slope.refine(obj, mesh, points, tensor)
+        del tensor
     seeds = chart(obj, points)[1]
     info = span.describe(mesh)
+    if a.slope:
+        info["normal_refinement"] = change
     info.update(origin_zyx=low.tolist(), tiles_zyx=count.tolist(), marks_xyz=xyz.tolist(),
                 direct=a.direct, max_mark_error=float(residual(mesh, seeds, points).max()))
     block, ok = obj.cut(mesh, get)

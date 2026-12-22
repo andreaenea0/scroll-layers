@@ -65,24 +65,31 @@ def compare(args, name):
     root.mkdir(exist_ok=True, parents=True)
     model = None
     methods = {}
+    if args.slope:
+        from . import ink_slope
+        vol = ink_slope.pack(obj, lambda i: ink_slope.tensor(get(origins[i])))
     for k in (6, 3, 12):
         marks = q[ids[:k]]
         far = np.ones(len(q), bool)
         for mark in marks:
             far &= np.sum((q - mark)**2, axis=1) >= 64**2
-        for direct in (False, True):
-            key = ("direct" if direct else "depth") + str(k)
+        for method in (("slope",) if args.slope else ("depth", "direct")):
+            key = method + str(k)
             file = root / (key + ".json")
             if file.exists():
                 methods[key] = json.loads(file.read_text())
                 continue
             try:
-                mesh = tie.solve(obj, marks, direct=direct)
+                mesh = tie.solve(obj, marks, direct=(method == "direct"))
+                if args.slope:
+                    mesh, change = ink_slope.refine(obj, mesh, marks, vol)
             except ValueError as exc:
                 info = dict(failure=str(exc), quads=0, components=0)
                 d, p = np.full(len(q), np.inf), np.zeros(len(q))
             else:
                 info = span.describe(mesh)
+                if args.slope:
+                    info['normal_refinement'] = change
                 seeds = tie.chart(obj, marks)[1]
                 err = tie.residual(mesh, seeds, marks)
                 info["max_mark_error"] = float(err.max())
@@ -100,7 +107,8 @@ def compare(args, name):
             Path(f.name).replace(file)
             print(name, key, result["metrics"]["4"], flush=True)
     result = dict(panel=name, cells=len(q), ink=int(y.sum()), tiles=len(cases), methods=methods)
-    (root / "results.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
+    name = "slope-results.json" if args.slope else "results.json"
+    (root / name).write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
 
 def main():
@@ -113,6 +121,7 @@ def main():
     source.add_argument("--fetch", type=Path)
     source.add_argument("--offline", type=Path)
     p.add_argument("--export", action="store_true")
+    p.add_argument("--slope", action="store_true", help="Run the CT normal refinement only")
     p.add_argument("--only", choices=tuple(trial.PANEL), nargs="+")
     p.add_argument("--threads", type=int, default=2)
     args = p.parse_args()
