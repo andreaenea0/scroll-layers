@@ -73,3 +73,19 @@ python3 -m recto.winding.geodesic_1203 local.zarr PHerc1203/segments/raw
 - Use all 14 bands in both directions. Give the methods five marks on one plane at X 2560, 2944, 3328, 3712 and 4096. Estimate the bright side once from CT differences across the supplied points. Repeat with the earlier 25 marks. Keep transport and smoothing matched.
 - Primary comparison is the pooled **four-voxel hits at least 280 voxels from the guide** with five marks. Require strictly more hits for the aligned path than for the Carry seed. Separately compare the stronger published normal transport with 25 marks. Report both thresholds of guide count and all failures.
 - Use the [Carry test's distance and validity rules](carry_transfer.py), including outside points as misses when no usable segment is within tolerance. Check contacts on the sampled rows. The two directions are dependent and these data informed earlier methods. This test can detect failed transfer, with no claim of independent replication.
+
+## Transfer results
+
+**The [primary test](https://github.com/andreaenea0/scroll-layers/blob/d365b19633372e7fedbb2f71a756c5f4504b7e86/recto/winding/geodesic.md#transfer-test-on-pherc-1203) failed.** At least 280 voxels from the only guide, the aligned path recovered 7.25% within four voxels with five marks. The matched Carry seed reached 8.39%. Better tracing on the guide plane alone is insufficient on these deformed sheets.
+
+Method | Marks | Within 2 / 4 / 8 at least 280 away | Within 4 | Within 4 at least 40 away | Within 4 at least 388 away
+---|---:|---:|---:|---:|---:
+Aligned path | 5 | 13,400 / 27,083 / 55,699 | 7.25% | 14.91% | 6.92%
+Carry seed | 5 | 15,663 / 31,346 / 60,701 | 8.39% | 15.49% | 7.63%
+Aligned path | 25 | 13,167 / 26,624 / 57,396 | 7.12% | 14.84% | 5.31%
+Carry seed | 25 | 12,873 / 25,874 / 55,789 | 6.92% | 14.62% | 5.27%
+Earlier normal transport | 25 | 19,211 / 36,865 / 70,594 | 9.86% | 15.16% | 8.13%
+
+The three denominators are 373,722, 1,012,599 and 86,210. With five marks the aligned path wins 13 directions, loses 14 and ties one. With 25 marks it wins 15, loses nine and ties four. In all four matched runs, 20 of the 28 directions reached the XY margin. The maximum mark error was below 0.00004 voxel. No contacts or opposing grid elements were detected in these runs. The [earlier normal control](carry-results.md#transfer-across-14-bands-of-pherc-1203) had contacts in 27 directions. That run lacked the extra smoothing used here. All methods leave much of the target unrecovered.
+
+[New counts for every band, guide and method](geodesic-1203.json) · [Earlier controls](carry-1203.json). For each row, `all`, `far` and `end` correspond to minimum distances of 40, 280 and 388 voxels. Each lists eligible count and then hits at 2, 4 and 8 voxels.

@@ -76,7 +76,7 @@ Ink Cube's blank-partner error was 8.71% on PHerc. 841 and 36.00% on PHerc. 1447
 
 [Folio](recto/winding/folio.md) fits a TIFXYZ to the raw CT between two sparsely marked XY slices. On a [published strip of PHerc. 211](recto/winding/folio-211.md) it produced a continuous 2.17 cm² grid from 56 simulated marks, including extra marks at difficult bends. Correlation with the published Argus prediction rose from 0.476 for a loft to **0.902**. With only 10 marks per band on [PHerc. 1203](recto/winding/folio-1203.md), only 28.4% of test positions fell within four voxels.
 
-[Trace from one section](recto/winding/geodesic.md) by aligning the CT evidence from neighboring planes. On the same PHerc. 211 development strip with ten simulated marks, **82.06%** of reference positions at least 40 voxels away were recovered within four voxels, up from 64.53% with local evidence. The marks were selected with the known shape.
+[Trace from one section](recto/winding/geodesic.md) by aligning the CT evidence from neighboring planes. On the same PHerc. 211 development strip with ten simulated marks, **82.06%** of reference positions at least 40 voxels away were recovered within four voxels, up from 64.53% with local evidence. The marks were selected with the known shape. [Transfer to PHerc. 1203 failed](recto/winding/geodesic.md#transfer-results) with only 7.25% within four voxels at long range using five marks.
 
 With [only one marked slice](recto/winding/carry-results.md), the strongest one-guide result on that PHerc. 211 strip kept a Reader v4 correlation of 0.713 versus 0.714 with two slices. The long-distance transfer test failed. [Compare six surfaces using one fixed 3D ink field](recto/winding/folio-cube-results.md).
 
