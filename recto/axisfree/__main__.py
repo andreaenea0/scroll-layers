@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .constraints import write_relative
 from .field import Field
 from .flatten import flatten
 from .order import windings
@@ -23,6 +24,7 @@ def main():
     a.add_argument("--level", type=float, default=0.4, help="crest probability kept as sheet (default 0.4)")
     a.add_argument("--step", type=float, default=20.0, help="grid pitch in voxels (default 20)")
     a.add_argument("--smallest", type=float, default=0.01, help="skip sheets below this area in cm2 (default 0.01)")
+    a.add_argument("--trusted", type=float, default=0.95, help="least trust of a relative winding (default 0.95)")
     a.add_argument("--workers", type=int, default=1, help="slabs solved at once; each needs about 2 GB")
     a = a.parse_args()
     if a.out.exists():
@@ -70,6 +72,8 @@ def main():
     total = sum(r["area_cm2"] for r in rows)
     result = {"tiles": [Path(t).name for t in a.tiles], "level": a.level, "area_cm2": total, "sheets": rows}
     (a.out / "sheets.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+    chains, points = write_relative(a.out / "relative_windings.json", sheets, winding, field, a.trusted)
+    print(f"{chains} chains of relative windings, {points} points")
     print(f"{len(rows)} surfaces, {total:.1f} cm2, {time.time() - start:.0f} s")
 
 

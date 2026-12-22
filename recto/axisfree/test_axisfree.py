@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+from recto.axisfree.constraints import chains, steps, write_relative
 from recto.axisfree.field import Field
 from recto.axisfree.flatten import clean, flatten, unroll
 from recto.axisfree.graph import turning
@@ -46,7 +47,13 @@ class AxisFree(unittest.TestCase):
         """Six windings over two slabs come out as one sheet with the right turns, area and flat metric."""
         pitch, shape = 14, (384, 230, 230)
         with tempfile.TemporaryDirectory() as folder:
-            sheets = run(Field([tile(folder, roll(shape, pitch))]))
+            field = Field([tile(folder, roll(shape, pitch))])
+            sheets = run(field)
+            number, share = windings(sheets)
+            path = Path(folder) / "relative_windings.json"
+            count, points = write_relative(path, sheets, number, field, trusted=0.8)
+            saved = json.loads(path.read_text())["collections"]
+            outward, trust = steps(sheets, number, field)
         p = sheets.patches
         main = sheets.label == 0
         self.assertGreater(p.size[main].sum() / p.size.sum(), 0.95)
@@ -59,12 +66,22 @@ class AxisFree(unittest.TestCase):
         self.assertGreater(np.quantile(inward, 0.01), 0.8)
         grid, _, facts = flatten(sheets, 0)
         self.assertLess(facts["median_stretch"], 0.02)
-        number, share = windings(sheets)
         true = np.round(np.hypot(y, x) / pitch - np.arctan2(y, x) % (2 * np.pi) / (2 * np.pi))
         offset = number[main] + true  # the recto side looks to the centre and to -x where the angle is 0
         self.assertGreater((offset == np.median(offset)).mean(), 0.95)
         self.assertGreater(share[0], 0.95)
         self.assertAlmostEqual(area(grid) / p.size[main].sum(), 1, delta=0.15)
+        self.assertGreater(trust[outward >= 0].min(), 0)
+        outward[trust < 0.8] = -1
+        found = chains(sheets, outward)
+        self.assertGreater(len(found), 10)
+        radius = np.hypot(p.point[:, 1] - 500 - shape[1] / 2, p.point[:, 2] - 700 - shape[2] / 2)
+        for chain in found:  # every step goes one pitch away from the centre
+            np.testing.assert_allclose(np.diff(radius[chain]), pitch, atol=3)
+        self.assertEqual((len(saved), sum(len(c["points"]) for c in saved.values())), (count, points))
+        first = [saved["1"]["points"][str(i + 1)] for i in range(len(found[0]))]
+        self.assertEqual([q["wind_a"] for q in first], list(range(len(first))))
+        np.testing.assert_allclose(first[0]["p"][::-1], p.point[found[0][0]], atol=0.01)
 
     def test_touching_sheets_stay_apart(self):
         """Four flat sheets, two of them pressed together to four voxels in the middle."""
