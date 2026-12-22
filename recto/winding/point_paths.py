@@ -24,7 +24,8 @@ def both(ref, raw, seed, controls):
     joint = ref.grow(features, 16, 72, 32, "joint")
     cols, rows = np.meshgrid(x, z)
     xyz = np.stack((rows, joint, cols), axis=-1)[..., np.argsort(axes)]
-    pair = np.stack((xyz, full[:, ::2]), axis=2) + (seed - 72)
+    # Match the original operation order even for tiny subvoxel coordinates.
+    pair = np.stack((xyz, full[:, ::2]), axis=2) - 72 + seed
     # Independent parity check for every Joint row used in the original benchmark.
     old = pair[abs(z - 72) >= 16, :, 0].reshape(-1, 3)
     if not np.array_equal(old, controls[:, 2]):

@@ -1,0 +1,268 @@
+{
+  "first": {
+    "n": 11778,
+    "crops": 28,
+    "methods": [
+      "joint",
+      "point_patch"
+    ],
+    "results": {
+      "6": {
+        "passing": {
+          "counts": [
+            4054,
+            5766
+          ],
+          "wins": 21,
+          "ties": 0,
+          "losses": 7,
+          "equal_crop_difference": 0.14019537417894062
+        },
+        "connected": {
+          "counts": [
+            3567,
+            5574
+          ],
+          "wins": 20,
+          "ties": 2,
+          "losses": 6,
+          "equal_crop_difference": 0.1643905998874189
+        },
+        "largest": {
+          "counts": [
+            3788,
+            5590
+          ],
+          "wins": 21,
+          "ties": 0,
+          "losses": 7,
+          "equal_crop_difference": 0.14528052964309765
+        },
+        "touches": {
+          "counts": [
+            27,
+            27
+          ],
+          "wins": 1,
+          "ties": 26,
+          "losses": 1
+        }
+      },
+      "26": {
+        "passing": {
+          "counts": [
+            4054,
+            5766
+          ],
+          "wins": 21,
+          "ties": 0,
+          "losses": 7,
+          "equal_crop_difference": 0.14019537417894062
+        },
+        "connected": {
+          "counts": [
+            3567,
+            5574
+          ],
+          "wins": 20,
+          "ties": 2,
+          "losses": 6,
+          "equal_crop_difference": 0.1643905998874189
+        },
+        "largest": {
+          "counts": [
+            3788,
+            5590
+          ],
+          "wins": 21,
+          "ties": 0,
+          "losses": 7,
+          "equal_crop_difference": 0.14528052964309765
+        },
+        "touches": {
+          "counts": [
+            27,
+            27
+          ],
+          "wins": 1,
+          "ties": 26,
+          "losses": 1
+        }
+      },
+      "all": {
+        "passing": {
+          "counts": [
+            4385,
+            5847
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 8,
+          "equal_crop_difference": 0.11000353249162317
+        },
+        "connected": {
+          "counts": [
+            3567,
+            5574
+          ],
+          "wins": 20,
+          "ties": 2,
+          "losses": 6,
+          "equal_crop_difference": 0.1643905998874189
+        },
+        "largest": {
+          "counts": [
+            3919,
+            5590
+          ],
+          "wins": 20,
+          "ties": 0,
+          "losses": 8,
+          "equal_crop_difference": 0.12742247458858555
+        },
+        "touches": {
+          "counts": [
+            27,
+            27
+          ],
+          "wins": 1,
+          "ties": 26,
+          "losses": 1
+        }
+      }
+    }
+  },
+  "second": {
+    "n": 13697,
+    "crops": 27,
+    "methods": [
+      "joint",
+      "point_patch"
+    ],
+    "results": {
+      "6": {
+        "passing": {
+          "counts": [
+            4500,
+            6773
+          ],
+          "wins": 22,
+          "ties": 0,
+          "losses": 5,
+          "equal_crop_difference": 0.17935773598290922
+        },
+        "connected": {
+          "counts": [
+            3897,
+            6546
+          ],
+          "wins": 21,
+          "ties": 1,
+          "losses": 5,
+          "equal_crop_difference": 0.2106218045026551
+        },
+        "largest": {
+          "counts": [
+            4211,
+            6598
+          ],
+          "wins": 21,
+          "ties": 1,
+          "losses": 5,
+          "equal_crop_difference": 0.1856344731834321
+        },
+        "touches": {
+          "counts": [
+            26,
+            27
+          ],
+          "wins": 1,
+          "ties": 26,
+          "losses": 0
+        }
+      },
+      "26": {
+        "passing": {
+          "counts": [
+            4500,
+            6773
+          ],
+          "wins": 22,
+          "ties": 0,
+          "losses": 5,
+          "equal_crop_difference": 0.17935773598290922
+        },
+        "connected": {
+          "counts": [
+            3897,
+            6546
+          ],
+          "wins": 21,
+          "ties": 1,
+          "losses": 5,
+          "equal_crop_difference": 0.2106218045026551
+        },
+        "largest": {
+          "counts": [
+            4211,
+            6598
+          ],
+          "wins": 21,
+          "ties": 1,
+          "losses": 5,
+          "equal_crop_difference": 0.1856344731834321
+        },
+        "touches": {
+          "counts": [
+            26,
+            27
+          ],
+          "wins": 1,
+          "ties": 26,
+          "losses": 0
+        }
+      },
+      "all": {
+        "passing": {
+          "counts": [
+            4942,
+            7057
+          ],
+          "wins": 21,
+          "ties": 0,
+          "losses": 6,
+          "equal_crop_difference": 0.17059142459656526
+        },
+        "connected": {
+          "counts": [
+            3897,
+            6546
+          ],
+          "wins": 21,
+          "ties": 1,
+          "losses": 5,
+          "equal_crop_difference": 0.2106218045026551
+        },
+        "largest": {
+          "counts": [
+            4318,
+            6636
+          ],
+          "wins": 22,
+          "ties": 0,
+          "losses": 5,
+          "equal_crop_difference": 0.1822201804597872
+        },
+        "touches": {
+          "counts": [
+            26,
+            27
+          ],
+          "wins": 1,
+          "ties": 26,
+          "losses": 0
+        }
+      }
+    }
+  }
+}

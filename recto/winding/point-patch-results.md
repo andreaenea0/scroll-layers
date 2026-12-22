@@ -2,7 +2,7 @@
 
 **7,057 of 13,697 cells (51.52%)** passed the second-group test with Point Patch. Zeel Patel’s [One Point](https://github.com/Kapersky1337/one-point/tree/ba6eef2164b5d771637525a1cb017091282730b9) joint method passed **4,942 (36.08%)**, and our [shared-context Ink Trace](one-point-results.md) passed **4,964 (36.24%)**. Point Patch gained 2,115 cells over joint and 2,093 over Ink Trace. It beat joint on 21 of the 27 eligible crops and lost on six. The mean paired difference in rates, giving every crop equal weight, was +17.06 percentage points.
 
-[Use Point Patch](point-patch.md#use-it) · [Test fixed before scoring the second group](https://github.com/andreaenea0/scroll-layers/blob/340d01106eb1c93598921a3672a25d8aea846d38/recto/winding/point-patch.md#fixed-second-group-test) · [Evaluate](one_point_eval.py) · [All aggregate counts](point-patch-results.json)
+[Do those cells connect back to the mark?](point-paths.md#results) · [Use Point Patch](point-patch.md#use-it) · [Test fixed before scoring the second group](https://github.com/andreaenea0/scroll-layers/blob/340d01106eb1c93598921a3672a25d8aea846d38/recto/winding/point-patch.md#fixed-second-group-test) · [Evaluate](one_point_eval.py) · [All aggregate counts](point-patch-results.json)
 
 ### What passes
 
