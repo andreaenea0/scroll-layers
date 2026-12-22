@@ -1,5 +1,7 @@
 # Which responses should a reader inspect first?
 
+[Results on ten additional regions](ink-surround-results.md) · [Per-region numbers](ink-surround.json)
+
 Use three aligned, adjacent depth-window predictions on **one surface**. The first map ranks pixels for inspection. The second keeps the uncertain pixels separate. Both use the same three network passes as the ordinary maximum.
 
 ```sh
