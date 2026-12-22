@@ -1,0 +1,1108 @@
+[
+  {
+    "z0": 10016,
+    "raw_sha256": "4d0b625e1fac51e9f30bd0ab4308144dc1fe6d0e9ab42a97ad633d0ebaa7074a",
+    "m7_sha256": "4e3033936ce99c31df20477c563181400f5171d2f9112d7ddb0dae624e1135e2",
+    "reference_available": 77372,
+    "reference_total": 77469,
+    "cases": [
+      {
+        "name": "nominal",
+        "rows": [
+          24,
+          24
+        ],
+        "axis": {
+          "n": 47369,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "status": "flagged",
+          "flags": {
+            "contact_pairs": 5756,
+            "order_warnings": 70,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 2
+          },
+          "side": -1,
+          "pitch": 23.272727272727273,
+          "strength": 0.3535586893558502,
+          "max_mark_error": 0,
+          "area_voxels2": 1478807.7248516083,
+          "shape": [
+            49,
+            1706
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              1857,
+              3580,
+              7297
+            ],
+            "mae": 53.22855182862103,
+            "p95": 124.43912729240071
+          },
+          "away": {
+            "n": 47369,
+            "hits": [
+              1317,
+              2384,
+              4583
+            ],
+            "mae": 53.17964942830669,
+            "p95": 137.45582261955147
+          },
+          "seconds": 8.74083377900024
+        },
+        "pilot": {
+          "n": 47369,
+          "hits": [
+            15094,
+            18083,
+            21564
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.5129684805870056,
+          "max_mark_error": 0,
+          "area_voxels2": 1469188.5851182938,
+          "shape": [
+            49,
+            1203
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              26171,
+              31020,
+              36739
+            ],
+            "mae": 14.6374870171372,
+            "p95": 58.86487100072858
+          },
+          "away": {
+            "n": 47369,
+            "hits": [
+              15094,
+              18083,
+              21564
+            ],
+            "mae": 15.824298718720975,
+            "p95": 63.42376773592803
+          },
+          "seconds": 5.1411368779999975
+        },
+        "joint": {
+          "n": 47369,
+          "hits": [
+            21162,
+            24124,
+            27051
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6486838459968567,
+          "max_mark_error": 0,
+          "area_voxels2": 1447489.6273117065,
+          "shape": [
+            49,
+            1203
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              36777,
+              41618,
+              45909
+            ],
+            "mae": 13.40369983092438,
+            "p95": 59.86290133786901
+          },
+          "away": {
+            "n": 47369,
+            "hits": [
+              21162,
+              24124,
+              27051
+            ],
+            "mae": 14.56443952737923,
+            "p95": 63.427817561691604
+          },
+          "seconds": 5.652182869999706
+        }
+      },
+      {
+        "name": "low_to_high",
+        "rows": [
+          0,
+          48
+        ],
+        "axis": {
+          "n": 45813,
+          "hits": [
+            486,
+            1311,
+            2571
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": 23.272727272727273,
+          "strength": 0.3489125072956085,
+          "max_mark_error": 0,
+          "area_voxels2": 1583716.761964798,
+          "shape": [
+            49,
+            1803
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              1056,
+              2513,
+              4758
+            ],
+            "mae": 49.80131938941789,
+            "p95": 107.42381418316346
+          },
+          "away": {
+            "n": 45813,
+            "hits": [
+              486,
+              1311,
+              2571
+            ],
+            "mae": 50.54050593669995,
+            "p95": 104.91976115965328
+          },
+          "seconds": 8.448035381999944
+        },
+        "pilot": {
+          "n": 45813,
+          "hits": [
+            13199,
+            15627,
+            18998
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.4472424387931824,
+          "max_mark_error": 0,
+          "area_voxels2": 1520388.052901268,
+          "shape": [
+            49,
+            1248
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              21137,
+              25519,
+              31327
+            ],
+            "mae": 16.656774243632697,
+            "p95": 57.89125891254985
+          },
+          "away": {
+            "n": 45813,
+            "hits": [
+              13199,
+              15627,
+              18998
+            ],
+            "mae": 15.747682812609542,
+            "p95": 52.92229780124962
+          },
+          "seconds": 5.258505356999649
+        },
+        "joint": {
+          "n": 45813,
+          "hits": [
+            23090,
+            25316,
+            26904
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6537350416183472,
+          "max_mark_error": 0,
+          "area_voxels2": 1505553.0583810806,
+          "shape": [
+            49,
+            1248
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              36574,
+              40985,
+              44379
+            ],
+            "mae": 14.569521990961224,
+            "p95": 57.84472458222789
+          },
+          "away": {
+            "n": 45813,
+            "hits": [
+              23090,
+              25316,
+              26904
+            ],
+            "mae": 13.60347764415604,
+            "p95": 53.938924883917764
+          },
+          "seconds": 5.7906692500000645
+        }
+      },
+      {
+        "name": "high_to_low",
+        "rows": [
+          48,
+          0
+        ],
+        "axis": {
+          "n": 45813,
+          "hits": [
+            1531,
+            2920,
+            4449
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": 23.272727272727273,
+          "strength": 0.35776782035827637,
+          "max_mark_error": 0,
+          "area_voxels2": 1556260.4465785027,
+          "shape": [
+            49,
+            1753
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              2304,
+              4439,
+              7243
+            ],
+            "mae": 50.67231710869893,
+            "p95": 103.83486297353903
+          },
+          "away": {
+            "n": 45813,
+            "hits": [
+              1531,
+              2920,
+              4449
+            ],
+            "mae": 50.697080892326454,
+            "p95": 99.30735428163966
+          },
+          "seconds": 10.367719082999884
+        },
+        "pilot": {
+          "n": 45813,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "status": "flagged",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 7
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.447960764169693,
+          "max_mark_error": 0,
+          "area_voxels2": 1358242.4100542068,
+          "shape": [
+            49,
+            1172
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              16548,
+              20486,
+              25290
+            ],
+            "mae": 26.016240904424826,
+            "p95": 111.56423927667339
+          },
+          "away": {
+            "n": 45813,
+            "hits": [
+              9981,
+              12295,
+              15206
+            ],
+            "mae": 25.597758502708537,
+            "p95": 110.09076576402174
+          },
+          "seconds": 5.1326253299998825
+        },
+        "joint": {
+          "n": 45813,
+          "hits": [
+            14096,
+            15784,
+            16826
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6643232107162476,
+          "max_mark_error": 0,
+          "area_voxels2": 1358168.1391220093,
+          "shape": [
+            49,
+            1172
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              23169,
+              26340,
+              28703
+            ],
+            "mae": 25.656317766516324,
+            "p95": 106.4385824389628
+          },
+          "away": {
+            "n": 45813,
+            "hits": [
+              14096,
+              15784,
+              16826
+            ],
+            "mae": 25.38802641425032,
+            "p95": 105.30803463140296
+          },
+          "seconds": 5.647755902999961
+        }
+      },
+      {
+        "name": "interior",
+        "rows": [
+          12,
+          36
+        ],
+        "axis": {
+          "n": 17355,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "status": "flagged",
+          "flags": {
+            "contact_pairs": 350,
+            "order_warnings": 23,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 3
+          },
+          "side": -1,
+          "pitch": 23.272727272727273,
+          "strength": 0.34498894214630127,
+          "max_mark_error": 0,
+          "area_voxels2": 1570418.8769869804,
+          "shape": [
+            49,
+            1784
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              1736,
+              3267,
+              6454
+            ],
+            "mae": 53.430872383881564,
+            "p95": 115.39477497405697
+          },
+          "away": {
+            "n": 17355,
+            "hits": [
+              295,
+              715,
+              1437
+            ],
+            "mae": 53.521935756845025,
+            "p95": 114.07955262005095
+          },
+          "seconds": 8.966228834000049
+        },
+        "pilot": {
+          "n": 17355,
+          "hits": [
+            5112,
+            6130,
+            7707
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.5406007170677185,
+          "max_mark_error": 0,
+          "area_voxels2": 1497466.3929958344,
+          "shape": [
+            49,
+            1231
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              25755,
+              30188,
+              35310
+            ],
+            "mae": 15.712854579527763,
+            "p95": 57.95258727802679
+          },
+          "away": {
+            "n": 17355,
+            "hits": [
+              5112,
+              6130,
+              7707
+            ],
+            "mae": 16.209703681595055,
+            "p95": 59.13342245673225
+          },
+          "seconds": 5.224112268000226
+        },
+        "joint": {
+          "n": 17355,
+          "hits": [
+            7525,
+            8634,
+            9618
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6506624221801758,
+          "max_mark_error": 0,
+          "area_voxels2": 1478854.4580259323,
+          "shape": [
+            49,
+            1231
+          ],
+          "all": {
+            "n": 77372,
+            "hits": [
+              36368,
+              40662,
+              44114
+            ],
+            "mae": 14.610756156558597,
+            "p95": 58.96942928462236
+          },
+          "away": {
+            "n": 17355,
+            "hits": [
+              7525,
+              8634,
+              9618
+            ],
+            "mae": 15.184541254769682,
+            "p95": 59.92067709794213
+          },
+          "seconds": 5.837804771000265
+        }
+      }
+    ],
+    "summary": {
+      "axis": {
+        "cases": 4,
+        "eligible": 156350,
+        "hits": [
+          2017,
+          4231,
+          7020
+        ],
+        "rate_4": 0.02706108090821874,
+        "failed": 0,
+        "flagged": 2,
+        "at_70": 0,
+        "at_80": 0
+      },
+      "pilot": {
+        "cases": 4,
+        "eligible": 156350,
+        "hits": [
+          33405,
+          39840,
+          48269
+        ],
+        "rate_4": 0.25481291973137193,
+        "failed": 0,
+        "flagged": 1,
+        "at_70": 0,
+        "at_80": 0
+      },
+      "joint": {
+        "cases": 4,
+        "eligible": 156350,
+        "hits": [
+          65873,
+          73858,
+          80399
+        ],
+        "rate_4": 0.4723888711224816,
+        "failed": 0,
+        "flagged": 0,
+        "at_70": 0,
+        "at_80": 0
+      }
+    }
+  },
+  {
+    "z0": 10528,
+    "raw_sha256": "341eeb081c0a41e4a1d287dfbaf55fc3a8a642bc173593a4fd8413bd53605237",
+    "m7_sha256": "3bba93325b90f18c3dfb84549d0a09331c5e7984e5627d60fde15c346661a71b",
+    "reference_available": 77334,
+    "reference_total": 77469,
+    "cases": [
+      {
+        "name": "nominal",
+        "rows": [
+          24,
+          24
+        ],
+        "axis": {
+          "n": 47295,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "status": "failed",
+          "failure": "Trace reaches the box margin",
+          "seconds": 6.069744446000186
+        },
+        "pilot": {
+          "n": 47295,
+          "hits": [
+            16364,
+            18598,
+            20458
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.7195641994476318,
+          "max_mark_error": 0,
+          "area_voxels2": 1499413.301185608,
+          "shape": [
+            49,
+            1261
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              28664,
+              31761,
+              34501
+            ],
+            "mae": 15.53270860518962,
+            "p95": 51.24429705552214
+          },
+          "away": {
+            "n": 47295,
+            "hits": [
+              16364,
+              18598,
+              20458
+            ],
+            "mae": 16.556238671098956,
+            "p95": 55.43523243651318
+          },
+          "seconds": 5.386082327000167
+        },
+        "joint": {
+          "n": 47295,
+          "hits": [
+            17323,
+            19874,
+            21932
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.7257891297340393,
+          "max_mark_error": 0,
+          "area_voxels2": 1504084.2051839828,
+          "shape": [
+            49,
+            1261
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              30293,
+              33830,
+              37065
+            ],
+            "mae": 14.14870395469871,
+            "p95": 46.75613916186677
+          },
+          "away": {
+            "n": 47295,
+            "hits": [
+              17323,
+              19874,
+              21932
+            ],
+            "mae": 15.072765306005097,
+            "p95": 50.39549393950887
+          },
+          "seconds": 5.967304248999881
+        }
+      },
+      {
+        "name": "low_to_high",
+        "rows": [
+          0,
+          48
+        ],
+        "axis": {
+          "n": 45849,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "status": "failed",
+          "failure": "Trace reaches the box margin",
+          "seconds": 6.245859503999782
+        },
+        "pilot": {
+          "n": 45849,
+          "hits": [
+            18033,
+            19599,
+            20992
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6248338222503662,
+          "max_mark_error": 0,
+          "area_voxels2": 1527386.7889595032,
+          "shape": [
+            49,
+            1278
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              28676,
+              31834,
+              34474
+            ],
+            "mae": 18.4534346493678,
+            "p95": 61.25347184813567
+          },
+          "away": {
+            "n": 45849,
+            "hits": [
+              18033,
+              19599,
+              20992
+            ],
+            "mae": 17.711078991262053,
+            "p95": 59.335648513407335
+          },
+          "seconds": 5.422376416000134
+        },
+        "joint": {
+          "n": 45849,
+          "hits": [
+            20562,
+            22350,
+            24118
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6608142852783203,
+          "max_mark_error": 0,
+          "area_voxels2": 1522207.2770843506,
+          "shape": [
+            49,
+            1278
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              32840,
+              36384,
+              39549
+            ],
+            "mae": 16.502450605648253,
+            "p95": 58.45159613955743
+          },
+          "away": {
+            "n": 45849,
+            "hits": [
+              20562,
+              22350,
+              24118
+            ],
+            "mae": 15.731637468345758,
+            "p95": 55.192771187581776
+          },
+          "seconds": 6.066991967999911
+        }
+      },
+      {
+        "name": "high_to_low",
+        "rows": [
+          48,
+          0
+        ],
+        "axis": {
+          "n": 45849,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "status": "failed",
+          "failure": "Trace reaches the box margin",
+          "seconds": 5.34900592699978
+        },
+        "pilot": {
+          "n": 45849,
+          "hits": [
+            1,
+            2,
+            6
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.7120388150215149,
+          "max_mark_error": 0,
+          "area_voxels2": 1395485.017619133,
+          "shape": [
+            49,
+            1219
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              36,
+              80,
+              238
+            ],
+            "mae": 34.88579683647214,
+            "p95": 75.001745911924
+          },
+          "away": {
+            "n": 45849,
+            "hits": [
+              1,
+              2,
+              6
+            ],
+            "mae": 34.4144437517542,
+            "p95": 70.53612515824668
+          },
+          "seconds": 5.185397390999697
+        },
+        "joint": {
+          "n": 45849,
+          "hits": [
+            1,
+            2,
+            16
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6870899200439453,
+          "max_mark_error": 0,
+          "area_voxels2": 1406570.2806138992,
+          "shape": [
+            49,
+            1219
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              39,
+              134,
+              399
+            ],
+            "mae": 32.46393688040423,
+            "p95": 71.59301216133447
+          },
+          "away": {
+            "n": 45849,
+            "hits": [
+              1,
+              2,
+              16
+            ],
+            "mae": 32.00211171590642,
+            "p95": 66.72122085864838
+          },
+          "seconds": 6.030417524999848
+        }
+      },
+      {
+        "name": "interior",
+        "rows": [
+          12,
+          36
+        ],
+        "axis": {
+          "n": 17337,
+          "hits": [
+            0,
+            0,
+            0
+          ],
+          "status": "failed",
+          "failure": "Trace reaches the box margin",
+          "seconds": 6.194420596999862
+        },
+        "pilot": {
+          "n": 17337,
+          "hits": [
+            6274,
+            7075,
+            7677
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6255104541778564,
+          "max_mark_error": 0,
+          "area_voxels2": 1519488.8148069382,
+          "shape": [
+            49,
+            1272
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              28706,
+              31853,
+              34511
+            ],
+            "mae": 18.427265895809025,
+            "p95": 61.25264748863167
+          },
+          "away": {
+            "n": 17337,
+            "hits": [
+              6274,
+              7075,
+              7677
+            ],
+            "mae": 18.83393481095841,
+            "p95": 61.50045674200023
+          },
+          "seconds": 5.388396657999692
+        },
+        "joint": {
+          "n": 17337,
+          "hits": [
+            7254,
+            8206,
+            8877
+          ],
+          "status": "ok",
+          "flags": {
+            "contact_pairs": 0,
+            "order_warnings": 0,
+            "opposing_triangles": 0,
+            "opposing_neighbors": 0
+          },
+          "side": 1,
+          "pitch": -23.272727272727273,
+          "strength": 0.6541851758956909,
+          "max_mark_error": 0,
+          "area_voxels2": 1515409.9299135208,
+          "shape": [
+            49,
+            1272
+          ],
+          "all": {
+            "n": 77334,
+            "hits": [
+              33116,
+              36712,
+              39829
+            ],
+            "mae": 16.721585521317323,
+            "p95": 59.49488046672533
+          },
+          "away": {
+            "n": 17337,
+            "hits": [
+              7254,
+              8206,
+              8877
+            ],
+            "mae": 17.162680287045756,
+            "p95": 60.09693810093897
+          },
+          "seconds": 6.154032093999831
+        }
+      }
+    ],
+    "summary": {
+      "axis": {
+        "cases": 4,
+        "eligible": 156330,
+        "hits": [
+          0,
+          0,
+          0
+        ],
+        "rate_4": 0,
+        "failed": 4,
+        "flagged": 0,
+        "at_70": 0,
+        "at_80": 0
+      },
+      "pilot": {
+        "cases": 4,
+        "eligible": 156330,
+        "hits": [
+          40672,
+          45274,
+          49133
+        ],
+        "rate_4": 0.28960532207509754,
+        "failed": 0,
+        "flagged": 0,
+        "at_70": 0,
+        "at_80": 0
+      },
+      "joint": {
+        "cases": 4,
+        "eligible": 156330,
+        "hits": [
+          45140,
+          50432,
+          54943
+        ],
+        "rate_4": 0.32259962898995714,
+        "failed": 0,
+        "flagged": 0,
+        "at_70": 0,
+        "at_80": 0
+      }
+    }
+  }
+]

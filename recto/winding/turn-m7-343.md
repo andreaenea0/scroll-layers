@@ -2,6 +2,8 @@
 
 [The first PHerc. 343 test](turn-axis-343.md) failed on this joined winding. The CT-only solver jumped sheets. This follow-up adds the public M7 volume, mixes local surface tangents with CT directions and fits the target and neighboring turns together on an ordered graph. We want to know whether those extra constraints help on either side of the failure.
 
+[Results for all eight cases](turn-m7-343-results.md) · The accuracy target was missed.
+
 ## Fit
 
 Use a clockwise, outward winding with one full revolution plus the residual angle between two known marks. The [solver](turn_m7.py) estimates its center from CT. Six dynamic programming paths give a median pilot with a spacing correction. M7 evidence from 17 planes is aligned by motion estimated from CT. An [ordered cut](turn_joint.py) then fits the pilot and both continuations with a minimum gap. The solution is transported up and down in Z, attracted to local M7 ridges and constrained at the marks. An ordering constraint in the central section cannot certify sheet identity elsewhere.
