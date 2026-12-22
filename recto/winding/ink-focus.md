@@ -34,6 +34,15 @@ python3 -m recto.winding.ink_focus "$url" search --cache cache --fetch \
 
 This returns a 3D score overlay, review points and up to three [Ink Hunt](ink-hunt.md) proposals. It downloads 38 pinned Villa files and about 273 MB of Argus v3 weights once if missing. Use `--fp32` on older CPUs. Check the [reader and model terms](../../DATA_SOURCES.md#ink-from-raw-ct-crops) first.
 
+**Try a different reader or choose the reading direction.** In the search command, `--reader-v3` selects Domenico Russo’s [pinned Reader V3](ink-depth-v3.md) checkpoint (about 138 MB). `--face` applies the [per-sheet direction rule](ink-face.md) with either checkpoint. The output folder records the detector and direction. The default stays Argus v3 with equal weights. Use a new folder for each run.
+
+```sh
+python3 -m recto.winding.ink_focus "$url" search-v3 --cache cache --fetch \
+    --xyz '3584, 4160, 14336' --reader-v3 --face --threads 1 --max-mib 24
+```
+
+With a warm cache this took **179.5 s** on one CPU reader thread. It made 156 reader calls, selected 12 review points, and exported three proposals with 20,847, 19,896 and 15,252 vertices in rank order. The Linux VC3D build below imported and re-exported all **55,995** positions unchanged. On reopening, the largest Focus coordinate difference was 0.00049 voxel. The same 841 crop SHA-256 starts with `7616da5964dd`. This was a file and coordinate test. The [three-panel test](ink-face-panels.md) measures ink scores separately. No proposal is guaranteed to follow the intended face across a contact. Inspect its XY intersections first.
+
 **When you have several marks on one face**, export one VC3D point collection. The code keeps subvoxel positions, checks the declared scan and scale, and fits a single [guided sheet](ink-tie.md). The optional [slope correction](ink-slope-results.md) can move the grid substantially between marks. Inspect it there. Use `--plan` first as distant marks can require many tiles.
 
 ```sh

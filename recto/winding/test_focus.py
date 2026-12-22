@@ -42,6 +42,23 @@ class TestFocus(unittest.TestCase):
         with self.assertRaises(ValueError):
             f.crop([600, 700, 800], [12, 14, 599], True)
 
+    def test_reader(self):
+        from types import SimpleNamespace
+        def plan(**kw):
+            opts = dict(xyz="256,256,256", collection=None, on_sheet=False, aligned=False,
+                        slope=False, point_scale=None, level=None, fp32=False, reader_v3=False,
+                        face=False)
+            scan = SimpleNamespace(shape=(512,)*3, compressed=False, _path=lambda i: Path("."))
+            return f.plan(scan, SimpleNamespace(**(opts | kw)), "20250821151531", None)[0]
+        self.assertEqual(plan()["detector"], "argus-v3")
+        self.assertEqual(plan()["direction"], "both")
+        self.assertEqual(plan(reader_v3=True)["detector"], "reader-v3")
+        self.assertEqual(plan(reader_v3=True, face=True)["direction"], "face")
+        with self.assertRaises(ValueError):
+            plan(on_sheet=True, face=True)
+        with self.assertRaises(ValueError):
+            plan(on_sheet=True, reader_v3=True)
+
     def test_marked(self):
         with TemporaryDirectory() as td:
             out = Path(td)/"trace"

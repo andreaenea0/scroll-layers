@@ -102,8 +102,11 @@ def plan(scan, args, uid, declared):
             size = np.full(3, 256)
         spec = dict(mode="mark" if args.on_sheet else "focus", focus_xyz=pt.tolist(),
                     working_level=level, tiles=1)
-    if args.fp32 and spec["mode"] != "focus":
-        raise ValueError("--fp32 is only for the automatic ink search")
+    if spec["mode"] == "focus":
+        spec.update(detector="reader-v3" if args.reader_v3 else "argus-v3",
+                    direction="face" if args.face else "both")
+    elif args.fp32 or args.reader_v3 or args.face:
+        raise ValueError("--fp32, --reader-v3 and --face apply only to the automatic ink search")
     needed = keys(start, size)
     missing = sum(not scan._path(k).is_file() for k in needed)
     spec.update(volume=uid, shape_zyx=shape.tolist(), origin_zyx=start.tolist(),
@@ -166,10 +169,14 @@ def predict(cache, output, scan, spec, args):
         raise ValueError("Missing Villa reader sources. Use --fetch to fill the cache.")
     ink_setup.install(tree)
     sys.path.insert(0, str(tree.resolve()))
-    from .ink_argus import reader
+    if args.reader_v3:
+        from .ink_reader_v3 import reader
+    else:
+        from .ink_argus import reader
 
-    net = reader(cache / "argus-v3.pth", fetch=args.fetch, threads=args.threads, fp32=args.fp32)
-    field = InkCube(raw, None, net)
+    net = reader(cache / (spec["detector"] + ".pth"), fetch=args.fetch,
+                 threads=args.threads, fp32=args.fp32)
+    field = InkCube(raw, None, net, face=args.face)
     votes, levels = ink_hunt.sample(field)
     proposals = ink_hunt.propose(field.leaves, votes, levels, limit=3)
     report = ink_hunt.write(output / "surfaces", proposals, start, spec["volume"], raw)
@@ -247,7 +254,9 @@ def main(argv=None):
     choice.add_argument("--xyz", help="Focus as one quoted string, e.g. '3584, 4160, 14336'")
     choice.add_argument("--collection", type=Path, help="VC3D marks on one face")
     p.add_argument("--on-sheet", action="store_true", help="Single mark on a face, no ink search")
-    p.add_argument("--fp32", action="store_true", help="Use float32 for Argus on older CPUs")
+    p.add_argument("--fp32", action="store_true", help="Use float32 on older CPUs")
+    p.add_argument("--reader-v3", action="store_true", help="Select Reader V3 in place of Argus")
+    p.add_argument("--face", action="store_true", help="Experimental automatic direction selection")
     p.add_argument("--level", type=int, help="Working level of the Focus, default L=0")
     p.add_argument("--aligned", action="store_true", help="Snap crop to eight blocks")
     p.add_argument("--point-scale", type=float, help="Stored units per native voxel")
