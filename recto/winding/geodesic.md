@@ -4,6 +4,8 @@
 
 [Method](geodesic.py) · [PHerc. 211 replay](geodesic_211.py) · [Measurements](geodesic-211.json) · [Next test](#transfer-test-on-pherc-1203) · [Original one-slice method](carry.md)
 
+[Two-mark winding experiment](turn.md). On this strip a turn count and pitch constraint can substitute for several marks. Changing the marked slice can break the trace.
+
 ## Local use
 
 Follow the [setup for PHerc. 211](folio-211.md#reproduce) for dependencies, data terms, attribution and optional reader weights. The test uses public 9.362 µm CT, volume 20250821151803, segment 20261028201525-crop1711-lines123-v9. Start at the repository root. Omit the weight option to skip rendering.

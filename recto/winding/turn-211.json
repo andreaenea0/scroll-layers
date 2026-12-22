@@ -1,0 +1,585 @@
+{
+  "results": [
+    {
+      "method": "free",
+      "grid": {
+        "shape": [
+          105,
+          1415
+        ],
+        "area_voxels2": 2381909.091896057,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 7.773011207580566
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          44299,
+          58845,
+          64562
+        ],
+        "mae": 20.24671581546538,
+        "p95": 52.32668995265162
+      },
+      "far": {
+        "n": 122778,
+        "hits": [
+          35811,
+          48134,
+          52931
+        ],
+        "mae": 20.482035360908522,
+        "p95": 53.30967306980642
+      },
+      "edge": {
+        "n": 37043,
+        "hits": [
+          9617,
+          13772,
+          15846
+        ],
+        "mae": 22.145271134538017,
+        "p95": 60.883848009418905
+      },
+      "guide": {
+        "n": 1431,
+        "hits": [
+          459,
+          578,
+          610
+        ],
+        "mae": 19.289229840609305,
+        "p95": 47.84930180617638
+      },
+      "mark_error": 0,
+      "slices": 417,
+      "contact_pairs": 17067,
+      "low_separation": -36,
+      "high_separation": 29,
+      "order_warnings": 315,
+      "inferred_radii": [
+        -1,
+        -1
+      ],
+      "input_sha256": "ffb27cafa8dc5af6898718a76d962d59c13f889cf7b393687d896d369ea98d2f",
+      "missing_samples": 233,
+      "ink": {
+        "argus_v3": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.4709471542567891
+          },
+          "near": {
+            "n": 46768,
+            "correlation": 0.9164111460610402
+          },
+          "far": {
+            "n": 73000,
+            "correlation": -0.016995311438607257
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.43695057905387863
+          }
+        },
+        "reader_v4": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.4129338081545686
+          },
+          "near": {
+            "n": 46768,
+            "correlation": 0.6853318648855897
+          },
+          "far": {
+            "n": 73000,
+            "correlation": 0.068772949190054
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.3723563635368925
+          }
+        },
+        "s43_20k": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.311778189905044
+          },
+          "near": {
+            "n": 46768,
+            "correlation": 0.5652589312024423
+          },
+          "far": {
+            "n": 73000,
+            "correlation": -0.017195589894185025
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.2962998453170018
+          }
+        }
+      },
+      "slices_with_contacts": 417
+    },
+    {
+      "method": "pitch",
+      "grid": {
+        "shape": [
+          105,
+          1477
+        ],
+        "area_voxels2": 2478533.107278347,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 7.324807167053223
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          103156,
+          132752,
+          143374
+        ],
+        "mae": 2.0985619507069417,
+        "p95": 7.358556975917221
+      },
+      "far": {
+        "n": 122778,
+        "hits": [
+          84283,
+          108181,
+          117200
+        ],
+        "mae": 2.134580140820243,
+        "p95": 7.574062931262307
+      },
+      "edge": {
+        "n": 37043,
+        "hits": [
+          22691,
+          29809,
+          34254
+        ],
+        "mae": 2.783974326828298,
+        "p95": 9.609124858272013
+      },
+      "guide": {
+        "n": 1431,
+        "hits": [
+          1007,
+          1315,
+          1374
+        ],
+        "mae": 1.9297111198497126,
+        "p95": 5.510214893290463
+      },
+      "mark_error": 0,
+      "slices": 417,
+      "contact_pairs": 0,
+      "low_separation": 13,
+      "high_separation": 66,
+      "order_warnings": 0,
+      "inferred_radii": [
+        418,
+        884
+      ],
+      "input_sha256": "abac61f7fbbafab1fcfd878917303f570fd2412c8b34429c7b868aa98178f199",
+      "missing_samples": 175,
+      "ink": {
+        "argus_v3": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.8280090172854567
+          },
+          "near": {
+            "n": 108744,
+            "correlation": 0.8859721492514693
+          },
+          "far": {
+            "n": 11024,
+            "correlation": 0.4654854827416548
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.8151154480689581
+          }
+        },
+        "reader_v4": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.6823101363971713
+          },
+          "near": {
+            "n": 108744,
+            "correlation": 0.7158208463743683
+          },
+          "far": {
+            "n": 11024,
+            "correlation": 0.4262199385116519
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.6833248282430454
+          }
+        },
+        "s43_20k": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.47866125145102884
+          },
+          "near": {
+            "n": 108744,
+            "correlation": 0.48493099359425806
+          },
+          "far": {
+            "n": 11024,
+            "correlation": 0.4122252726976029
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.4721060017643527
+          }
+        }
+      },
+      "slices_with_contacts": 0
+    },
+    {
+      "method": "ten",
+      "grid": {
+        "shape": [
+          105,
+          1439
+        ],
+        "area_voxels2": 2424650.750360489,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 7.19622278213501
+      },
+      "all": {
+        "n": 149967,
+        "hits": [
+          96549,
+          125256,
+          136897
+        ],
+        "mae": 3.0246793375546983,
+        "p95": 13.047492555724359
+      },
+      "far": {
+        "n": 122778,
+        "hits": [
+          78269,
+          101735,
+          111555
+        ],
+        "mae": 3.1116880662617903,
+        "p95": 13.519411936523932
+      },
+      "edge": {
+        "n": 37043,
+        "hits": [
+          20454,
+          27695,
+          32269
+        ],
+        "mae": 3.9152763921903286,
+        "p95": 14.989379079242545
+      },
+      "guide": {
+        "n": 1431,
+        "hits": [
+          977,
+          1267,
+          1337
+        ],
+        "mae": 2.5124730447611894,
+        "p95": 10.675215289750327
+      },
+      "mark_error": 0,
+      "slices": 417,
+      "contact_pairs": 0,
+      "input_sha256": "8c9698dcdf3737cc7ceab6c7016be373addb88c6300ce332d210417b95bcf9d1",
+      "missing_samples": 184,
+      "ink": {
+        "argus_v3": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.8117968913330474
+          },
+          "near": {
+            "n": 102838,
+            "correlation": 0.8899344193671733
+          },
+          "far": {
+            "n": 16930,
+            "correlation": 0.46980876499088914
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.7915659413906246
+          }
+        },
+        "reader_v4": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.6630632734434722
+          },
+          "near": {
+            "n": 102838,
+            "correlation": 0.7003663928915355
+          },
+          "far": {
+            "n": 16930,
+            "correlation": 0.4486565004951153
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.6535924110876578
+          }
+        },
+        "s43_20k": {
+          "overall": {
+            "n": 119768,
+            "correlation": 0.4802587143858667
+          },
+          "near": {
+            "n": 102838,
+            "correlation": 0.49431579328400904
+          },
+          "far": {
+            "n": 16930,
+            "correlation": 0.3729222712199505
+          },
+          "away": {
+            "n": 92959,
+            "correlation": 0.46919333094005433
+          }
+        }
+      },
+      "slices_with_contacts": 0
+    }
+  ],
+  "sensitivity": [
+    {
+      "z": 8816,
+      "dx": 0,
+      "dy": 0,
+      "pitch": 20,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          84283,
+          108181,
+          117200
+        ],
+        "mae": 2.134580140820243,
+        "p95": 7.574062931262307
+      },
+      "contacts": 0,
+      "warnings": 0,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8816,
+      "dx": 0,
+      "dy": 0,
+      "pitch": 18,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          84146,
+          108112,
+          117190
+        ],
+        "mae": 2.13811246208335,
+        "p95": 7.583872176664024
+      },
+      "contacts": 0,
+      "warnings": 0,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8816,
+      "dx": 0,
+      "dy": 0,
+      "pitch": 22,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          84323,
+          108240,
+          117198
+        ],
+        "mae": 2.133464266390325,
+        "p95": 7.575448641393286
+      },
+      "contacts": 0,
+      "warnings": 0,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8816,
+      "dx": 24,
+      "dy": 0,
+      "pitch": 20,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          75804,
+          96892,
+          105792
+        ],
+        "mae": 3.2683530351028067,
+        "p95": 13.812064326778689
+      },
+      "contacts": 0,
+      "warnings": 0,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8816,
+      "dx": -24,
+      "dy": 0,
+      "pitch": 20,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          58523,
+          81878,
+          93182
+        ],
+        "mae": 5.6351140563787006,
+        "p95": 21.9846032195954
+      },
+      "contacts": 27229,
+      "warnings": 310,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8816,
+      "dx": 0,
+      "dy": 24,
+      "pitch": 20,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          83586,
+          108418,
+          117623
+        ],
+        "mae": 2.106189200765785,
+        "p95": 7.273872491939081
+      },
+      "contacts": 0,
+      "warnings": 0,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8816,
+      "dx": 0,
+      "dy": -24,
+      "pitch": 20,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          81273,
+          105414,
+          114537
+        ],
+        "mae": 2.4125677879129306,
+        "p95": 9.862766616044118
+      },
+      "contacts": 0,
+      "warnings": 0,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8648,
+      "dx": 0,
+      "dy": 0,
+      "pitch": 20,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          31501,
+          43754,
+          51039
+        ],
+        "mae": 20.388027151262484,
+        "p95": 58.38692833001549
+      },
+      "contacts": 29237,
+      "warnings": 374,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8732,
+      "dx": 0,
+      "dy": 0,
+      "pitch": 20,
+      "summary": {
+        "n": 122778,
+        "hits": [
+          55202,
+          68359,
+          71216
+        ],
+        "mae": 21.700743668811505,
+        "p95": 66.30433203613686
+      },
+      "contacts": 0,
+      "warnings": 0,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8900,
+      "dx": 0,
+      "dy": 0,
+      "pitch": 20,
+      "summary": {
+        "n": 122787,
+        "hits": [
+          60019,
+          83066,
+          96940
+        ],
+        "mae": 4.972672382044807,
+        "p95": 20.488261076039393
+      },
+      "contacts": 11240,
+      "warnings": 235,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    },
+    {
+      "z": 8984,
+      "dx": 0,
+      "dy": 0,
+      "pitch": 20,
+      "summary": {
+        "n": 123039,
+        "hits": [
+          37287,
+          54150,
+          66980
+        ],
+        "mae": 9.651904346144912,
+        "p95": 27.379616165875294
+      },
+      "contacts": 7242,
+      "warnings": 92,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0
+    }
+  ]
+}
