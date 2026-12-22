@@ -18,6 +18,8 @@ For each `rank-NN.tifxyz`, inspect `readings/rank-NN.tif` (float32 probability) 
 
 The [renderer](ink_reread.py) reads triangles on the same float32 lattice written to TIFXYZ. It requires a full cell and valid neighboring coordinates for the normal. It samples 18 raw CT planes, takes the two 17-plane views in opposite directions and averages the aligned Reader V4 responses. The weight at p in crop coordinates is exp(−‖p − 127.5‖² / (2 × 76²)). **Agreement** sums Reader V4 × Ink Cube × weight on the surface, **reader_support** sums Reader V4² × weight. Larger regions with strong responses can outrank small ones. Neither score estimates the probability of choosing the intended face.
 
+[Ridges](ink-ridges.md) is a separate one-surface selector using only spatial agreement among Argus responses. The optional evaluator flag adds it alongside the six methods below.
+
 ## Three-scroll test fixed before first-surface scoring
 
 We previously scored [Ink Cube at the known positions](ink-panels-results.md) on the same public [HTC682 panels](https://github.com/HTC682/ink-in-3d/tree/e6c80d47f83d19d056ad8aad7da31a146c3afa03). We know those results, the earlier Ink Hunt scores on other contexts and the coverage counts below. We have not compared first-surface Reader V4 maps on these panels. We are testing one way to select the first editable surface. There is no training or selection using the outcome.

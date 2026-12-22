@@ -132,8 +132,8 @@ def main():
     parser.add_argument("--fetch-weights", action="store_true")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--reread-v4", type=Path, help="Reader V4 weights for local maps per grid")
-    parser.add_argument("--first", choices=["vote", "agreement", "reader_support"], default="vote",
-                        help="Initial surface order. Changing it needs --reread-v4.")
+    parser.add_argument("--first", choices=["vote", "agreement", "reader_support", "ridges"], default="vote",
+                        help="Ridges selects just one grid. Agreement and reader_support need --reread-v4.")
     parser.add_argument(
         "--origin-zyx",
         type=int,
@@ -162,7 +162,7 @@ def main():
         )
     if args.review is not None and not 0 < args.review < np.inf:
         parser.error("Choose a positive pitch")
-    if args.first != "vote" and args.reread_v4 is None:
+    if args.first in ("agreement", "reader_support") and args.reread_v4 is None:
         parser.error("Use --reread-v4 to rerank the proposed surfaces")
     origin = np.asarray(args.origin_zyx)
     scan = source(args.input)
@@ -173,16 +173,24 @@ def main():
     model = reader(args.weights, fetch=args.fetch_weights, threads=args.threads, fp32=args.fp32)
     field = InkCube(raw, None, model)
     scores, seq = sample(field)
-    candidates = propose(field.leaves, scores, seq, args.limit)
+    if args.first == "ridges":
+        from .ink_ridges import first
+
+        pick = first(field.leaves, scores, seq)
+        candidates = [] if pick is None else [(1, *pick)]
+    else:
+        candidates = propose(field.leaves, scores, seq, args.limit)
     if args.reread_v4:
         from . import ink_reread
 
         check = ink_reread.v4(args.reread_v4, args.fetch_weights, args.threads)
-        rows = ink_reread.order(ink_reread.review(field, candidates, check, origin), args.first)
+        rows = ink_reread.review(field, candidates, check, origin)
+        if args.first != "ridges":
+            rows = ink_reread.order(rows, args.first)
         candidates = ((i, row[1], row[2]) for i, row in enumerate(rows, 1))
     result = write(args.output, candidates, origin, args.volume_id, raw)
     if args.reread_v4:
-        ink_reread.export(args.output / "readings", rows)
+        ink_reread.export(args.output / "readings", rows, ridges=args.first == "ridges")
     if args.review is not None:
         result["review_points"] = save_review(
             args.output / "review", raw, field.dense(), origin, args.review

@@ -64,7 +64,7 @@ def measure(chart, mesh, prob, valid, points):
     return delta, score
 
 
-def score_one(field, scores, seq, model, base, points):
+def score_one(field, scores, seq, model, base, points, *, ridges=False):
     """Use native float32 XYZ quantization before rendering every candidate."""
     chart = field.leaves
     predicted = {}
@@ -79,9 +79,20 @@ def score_one(field, scores, seq, model, base, points):
     for rule in NAMES[3:]:
         if votes:
             predicted[rule] = ink_reread.order(votes, rule)[0]
+    names = NAMES
+    if ridges:
+        from .ink_ridges import first
+
+        names = NAMES + ("ridges",)
+        pick = first(chart, scores, seq)
+        if pick is not None:
+            seed, grid = pick
+            mesh = ink_reread.local_grid(grid, base)
+            a, ok = ink_reread.reread(chart.cube, mesh, model)
+            predicted["ridges"] = (1, seed, mesh, a, ok, {})
     # No evaluation point enters the chart, rendering, model or ranking above.
     records = {}
-    for name in NAMES:
+    for name in names:
         if name in predicted:
             rank, _, mesh, a, ok, _ = predicted[name]
             delta, score = measure(chart, mesh, a, ok, points)
@@ -105,13 +116,13 @@ def ap_reached(y, p, keep):
     return float((precision * positives).sum() / y.sum())
 
 
-def results(parts, label):
+def results(parts, label, names=NAMES):
     indices = np.concatenate([r["index"] for r in parts])
     if len(np.unique(indices)) != len(indices):
         raise ValueError("Repeated reference position")
     y = label[indices].astype(bool)
     report = dict(crops=len(parts), cells=len(y), ink=int(y.sum()), methods={})
-    for name in NAMES:
+    for name in names:
         p = np.concatenate([r[name + "_prob"] for r in parts])
         delta = np.concatenate([r[name + "_delta"] for r in parts])
         if not ((p >= 0) & (p <= 1)).all():
@@ -132,7 +143,9 @@ def results(parts, label):
 def run(args):
     from .ink_argus import reader
 
-    folder = args.out / ("crops-fp32" if args.fp32 else "crops")
+    names = NAMES + ("ridges",) if args.ridges else NAMES
+    suffix = "-ridges" if args.ridges else ""
+    folder = args.out / ("crops" + suffix + ("-fp32" if args.fp32 else ""))
     folder.mkdir(exist_ok=True, parents=True)
     cache = args.fetch or args.offline
     fetch = bool(args.fetch)
@@ -158,7 +171,14 @@ def run(args):
                     check = ink_reread.v4(args.v4, fetch, args.threads)
                 field = InkCube(readcube(volume, base), None, argus)
                 scores, seq = sample(field)
-                values = score_one(field, scores, seq, check, base, q)
+                values = score_one(field, scores, seq, check, base, q, ridges=args.ridges)
+                if args.save_scores:
+                    # Optional CT-only intermediate for further experiments.
+                    aux = folder / "fields"
+                    aux.mkdir(exist_ok=True)
+                    with NamedTemporaryFile(dir=aux, delete=False) as f:
+                        np.savez_compressed(f, scores=scores, seq=seq, origin=base)
+                    Path(f.name).replace(aux / dest.name)
                 with NamedTemporaryFile(dir=folder, delete=False) as f:
                     np.savez(f, **values, index=index, digest=digest, origin=base)
                 Path(f.name).replace(dest)
@@ -173,21 +193,24 @@ def run(args):
                 parts.append(dict(rec))
             chosen.append(i)
         label = row["label"][row["known"]]
-        summary = results(parts, label)
+        summary = results(parts, label, names)
         summary["candidates"] = [
             dict(tile=i, reader_rank=int(r["reader_support_rank"]),
-                 agreement_rank=int(r["agreement_rank"]), **results([r], label))
+                 agreement_rank=int(r["agreement_rank"]), **results([r], label, names))
             for i, r in zip(chosen, parts, strict=True)
         ]
+        if args.ridges:
+            for tile, rec in zip(summary["candidates"], parts, strict=True):
+                tile["ridge_proposal"] = bool(rec["ridges_rank"])
         reports[name] = summary
-        (args.out / f"{name}.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
+        (args.out / f"{name}{suffix}.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
         print(name, summary["cells"], summary["ink"], flush=True)
     if set(reports) == set(PANEL):
         means = {
             k: {str(t): float(np.mean([r["methods"][k][str(t)]["ap_reached"]
                                         for r in reports.values()]))
                 for t in TOLERANCES}
-            for k in NAMES
+            for k in names
         }
         print(json.dumps(means, indent=2, allow_nan=False))
 
@@ -204,6 +227,8 @@ def main():
     parser.add_argument("--weights", type=Path, required=True, help="Argus v3")
     parser.add_argument("--v4", type=Path, required=True, help="Reader V4")
     parser.add_argument("--fp32", action="store_true", help="Use float32 on CPUs without fast bfloat16")
+    parser.add_argument("--ridges", action="store_true", help="Also test single-surface ridge consensus")
+    parser.add_argument("--save-scores", action="store_true", help="Keep local score lattices for new crops")
     args = parser.parse_args()
     if args.threads < 1 or (args.limit is not None and args.limit < 0):
         parser.error("Choose positive threads and a nonnegative limit")

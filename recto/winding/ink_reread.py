@@ -165,7 +165,7 @@ def order(rows, method):
     return sorted(rows, key=lambda a: -a[5][method])
 
 
-def export(out, rows):
+def export(out, rows, *, ridges=False):
     """Write maps for local use. An unsupported pixel has a separate mask."""
     out.mkdir(exist_ok=False)
     report = []
@@ -173,5 +173,5 @@ def export(out, rows):
         stem = f"rank-{i:02d}"
         tifffile.imwrite(out / (stem + ".tif"), prob.astype("<f4"), metadata=None)
         tifffile.imwrite(out / (stem + "-valid.tif"), valid.astype("u1") * 255, metadata=None)
-        report.append(dict(rank=i, vote_rank=rank, **info))
+        report.append(dict(rank=i, vote_rank=None if ridges else rank, **info))
     (out / "readings.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
