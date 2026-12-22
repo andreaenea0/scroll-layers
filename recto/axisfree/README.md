@@ -40,15 +40,19 @@ vc_object_ingest --db scroll.vcobj --author NAME --derive-uuids $(uuidgen) --vol
   --point-collections out/relative_windings.json --point-collections out/same_winding.json
 ```
 
-SCAN is the volume id in `metadata.json` of the scan. The scale factor is 1 because every position is in voxels of level zero. The lines are meant for a store that has patches from elsewhere, which they tie together. If you add our surfaces (`--surface out`) instead, leave the lines out: each would only lie on its own surface. The fitter thins points that touch no patch to one every 16 voxels (`pcl_unattached_pcl_min_point_spacing`); at 9.4 µm many sheets are closer, and a value near 6 keeps them.
+SCAN is the volume id in `metadata.json` of the scan. The scale factor is 1 because every position is in voxels of level zero. The lines are meant for a store that has patches from elsewhere, which they tie together. If you add our surfaces (`--surface out`) instead, leave the lines out: each would only lie on its own surface. Give the files ending in `_sure` [below](#surer-marks) in place of the others, never beside them. The outward sense of the scroll goes into `spiral_outward_sense` of the fit. If it is wrong the fit runs all the same and meets none of the chains.
 
-The fit itself still needs an umbilicus and the outward sense of the scroll. Where the network swaps the two sides of a small sheet, a chain runs the wrong way, and that umbilicus shows it. This command drops every chain that ends nearer to the umbilicus than it starts. It also joins the files of several boxes and numbers their points anew, because the ingest refuses two collections that share a number:
+We tried the format on the made-up roll of `recto.axisfree.sample`: after 150 steps with no other data the fit of the organizers reports 48 of 48 chains and 1,482 of 1,482 points as satisfied, and no chain with the wrong sense.
+
+The fitter thins points that touch no patch to one every 16 voxels (`pcl_unattached_pcl_min_point_spacing`). At 9.4 µm many sheets are closer, and a value near 6 keeps them.
+
+The fit itself still needs an umbilicus. Where the network swaps the two sides of a small sheet, a chain runs the wrong way, and that umbilicus shows it. This command drops every chain that ends nearer to the umbilicus than it starts. It also joins the files of several boxes and numbers their points anew, because the ingest refuses two collections that share a number:
 
 ```sh
-python -m recto.axisfree.merge merged out_1 out_2 --umbilicus umbilicus.json --umbilicus-scale 4
+python -m recto.axisfree.merge merged sample_out --umbilicus sample/umbilicus.json
 ```
 
-`--umbilicus-scale` is the side of a voxel of the umbilicus file in voxels of level zero, 4 if it was drawn on level 2.
+It takes any number of output folders. If the umbilicus was drawn on level 2 of the scan, add `--umbilicus-scale 4`, the side of its voxels in voxels of level zero.
 
 **We have not yet shown that these constraints improve a fit.** That test is under way.
 
@@ -60,11 +64,24 @@ The trust of a step is a logistic fit on two development regions, PHerc. 500P2 a
 | every next crest that faces the same way | 97% | 93.9% | 93.6% | 96.4% | 98.1% |
 | **trust 0.95 or more** | 81% | **95.8%** | **94.4%** | **98.5%** | **99.2%** |
 
-The known gaps are pairs of public windings that coincide or skip a number. Errors add up along a chain: two points 2 to 10 windings apart are exactly right in 89 to 90% on mega1 and 99% on mega2 without the known gaps, and nearly always right within one winding. Where a single step and the public numbers disagree, the fault is often not ours. We drew 104 such places from four regions, two of them our development regions, at least 18 of them on the known gaps, together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
+The known gaps are pairs of public windings that coincide or skip a number.
+
+**Counting on is where the trust pays.** A single step can only be judged where both its ends lie on a public winding. A sheet that we count and the public numbers do not have goes unseen. So we also started at a public winding, went some steps outward and compared the number there:
+
+| Steps in a row that match the public numbers, known gaps left out | mega1: 1 | 2 | 3 | 5 | mega2: 1 | 2 | 3 | 5 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| every next crest that faces the same way | 98.4% | 84.1% | 74.8% | 64.0% | 99.2% | 93.5% | 89.2% | 83.3% |
+| **trust 0.95 or more** | **99.3%** | **93.8%** | **90.5%** | **89.7%** | **99.7%** | **99.5%** | **99.6%** | **99.4%** |
+
+This was added later, on the same output. The price is reach: three trusted steps in a row start from 34% of the places on mega1 and 63% on mega2 where the plain rule has them. Most of what is left on mega1 is one more gap in the public numbers, a sheet between windings 39 and 40 that carries no number. Without it three steps are right in 96.8%. [How we know](RESULTS.md#a-sheet-without-a-number).
+
+**Who is right where we disagree?** Where a single step and the public numbers disagree, the fault is often not ours. We drew 104 such places from four regions, two of them our development regions, at least 18 of them on the known gaps, together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
 
 Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public winding in 97 to 99% of the cases on these regions, and in 95 to 96% between 500 and 1,000. Beyond that it is 95% on mega1 and 84% on mega2, where two public windings coincide.
 
-**Fewer marks, surer ones.** With `--sure` the tool also writes `same_winding_sure.json` and `relative_windings_sure.json`. It looks for places where a sheet may jump to its neighbour: narrow necks, a weak crest, contact with other sheets. Lines are cut there and steps left out. We fixed the rule on the two development regions and then read mega1 and mega2 once:
+### Surer marks
+
+With `--sure` the tool also writes `same_winding_sure.json` and `relative_windings_sure.json`. It looks for places where a sheet may jump to its neighbour: narrow necks, a weak crest, contact with other sheets. Lines are cut there and steps left out. We fixed the rule on the two development regions and then read mega1 and mega2 once:
 
 | Two points of one line, more than 200 voxels apart, on the same public winding | mega1 | mega2 |
 |---|---:|---:|
@@ -74,7 +91,18 @@ Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public wi
 
 For the steps the gain is small. Of the trusted steps 87% and 93% stay, and without the known gaps the wrong ones fall from 1.5% to 0.9% on mega1 and from 0.7% to 0.5% on mega2. With the gaps counted we cannot tell the two files apart. [All numbers](RESULTS.md#surer-lines-and-steps).
 
-**Counts over many windings, as rays.** A chain ends at the first step that is not trusted. A sheet does not. With `--long` the tool also counts over 3 to 15 windings: where a step is doubtful, the count goes on from another place of the same sheet, at most 200 voxels away. Two points of such a pair need not lie on one ray. This command writes the pairs of all boxes as the ray store that `fit_spiral.py` reads (`input_use_winding_inference`), so the fit needs neither a winding network nor an earlier fit to place its rays:
+**A second opinion from the scan.** From one sheet to the next lies the papyrus of one winding, however wide the air between them is. If the network has missed a sheet, it is twice as much. With `--weigh` the tool measures the density of the scan along every trusted step, compares it with the steps 100 to 300 voxels away and leaves out those that hold too much for one winding. The surface network gives only the two ends of the step. Every tile needs `ct4`. Of the steps that the public numbers confirm it takes away 8 to 11%, and of pairs of steps, which hold two windings, it recognizes 88 to 93%. The rule was fixed on the crown region and read once on mega1 and mega2:
+
+| | mega1 | mega2 |
+|---|---:|---:|
+| we count one winding, the public numbers more: places that hold two sheets or more | 0% of 2,571 | 17% of 4,405 |
+| we count two, the public numbers one: places that hold two sheets | 97% of 1,216 | 100% of 101 |
+
+So where the count and the public numbers part, the papyrus mostly sides with the count. These shares are estimates from the two error rates. [Details](RESULTS.md#weighing-the-papyrus).
+
+### Counts over many windings, as rays
+
+A chain ends at the first step that is not trusted. A sheet does not. With `--long` the tool also counts over 3 to 15 windings: where a step is doubtful, the count goes on from another place of the same sheet, at most 200 voxels away. Two points of such a pair need not lie on one ray. This command writes the pairs of all boxes as the ray store that `fit_spiral.py` reads (`input_use_winding_inference`), so the fit needs neither a winding network nor an earlier fit to place its rays:
 
 ```sh
 python -m recto.axisfree.rays store out_1 out_2 --umbilicus umbilicus.json --scale 4
@@ -100,7 +128,7 @@ Linux, Python 3.10 or later and a C++17 compiler. No GPU.
 ```sh
 git clone --branch claude/axisfree-solver https://github.com/andreaenea0/scroll-layers.git && cd scroll-layers
 pip install numpy scipy tifffile
-python -m unittest recto.axisfree.test_axisfree recto.axisfree.test_trust recto.axisfree.test_rays
+python -m unittest recto.axisfree.test_axisfree recto.axisfree.test_trust recto.axisfree.test_rays recto.axisfree.test_weigh
 ```
 
 Try it without a scan. The first command makes up a small roll of 16 windings, the second follows its sheets and takes about a minute:
@@ -118,7 +146,7 @@ On a scan there are two steps. [The network](#from-a-raw-scan) turns a box of th
 python -m recto.axisfree out field/*.npz --microns 9.362
 ```
 
-Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from: a voxel of the tiles times `scale`, as VC3D and the spiral fit read them. `--trusted` sets how sure a step has to be to enter `relative_windings.json`, and `--sure` adds [the two surer files](#winding-constraints). `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Winding numbers rise outward, like `wind_a`, from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
+Open `out/*.tifxyz` in VC3D on the scan. All positions are written in voxels of level zero, whatever level the tiles come from: a voxel of the tiles times `scale`, as VC3D and the spiral fit read them. `--trusted` sets how sure a step has to be to enter `relative_windings.json`, and `--sure` adds [the two surer files](#surer-marks). `sheets.json` lists area, turns, stretch and winding number, largest sheet first. Winding numbers rise outward, like `wind_a`, from an arbitrary start; `winding_share` says how much of a sheet agrees with its number. Each surface also carries `quality.tif`, 0 to 1, one value per vertex: how well the patch under it is tied to its neighbours and how clearly the network sees its written side.
 
 The tiles are `.npz` files, overlapping or not. Any network will do that can fill them:
 
@@ -133,13 +161,13 @@ The tiles are `.npz` files, overlapping or not. Any network will do that can fil
 
 ### From a raw scan
 
-Install [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap) as its authors describe and point the command at a box of any OME-Zarr scan with voxels near 9.4 µm. It downloads the weights once.
+Install [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap) as its authors describe and point the command at a box of any OME-Zarr scan with voxels near 9.4 µm. It downloads the weights once. Without a GPU, take `torch` and `torchvision` from the CPU index of PyTorch (`--index-url https://download.pytorch.org/whl/cpu`), both from the same one.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/ScrollPrize/villa.git villa
 git -C villa sparse-checkout set dinovol
 export DINOVOL_PATH=$PWD/villa/dinovol
-pip install torch safetensors huggingface-hub httpx numcodecs zarr einops timm
+pip install torch torchvision safetensors huggingface-hub httpx numcodecs zarr einops timm
 pip install --no-deps git+https://github.com/stephen-side/atlas-phase-unwrap.git@6082f4f13c2c7aee7c3f3815cb5cfb3a5e6c1b48
 
 python -m recto.axisfree.atlas_field field \
@@ -162,6 +190,7 @@ Nothing is fitted to the scroll at hand. All constants are in the code. They wer
 ## Limits
 
 - A sheet can come out in several pieces, and two sheets can come out as one. The table says how often. The surfaces do not mark these places, only the lines and chains of `--sure` avoid them; compare a long surface with its neighbours in `sheets.json` before trusting it.
+- The trust is careful where sheets are close. Of the steps shorter than 9 voxels fewer than 7% reach 0.95, of those longer than 12 voxels 80 to 93%. The layers of one torn sheet lie 6 to 10 voxels apart, so short steps are the ones to doubt, but pressed parts of a scroll get few marks.
 - Where two sheets are pressed so hard that the network sees one crest, one of them is missing and the other can jump. Follow `quality.tif` there and look at the scan.
 - Surfaces go on for 20 voxels past the last patch, along its plane. About 3% of the area on PHerc. 139 has no evidence of its own. `python -m recto.axisfree.support out field/*.npz` marks it.
 - `z` has to run roughly along the scroll, within about 40°. The tool needs no centre line, but it counts turns about z.

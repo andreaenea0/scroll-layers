@@ -90,7 +90,8 @@ def steps(sheets, number, field):
 def chains(sheets, outward, spacing=100.0, longest=60, shortest=3):
     """Lists of patches, each one winding outward from the one before, about `spacing` voxels apart along the sheets.
 
-    A list that comes back to one of its own patches holds a wrong step somewhere, so it is left out."""
+    A list that comes back to one of its own patches holds a wrong step somewhere, so it is left out. One of more than
+    `longest` patches is cut, and each part starts with the last patch of the one before."""
     point = sheets.patches.point
     length = np.ones(len(point), np.int32)
     for _ in range(longest - 1):
@@ -106,15 +107,18 @@ def chains(sheets, outward, spacing=100.0, longest=60, shortest=3):
     start = start[np.argsort(-length[start], kind="stable")]
     taken, out = set(), []
     for s in start.tolist():
-        chain = [s]
-        while len(chain) < longest and outward[chain[-1]] >= 0:
-            chain.append(int(outward[chain[-1]]))
-        if len(set(chain)) < len(chain):
+        whole, seen = [s], {s}
+        while (after := int(outward[whole[-1]])) >= 0 and after not in seen:
+            whole.append(after)
+            seen.add(after)
+        if after >= 0:
             continue
-        cells = {(int(sheets.label[k]), *(point[k] // spacing).astype(int).tolist()) for k in chain}
-        if len(cells & taken) * 2 <= len(cells):
-            taken |= cells
-            out.append(chain)
+        for i in range(0, len(whole) - 1, longest - 1):
+            chain = whole[i : i + longest]
+            cells = {(int(sheets.label[k]), *(point[k] // spacing).astype(int).tolist()) for k in chain}
+            if len(chain) >= shortest and len(cells & taken) * 2 <= len(cells):
+                taken |= cells
+                out.append(chain)
     return out
 
 
@@ -143,12 +147,13 @@ def _write(path, found):
     return len(collections), count
 
 
-def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0, piece=None):
+def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0, piece=None, known=None):
     """Write the chains as VC3D point collections, steps below the trust left out. Returns how many chains and points.
 
     Points are x, y, z in voxels of level zero. `spacing` counts voxels of the tiles. With the pieces of trust.py, a
-    step also needs a piece at both ends."""
-    outward, trust = steps(sheets, number, field)
+    step also needs a piece at both ends. `known` is the result of `steps`, if it is there already."""
+    outward, trust = known or steps(sheets, number, field)
+    outward = outward.copy()
     outward[trust < trusted] = -1
     if piece is not None:
         outward[(piece < 0) | (piece[outward] < 0)] = -1
@@ -167,9 +172,9 @@ def write_relative(path, sheets, number, field, trusted=0.95, spacing=100.0, pie
     return _write(path, found)
 
 
-def write_doubtful(path, sheets, number, field, trusted=0.95, least=0.5, spacing=100.0):
+def write_doubtful(path, sheets, number, field, trusted=0.95, least=0.5, spacing=100.0, known=None):
     """Write single steps with a trust between `least` and `trusted`, for a person to check. One per `spacing` voxels."""
-    outward, trust = steps(sheets, number, field)
+    outward, trust = known or steps(sheets, number, field)
     point = sheets.patches.point
     k = np.flatnonzero((outward >= 0) & (trust >= least) & (trust < trusted))
     cell = np.c_[sheets.label[k], sheets.label[outward[k]], (point[k] // spacing).astype(np.int64)]

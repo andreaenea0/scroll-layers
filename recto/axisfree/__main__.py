@@ -15,6 +15,7 @@ from .rays import pairs, paths
 from .run import run, run_with_trust
 from .solve import next_sheets
 from .tifxyz import area, write
+from .weigh import confirmed
 
 
 def main():
@@ -32,6 +33,11 @@ def main():
         help="also write chains and lines without the places where a sheet may jump to its neighbour",
     )
     a.add_argument(
+        "--weigh",
+        action="store_true",
+        help="leave out steps with more papyrus between their ends than one winding has; every tile needs ct4",
+    )
+    a.add_argument(
         "--long",
         action="store_true",
         help="also write counts over 3 to 15 windings, for `python -m recto.axisfree.rays`",
@@ -47,6 +53,8 @@ def main():
         raise SystemExit(f"{a.out} exists")
     start = time.time()
     field = Field(a.tiles)
+    if a.weigh and (missing := field.without_ct()):
+        raise SystemExit(f"--weigh needs ct4 in every tile: {len(missing)} of {len(field.tiles)} have none")
     if a.sure:
         sheets, piece, _ = run_with_trust(field, a.level, a.workers)
     else:
@@ -60,6 +68,8 @@ def main():
         dark, air = light
         print(f"{(wanted & dark).sum()} sheets in air left out (CT below {air})")
         wanted &= ~dark
+    elif missing := field.without_ct():
+        print(f"{len(missing)} of {len(field.tiles)} tiles have no ct4, so sheets in air are kept")
     a.out.mkdir(parents=True)
     rows, along, sure = [], [], []
     for k in np.flatnonzero(wanted):
@@ -93,25 +103,28 @@ def main():
     total = sum(r["area_cm2"] for r in rows)
     result = {"tiles": [Path(t).name for t in a.tiles], "level": a.level, "area_cm2": total, "sheets": rows}
     (a.out / "sheets.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
-    chains, points = write_relative(a.out / "relative_windings.json", sheets, winding, field, a.trusted)
+    outward, trust = steps(sheets, winding, field)
+    if a.weigh:
+        trust, heavy, weighed = confirmed(sheets.patches.point, outward, trust, field, min(a.trusted, 0.95))
+        print(f"{heavy} of {weighed} trusted steps left out: too much papyrus for one winding")
+    known = outward, trust
+    chains, points = write_relative(a.out / "relative_windings.json", sheets, winding, field, a.trusted, known=known)
     print(f"{chains} chains of relative windings, {points} points")
     print("{} lines along the sheets, {} points".format(*write_same(a.out / "same_winding.json", along)))
     if a.sure:
-        found = write_relative(a.out / "relative_windings_sure.json", sheets, winding, field, a.trusted, piece=piece)
+        path = a.out / "relative_windings_sure.json"
+        found = write_relative(path, sheets, winding, field, a.trusted, piece=piece, known=known)
         print("{} sure chains, {} points".format(*found))
         print("{} sure lines, {} points".format(*write_same(a.out / "same_winding_sure.json", sure)))
     if a.long:
         point, normal = sheets.patches.point, sheets.patches.normal
-        found = paths(point, normal, sheets.label, sheets.turn, *steps(sheets, winding, field))
+        found = paths(point, normal, sheets.label, sheets.turn, outward, trust)
         first, last, apart = pairs(*found).T
         ends = {"start": field.level_zero(point[first]), "end": field.level_zero(point[last])}
         np.savez_compressed(a.out / "long_counts.npz", windings=apart, **ends)
         print(f"{len(apart)} counts over 3 to 15 windings")
-    print(
-        "{} steps to check by eye".format(
-            write_doubtful(a.out / "check_by_eye.json", sheets, winding, field, a.trusted)[0]
-        )
-    )
+    unsure, _ = write_doubtful(a.out / "check_by_eye.json", sheets, winding, field, a.trusted, known=known)
+    print(f"{unsure} steps to check by eye")
     print(f"{len(rows)} surfaces, {total:.1f} cm2, {time.time() - start:.0f} s")
 
 

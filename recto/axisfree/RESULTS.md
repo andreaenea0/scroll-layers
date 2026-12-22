@@ -121,6 +121,64 @@ We added the row *facing the same way* after this reading. The recto side of eve
 
 These rows leave out pairs whose stretch crosses a gap. With them the exact share falls to between .81 and .87 on mega1 and between .53 and .84 on mega2 beyond one winding, because one gap shifts every pair across it by one. The direction was reversed in at most 0.24% of the neighbouring pairs and in fewer than 0.06% of the others.
 
+### Counting on
+
+The first table has a blind spot. A step is judged only where both ends lie on a public winding, 38% of the steps in our chains on mega1 and 48% on mega2. Where we count a sheet that the public numbers do not have, nothing is judged. So we added a second reading, with a program written from scratch: start at a patch on a clear public winding, take *k* steps, and compare the public number there, whatever lies between. The reference has a point every 4 voxels here. Known gaps are left out:
+
+| Exactly right after | 1 step | 2 | 3 | 5 |
+|---|---:|---:|---:|---:|
+| mega1, every next crest that faces the same way | .984 | .841 | .748 | .640 |
+| **mega1, trust .95** | **.993** | **.938** | **.905** | **.897** |
+| mega2, every next crest that faces the same way | .992 | .935 | .892 | .833 |
+| **mega2, trust .95** | **.997** | **.995** | **.996** | **.994** |
+| crown (development), every next crest that faces the same way | .981 | .865 | .767 | .667 |
+| crown (development), trust .95 | .990 | .964 | .940 | .925 |
+
+With the gaps counted as errors, three steps are right in .827 on mega1 and .777 on mega2, against .717 and .734 for the plain rule. A rule that also refuses steps under 10 voxels gets .807 and .923, so the trust is more than a limit on the distance. It keeps fewer chains: 34% (mega1) and 63% (mega2) of the places where the plain rule has three steps.
+
+This was done after the first reading, on the same output. Nothing in the method changed.
+
+### A sheet without a number
+
+Three quarters of the places on mega1 where we count two windings and the public numbers one lie between public windings 39 and 40. One of our sheets runs between them, whole and with both layers of its fibres in the scan. No public winding follows it. Near z 5800 to 5900 the public surface 40 crosses a gap and goes from the next sheet onto this one. With this pair left out as well, chains on mega1 agree with the public numbers as follows, by the same second program:
+
+| Windings apart | known gaps left out | and 39/40 |
+|---|---:|---:|
+| 1 | .994 | .994 |
+| 2 to 3 | .923 | .969 |
+| 4 to 6 | .901 | .968 |
+| 7 to 10 | .911 | .966 |
+| 11 and more | .774 | .950 |
+
+Three steps on go from .905 to .968. We found this gap after the reading, by asking where our errors sit, so the tables above still count it against us. The next section is an independent check of it.
+
+### Weighing the papyrus
+
+`--weigh` tests a count against the scan itself (`weigh.py`). The surface network only gives the two ends of a step. The density of the scan above air, summed along the line between the two ends of a step, is the papyrus that lies between them. Its weight is that sum over the median of the steps 100 to 300 voxels away. A step over one winding should weigh about 1, a step over a missed sheet about 2. The cut between them, 1.49, comes from the crown region, and rule and questions were written down before mega1 and mega2 were read:
+
+| Steps with trust .95 or more | crown (development): places, weight, above the cut | mega1 | mega2 |
+|---|---:|---:|---:|
+| the public numbers confirm the step | 6,000, 1.04, 9.7% | 6,000, 1.01, 8.1% | 6,000, 1.00, 10.6% |
+| two such steps in a row | 6,000, 2.10, 92.9% | 6,000, 2.03, 89.1% | 6,000, 2.02, 88.0% |
+| we count one, the public numbers more | 611, 0.93, 11.0% | 2,571, 0.99, 8.1% | 4,405, 1.23, 23.5% |
+
+From both error rates, the disputed steps in the last row hold a second sheet in 1.5%, 0% and 16.7% of the cases. These steps include the known gaps. In the opposite case two of our steps in a row lie between public neighbours:
+
+| We count two, the public numbers one | places | weight | above the cut | hold two sheets |
+|---|---:|---:|---:|---:|
+| mega1, between 39 and 40 | 883 | 1.89 | 87.2% | 97.7% |
+| mega1, elsewhere | 333 | 1.99 | 86.2% | 96.4% |
+| mega2 | 101 | 1.91 | 88.1% | 100% |
+| crown (development) | 363 | 1.75 | 79.3% | 83.7% |
+
+The AI readers further down were less convinced: they saw two sheets in only 31 of 50 such places. They lean toward one, and counted one in 3 of the 25 places where both sides say two, but that does not explain all of the difference. We do not know which of the two checks is nearer.
+
+What the check cannot do: the error rates are averages over a region, and a thin or torn sheet weighs less than a whole one, so a single place can be judged wrongly. It says how much papyrus lies between two points, not which numbers they carry. On PHerc. 139 it leaves the share of right counts over 3 to 12 windings where it was, within .01, because the network misses few sheets there. It is meant for scrolls where the network is less sure.
+
+For the tiles of these regions the density was read from level 2 of the scan, which is what `ct4` holds.
+
+### Counts beside AI readers
+
 **Who is wrong where we disagree?** We drew trusted steps that contradict the public numbers, at least 120 voxels apart, from the two development regions (44) and from mega1 and mega2 (60, of which 18 on the known gaps). We mixed them with 36 steps where both agree on one winding and 36 pairs where both agree on two. Three AI agents saw only a plain section of the scan with two marks and counted the sheets between them. The majority counted:
 
 | | places | one sheet on | two | the same sheet |
@@ -223,6 +281,7 @@ The spiral fit places the rays of the model along an existing fit. Our steps nee
 - The network of atlas-phase-unwrap is the input of both this tool and HerculeX here. Its authors trained it. We changed nothing in it.
 - mega2 was read once with an older scorer before the final one was fixed. Nothing in the solver changed after that.
 - The regions were kept aside from us, not from the network. It was trained on ATLAS-15k, which holds 1,178 patches of PHerc. 139, some of them inside these regions.
+- On mega1 and on the crown some tiles held no `ct4`, so sheets in air were not left out there. With them left out, 4 of 168 surfaces, 0.08% of the area and 311 of 686,519 steps on mega1 would go.
 - Surfaces go on for 20 voxels past the last patch along its plane. In mega2 2.6% and in mega1 3.2% of the area is farther than 4 voxels from any network crest, against 0.3% and 2.3% for HerculeX. `python -m recto.axisfree.support` marks these places.
 - Sheets without a public winding are not scored.
 - Largest and joined depend on the size of the region. Compare them only within one table.

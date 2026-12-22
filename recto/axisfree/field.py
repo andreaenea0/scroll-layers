@@ -67,6 +67,15 @@ class Field:
                 np.copyto(depth[here], mine, where=better, casting="unsafe")
         return crest, recto, origin
 
+    def without_ct(self):
+        """Names of the tiles that hold no ct4."""
+        names = []
+        for path, _, _ in self.tiles:
+            with np.load(path) as f:
+                if "ct4" not in f:
+                    names.append(path.name)
+        return names
+
     def brightness(self, points):
         """CT at every point and the level between air and papyrus (Otsu). None if a tile has no ct4, or if there is no air:
         the darker part must be on average at most 0.7 times as bright as the rest (0.4 to 0.5 on real scans)."""

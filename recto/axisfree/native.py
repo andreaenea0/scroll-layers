@@ -3,6 +3,7 @@
 import ctypes
 import hashlib
 import os
+import platform
 import subprocess
 import tempfile
 from functools import lru_cache
@@ -14,11 +15,20 @@ SOURCE = Path(__file__).with_name("native.cpp")
 FLAGS = ["-O3", "-march=native", "-ffast-math", "-fopenmp", "-shared", "-fPIC", "-std=c++17"]
 
 
+def _machine():
+    """What -march=native depends on. A home folder can be shared by machines of different kinds."""
+    try:
+        lines = Path("/proc/cpuinfo").read_text().split("\n\n")[0].splitlines()
+    except OSError:
+        return platform.machine()
+    return "\n".join(k for k in lines if k.startswith(("vendor_id", "cpu family", "model", "flags", "Features")))
+
+
 @lru_cache
 def library():
     cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "scroll-layers"
     cache.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha256(SOURCE.read_bytes() + " ".join(FLAGS).encode()).hexdigest()[:16]
+    key = hashlib.sha256(SOURCE.read_bytes() + " ".join([*FLAGS, _machine()]).encode()).hexdigest()[:16]
     target = cache / f"axisfree-{key}.so"
     if not target.exists():
         with tempfile.TemporaryDirectory(dir=cache) as folder:

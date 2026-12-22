@@ -109,6 +109,15 @@ class AxisFree(unittest.TestCase):
         outward = np.array([1, 2, 3, 4, 5, 1, 7, 8, 9, 10, -1])
         self.assertEqual(chains(sheets, outward), [[6, 7, 8, 9, 10]])
 
+    def test_a_long_chain_goes_on(self):
+        """It is cut, and its parts share a patch. A rest of two patches is too short."""
+        point = np.stack([np.zeros(9), np.zeros(9), 200.0 * np.arange(9)], 1)
+        sheets = SimpleNamespace(patches=SimpleNamespace(point=point), label=np.arange(9))
+        outward = np.array([1, 2, 3, 4, 5, 6, 7, 8, -1])
+        found = chains(sheets, outward, longest=4)
+        self.assertEqual(found, [[0, 1, 2, 3], [3, 4, 5, 6], [6, 7, 8]])
+        self.assertEqual(chains(sheets, np.r_[outward[:7], -1, -1], longest=4), found[:2])
+
     def test_touching_sheets_stay_apart(self):
         """Four flat sheets, two of them pressed together to four voxels in the middle."""
         shape = (192, 80, 240)
@@ -293,6 +302,12 @@ class AxisFree(unittest.TestCase):
             path.write_text(json.dumps({"control_points": [{"z": 9, "y": 0, "x": 5}, {"z": 0, "y": 0, "x": 5}]}))
             centre = umbilicus(path, 10.0)
             self.assertEqual(centre.tolist(), [[0, 0, 50], [90, 0, 50]])
+            points = [{"x": 5, "y": 0, "z": 9}, {"x": 5, "y": 0, "z": 0}]
+            path.write_text(json.dumps({"vc_umbilicus_json_version": "1", "points": points}))
+            self.assertEqual(umbilicus(path, 10.0).tolist(), centre.tolist())  # as VC3D writes it
+            path.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "no umbilicus"):
+                umbilicus(path)
             lines, _ = merge("same_winding", blocks, centre)
             chains, inward = merge("relative_windings", blocks, centre)
             both, none = merge("relative_windings", blocks)

@@ -17,10 +17,13 @@ KINDS = (*CHAINS, "same_winding", "same_winding_sure", "check_by_eye")
 
 
 def umbilicus(path, scale=1.0):
-    """z, y, x of the control points in voxels of level zero, sorted by z."""
+    """z, y, x of the control points in voxels of level zero, sorted by z. From a file of the spiral fit or of VC3D."""
     found = json.loads(Path(path).read_text(encoding="utf-8"))
     if isinstance(found, dict):
-        found = found["control_points"]
+        name = next((k for k in ("control_points", "points") if k in found), None)
+        if name is None:
+            raise ValueError(f"{path} is no umbilicus: neither control_points nor points in it")
+        found = found[name]
     points = np.array([[p[k] for k in "zyx"] for p in found], float) * scale
     return points[np.argsort(points[:, 0])]
 
