@@ -24,7 +24,23 @@ The input is one or more `.npz` tiles, overlapping or not:
 | `crest` | uint8, probability of the recto surface × 255 |
 | `s_recto` | uint8, signed distance to the recto surface, (value − 128) / 25 voxels |
 
-FIELD_RECIPE
+`ct4`, the CT averaged over 4 × 4 × 4 voxels, is optional. With it, sheets that lie in air are left out.
+
+To get tiles from a raw scan, install [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap) as its authors describe and point the command at a box of any OME-Zarr scan with voxels near 9.4 µm. It downloads the weights once.
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/ScrollPrize/villa.git villa
+git -C villa sparse-checkout set dinovol
+export DINOVOL_PATH=$PWD/villa/dinovol
+pip install torch safetensors huggingface-hub httpx numcodecs zarr einops timm
+pip install --no-deps git+https://github.com/stephen-side/atlas-phase-unwrap.git@6082f4f13c2c7aee7c3f3815cb5cfb3a5e6c1b48
+
+python -m recto.axisfree.atlas_field field/a.npz \
+  --volume https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/PHerc0139/volumes/20250728140407-9.362um-1.2m-113keV-masked.zarr \
+  --box 6400 4160 2560 6768 4448 3904
+```
+
+The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores. Split larger regions into boxes that share 32 voxels and give all of them to the tool.
 
 ## How it works
 
