@@ -31,6 +31,12 @@ All three depths have identical CT support, 3,435,498 of 4,175,457 sites. The [e
 
 We can demonstrate sensitivity to depth. We cannot infer a transcription, an unbroken run of letters or a general success rate from this test.
 
+### Sensitivity to the support of the reference grid
+
+The original projection can interpolate a coordinate from both real XYZ knots and a missing corner. We [repeated the variable-box evaluation](ribbon_support.py) with a stricter support rule. Interpolate the binary validity grid with the same weights and require at least 0.9999999. All 235 center and tangent samples across the 47 signs passed. Of 5,149 discarded box pixels only **six** previously had a finite chart value. This leaves 170,699.
+
+The [new measurements](ribbon-support.json) still give **81/106** for the center and 4/16 first choices. At −12 the count stayed at 50 and at +12 it moved from 68 to 67. The mask alone moved from 79 to **80/106**. This reinforces the concern about shape cues. For evidence with complete square windows see [lines 2, 3, 6 and 7](ribbon-ordinal.md#fixed-downstream-question).
+
 ## Geometry
 
 | Stage | Within 4 voxels | At least 160 from mark row | Median absolute error | 90th percentile |
@@ -73,6 +79,7 @@ python3 -m recto.winding.ribbon_scan work band-cache --native
 python3 -m recto.winding.ribbon_read work band-cache cache/argus-v3.pth two-lines.npz
 python3 -m recto.winding.ribbon_score wsm-data reference work two-lines.npz page.npz judge/icdar_train.py judge
 python3 -m recto.winding.ribbon_extra wsm-data work two-lines.npz page.npz judge/icdar_train.py judge
+python3 -m recto.winding.ribbon_support wsm-data work two-lines.npz judge/icdar_train.py judge
 ```
 
 The [input builder](ribbon_846b.py) reads only the verified XYZ files, giving the mark file and a separate geometric reference. The [scan loader](ribbon_scan.py) reads 96 quarter-scale and 486 native blocks (1,164 MiB raw total). An intermediate 64.88% coverage graph sets the native cache addresses. The [reader](ribbon_read.py) ran 1,008 calls over 168 overlapping tiles, including both viewing directions and two depth controls, in 1,057 seconds on one CPU reader thread after staging. We reproduced the fitted graph exactly and ran the aggregate scoring again with the same counts. Hardware, library versions and floating-point differences can affect the result.
