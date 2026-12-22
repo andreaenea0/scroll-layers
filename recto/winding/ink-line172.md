@@ -29,6 +29,8 @@ In two 96 × 96 windows starting at row 10,256 we tested the center plane of the
 | 2026 | 2576 | 0.8385 | 0.9999 |
 | 2026 | 5392 | 0.7647 | 0.9998 |
 
+[Additional diagnostic by distance to adjacent windings](ink-line-contact.md)
+
 ## Reproduce
 
 Follow the [CPU setup](ink-cube.md#quick-check-on-pherc-841) through the environment exports and install `numcodecs` and `opencv-python-headless`. A CPU with fast bfloat16 is recommended. Run from this repository's root.
