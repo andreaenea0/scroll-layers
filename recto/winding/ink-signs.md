@@ -4,7 +4,7 @@ Can a classifier trained on photographs of other papyri tell two **already publi
 
 This plan precedes the recognition runs. We have inspected the public metadata, eligibility, alternatives, label counts, box geometry, orientations and crop counts. We have used some of these scrolls in other experiments. This is a new endpoint for the [existing Ink Cube predictor](ink-cube.md), evaluated on a small public set. It cannot certify human legibility.
 
-[Positive control and reproduction commands](ink-signs-control.md)
+[CT results](ink-signs-results.md) · [Positive control and reproduction commands](ink-signs-control.md)
 
 ## Inputs
 

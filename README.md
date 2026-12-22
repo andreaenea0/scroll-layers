@@ -2,7 +2,7 @@
 
 **Find ink before tracing the sheet.** Start with a raw 256³ CT crop. A CPU pipeline estimates a 3D ink field, ranks up to three candidate sheets and opens them over the original CT for editing in VC3D. No input mesh, axis or starting point is required.
 
-**[December results and demo](DECEMBER.md)** · [Three scrolls side by side](DECEMBER.md#can-it-locate-ink-before-a-surface-exists) · [Trace one sheet through six marks](recto/winding/ink-tie-results.md)
+**[December results and demo](DECEMBER.md)** · [52 published signs on five scrolls](recto/winding/ink-signs-results.md) · [Three scrolls side by side](DECEMBER.md#can-it-locate-ink-before-a-surface-exists) · [Trace one sheet through six marks](recto/winding/ink-tie-results.md)
 
 **[Run the PHerc. 841 demo](recto/winding/hunt-demo.md)** · [Use your own scan](recto/winding/ink-hunt.md#local-use) · [Return saved edits](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan) · [Compare real CT sections](#inspect-the-material) · [More tools](#choose-a-starting-point) · [Data licenses](DATA_SOURCES.md)
 

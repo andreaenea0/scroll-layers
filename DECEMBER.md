@@ -4,6 +4,8 @@ An annotator can now open a region of a scroll in VC3D with **3D ink scores and 
 
 [Run PHerc. 841](recto/winding/hunt-demo.md) · [Open your own Zarr](recto/winding/ink-hunt.md#local-use) · [Use an existing set of marks](recto/winding/ink-tie.md#local-use) · [Return edits to the scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan)
 
+**[Does it preserve letter shapes?](recto/winding/ink-signs-results.md)** A classifier trained on photographs of other papyri assigned two known identities to the right boxes in **206/229 pairs** from five scrolls. Its first choice among 24 letters was correct in **20/52** boxes. Ink Cube took raw CT alone. The evaluator sampled the field at published surfaces, boxes and orientations. This tests known signs only.
+
 ## Try a real crop
 
 **With a mark, no installation.** [Open Point Patch](recto/winding/point-web.md#trace-from-a-vc3d-focus) and choose **PHerc. 841 → Download & trace**. You can also paste a public VC3D scan URL and Focus XYZ. The browser reads up to 16 MiB of uncompressed CT blocks, compares two paths and saves a TIFXYZ in the original scan coordinates.
