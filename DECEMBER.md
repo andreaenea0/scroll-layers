@@ -4,9 +4,21 @@ An annotator can now open a region of a scroll in VC3D with **3D ink scores and 
 
 [Run PHerc. 841](recto/winding/hunt-demo.md) · [Open your own Zarr](recto/winding/ink-hunt.md#local-use) · [Use an existing set of marks](recto/winding/ink-tie.md#local-use) · [Return edits to the scan](recto/winding/ink-store.md#return-a-saved-edit-to-the-original-scan)
 
+**[Can ink help choose the right winding?](recto/winding/ink-window.md)** Given a corridor of overlapping CT boxes, the program fits 21 surfaces and ranks the ink maps before a tracer chooses a layer. On PHerc. 9B, 500P2 and 841 it selected the grid reaching the most annotated ink each time. Mean ink coverage rose from **38.56% to 91.76%** when ink contrast entered the ranking. The box locations came from the annotated regions, a strong hint. 500P2 and 841 also used M7. Another winding can win in a less guided search.
+
 **[Does it preserve letter shapes?](recto/winding/ink-signs-results.md)** A classifier trained on photographs of other papyri assigned two known identities to the right boxes in **206/229 pairs** from five scrolls. Its first choice among 24 letters was correct in **20/52** boxes. Ink Cube took raw CT alone. The evaluator sampled the field at published surfaces, boxes and orientations. This tests known signs only.
 
+[Stroke-level check on PHerc. 846B](recto/winding/ribbon-strokes.md) · [Other known signs](recto/winding/ribbon-ordinal.md) · [Large-volume comparison on PHerc. 172](recto/winding/line-lattice.md#result-at-910-cubes)
+
 ## Try a real crop
+
+**[No exact point on the layer](recto/winding/ink-box.md#try-the-coarse-search).** After [CPU setup](recto/winding/hunt-demo.md#install), this example requests a single 448³ CT box. The search takes several minutes. This is a harder input than the 3 corridors above.
+
+```sh
+python3 -m recto.winding.ink_box PHerc0009B review9 --cell 125 64 62 --cache cache --fetch
+```
+
+Open `review9/choices/choice-1.tifxyz` over the scan in VC3D. Check adjacent slices near the edges. Review `ink-1.tif` only inside `valid-1.tif`. If it follows a different sheet, [choose another with a click](recto/winding/ink-choose.md#pick-a-different-sheet-locally) using the saved proposals. For a narrow corridor on your own volume, [supply a list of CT boxes](recto/winding/ink-window.md#try-a-local-volume).
 
 **[One click on a sheet → curved ink view](recto/winding/ink-loupe.md).** Copy the CT URL and XYZ from VC3D. In 18 seconds on one CPU reader thread with cached data, Ink Loupe made an ink map, an 18-plane CT stack and a 12,769-point editable surface. On [eight clicks on PHerc. 211](recto/winding/loupe-211.md), 80.01% of nearby reference samples lay within four voxels of the curved grid against 29.78% for the tangent plane. Check edges carefully. The worst site had a 95th percentile error of 50 voxels.
 

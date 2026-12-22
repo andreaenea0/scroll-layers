@@ -2,6 +2,8 @@
 
 **Find ink before tracing the sheet.** Start with a raw 256³ CT crop. A CPU pipeline estimates a 3D ink field, ranks up to three candidate sheets and opens them over the original CT for editing in VC3D. No input mesh, axis or starting point is required.
 
+**[Let the ink choose a sheet](recto/winding/ink-window.md)** · [Try one coarse region](recto/winding/ink-box.md#try-the-coarse-search) · [Check writing against public strokes](recto/winding/ribbon-strokes.md)
+
 **[December results and demo](DECEMBER.md)** · [52 published signs on five scrolls](recto/winding/ink-signs-results.md) · [Three scrolls side by side](DECEMBER.md#can-it-locate-ink-before-a-surface-exists) · [Trace one sheet through six marks](recto/winding/ink-tie-results.md)
 
 [One click to a curved ink view](recto/winding/ink-loupe.md) · [One mark to a connected grid](recto/winding/ink-phase.md) · [Read the fitted sheet with V3](recto/winding/read-one.md) · [Edited TIFXYZ to OME-Zarr](recto/winding/render-compat.md#render-a-sheet-for-a-zarr-reader) · [Known writing on 172 and 846B](DECEMBER.md#from-a-field-of-scores-to-known-writing)

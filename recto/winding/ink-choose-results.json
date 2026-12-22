@@ -1,0 +1,764 @@
+[
+  {
+    "name": "PHerc0009B",
+    "choices": [
+      {
+        "site": null,
+        "shift": 0,
+        "selected": 12,
+        "nearest": 12,
+        "layout": 12,
+        "free": 12,
+        "distance": 0.6342893776012082
+      }
+    ]
+  },
+  {
+    "name": "PHerc0500P2",
+    "choices": [
+      {
+        "site": null,
+        "shift": 0,
+        "selected": -6,
+        "nearest": -12,
+        "layout": 0,
+        "free": -6,
+        "distance": 4.816376839806842
+      },
+      {
+        "site": 221518,
+        "shift": 0,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 1.9469139351083171
+      },
+      {
+        "site": 221518,
+        "shift": -2,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 0.053086064891689266
+      },
+      {
+        "site": 221518,
+        "shift": 2,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 3.9469139351083236
+      },
+      {
+        "site": 221518,
+        "shift": -4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 2.0530860648916684
+      },
+      {
+        "site": 221518,
+        "shift": 4,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 5.946913935108302
+      },
+      {
+        "site": 71645,
+        "shift": 0,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 3.2667831159825482
+      },
+      {
+        "site": 71645,
+        "shift": -2,
+        "selected": 0,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 4.778180151184597
+      },
+      {
+        "site": 71645,
+        "shift": 2,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 1.2667831159825471
+      },
+      {
+        "site": 71645,
+        "shift": -4,
+        "selected": 0,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 6.778180151184586
+      },
+      {
+        "site": 71645,
+        "shift": 4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 0.7332168840175014
+      },
+      {
+        "site": 240853,
+        "shift": 0,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 2.275799350218285
+      },
+      {
+        "site": 240853,
+        "shift": -2,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 0.27579935021827834
+      },
+      {
+        "site": 240853,
+        "shift": 2,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 4.275799350218291
+      },
+      {
+        "site": 240853,
+        "shift": -4,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 1.7242006497817093
+      },
+      {
+        "site": 240853,
+        "shift": 4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 6.275799350218223
+      },
+      {
+        "site": 105171,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -6,
+        "distance": 2.538125519096544
+      },
+      {
+        "site": 105171,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -6,
+        "distance": 0.5381255190965376
+      },
+      {
+        "site": 105171,
+        "shift": 2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -6,
+        "distance": 4.538125519096551
+      },
+      {
+        "site": 105171,
+        "shift": -4,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -6,
+        "distance": 1.46187448090345
+      },
+      {
+        "site": 105171,
+        "shift": 4,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 4.680790526357679
+      },
+      {
+        "site": 606,
+        "shift": 0,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 5.58849210880498
+      },
+      {
+        "site": 606,
+        "shift": -2,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 7.588492108804967
+      },
+      {
+        "site": 606,
+        "shift": 2,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 3.5884921088049735
+      },
+      {
+        "site": 606,
+        "shift": -4,
+        "selected": null,
+        "nearest": null,
+        "layout": null,
+        "free": -6,
+        "distance": null
+      },
+      {
+        "site": 606,
+        "shift": 4,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 1.5884921088049486
+      },
+      {
+        "site": 199326,
+        "shift": 0,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 0.3565671320146519
+      },
+      {
+        "site": 199326,
+        "shift": -2,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 1.6434328679853545
+      },
+      {
+        "site": 199326,
+        "shift": 2,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 2.3565671320146584
+      },
+      {
+        "site": 199326,
+        "shift": -4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 3.643432867985351
+      },
+      {
+        "site": 199326,
+        "shift": 4,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 4.356567132014627
+      },
+      {
+        "site": 96788,
+        "shift": 0,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 5.338342047229418
+      },
+      {
+        "site": 96788,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -6,
+        "distance": 5.345767236328912
+      },
+      {
+        "site": 96788,
+        "shift": 2,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 3.3383420472294114
+      },
+      {
+        "site": 96788,
+        "shift": -4,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -6,
+        "distance": 3.34576723632897
+      },
+      {
+        "site": 96788,
+        "shift": 4,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 1.3383420472294456
+      },
+      {
+        "site": 41337,
+        "shift": 0,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 0.10182833015540804
+      },
+      {
+        "site": 41337,
+        "shift": -2,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 2.101828330155492
+      },
+      {
+        "site": 41337,
+        "shift": 2,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 1.8981716698445383
+      },
+      {
+        "site": 41337,
+        "shift": -4,
+        "selected": -6,
+        "nearest": 0,
+        "layout": 0,
+        "free": -6,
+        "distance": 4.101828330155449
+      },
+      {
+        "site": 41337,
+        "shift": 4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -6,
+        "distance": 3.898171669844522
+      }
+    ]
+  },
+  {
+    "name": "PHerc0841",
+    "choices": [
+      {
+        "site": null,
+        "shift": 0,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 2.0272363729479728
+      },
+      {
+        "site": 71870,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 2.0301422033719727
+      },
+      {
+        "site": 71870,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 0.030142203371976935
+      },
+      {
+        "site": 71870,
+        "shift": 2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 4.030142203371995
+      },
+      {
+        "site": 71870,
+        "shift": -4,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 1.969857796627987
+      },
+      {
+        "site": 71870,
+        "shift": 4,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 6.030142203371965
+      },
+      {
+        "site": 92234,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 0.4392702087821367
+      },
+      {
+        "site": 92234,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 2.4392702087821263
+      },
+      {
+        "site": 92234,
+        "shift": 2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 1.5607297912178402
+      },
+      {
+        "site": 92234,
+        "shift": -4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 3.7395441206377944
+      },
+      {
+        "site": 92234,
+        "shift": 4,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 3.5607297912178737
+      },
+      {
+        "site": 58048,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 1.9215919769222114
+      },
+      {
+        "site": 58048,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 0.07840802307782806
+      },
+      {
+        "site": 58048,
+        "shift": 2,
+        "selected": -12,
+        "nearest": 0,
+        "layout": 0,
+        "free": -12,
+        "distance": 3.9215919769222007
+      },
+      {
+        "site": 58048,
+        "shift": -4,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 2.078408023077799
+      },
+      {
+        "site": 58048,
+        "shift": 4,
+        "selected": 0,
+        "nearest": 0,
+        "layout": 0,
+        "free": -12,
+        "distance": 1.925886793704242
+      },
+      {
+        "site": 34291,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 0.6382476300034791
+      },
+      {
+        "site": 34291,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 1.3617523699965306
+      },
+      {
+        "site": 34291,
+        "shift": 2,
+        "selected": -12,
+        "nearest": 0,
+        "layout": 0,
+        "free": -12,
+        "distance": 2.6382476300034816
+      },
+      {
+        "site": 34291,
+        "shift": -4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 1.9992363377814233
+      },
+      {
+        "site": 34291,
+        "shift": 4,
+        "selected": -12,
+        "nearest": 0,
+        "layout": 0,
+        "free": -12,
+        "distance": 4.638247630003482
+      },
+      {
+        "site": 83861,
+        "shift": 0,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 2.2972556549320835
+      },
+      {
+        "site": 83861,
+        "shift": -2,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 4.297255654932087
+      },
+      {
+        "site": 83861,
+        "shift": 2,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 1.4712332849036738
+      },
+      {
+        "site": 83861,
+        "shift": -4,
+        "selected": -6,
+        "nearest": -18,
+        "layout": -6,
+        "free": -12,
+        "distance": 6.297255654932103
+      },
+      {
+        "site": 83861,
+        "shift": 4,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 0.5287667150963471
+      },
+      {
+        "site": 7495,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 1.9278326590346673
+      },
+      {
+        "site": 7495,
+        "shift": -2,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 2.8934053138475875
+      },
+      {
+        "site": 7495,
+        "shift": 2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 0.07216734096530325
+      },
+      {
+        "site": 7495,
+        "shift": -4,
+        "selected": -6,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 4.8934053138476274
+      },
+      {
+        "site": 7495,
+        "shift": 4,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 2.072167340965343
+      },
+      {
+        "site": 128719,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 0.6128886126285628
+      },
+      {
+        "site": 128719,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 2.6128886126285424
+      },
+      {
+        "site": 128719,
+        "shift": 2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 1.3871113873714171
+      },
+      {
+        "site": 128719,
+        "shift": -4,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 4.612888612628582
+      },
+      {
+        "site": 128719,
+        "shift": 4,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 3.387111387371419
+      },
+      {
+        "site": 110539,
+        "shift": 0,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 1.4334588268095172
+      },
+      {
+        "site": 110539,
+        "shift": -2,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 0.5665411731904626
+      },
+      {
+        "site": 110539,
+        "shift": 2,
+        "selected": -12,
+        "nearest": -12,
+        "layout": -12,
+        "free": -12,
+        "distance": 3.433458826809538
+      },
+      {
+        "site": 110539,
+        "shift": -4,
+        "selected": -12,
+        "nearest": -6,
+        "layout": -6,
+        "free": -12,
+        "distance": 2.566541173190444
+      },
+      {
+        "site": 110539,
+        "shift": 4,
+        "selected": -12,
+        "nearest": 0,
+        "layout": 0,
+        "free": -12,
+        "distance": 5.433458826809518
+      }
+    ]
+  }
+]
