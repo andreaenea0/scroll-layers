@@ -1,5 +1,7 @@
 # Which raw-cube reader follows the annotated layer?
 
+[Results for all 39 cubes](ink-recto39-results.md) · [Score file](ink-recto39-results.json)
+
 A CPU repeat of [Zeel Patel’s Recto test](https://github.com/Kapersky1337/recto-3d/blob/d81c5bb4185cc5905f910b48c5b86879d31b919a/benchmark/PROTOCOL.md) with **Ink Cube** as the detector. This protocol was written after seeing the published Recto results and before producing Ink Cube scores on this test. Some source scrolls and related labels have appeared in earlier work in this repository. No claim of unseen scrolls.
 
 Both systems use Domenico Russo’s [original Reader V3](https://huggingface.co/domenicor046/reader-v3/tree/aee1d64bced4eb35546348f3d276b9e2a0b99c46) with SHA-256 `ea405417450abd8ace1b8ff79ebce3adb646c5e48ab95da46844d77efe984d8a`. Recto combines M7 and local curved patches. Ink Cube integrates a coordinate field from CT texture, then reads a stack of curved sheets from both sides. Use the existing [axis-free Reader V3 version](ink-depth-v3.md) on CPU with bfloat16 reader inference. No axis, location, registration, annotation, mesh or neighbor enters the detector. No M7 or other trained component beyond Reader V3 in Ink Cube. Compare against [Recto’s published CSV](https://github.com/Kapersky1337/recto-3d/blob/d81c5bb4185cc5905f910b48c5b86879d31b919a/results.csv). The implementations and precision differ.

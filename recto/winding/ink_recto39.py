@@ -52,18 +52,18 @@ def reference(root):
     return evaluate, report, results, keys
 
 
-def predict(raw, model):
+def predict(raw, model, *, face=False):
     if raw.shape != (256,)*3 or raw.dtype != np.uint8:
         raise ValueError("Use the native 256 cube")
     t0 = time.perf_counter()
-    field = InkCube(raw, None, model)
+    field = InkCube(raw, None, model, face=face)
     a = field.dense()
     if not np.isfinite(a).all():
         raise ValueError("Non-finite volume")
     stored = np.rint(a * 255).clip(0, 255).astype("u1")
     stored.setflags(write=False)
     return stored, dict(wall_s=time.perf_counter()-t0, reader_s=field.model_seconds,
-                        calls=field.calls, reader=DIGEST,
+                        calls=field.calls, reader=DIGEST, face=face,
                         raw_sha256=hashlib.sha256(raw).hexdigest(),
                         byte_sha256=hashlib.sha256(stored).hexdigest())
 
@@ -118,12 +118,13 @@ def summary(keys, ref, rows):
                 **{g: group([k for k in keys if k.startswith(g)]) for g in GROUPS})
 
 
-def collect(folder, evaluation):
+def collect(folder, evaluation, *, face=False):
     scorer, _, ref, keys = evaluation
     rows = {}
     for name in keys:
         d = json.loads((folder / (name + ".json")).read_text())
         if (d["id"] != name or d["work"]["reader"] != DIGEST
+                or d["work"].get("face", False) != face
                 or d["work"]["raw_sha256"] != scorer.SAMPLES[name][0]):
             raise ValueError(f"Stale result for {name}")
         rows[name] = d
@@ -139,22 +140,26 @@ def main():
     parser.add_argument("--fetch-weights", action="store_true")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--keep", action="store_true", help="Keep all 39 predicted byte volumes")
+    parser.add_argument("--face", action="store_true", help="Use Ink Cube automatic direction")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--collect", action="store_true")
     args = parser.parse_args()
     evaluation = reference(args.recto)
     if args.collect:
-        print(json.dumps(collect(args.output, evaluation), indent=2, allow_nan=False))
+        print(json.dumps(collect(args.output, evaluation, face=args.face), indent=2, allow_nan=False))
         return
     root = args.root or args.recto / "benchmark"
     model = reader(args.weights, fetch=args.fetch_weights, threads=args.threads)
     count = 0
     for name in evaluation[3]:
-        if (args.output / (name + ".json")).is_file():
+        path = args.output / (name + ".json")
+        if path.is_file():
+            if json.loads(path.read_text())["work"].get("face", False) != args.face:
+                raise ValueError("Use a separate output directory for each detector")
             continue
         path = root / ("cubes" if name.startswith("B") else "extra") / (name + ".npz")
         with np.load(path, allow_pickle=False) as data:
-            stored, work = predict(data["ct"], model)
+            stored, work = predict(data["ct"], model, face=args.face)
             item = measure(name, data, stored, work, evaluation)
         put(args.output, item)
         if args.keep:
