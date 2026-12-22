@@ -2,7 +2,7 @@
 
 From one **integer XYZ** mark, extract an editable 33 × 33 TIFXYZ patch from just 145³ native voxels. Point Patch uses the local CT, without an ink model, a scroll axis, other marks or a precomputed surface. The output has a four-voxel pitch in the projection plane. Every horizontal and vertical edge in the fitted mesh is shorter than six voxels in exact arithmetic.
 
-[Use a single 128³ chunk in JavaScript](point-128.md) · [Results and controls on four scrolls](point-128-results.md)
+[Second-group results on 145³ CT](point-patch-results.md) · [Use a single 128³ chunk in JavaScript](point-128.md) · [Results and controls on four scrolls](point-128-results.md)
 
 ## Use it
 

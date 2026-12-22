@@ -1,6 +1,6 @@
 # One Point on both labelled CT groups
 
-[Ink Trace](ink-trace.md) put all nine probes within two voxels of an annotated surface on **9,909 of 25,475 complete cells**. Zeel Patel’s [One Point](https://github.com/Kapersky1337/one-point/tree/ba6eef2164b5d771637525a1cb017091282730b9) joint method did so on **9,388**. The increase in the primary comparison is 521 cells, from 36.85% to 38.90%. The advantage reverses if a cell must also have every edge at most six voxels long. Joint then leads **9,327 to 9,181**. Pick joint for this stricter criterion on these data.
+[Ink Trace](ink-trace.md) put all nine probes within two voxels of an annotated surface on **9,909 of 25,475 complete cells**. Zeel Patel’s [One Point](https://github.com/Kapersky1337/one-point/tree/ba6eef2164b5d771637525a1cb017091282730b9) joint method did so on **9,388**. The increase in the primary comparison is 521 cells, from 36.85% to 38.90%. The advantage reverses if a cell must also have every edge at most six voxels long. Joint then leads **9,327 to 9,181**. In a [later comparison with an explicit edge bound](point-patch-results.md), Point Patch beat both methods under this stricter criterion.
 
 [Plan fixed before running the cubes](https://github.com/andreaenea0/scroll-layers/blob/157c0eaf339bb858850fd1178f6f318fc656b3bb/recto/winding/one-point.md) · [Run locally](one-point.md#reproduce) · [Source](one_point_eval.py) · [All aggregate counts](one-point-results.json)
 
