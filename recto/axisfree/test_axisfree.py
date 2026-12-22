@@ -13,6 +13,7 @@ from recto.axisfree.field import Field
 from recto.axisfree.flatten import clean, flatten, unroll
 from recto.axisfree.graph import turning
 from recto.axisfree.native import contract
+from recto.axisfree.order import windings
 from recto.axisfree.run import run
 from recto.axisfree.score import describe, match, score
 from recto.axisfree.solve import next_sheets
@@ -57,6 +58,11 @@ class AxisFree(unittest.TestCase):
         self.assertGreater(np.quantile(inward, 0.01), 0.8)
         grid, _, facts = flatten(sheets, 0)
         self.assertLess(facts["median_stretch"], 0.02)
+        number, share = windings(sheets)
+        true = np.round(np.hypot(y, x) / pitch - np.arctan2(y, x) % (2 * np.pi) / (2 * np.pi))
+        offset = number[main] + true  # the recto side looks to the centre and to -x where the angle is 0
+        self.assertGreater((offset == np.median(offset)).mean(), 0.95)
+        self.assertGreater(share[0], 0.95)
         self.assertAlmostEqual(area(grid) / p.size[main].sum(), 1, delta=0.15)
 
     def test_touching_sheets_stay_apart(self):
@@ -82,6 +88,10 @@ class AxisFree(unittest.TestCase):
         for k in range(3):  # the recto side looks toward larger y
             self.assertEqual(facing[name[k], 1][0][0], name[k + 1])
             self.assertEqual(facing[name[k + 1], 0][0][0], name[k])
+        number = windings(sheets)[0]
+        self.assertEqual(
+            [number[sheets.label == n][0] - number[sheets.label == name[0]][0] for n in name], [0, 1, 2, 3]
+        )
 
     def test_brightness_separates_air(self):
         ct = np.full((8, 8, 8), 40, np.uint8)

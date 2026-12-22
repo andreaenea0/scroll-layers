@@ -9,6 +9,7 @@ import numpy as np
 
 from .field import Field
 from .flatten import flatten
+from .order import windings
 from .run import run
 from .solve import next_sheets
 from .tifxyz import area, write
@@ -58,9 +59,13 @@ def main():
         rows.append({"name": name, **facts})
     rows.sort(key=lambda r: -r["area_cm2"])
     exported, facing = {r["name"] for r in rows}, next_sheets(sheets)
+    winding, share = windings(sheets)
     for r in rows:
+        k = int(r["name"][6:])
+        own = winding[sheets[k][0]]
+        r["windings"], r["winding_share"] = [int(own.min()), int(own.max())], round(float(share[k]), 2)
         for side, word in ((1, "in_front"), (0, "behind")):
-            found = [(f"sheet_{j:05d}", x) for j, x in facing.get((int(r["name"][6:]), side), [])]
+            found = [(f"sheet_{j:05d}", x) for j, x in facing.get((k, side), [])]
             r[word] = [f for f in found if f[0] in exported]
     total = sum(r["area_cm2"] for r in rows)
     result = {"tiles": [Path(t).name for t in a.tiles], "level": a.level, "area_cm2": total, "sheets": rows}

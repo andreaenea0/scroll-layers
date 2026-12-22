@@ -2,7 +2,21 @@
 
 Give this tool the output of a surface network over a block of a scroll. It returns one VC3D surface per sheet, already flattened, over every winding in the block. It asks for no umbilicus, no centre, no seed and no mesh, so it also runs on flat stacks and crushed rolls where a radius means nothing.
 
-RESULTS_TABLE
+**Two regions of PHerc. 139 that we had not looked at, one run each.** Both are from the v2.0.0 release of [atlas-phase-unwrap](https://github.com/stephen-side/atlas-phase-unwrap/releases/tag/v2.0.0), whose network we use. The reference is the 37 public windings of the scroll. The solver and the scoring code were fixed first.
+
+| Region | Surfaces | Right sheet | Wrong sheet | Largest piece | Two points joined |
+|---|---|---:|---:|---:|---:|
+| mega2, 81,696 points | atlas release | 76.8% | **1.2%** | 33.7% | 19.4% |
+| | **this tool** | **91.2%** | 2.3% | **89.1%** | **81.9%** |
+| mega1, 94,270 points | atlas release | 77.2% | **3.2%** | 38.5% | 22.1% |
+| | **this tool** | **88.7%** | 4.0% | **85.6%** | **75.0%** |
+
+- *Right sheet*: reference points within 4 voxels of a surface that is on the right winding there.
+- *Wrong sheet*: of the points within 4 voxels of a surface, those where it is on another winding. Shorter pieces make this smaller.
+- *Largest piece*: share of a winding held by its largest connected piece, on average.
+- *Two points joined*: take two points of the same winding. How often are both right and on one connected piece?
+
+Points closer than 6 voxels to another winding are left out, because the reference itself can be on either sheet there. [All points, development regions and HerculeX on the same input](RESULTS.md).
 
 ## Run it
 
@@ -50,12 +64,14 @@ The box is Z0 Y0 X0 Z1 Y1 X1. This one takes about 15 minutes on four CPU cores.
 4. **Joining.** Links and conflicts are contracted greedily, strongest first. Every pair of pieces keeps separate sums for each relative turn. Slabs of 192 slices are solved on their own up to the clear joins, then all pieces of all slabs are joined together.
 5. **Flattening.** Every sheet is unrolled by least squares on its links, first the angle of the vertical, then the positions, with a few rounds of rigid correction. The grid follows the patches and stops 20 voxels after the last one, along the tangent plane. Folded cells and crossings are dropped.
 
-Nothing is fitted to the scroll at hand. All constants are in the code. They were chosen on PHerc. 500P2, z 4992 to 5951, and the crown region of PHerc. 139 was used to check them. Sixteen variations of the main ones changed no score by more than one point.
+Nothing is fitted to the scroll at hand. All constants are in the code. They were chosen on PHerc. 500P2, z 4992 to 5951, and checked on the crown region of PHerc. 139. Sixteen variations of the main ones changed no score by more than one point.
 
 ## Limits
 
-- A sheet that turns up in several pieces stays in several pieces. The table gives the share of a winding held by its largest piece; it is not 100%.
+- A sheet can come out in several pieces, and two sheets can come out as one. The table says how often. Nothing marks these places yet; compare a long surface with its neighbours in `sheets.json` before trusting it.
 - Where two sheets are pressed so hard that the network sees one crest, one of them is missing and the other can jump. Follow `quality.tif` there and look at the scan.
+- Surfaces go on for 20 voxels past the last patch, along its plane. About 3% of the area on PHerc. 139 has no evidence of its own.
+- `z` has to run roughly along the scroll, within about 40°. The tool needs no centre line, but it counts turns about z.
 - The tool unrolls whatever the network marks as a sheet. Container walls and mask edges can come out as surfaces. `ct4` removes those in air, not those in solid material.
 - The written side comes from the network. On a slab of PHerc. 500P2 it agreed with the winding order on 95% of the vertices.
 - Tested on scans with 8.6 and 9.4 µm voxels only. Rescale others to this range first.
