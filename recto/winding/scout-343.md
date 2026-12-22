@@ -1,5 +1,7 @@
 # Where to look on PHerc. 343 without a guide
 
+[Results on both pages](scout-results.md) · At the planned 20% budget Scout and the strict-shape ranking tied on center hits in both primary tests.
+
 [Scout](scout.md) can hand a reader windows to check with [nerln's Rapido Focus](https://github.com/nerln/rapido/blob/cb52f40cc8d666db0f8efe3a3fde43d17b756fa5/mesh/FOCUS.md) on a registered mesh. Focus supports 20 pixels per mesh cell. Its trial requests known windows. This experiment asks a different question. Given the joined surface without any location hints, can a fixed scorer prioritize those places?
 
 ## Frozen evaluation

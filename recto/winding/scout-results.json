@@ -1,0 +1,466 @@
+{
+  "PHerc0343": {
+    "unknown_pixels": 10596904,
+    "tile_side": 384,
+    "reverse_on_page": false,
+    "budgets": [
+      3,
+      7,
+      14,
+      28
+    ],
+    "strict": {
+      "total": 9,
+      "remaining": 9,
+      "direction": "A"
+    },
+    "eligible": 18,
+    "total": 18,
+    "results": {
+      "intensity": [
+        {
+          "percent": 5,
+          "used": 3,
+          "hits": [
+            5,
+            4
+          ]
+        },
+        {
+          "percent": 10,
+          "used": 7,
+          "hits": [
+            9,
+            7
+          ]
+        },
+        {
+          "percent": 20,
+          "used": 14,
+          "hits": [
+            10,
+            8
+          ]
+        },
+        {
+          "percent": 40,
+          "used": 28,
+          "hits": [
+            14,
+            12
+          ]
+        }
+      ],
+      "strict": [
+        {
+          "percent": 5,
+          "used": 3,
+          "hits": [
+            1,
+            1
+          ]
+        },
+        {
+          "percent": 10,
+          "used": 7,
+          "hits": [
+            4,
+            4
+          ]
+        },
+        {
+          "percent": 20,
+          "used": 14,
+          "hits": [
+            11,
+            11
+          ]
+        },
+        {
+          "percent": 40,
+          "used": 28,
+          "hits": [
+            15,
+            15
+          ]
+        }
+      ],
+      "scout": [
+        {
+          "percent": 5,
+          "used": 3,
+          "hits": [
+            5,
+            5
+          ]
+        },
+        {
+          "percent": 10,
+          "used": 7,
+          "hits": [
+            7,
+            6
+          ]
+        },
+        {
+          "percent": 20,
+          "used": 14,
+          "hits": [
+            11,
+            10
+          ]
+        },
+        {
+          "percent": 40,
+          "used": 28,
+          "hits": [
+            16,
+            15
+          ]
+        }
+      ]
+    },
+    "half_pixel_sensitivity_20": {
+      "intensity": [
+        10,
+        10
+      ],
+      "strict": [
+        11,
+        11
+      ],
+      "scout": [
+        11,
+        11
+      ]
+    },
+    "random_250": {
+      "mean": [
+        0.856,
+        2.008,
+        3.748,
+        6.988
+      ],
+      "quantile_05_50_95": [
+        [
+          0,
+          0,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          7
+        ],
+        [
+          3,
+          4,
+          7,
+          11
+        ]
+      ]
+    }
+  },
+  "PHerc0846B": {
+    "unknown_pixels": 13479564,
+    "tile_side": 384,
+    "reverse_on_guides": false,
+    "budgets": [
+      4,
+      9,
+      18,
+      36
+    ],
+    "strict": {
+      "total": 51,
+      "remaining": 29,
+      "direction": "A"
+    },
+    "sure": {
+      "eligible": 22,
+      "total": 22,
+      "results": {
+        "proximity": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              0,
+              0
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              0,
+              0
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              1,
+              0
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              2,
+              1
+            ]
+          }
+        ],
+        "intensity": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              0,
+              0
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              4,
+              3
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              9,
+              8
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              15,
+              13
+            ]
+          }
+        ],
+        "strict": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              3,
+              3
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              5,
+              5
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              10,
+              10
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              18,
+              17
+            ]
+          }
+        ],
+        "scout": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              4,
+              2
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              6,
+              4
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              10,
+              8
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              15,
+              12
+            ]
+          }
+        ]
+      }
+    },
+    "all": {
+      "eligible": 41,
+      "total": 41,
+      "results": {
+        "proximity": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              0,
+              0
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              0,
+              0
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              2,
+              0
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              8,
+              4
+            ]
+          }
+        ],
+        "intensity": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              2,
+              2
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              7,
+              6
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              13,
+              12
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              23,
+              19
+            ]
+          }
+        ],
+        "strict": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              4,
+              4
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              8,
+              8
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              14,
+              14
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              25,
+              22
+            ]
+          }
+        ],
+        "scout": [
+          {
+            "percent": 5,
+            "used": 4,
+            "hits": [
+              5,
+              3
+            ]
+          },
+          {
+            "percent": 10,
+            "used": 9,
+            "hits": [
+              11,
+              7
+            ]
+          },
+          {
+            "percent": 20,
+            "used": 18,
+            "hits": [
+              18,
+              14
+            ]
+          },
+          {
+            "percent": 40,
+            "used": 36,
+            "hits": [
+              29,
+              24
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

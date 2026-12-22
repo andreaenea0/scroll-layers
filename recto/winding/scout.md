@@ -1,5 +1,7 @@
 # Scout for places to inspect on a partly read page
 
+[Results on both pages](scout-results.md) · At the planned 20% budget Scout and the strict-shape ranking tied on center hits in both primary tests.
+
 A reader has a flattened page, two opposed ink predictions and boxes around places already inspected. **Scout** proposes disjoint windows elsewhere and exports their centers to the original scan for review in VC3D. A window is a place to look. A high score is not a transcription or a probability of finding a letter.
 
 [Try a search without guides and export windows for Rapido Focus on PHerc. 343](scout-343.md)
