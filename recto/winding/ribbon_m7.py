@@ -192,7 +192,7 @@ def upper(cache, f, h, d, work):
     ss = Scores(cache)
     a = ss.profiles(f.mesh(h), f.axes[2], d)
     print("available", float(np.isfinite(a).mean()), flush=True)
-    return np.rint(np.nan_to_num(a)).astype("u1"), ss.hashes
+    return np.rint(np.nan_to_num(a)).astype("u1"), ss.hashes, np.isfinite(a)
 
 
 def run(work, cache, is_lower):
@@ -208,11 +208,26 @@ def run(work, cache, is_lower):
     d = np.arange(-64, 65, 2)
     if is_lower:
         a, hs = lower(cache, f, h, d)
+        available = np.ones(a.shape, dtype=bool)
     else:
-        a, hs = upper(cache, f, h, d, work)
+        a, hs, available = upper(cache, f, h, d, work)
     digest = hashlib.sha256("".join(hs[k] for k in sorted(hs)).encode()).hexdigest()
+    # A missing Zarr key with fill value zero and an explicitly stored all-zero
+    # block have the same decoded digest. Flag both for any support analysis.
+    zero_digest = hashlib.sha256(bytes(W**3)).hexdigest()
+    zero_blocks = np.asarray([k for k in sorted(hs) if hs[k] == zero_digest], dtype="i4").reshape(-1, 3)
+    print(
+        "complete profiles",
+        int(available.all(axis=-1).sum()),
+        available.shape[:2],
+        "zero source blocks",
+        len(zero_blocks),
+        flush=True,
+    )
     with (work / "mchart.npz").open("xb") as file:
-        np.savez_compressed(file, p=a, d=d, graph=h, source=digest)
+        np.savez_compressed(
+            file, p=a, d=d, graph=h, source=digest, in_band=available, zero_blocks_zyx=zero_blocks
+        )
     print("M7", len(hs), digest, hashlib.sha256(a.tobytes()).hexdigest(), flush=True)
 
 

@@ -41,6 +41,12 @@ python3 -m recto.winding.ribbon_ordinal_score reference work work/ordinal.npy
 
 The [sampler](ribbon_m7.py) uses a compact volume on the development rectangle. It reads 271 public M7 blocks and retains every other Z and X position around a preliminary envelope, with Y at native pitch. On this chart 99.7835% of the requested samples fit in that volume. It fills out-of-band samples with zero. Both the sampler and the [scorer](ribbon_ordinal_score.py) were rerun. The hashes of the uint8 score array and the float32 ordinal result in C order begin `5154cf0c6616` and `75462b5c0016`. The lower camera rays are axis-aligned. Each sample there needs only its two Y neighbors. The [development counts](ribbon-ordinal-top.json) include recoveries and losses.
 
+### Which M7 values were actually present?
+
+All 244,881 center positions had a finite interpolation. The fraction with **all 65** samples was smaller, 226,704 / 244,881 (92.58%). The cache now preserves a per-offset `in_band` mask and `zero_blocks_zyx`, the list of decoded all-zero source blocks. Zarr fill for an absent key and a physically stored empty block can give the same digest. None of the 271 upper blocks had that digest. The mask is a sampling diagnostic. The fixed solver still uses the original zero-filled scores.
+
+After scoring, we checked the 141,922 reference vertices for which bilinear support came entirely from complete profiles (interpolated full-profile mask above 0.9999999). On those vertices CT alone reached **100,468 / 141,922 (70.79%)** within four, and the M7 correction reached **126,834 / 141,922 (89.37%)**. This sensitivity check excludes the edges most likely to be difficult. It does not replace the full comparison. The stored score array was reproduced exactly when the support fields were added.
+
 ## Fixed downstream question
 
 Does more accurate tracing help a reader? This follow-up precedes the full-support sign and order results. Use the same frozen Argus v3 and O5, all native samples, the 352-pixel square and identical ±12 controls from the [CT experiment](ribbon-846b-results.md#follow-up-fixed-before-scoring-full-support). Score all 16 known signs on lines 2 and 3 of the ordinal development chart. Repeat the [same order search](ribbon-order.md), including the exact same windows and cutoffs. Require a strictly higher pair count at center than with the uncorrected graph to claim an improvement in the square test. Report the two exact order rankings separately. The original CT result remains the primary order test.
