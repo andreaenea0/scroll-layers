@@ -10,6 +10,10 @@ An annotator can now open a region of a scroll in VC3D with **3D ink scores and 
 
 **[One click on a sheet → curved ink view](recto/winding/ink-loupe.md).** Copy the CT URL and XYZ from VC3D. In 18 seconds on one CPU reader thread with cached data, Ink Loupe made an ink map, an 18-plane CT stack and a 12,769-point editable surface. On [eight clicks on PHerc. 211](recto/winding/loupe-211.md), 80.01% of nearby reference samples lay within four voxels of the curved grid against 29.78% for the tangent plane. Check edges carefully. The worst site had a 95th percentile error of 50 voxels.
 
+**[Trace a larger patch from a single XYZ point](recto/winding/ink-phase.md).** Supply CT and, where available, a registered M7 surface volume. Use the connected TIFXYZ to inspect the proposed face between adjacent layers. The first transfer check is on PHerc. 841, with the point chosen from public geometry.
+
+**[Render an edited TIFXYZ for a reader](recto/winding/render-compat.md#render-a-sheet-for-a-zarr-reader).** Export one region directly to OME-Zarr. On [19 further PHerc. 211 crops](recto/winding/render-compat.md#results-on-all-19-further-crops) the Python sampler matched **99.6405%** of 34,865,152 published CT values exactly, with a maximum difference of one intensity level. VC3D adbc99a matched 21.70% at defaults and 36.39% with linear sampling. This measures compatibility with one historical stack. New render conventions can be appropriate for other readers.
+
 **With a mark, no installation.** [Open Point Patch](recto/winding/point-web.md#trace-from-a-vc3d-focus) and choose **PHerc. 841 → Download & trace**. You can also paste a public VC3D scan URL and Focus XYZ. The browser reads up to 16 MiB of uncompressed CT blocks, compares two paths and saves a TIFXYZ in the original scan coordinates.
 
 **[Paste a VC3D Focus](recto/winding/ink-focus.md)** to search a new region. Copy its public scan URL and XYZ. You get native-coordinate TIFXYZ files and a 3D score overlay. On 841 and 1447 the new Linux importer opened six grids for editing and preserved all **112,340** valid positions on re-export. Only the local CT blocks are needed.
@@ -59,9 +63,22 @@ The following images show every scored location. From left to right, the publish
 
 [Full results and score files](recto/winding/ink-panels-results.md) · [Recreate the panels](recto/winding/panel-board.md) · [Short-range pairs and positional bias](recto/winding/ink-panel-pairs.md). CT and reference data from Angelotti et al. / Vesuvius Challenge and HTC682. Scroll Layers added predictions and comparisons. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
-**Additional 9B test.** On [74 different OneSheet sites](recto/winding/ink-9b-results.md), Argus reached mean within-site AP **0.47757** versus 0.27258 and 0.23905 for the official STOS teacher in 128³ and 256³ contexts. Argus won 55 and 58 sites respectively. The references are Reader v2 pseudo-labels from a public training kit. These sites do not resolve the HTC682 loss.
+**Additional 9B test.** On [74 different OneSheet sites](recto/winding/ink-9b-results.md), Argus reached mean within-site AP **0.47757** versus 0.27258 and 0.23905 for the official STOS teacher in 128³ and 256³ contexts. Argus won 55 and 58 sites respectively. The references are Reader v2 pseudo-labels from a public training kit. These sites do not resolve the HTC682 loss. [Face selection on these 74 sites](recto/winding/ink-9b-face.md#results) hurt Reader V3, with mean AP 0.41946 against 0.43545.
 
-**Reader V3 on [39 Recto cubes](recto/winding/ink-recto39-results.md).** We missed the primary threshold, 0.83706 against 0.83904 interior peak AUROC. Center-only AUROC was higher, 0.84357 against 0.78393, with more signal remaining at displaced depths.
+**Reader V3 on [39 Recto cubes](recto/winding/ink-recto39-results.md).** We missed the primary threshold, 0.83706 against 0.83904 interior peak AUROC. Center-only AUROC was higher, 0.84357 against 0.78393, with more signal remaining at displaced depths. The direction follow-up reached 0.84343 on the interior peak but won only 18/37 mixed cubes against Recto.
+
+## From a field of scores to known writing
+
+**[A 4,800-pixel strip on PHerc. 172](recto/winding/line-lattice.md#result-at-910-cubes).** With 910 raw CT crops and Reader V3, correlations with the November TimeSformer map reached **0.78508** for mean ±3 and **0.78172** for max ±2. The corresponding [published targets](https://github.com/yuichi916/vesuvius-ink3d/blob/770107e72c785aa202f92a31e0ed4d9a7c7f85fc/RESULTS.md#pherc0172--a-line-of-text-from-ct-crops-alone) were 0.783 and 0.772. Both July comparisons passed as well. This is a comparison across reports. The exact reference version and 158-site mask difference are unresolved. We used the public mesh to schedule crops and evaluate the result. The predictor received raw CT. The correlations measure agreement with another model after smoothing.
+
+**[Five simulated marks between lines on PHerc. 846B](recto/winding/ribbon-ordinal.md#fixed-downstream-question).** After fitting a continuous grid with CT and M7, the evaluator projected known sign centers onto the resulting chart. An independent classifier used fixed-size square windows, with complete support in all three views.
+
+| Lines | Within 4 voxels | Correct assignments | −12 / +12 controls | First out of 24 |
+|---|---:|---:|---:|---:|
+| 2 and 3, development | 89.43% | 94/106 | 44 / 53 | 3/16 |
+| 6 and 7, transfer | 60.14% | 78/97 | 54 / 60 | 4/15 |
+
+The second rectangle passed its known-center test but missed the 70% geometry target. [Given only line endpoints and occupied slots](recto/winding/ribbon-bracket.md#transfer-result), the joint order on the lower rectangle scored in the best 0.84% of 50.8 million permutations of the supplied signs. Line 7 alone and the interior check failed. The published identities were already known and annotation involved other ink models. These results do not establish an independent reading.
 
 ## Which sheet should the annotator follow?
 
