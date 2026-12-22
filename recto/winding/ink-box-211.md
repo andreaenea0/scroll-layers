@@ -19,3 +19,17 @@ For the requested neighborhood, compare the raw V3 scores in the selected grid t
 For successful transfer require **at least 40%** mean geometric coverage in the designated neighborhoods, a higher mean than the two layout controls and a strict improvement over the closest level on at least five of the eight sites. Report every position, including all zeros, and the number of cases where the selected grid covers less than 10% of the intended region. No comparison to the Loupe distance percentages as if interchangeable. Those used a precise point and Euclidean triangle distance.
 
 [Open scan and map identifiers](folio_inputs.py) · [Data and weights](../../DATA_SOURCES.md). Public data and reported measurements CC BY-NC 4.0, original code MIT. No images, new text, grids or maps distributed.
+
+## Reproduction
+
+Use the [Ink Box setup and C99 build](ink-box.md#reproduce-the-17-locations). Also install OpenCV as required by [the strip utilities](folio_211.py).
+
+```sh
+python3 -m recto.winding.ink_setup cache/villa-reader
+export PYTHONPATH="$PWD/cache/villa-reader:$PWD"
+python3 -m recto.winding.ink_box_211 results-211 --cache cache --fetch
+```
+
+[Script](ink_box_211.py). Add `--column 120` to run a single location. The cache uses the public scan paths and the pinned mesh and map digests. CT inputs must all be present. No patch is filled with zeros in place of a missing download. Use a new destination and omit `--fetch` to reproduce entirely offline. The public command keeps the proposals for inspection. The test can also be run one location at a time retaining only each folder's `metrics.json`.
+
+`sites` and `hits` refer to the designated neighborhood, `all_sites` and `all_hits` to the complete strip portion inside the cube. Samples without normals remain in the denominator. The first and last sampled rows and columns lack a two-sided derivative. A surface at a different turn can give a poor match to the designated neighborhood and still display signal elsewhere.
