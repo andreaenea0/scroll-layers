@@ -21,3 +21,29 @@ Sample the earlier three public maps, Argus v3, Reader V4 and hybrid seed43 step
 These are three reconstructions from overlapping material on **one scroll**. Agreement with model maps does not establish human readability or newly found writing. No external ink labels enter inference. No image, decoded text or reconstructed geometry is published.
 
 [Data attribution](../../DATA_SOURCES.md) · [Open data and citation](https://github.com/ScrollPrize/open-data/blob/f4d8ec2b895b10cf8535bd6504375b552ff5484a/README.md#citation). CT and derived measurements CC BY-NC 4.0, Angelotti et al. and the Vesuvius Challenge contributors. Published GrowPatch surfaces and rotation comparison by Uri Kartoun. Original code MIT.
+
+## Try a crop of a GrowPatch surface
+
+Start at the repository root with [the CPU environment](hunt-demo.md#install) and a native uint8 scan. Give the XYZ surface and its matching CT in the same acquisition at native level 0. This release expects square grid spacing of 20 voxels. It writes the prediction back into the original flat canvas coordinates. A crop is **row, column, height, width** in rendered pixels. For example, on a segment with a valid interior in this region, run
+
+```sh
+python3 -m recto.winding.ink_upright scan.zarr/0 segment.tifxyz review \
+    --crop 1920 1920 480 480 --direction forward --cache cache --fetch
+```
+
+Open `review/ink.tif` with `review/valid.tif`. Pixels with zero support are placeholders. `sampling.json` records the origin, the CT hashes and the local transforms. Replace the crop and direction for your own surface. The two directions correspond to the **flipped normal** render. They are a choice of face and are independent of in-plane orientation. Do not mix surface coordinates and a rescaled scan.
+
+After the first run, leave out `--fetch` to use only cached inputs. Local scans need all requested blocks. An `--angle` in degrees supplies the fallback for places with too few valid neighbors. Use the sign convention of `scipy.ndimage.rotate`. The default rule is `metric`. Other options are `--rule raw`, `--rule rotated`, `--rule global` and `--rule local`. For the two global controls specify the angle explicitly. The direct reader interpolates inside the original chart and samples CT along the original normal. A local change of coordinates cannot repair a jump to another winding. Check masks, sides and seams in the output.
+
+## Reproduce the three comparisons
+
+Use the CPU setup with OpenCV installed. The [testbed](ink_upright_testbed.py) retrieves the original grids from the pinned public commit, checks the CT digest over all 468 native blocks and verifies the mesh and map files. Keep this cache separate from full local scans.
+
+```sh
+python3 -m unittest recto.winding.test_upright
+python3 -m recto.winding.ink_upright_testbed grow-test --cache cache --fetch
+```
+
+Allow about 1 GB for the CT blocks plus reader, grids and maps. Supply `--surface 1` for just the first grid. The fixed comparison has 1,617, 1,453 and 1,454 matched sites respectively, split across 75, 63 and 62 windows. At each site the test measures agreement with the *same* three published CT model outputs. These points count multiple observations of overlapping papyrus. Results and sampling angles go in `grow-test/s1/metrics.json` and the corresponding folders for s2 and s3. Use a new destination when changing software or inputs.
+
+[Native sampler](ink_upright.py) · [Synthetic checks](test_upright.py) · [Earlier sampler compatibility study](render-compat.md)
