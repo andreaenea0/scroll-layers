@@ -2,6 +2,8 @@
 
 With the same Reader V3, the two sides of a single CT layer can give very different scores. In a development test on nine 192² windows on PHerc. 172 we saw a large difference between reading the two sides. After a half turn in the page, one orientation correlated at **0.7865** with the November map and the other at **0.2918**. Those two figures use the **known** normal sign. Can we recover the useful direction from the CT alone?
 
+[Panel results and position controls](ink-face-panels.md) · [Test on 74 different sites](ink-9b-face.md)
+
 ## Method
 
 The experimental `--face` option in [Ink Cube](ink_cube.py) still takes only the raw 256³ crop and a frozen reader. It reverses both page axes before reading each of the two opposed stacks, puts the scores back into the original frame and compares their spatial standard deviations on common support. The weight for the first side is `sigmoid(100 × (sd₁ − sd₂))`. The two sides have equal weight if fewer than ten pixels have all 18 samples. An artifact with high contrast can win, a weak area can favor either side, and both sides can carry a signal. The rule selects a mixture of reader outputs. It cannot establish physical recto. The default method remains available.
