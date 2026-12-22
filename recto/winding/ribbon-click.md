@@ -53,6 +53,8 @@ python3 -m recto.winding.ribbon_click_score ref-low second --lower
 
 A spatial check after scoring shows two different problems. A single projected column can meet more than one part of the sheet near one edge, and the graph also drifts where the projection looks simple. Across the first three of 16 equal column ranges the median signed errors were approximately +50, +52 and +25 voxels. One mark cannot be relied on here. Keep this failure in any downstream comparison.
 
+[Follow-up using CT to detect a fracture](ribbon-fault.md). Disabling comparisons across a candidate crack improved the fit on this same lower chart. The initial result above remains the transfer test.
+
 ## Transfer decision before the lower one-mark fit
 
 Use the exact same algorithm on the lower rectangle from the [five-point test](ribbon-ordinal.md). Keep only its central mark, XYZ (3585, 3688, 4351), and the previously fixed camera. Evaluate all 161,812 vertices, including any foldbacks. Require at least **50% within four**, at least **ten percentage points** improvement over the original single-mark CT estimator, improvement in the far subset and a reduction in errors ≥9. We know the extent, reference shape and anchor positions of this area. The five-point experiment is separate. This within-scan test does not establish transfer to other scrolls.
