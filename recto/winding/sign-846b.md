@@ -18,3 +18,30 @@ Use all 47 signs marked sure in `boxes.json`, with 987 pairs of different identi
 4. **Known surface.** Reuse the published mesh and frozen Argus reader as a reference. Also give the classifier the hand-traced ink masks. These controls know the display boxes. Neither control is a human reading test.
 
 The locations are selected by prior readers. A point centered on a known letter reveals valuable information in itself. Nearby letters may enter a square and larger signs may be cut. These tests cannot establish automatic discovery, independent decipherment or the accuracy of new interpretations. No predictions for individual letters or images from this page will be distributed.
+
+## Reproduce
+
+Use the [sign setup](sign-patch.md#run-the-comparison), including Argus v3, the verified O5 script and the three frozen weights. The [input builder](transfer_846b.py) verifies six files at the revision above. The only output supplied to the point run is `points.json`. To enforce that separation, copy it to a fresh directory. It contains only integer ZYX locations in a fixed order. The oriented run reads a different file. Neither run needs identities.
+
+```sh
+python3 -m recto.winding.transfer_846b wsm-data marks-846 --fetch
+mkdir points-only
+cp marks-846/points.json points-only/
+python3 -m recto.winding.transfer_run points-only views-846 --mode points \
+    --ct-cache native-ct --weights cache/argus-v3.pth --fetch
+python3 -m recto.winding.transfer_run marks-846 views-846 --mode oriented \
+    --ct-cache native-ct --weights cache/argus-v3.pth --fetch
+python3 -m recto.winding.transfer_score wsm-data judge/icdar_train.py judge \
+    --threads 1 --predictions views-846
+```
+
+[Rendering](transfer_run.py) accepts a local cache of public CT blocks. Storage can run to several gigabytes. The measurement run prefetched blocks in bounded memory with the same trilinear sampler. Its point pass opened only `points.json` from the directory with both files. Use a fresh predictions folder after any change. An interrupted run with identical inputs can resume.
+
+For the two controls make `page.npz` with the [first two Scout commands](scout.md#replay-the-search) on this same WSM surface. Keep the original display order and full page. Use the same frozen Argus checkpoint as above.
+
+```sh
+python3 -m recto.winding.transfer_score wsm-data judge/icdar_train.py judge \
+    --threads 1 --controls page.npz
+```
+
+The [aggregate evaluator](transfer_score.py) reads positions and identities only at scoring time. Display boxes include neighboring material in places. The comparison with a hand mask measures the judge's ability to recognize these drawings and cannot validate the original interpretations.
