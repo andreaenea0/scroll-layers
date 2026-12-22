@@ -17,3 +17,27 @@ Use all 80 requests in the phase guard test, including the precise clicks and al
 Add the original precise central positions with no shift on all three scrolls as a distinct check. Report the same geometry measures and adjusted AP with the same Reader V3 as in [Read One](read-one.md). Use the same contrast and distance rule. Markers and box origins come from public geometry. They do not measure where a real annotator would click. The 80 requests repeat two small pieces of material.
 
 [Source credits](../../DATA_SOURCES.md) · [Evaluation data](ink-phase.md) · Original code MIT. Data and derived measurements CC BY-NC 4.0. No imagery, geometry or transcription is distributed.
+
+## Pick a different sheet locally
+
+Use [Ink Window](ink-window.md#try-a-local-volume) once. Run the selector on its output folder `review`, substituting a native XYZ **inside the requested boxes**. The first run of Ink Window writes a small `camera.json` in addition to the precomputed levels.
+
+```sh
+python3 -m recto.winding.ink_choose review chosen --xyz '3440,3282,8928'
+```
+
+The selector reads the stored proposals without loading a model or resampling the scan. Use a new destination for each click. Open `chosen/surface.tifxyz` in VC3D and check `ink.tif` together with `valid.tif`. If no proposal passes the distance limit, the output contains only `selection.json`. This file also records disagreements between selection rules. The example coordinates are illustrative and must be replaced for a different scan or region.
+
+To evaluate the selected sheets on the three fixed panels, start with the folders from [the 21-level reproduction](ink-window.md#reproduce-the-fixed-comparison), the same installation, and the same cache and reader paths.
+
+```sh
+python3 -m unittest recto.winding.test_window recto.winding.test_choose
+for name in PHerc0009B PHerc0841 PHerc0500P2
+do
+    python3 -m recto.winding.ink_choose_testbed "$name" "$name-window" --cache cache
+done
+```
+
+In each `choices-test.json` the first request is the central position. For the other requests join `site` and `shift` within each panel against [the original trials](ink-cycle-results.json). Use each rule's offset as the key into `scores`. All levels from the previous test stay fixed.
+
+[Selector](ink_choose.py) · [Evaluation](ink_choose_testbed.py)

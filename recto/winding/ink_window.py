@@ -197,7 +197,10 @@ def features(origins, get):
 def report(root, obj, uid):
     import tifffile
 
+    from .ink_choose import save_camera
+
     decision = select(root)
+    save_camera(root, obj, uid)
     dest = root / "choices"
     dest.mkdir(exist_ok=False)
     for k, d in enumerate(decision["shortlist"], 1):
