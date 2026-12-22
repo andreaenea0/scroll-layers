@@ -14,8 +14,9 @@ from recto.axisfree.constraints import split, write_relative
 from recto.axisfree.field import Field
 from recto.axisfree.graph import Patches
 from recto.axisfree.run import run_with_trust
+from recto.axisfree.sample import roll
 from recto.axisfree.solve import Sheets
-from recto.axisfree.test_axisfree import roll, tile
+from recto.axisfree.test_axisfree import tile
 
 PITCH, STEP = 24, 8
 

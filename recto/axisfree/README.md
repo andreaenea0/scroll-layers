@@ -40,7 +40,15 @@ vc_object_ingest --db scroll.vcobj --author NAME --derive-uuids $(uuidgen) --vol
   --point-collections out/relative_windings.json --point-collections out/same_winding.json
 ```
 
-SCAN is the volume id in `metadata.json` of the scan. The scale factor is 1 because every position is in voxels of level zero. Give every region a namespace of its own, because the names start again in each. The lines are meant for a store that has patches from elsewhere, which they tie together. If you add our surfaces (`--surface out`) instead, leave the lines out: each would only lie on its own surface. The fitter thins points that touch no patch to one every 16 voxels (`pcl_unattached_pcl_min_point_spacing`); at 9.4 µm many sheets are closer, and a value near 6 keeps them. The fit itself still needs an umbilicus and the outward sense of the scroll. Use that umbilicus also to drop a chain that ends nearer to it than it starts: where the network swaps the two sides of a small sheet, a chain runs the wrong way.
+SCAN is the volume id in `metadata.json` of the scan. The scale factor is 1 because every position is in voxels of level zero. The lines are meant for a store that has patches from elsewhere, which they tie together. If you add our surfaces (`--surface out`) instead, leave the lines out: each would only lie on its own surface. The fitter thins points that touch no patch to one every 16 voxels (`pcl_unattached_pcl_min_point_spacing`); at 9.4 µm many sheets are closer, and a value near 6 keeps them.
+
+The fit itself still needs an umbilicus and the outward sense of the scroll. Where the network swaps the two sides of a small sheet, a chain runs the wrong way, and that umbilicus shows it. This command drops every chain that ends nearer to the umbilicus than it starts. It also joins the files of several boxes and numbers their points anew, because the ingest refuses two collections that share a number:
+
+```sh
+python -m recto.axisfree.merge merged out_1 out_2 --umbilicus umbilicus.json --umbilicus-scale 4
+```
+
+`--umbilicus-scale` is the side of a voxel of the umbilicus file in voxels of level zero, 4 if it was drawn on level 2.
 
 **We have not yet shown that these constraints improve a fit.** That test is under way.
 
@@ -52,7 +60,7 @@ The trust of a step is a logistic fit on two development regions, PHerc. 500P2 a
 | every next crest that faces the same way | 97% | 93.9% | 93.6% | 96.4% | 98.1% |
 | **trust 0.95 or more** | 81% | **95.8%** | **94.4%** | **98.5%** | **99.2%** |
 
-The known gaps are pairs of public windings that coincide or skip a number. Errors add up along a chain: two points 2 to 10 windings apart are exactly right in 89 to 90% on mega1 and 99% on mega2 without the known gaps, and nearly always right within one winding. Where a single step and the public numbers disagree, the fault is often not ours. We drew 104 such places from four regions, at least 18 of them on the known gaps, together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
+The known gaps are pairs of public windings that coincide or skip a number. Errors add up along a chain: two points 2 to 10 windings apart are exactly right in 89 to 90% on mega1 and 99% on mega2 without the known gaps, and nearly always right within one winding. Where a single step and the public numbers disagree, the fault is often not ours. We drew 104 such places from four regions, two of them our development regions, at least 18 of them on the known gaps, together with 72 places where both agree, hid which was which, and let three AI agents count the sheets on the raw scan. In 97 of the 104 they counted one sheet, as we do. In the opposite case, where we count one sheet more than the public numbers, they sided with us in 31 of 50. [Details and what this check cannot show](RESULTS.md#winding-constraints).
 
 Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public winding in 97 to 99% of the cases on these regions, and in 95 to 96% between 500 and 1,000. Beyond that it is 95% on mega1 and 84% on mega2, where two public windings coincide.
 
@@ -66,7 +74,7 @@ Two points of one line, up to 500 voxels (5 mm) apart, lie on the same public wi
 
 For the steps the gain is small. Of the trusted steps 87% and 93% stay, and without the known gaps the wrong ones fall from 1.5% to 0.9% on mega1 and from 0.7% to 0.5% on mega2. With the gaps counted we cannot tell the two files apart. [All numbers](RESULTS.md#surer-lines-and-steps).
 
-The organizers have a [network that counts windings along a ray](https://huggingface.co/scrollprize/winding_model_9um). On the same rays through PHerc. 139, the scroll it was trained on, it is right as often as our trusted steps (95.2% and 95.5% on mega1, 99.3% and 99.8% on mega2) and says more: 2.2 times as many right points a ray on mega1, 1.4 times on mega2. We gave it the 2.4 µm scan, as its authors do. On PHerc. 500P2, which it has not seen, it is right in 74% and we in 99%, but that is one of the scrolls our trust was fitted on. [The full comparison](RESULTS.md#beside-the-organizers-winding-model).
+The organizers have a [network that counts windings along a ray](https://huggingface.co/scrollprize/winding_model_9um). On the same rays through PHerc. 139, the scroll it was trained on, it is right as often as our trusted steps (95.2% and 95.5% on mega1, 99.3% and 99.8% on mega2) and says more: 2.2 times as many right points a ray on mega1, 1.4 times on mega2. We gave it the 2.4 µm scan, as its authors do. On PHerc. 500P2, which it has not seen, it is right in 74% of 147 points and we in 99% of 122. That comparison favours us twice: our trust was fitted on that scroll, and the network got the 9.4 µm scan there, not the 2.4 µm one it was made for. [The full comparison](RESULTS.md#beside-the-organizers-winding-model).
 
 ## Run it
 
@@ -78,7 +86,16 @@ pip install numpy scipy tifffile
 python -m unittest recto.axisfree.test_axisfree recto.axisfree.test_trust
 ```
 
-Then two steps. [The network](#from-a-raw-scan) turns a box of the scan into tiles in a folder `field`. The solver turns the tiles into surfaces and constraints:
+Try it without a scan. The first command makes up a small roll of 16 windings, the second follows its sheets and takes about a minute:
+
+```sh
+python -m recto.axisfree.sample sample
+python -m recto.axisfree sample_out sample/*.npz --microns 9.362 --sure
+```
+
+It should end with 2 surfaces, 76 chains of relative windings, and 5 lines along the sheets. Almost all of it is one sheet that goes round nearly 16 times.
+
+On a scan there are two steps. [The network](#from-a-raw-scan) turns a box of the scan into tiles in a folder `field`. The solver turns the tiles into surfaces and constraints:
 
 ```sh
 python -m recto.axisfree out field/*.npz --microns 9.362

@@ -17,9 +17,11 @@ from recto.axisfree.constraints import chains, lines, steps, write_doubtful, wri
 from recto.axisfree.field import Field
 from recto.axisfree.flatten import clean, flatten, unroll
 from recto.axisfree.graph import turning
+from recto.axisfree.merge import merge, umbilicus
 from recto.axisfree.native import contract
 from recto.axisfree.order import windings
 from recto.axisfree.run import run
+from recto.axisfree.sample import roll
 from recto.axisfree.score import describe, match, score
 from recto.axisfree.solve import next_sheets
 from recto.axisfree.support import distances
@@ -33,17 +35,6 @@ def tile(folder, distance, origin=(1000, 500, 700), **more):
     recto = (np.clip(distance, -5, 5) * 25 + 128).astype(np.uint8)
     np.savez(path, origin_zyx=np.array(origin), crest=crest, s_recto=recto, **more)
     return path
-
-
-def roll(shape, pitch):
-    """Archimedean spiral around the middle of the block, recto side toward the centre."""
-    _, y, x = np.meshgrid(*(np.arange(n, dtype=np.float32) for n in shape), indexing="ij", sparse=True)
-    y, x = y - shape[1] / 2, x - shape[2] / 2
-    phase = np.hypot(y, x) / pitch - np.arctan2(y, x) / (2 * np.pi)
-    distance = (np.round(phase) - phase) * pitch
-    radius = np.hypot(y, x)[0]
-    distance[:, (radius < 2 * pitch) | (radius > shape[1] / 2 - 4)] = -5  # leave the corners out
-    return np.broadcast_to(distance, shape)
 
 
 class AxisFree(unittest.TestCase):
@@ -287,6 +278,30 @@ class AxisFree(unittest.TestCase):
         loop = np.stack(np.broadcast_arrays(np.arange(6)[:, None] * 20.0, y, x), -1)
         kept, _ = clean(loop, np.ones(loop.shape[:2]), 20)
         self.assertTrue(np.isnan(kept[..., 0]).any(1).all())
+
+    def test_blocks_are_joined(self):
+        """Points keep their order and get numbers of their own, and a chain that runs inward is dropped."""
+        away = np.array([[60, 0, 5], [70, 0, 5], [80, 0, 5.0]])
+        with tempfile.TemporaryDirectory() as folder:
+            blocks = [Path(folder) / name for name in ("a", "b")]
+            for block, chain in zip(blocks, (away, away[::-1]), strict=True):
+                block.mkdir()
+                same = [("sheet_00000", chain[:, ::-1])] * 2
+                write_same(block / "same_winding.json", same)
+                write_same(block / "relative_windings.json", same[:1])
+            path = Path(folder) / "umbilicus.json"
+            path.write_text(json.dumps({"control_points": [{"z": 9, "y": 0, "x": 5}, {"z": 0, "y": 0, "x": 5}]}))
+            centre = umbilicus(path, 10.0)
+            self.assertEqual(centre.tolist(), [[0, 0, 50], [90, 0, 50]])
+            lines, _ = merge("same_winding", blocks, centre)
+            chains, inward = merge("relative_windings", blocks, centre)
+            both, none = merge("relative_windings", blocks)
+        lines = list(lines["collections"].values())
+        self.assertEqual([c["name"][:7] for c in lines], ["a_line_", "a_line_", "b_line_", "b_line_"])
+        self.assertEqual([int(k) for c in lines for k in c["points"]], list(range(1, 13)))
+        self.assertEqual([p["p"] for p in lines[2]["points"].values()], away[::-1].tolist())
+        self.assertEqual((len(chains["collections"]), inward), (1, 1))
+        self.assertEqual((len(both["collections"]), none), (2, 0))
 
     def test_command_line(self):
         """Two workers, a slab without sheets between two full ones, and a run with nothing to export."""
