@@ -17,3 +17,30 @@ The boxes are a strong spatial hint. This is like brushing a wide corridor where
 Use the original [panel correspondence](ink-phase.md#locked-transfer-and-comparison), the same 522,481 eligible vertices and 135,310 positives, radius four, equal panel weights. The primary output is **one grid**. A missing output earns zero. Require mean adjusted AP above both previous automatic baselines, Ink Span (0.05441) and independent Reader Support (0.07505), and higher adjusted AP than Ink Span on two or more scrolls. Also require at least 25% mean positive coverage. Report continuous area, distance beyond eight, the per-scroll results, losses and the rank of the highest-coverage proposal. Keep all methods and thresholds fixed after seeing results. To claim value from the new ink ranking, require its mean adjusted AP to exceed both layout-only controls. The older automatic controls used Reader V4 and no M7. Their comparison to this pipeline combines multiple changes.
 
 [Data and licenses](../../DATA_SOURCES.md) · [HTC682 contributor credits](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/SOURCES.md). Public data and reported measurements under CC BY-NC 4.0. No imagery, private labels or new readings will be distributed.
+
+## Try a local volume
+
+Use the [CPU installation](hunt-demo.md#install) with a native uint8 Zarr array and a JSON list of integer origins in **Z, Y, X** order. Each origin specifies the low corner of a 256³ CT box. For example, `[[1024,2048,2048],[1024,2048,2240]]` requests two overlapping boxes. Choose boxes on the same piece of papyrus and include overlap. Keep the requested volume small. Each additional box can increase the bounding volume and the reader's memory use.
+
+```sh
+python3 -m recto.winding.ink_window scan.zarr/0 boxes.json review \
+    --cache cache --fetch-weights --volume-id 20250821151531
+```
+
+Replace the example volume ID with your acquisition ID. Omit `--fetch-weights` after the initial setup. For an optional locally registered field, supply `--m7 m7.zarr/0` only if acquisition, origin, axes, pitch and dimensions match the CT. A matching shape alone cannot ensure registration.
+
+Open `review/choices/choice-1.tifxyz` in VC3D. Check the CT on both sides of the grid, particularly where sheets touch. `ink-1.tif` and `valid-1.tif` give the corresponding score map and its support at twice the grid sampling density. Zeros outside support are placeholders. `selection.json` includes the ranking and any geometric failures. Up to two further grids appear alongside the first one. These are suggestions. Several can represent the same layer, and a crisp pattern in the wrong layer can win.
+
+## Reproduce the fixed comparison
+
+```sh
+python3 -m recto.winding.ink_setup cache/villa-reader
+export PYTHONPATH="$PWD/cache/villa-reader:$PWD"
+python3 -m unittest recto.winding.test_window
+for name in PHerc0009B PHerc0841 PHerc0500P2
+do
+    python3 -m recto.winding.ink_window_testbed "$name" "$name-window" --cache cache --fetch
+done
+```
+
+The [testbed](ink_window_testbed.py) sets aside the annotations during fitting and records the boxes, all proposals and the score of each in `results.json` and its sibling files. The [search](ink_window.py) can also be run on the saved `boxes.json` with the local volume alone, using the matching M7 input for 841 and 500P2. Scores use [adjusted AP](ink-phase.md), with every missed positive lowering maximum recall. The primary proposal is the first entry in `decision.order`. Files for all 21 levels are retained locally and may require several hundred megabytes per experiment.
