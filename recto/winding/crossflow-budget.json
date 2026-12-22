@@ -1,0 +1,1237 @@
+[
+  {
+    "subset": [
+      0,
+      4
+    ],
+    "rows": [
+      {
+        "id": "20250923163217042",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            699,
+            1487,
+            2889
+          ],
+          "mae": 66.5729908956239,
+          "p95": 132.55958663052735
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4230,
+            8143,
+            16027
+          ],
+          "mae": 10.43587056812979,
+          "p95": 24.47032362182326
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            1601,
+            3571,
+            8109
+          ],
+          "mae": 15.866850340797523,
+          "p95": 31.67073055914695
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5391,
+            10984,
+            20710
+          ],
+          "mae": 7.93750967039327,
+          "p95": 22.130196260251306
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            1641,
+            3771,
+            8332
+          ],
+          "mae": 15.831754907571945,
+          "p95": 33.59352730727323
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 6848,
+        "interior": {
+          "n": 28369,
+          "unmatched": 122,
+          "hits": [
+            1614,
+            3267,
+            8414
+          ],
+          "matched_mean": 16.189114414492344
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 31361,
+          "hits": [
+            2220,
+            4663,
+            9746
+          ],
+          "mae": 12.763174050626175,
+          "p95": 24.90088690316673
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4269,
+            7734,
+            13661
+          ],
+          "mae": 11.376914881939593,
+          "p95": 26.19899782002272
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            1441,
+            2972,
+            6212
+          ],
+          "mae": 19.212662562168052,
+          "p95": 36.79770439280895
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            1930,
+            3970,
+            7739
+          ],
+          "mae": 15.926098640811842,
+          "p95": 32.04070613524458
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163231537",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            2415,
+            4633,
+            8516
+          ],
+          "mae": 18.277732917942775,
+          "p95": 43.341369785682694
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32724,
+          "hits": [
+            2487,
+            5446,
+            13116
+          ],
+          "mae": 11.67578690663472,
+          "p95": 31.696155852795513
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            1642,
+            2828,
+            5906
+          ],
+          "mae": 27.539046060671573,
+          "p95": 63.35613728781042
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            2171,
+            3841,
+            7131
+          ],
+          "mae": 18.871294305966,
+          "p95": 37.94359047604823
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      }
+    ]
+  },
+  {
+    "subset": [
+      0,
+      2,
+      4
+    ],
+    "rows": [
+      {
+        "id": "20250923163217042",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            3654,
+            6478,
+            12494
+          ],
+          "mae": 28.5894276986181,
+          "p95": 89.40105208995966
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5709,
+            11844,
+            21502
+          ],
+          "mae": 7.026609544002605,
+          "p95": 17.661364280009128
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            2227,
+            4698,
+            11218
+          ],
+          "mae": 11.036472971313174,
+          "p95": 24.562888517268114
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            7685,
+            15226,
+            24225
+          ],
+          "mae": 6.123328054703424,
+          "p95": 18.57712753122519
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            6734,
+            13581,
+            24655
+          ],
+          "mae": 5.753226961515979,
+          "p95": 14.889714487089035
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 6848,
+        "interior": {
+          "n": 28369,
+          "unmatched": 23,
+          "hits": [
+            4113,
+            8636,
+            17305
+          ],
+          "matched_mean": 7.6068505646434845
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 31361,
+          "hits": [
+            6298,
+            13723,
+            23652
+          ],
+          "mae": 6.034112673687731,
+          "p95": 15.670102744136976
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4320,
+            8277,
+            15262
+          ],
+          "mae": 9.965965149409115,
+          "p95": 22.687285730732047
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            2976,
+            5700,
+            10322
+          ],
+          "mae": 13.176774853828842,
+          "p95": 28.280610818417017
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4039,
+            8675,
+            17946
+          ],
+          "mae": 9.112487397433402,
+          "p95": 22.928051061593198
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163231537",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5723,
+            11334,
+            20700
+          ],
+          "mae": 7.186739600692754,
+          "p95": 18.419166398988345
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32724,
+          "hits": [
+            2332,
+            5192,
+            11063
+          ],
+          "mae": 12.866901700364089,
+          "p95": 29.642069721274336
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            6628,
+            11130,
+            16298
+          ],
+          "mae": 10.605043047729868,
+          "p95": 30.705796025584778
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4094,
+            8213,
+            17431
+          ],
+          "mae": 9.395622996594179,
+          "p95": 23.57601797282385
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      }
+    ]
+  },
+  {
+    "subset": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "rows": [
+      {
+        "id": "20250923163217042",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            2893,
+            6364,
+            13646
+          ],
+          "mae": 28.484621435007345,
+          "p95": 89.40147247715917
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            6167,
+            11977,
+            21879
+          ],
+          "mae": 6.747088646951032,
+          "p95": 17.159607241781003
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4652,
+            9534,
+            19109
+          ],
+          "mae": 8.413500049931836,
+          "p95": 24.56291038774339
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            8001,
+            15423,
+            24355
+          ],
+          "mae": 6.048949308911838,
+          "p95": 18.57712753122519
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            10877,
+            18667,
+            27153
+          ],
+          "mae": 4.511070179195751,
+          "p95": 12.981651448016262
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 6848,
+        "interior": {
+          "n": 28369,
+          "unmatched": 23,
+          "hits": [
+            5673,
+            11438,
+            20894
+          ],
+          "matched_mean": 6.530257172762487
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 31361,
+          "hits": [
+            7206,
+            14169,
+            23746
+          ],
+          "mae": 5.932908160944401,
+          "p95": 15.716896641504631
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            7076,
+            13240,
+            22306
+          ],
+          "mae": 6.890465355276544,
+          "p95": 20.365778576939775
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            3764,
+            6810,
+            11805
+          ],
+          "mae": 11.772065204146372,
+          "p95": 25.87468663995344
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            3475,
+            6924,
+            16982
+          ],
+          "mae": 8.47654803201351,
+          "p95": 18.567878050375143
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163231537",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            6043,
+            11708,
+            21574
+          ],
+          "mae": 6.835412112694321,
+          "p95": 17.354346990822425
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32724,
+          "hits": [
+            3161,
+            6076,
+            12044
+          ],
+          "mae": 11.80486428834343,
+          "p95": 24.761902673168635
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4919,
+            9986,
+            16461
+          ],
+          "mae": 10.564530501854879,
+          "p95": 30.706024449763337
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5874,
+            10632,
+            17774
+          ],
+          "mae": 8.921786366499541,
+          "p95": 23.575700881105647
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      }
+    ]
+  },
+  {
+    "subset": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "rows": [
+      {
+        "id": "20250923163217042",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4936,
+            9635,
+            18556
+          ],
+          "mae": 11.159576469549592,
+          "p95": 44.31259538476414
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5903,
+            11940,
+            21574
+          ],
+          "mae": 6.764437159358828,
+          "p95": 16.45586370347174
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            2876,
+            6135,
+            13504
+          ],
+          "mae": 9.4993684580798,
+          "p95": 19.837711879923418
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            6861,
+            14539,
+            24981
+          ],
+          "mae": 5.765438482555184,
+          "p95": 16.54242618922884
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            7066,
+            14803,
+            26095
+          ],
+          "mae": 5.18977302566457,
+          "p95": 12.439519206027171
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 28369,
+          "hits": [
+            4249,
+            8962,
+            17755
+          ],
+          "mae": 6.891697425952029,
+          "p95": 15.007674713774804
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 31361,
+          "hits": [
+            6869,
+            14485,
+            24711
+          ],
+          "mae": 5.389634903671139,
+          "p95": 12.894000631592785
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4587,
+            9132,
+            16694
+          ],
+          "mae": 8.933021439432723,
+          "p95": 20.817255264836202
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5068,
+            9661,
+            16658
+          ],
+          "mae": 9.74730557329238,
+          "p95": 24.94258363506389
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5346,
+            10993,
+            19831
+          ],
+          "mae": 8.493289784530337,
+          "p95": 23.08161865904206
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163231537",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            6845,
+            13149,
+            22780
+          ],
+          "mae": 6.273775471195537,
+          "p95": 16.132220966423187
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32724,
+          "hits": [
+            2903,
+            6159,
+            14566
+          ],
+          "mae": 10.388735019574156,
+          "p95": 28.04077936047216
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            7178,
+            12277,
+            18845
+          ],
+          "mae": 8.787587215425903,
+          "p95": 25.737348060317764
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4190,
+            8285,
+            17402
+          ],
+          "mae": 9.668085178191838,
+          "p95": 24.46141365697447
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      }
+    ]
+  },
+  {
+    "subset": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "rows": [
+      {
+        "id": "20250923163217042",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4175,
+            9521,
+            19708
+          ],
+          "mae": 11.054730599092693,
+          "p95": 44.31259538476414
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            6361,
+            12072,
+            21952
+          ],
+          "mae": 6.484914515800677,
+          "p95": 15.010171230191906
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5301,
+            10970,
+            21394
+          ],
+          "mae": 6.8764276645502775,
+          "p95": 16.73045677243689
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            7177,
+            14736,
+            25111
+          ],
+          "mae": 5.69105750285345,
+          "p95": 16.48969066379052
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6400,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            11209,
+            19889,
+            28593
+          ],
+          "mae": 3.9476215815558144,
+          "p95": 11.014598029439682
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 28369,
+          "hits": [
+            5809,
+            11765,
+            21344
+          ],
+          "mae": 5.815956698075418,
+          "p95": 14.822554342008903
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 31361,
+          "hits": [
+            7777,
+            14931,
+            24806
+          ],
+          "mae": 5.288432897081915,
+          "p95": 12.793452621121025
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163223390",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            7343,
+            14095,
+            23738
+          ],
+          "mae": 5.857515795183364,
+          "p95": 14.826768629738051
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163227956",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5856,
+            10771,
+            18142
+          ],
+          "mae": 8.342552381713794,
+          "p95": 20.93651230628122
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            4781,
+            9242,
+            18867
+          ],
+          "mae": 7.857350504680487,
+          "p95": 18.912266873093156
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163231537",
+        "start_z": 6848,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            7165,
+            13523,
+            23654
+          ],
+          "mae": 5.92244216655148,
+          "p95": 14.515847120851051
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163217042",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32724,
+          "hits": [
+            3732,
+            7043,
+            15547
+          ],
+          "mae": 9.326726132727424,
+          "p95": 21.383422160322972
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163219195",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5468,
+            11133,
+            19008
+          ],
+          "mae": 8.747083820130017,
+          "p95": 25.380252266901223
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      },
+      {
+        "id": "20250923163230146",
+        "start_z": 7296,
+        "interior": {
+          "unmatched": 0,
+          "n": 32725,
+          "hits": [
+            5970,
+            10704,
+            17745
+          ],
+          "mae": 9.19425007872357,
+          "p95": 24.473422009591037
+        },
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0
+      }
+    ]
+  }
+]

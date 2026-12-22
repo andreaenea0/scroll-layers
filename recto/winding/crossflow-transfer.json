@@ -1,0 +1,380 @@
+[
+  {
+    "id": "20251005230830031",
+    "start_z": 6400,
+    "start_x": 2560,
+    "folio": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        2052,
+        4080,
+        6905
+      ],
+      "mae": 6.901771305656185,
+      "p95": 17.089058807622777
+    },
+    "crossflow": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        1909,
+        4371,
+        8029
+      ],
+      "mae": 5.899250167064172,
+      "p95": 14.137134875779635
+    },
+    "folio_grid": {
+      "shape": [
+        105,
+        130
+      ],
+      "area_voxels2": 259533.96219205856,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0,
+      "maximum_edge": 6.783262252807617
+    },
+    "crossflow_grid": {
+      "marks": 10,
+      "maximum_mark_error": 0.00023345097724813968,
+      "omitted_vertices": 0,
+      "supported_quads": 13312,
+      "components": 1,
+      "before_mask": {
+        "shape": [
+          105,
+          129
+        ],
+        "area_voxels2": 255973.0109462738,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 6.135125160217285
+      }
+    }
+  },
+  {
+    "id": "20250930104534929",
+    "start_z": 6400,
+    "start_x": 3072,
+    "folio": {
+      "unmatched": 0,
+      "n": 10905,
+      "hits": [
+        3266,
+        5187,
+        7533
+      ],
+      "mae": 6.144073817807631,
+      "p95": 17.2096656554085
+    },
+    "crossflow": {
+      "unmatched": 0,
+      "n": 10905,
+      "hits": [
+        4419,
+        6600,
+        8719
+      ],
+      "mae": 4.560667535756897,
+      "p95": 14.478705682122943
+    },
+    "folio_grid": {
+      "shape": [
+        105,
+        130
+      ],
+      "area_voxels2": 231163.02607822418,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0,
+      "maximum_edge": 8.560558319091797
+    },
+    "crossflow_grid": {
+      "marks": 10,
+      "maximum_mark_error": 0.00023911864718684228,
+      "omitted_vertices": 0,
+      "supported_quads": 13312,
+      "components": 1,
+      "before_mask": {
+        "shape": [
+          105,
+          129
+        ],
+        "area_voxels2": 226560.34166526794,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 5.658580780029297
+      }
+    }
+  },
+  {
+    "id": "20250923164615417",
+    "start_z": 6848,
+    "start_x": 2560,
+    "folio": {
+      "unmatched": 0,
+      "n": 10114,
+      "hits": [
+        1292,
+        2627,
+        5461
+      ],
+      "mae": 8.766582784583552,
+      "p95": 22.09057201776422
+    },
+    "crossflow": {
+      "unmatched": 0,
+      "n": 10114,
+      "hits": [
+        1157,
+        2443,
+        6274
+      ],
+      "mae": 7.1474133792740835,
+      "p95": 15.378385527593279
+    },
+    "folio_grid": {
+      "shape": [
+        105,
+        133
+      ],
+      "area_voxels2": 270693.0153077245,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0,
+      "maximum_edge": 8.890716552734375
+    },
+    "crossflow_grid": {
+      "marks": 10,
+      "maximum_mark_error": 0.00023438394509867067,
+      "omitted_vertices": 0,
+      "supported_quads": 13312,
+      "components": 1,
+      "before_mask": {
+        "shape": [
+          105,
+          129
+        ],
+        "area_voxels2": 254474.10703849792,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 6.831177234649658
+      }
+    }
+  },
+  {
+    "id": "20250923164615417",
+    "start_z": 6848,
+    "start_x": 3072,
+    "folio": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        3131,
+        5534,
+        8125
+      ],
+      "mae": 5.475500936835034,
+      "p95": 15.349970392000538
+    },
+    "crossflow": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        2199,
+        4492,
+        7037
+      ],
+      "mae": 8.223556345591446,
+      "p95": 25.333475715943795
+    },
+    "folio_grid": {
+      "shape": [
+        105,
+        132
+      ],
+      "area_voxels2": 259370.7427750528,
+      "opposing_triangles": 3,
+      "opposing_neighbors": 167,
+      "maximum_edge": 7.8016228675842285
+    },
+    "crossflow_grid": {
+      "marks": 10,
+      "maximum_mark_error": 0.00022410529436456272,
+      "omitted_vertices": 0,
+      "supported_quads": 13312,
+      "components": 1,
+      "before_mask": {
+        "shape": [
+          105,
+          129
+        ],
+        "area_voxels2": 243380.48778152466,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 6.09634256362915
+      }
+    }
+  },
+  {
+    "id": "20250930104534929",
+    "start_z": 6848,
+    "start_x": 3072,
+    "folio": {
+      "unmatched": 0,
+      "n": 8851,
+      "hits": [
+        583,
+        1375,
+        2708
+      ],
+      "mae": 26.733281947655303,
+      "p95": 86.99603020626975
+    },
+    "crossflow": {
+      "unmatched": 0,
+      "n": 8851,
+      "hits": [
+        209,
+        480,
+        1405
+      ],
+      "mae": 25.01523907065386,
+      "p95": 85.45026392203098
+    },
+    "folio_grid": {
+      "shape": [
+        105,
+        132
+      ],
+      "area_voxels2": 258547.27645261586,
+      "opposing_triangles": 1,
+      "opposing_neighbors": 27,
+      "maximum_edge": 11.21965217590332
+    },
+    "crossflow_grid": {
+      "marks": 10,
+      "maximum_mark_error": 0.00022841011923446786,
+      "omitted_vertices": 0,
+      "supported_quads": 13312,
+      "components": 1,
+      "before_mask": {
+        "shape": [
+          105,
+          129
+        ],
+        "area_voxels2": 257582.5520439148,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 6.853758811950684
+      }
+    }
+  },
+  {
+    "id": "20250930104534929",
+    "start_z": 6848,
+    "start_x": 3584,
+    "folio": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        3016,
+        5221,
+        7478
+      ],
+      "mae": 7.0979675835839915,
+      "p95": 21.967969815668972
+    },
+    "crossflow": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        968,
+        2024,
+        4239
+      ],
+      "mae": 13.121222834299894,
+      "p95": 32.0388827071406
+    },
+    "folio_grid": {
+      "shape": [
+        105,
+        136
+      ],
+      "area_voxels2": 265451.79462969303,
+      "opposing_triangles": 5,
+      "opposing_neighbors": 24,
+      "maximum_edge": 12.270285606384277
+    },
+    "crossflow_grid": {
+      "marks": 10,
+      "maximum_mark_error": 0.00023090575814421754,
+      "omitted_vertices": 0,
+      "supported_quads": 13312,
+      "components": 1,
+      "before_mask": {
+        "shape": [
+          105,
+          129
+        ],
+        "area_voxels2": 242442.77616500854,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 9.201526641845703
+      }
+    }
+  },
+  {
+    "id": "20250923164615417",
+    "start_z": 7296,
+    "start_x": 2560,
+    "folio": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        2198,
+        4316,
+        7442
+      ],
+      "mae": 6.37081739158137,
+      "p95": 15.78576549811987
+    },
+    "crossflow": {
+      "unmatched": 0,
+      "n": 10965,
+      "hits": [
+        2944,
+        5580,
+        9138
+      ],
+      "mae": 4.541293439349878,
+      "p95": 10.673921782770444
+    },
+    "folio_grid": {
+      "shape": [
+        105,
+        133
+      ],
+      "area_voxels2": 236564.8351650238,
+      "opposing_triangles": 0,
+      "opposing_neighbors": 0,
+      "maximum_edge": 8.878519058227539
+    },
+    "crossflow_grid": {
+      "marks": 10,
+      "maximum_mark_error": 0.00018543175792729016,
+      "omitted_vertices": 0,
+      "supported_quads": 13312,
+      "components": 1,
+      "before_mask": {
+        "shape": [
+          105,
+          129
+        ],
+        "area_voxels2": 228059.5517425537,
+        "opposing_triangles": 0,
+        "opposing_neighbors": 0,
+        "maximum_edge": 5.900618076324463
+      }
+    }
+  }
+]
