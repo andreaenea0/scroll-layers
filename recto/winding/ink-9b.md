@@ -2,6 +2,8 @@
 
 On [HTC682’s 9B panel](ink-panels-results.md#all-regions-including-the-loss), a single coordinate orders the labels surprisingly well. Negative native Z alone reaches 0.769 AP. Even though our Argus v3 pipeline loses the full-panel AP comparison, it ranks nearby ink over background more often than either supplied baseline at offsets of 4, 8, 16, 32 and 64 grid sites. Those checks were exploratory. A test on more sites is warranted.
 
+[Additional comparison with the official STOS weights](ink-9b-stos.md)
+
 ## Fixed follow-up
 
 Use the **74 Uniform sites** from [Pray Apostel’s OneSheet 9B v0.5.0](https://github.com/praysimanjuntak/onesheet/blob/7a6afc3e5a8605263a2b0b37460a94c3da871a27/README.md#9b-fixed-74-cube-trial). All 74 have both classes. The 131,525 scored voxels include 19,177 positives. The labels come from registered **Reader v2 pseudo-labels**. They are training targets in a public release, which we reuse only for evaluating frozen detectors. Agreement with the teacher does not establish a correct transcription. No official validation labels are included. Prior training overlap for the readers is possible.
