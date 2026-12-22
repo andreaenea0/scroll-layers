@@ -16,12 +16,31 @@ Use the original five-point CT graph [pinned in the first test](ribbon-846b.md).
 4. Report conservative rank (number of orders at least as good as the known one, including ties), rank fraction and joint tail fraction. The joint statistic is the sum of the two log likelihoods, compared with every pair of orders. Require **each center rank in the top 5%**, joint fraction at most **1%**, and a smaller joint fraction than each depth control. A constant field must give all ties. No threshold changes after looking.
 5. The null hypothesis treats orders of each multiset as exchangeable. This checks how a specified sequence compares with scrambled alternatives and gives no probability that a transcription is correct. The same two images are used many times. There is no independent sample of sixteen pages.
 
+## What survives when every window has full CT support?
+
+The [fixed square test](ribbon-846b-results.md#follow-up-fixed-before-scoring-full-support) missed one requirement. On the CT graph, the O5 classifier placed only **3 of 16** correct identities first among 24 alternatives. We required at least four. All three are among the eleven signs marked confirmed in the published data.
+
+| Input | Correct pairs out of 106 | First choices | One-sided permutation p | Pairs on 11 confirmed signs |
+|---|---:|---:|---:|---:|
+| CT graph, center | 81 | 3 | 0.0074 | 36 / 50 |
+| −12 voxels | 46 | 1 | 0.7301 | 24 / 50 |
+| +12 voxels | 71 | 0 | 0.0722 | 32 / 50 |
+| Constant | 53 | 0 | 1.0000 | 25 / 50 |
+
+The pair score held up when we removed the varying support and sign-specific window shapes that had helped in the [original experiment](ribbon-846b-results.md). All 262,144 resampled pixels in **each** view came from complete windows. The 16 known centers still come from the published mesh. Testing identity at a known center is easier than locating a sign. [Aggregate counts and acquisition checks](ribbon-square-ct.json).
+
+### How to complete the scan
+
+The [planner](ribbon_complete.py) projects all 42 samples per site and requests the native CT voxels needed for trilinear interpolation. It can reuse a previous band or stage everything from the public scan. It never pads an absent profile with another sheet. Of 4,175,457 sites inside the CT graph all now have full profiles. The 1,008 calls to the frozen reader took 1,181 seconds including sampling and flattening checks on a single CPU worker after staging. Each correction needs a new footprint, so assign it a fresh cache. Leave the rendering and class fields on local storage.
+
 ## Run the search
 
-Use the [five-mark setup](ribbon-846b-results.md#reproduce-the-two-lines) and a completed native render `full.npz` over the same graph. The original narrow-band cache has missing samples and the [search](ribbon_order.py) will refuse it. Full-support preparation is a separate step. Keep the per-window output local.
+Use the [five-mark setup](ribbon-846b-results.md#reproduce-the-two-lines) and a completed native render `full.npz` over the same graph. The original narrow-band cache has missing samples and the [search](ribbon_order.py) will refuse it. Use the same reader and judge weights as in that setup. Drop the `--base band-cache` arguments if you have only staged the quarter-scale volume.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1
+python3 -m recto.winding.ribbon_complete work work/graph.npy full-cache --base band-cache --fetch --weights cache/argus-v3.pth --output full.npz
+python3 -m recto.winding.ribbon_square wsm-data work full.npz judge/icdar_train.py judge
 python3 -m recto.winding.sign_order
 python3 -m recto.winding.ribbon_order scan full.npz judge/icdar_train.py judge order-fields.npz
 python3 -m recto.winding.ribbon_order score wsm-data/boxes.json order-fields.npz

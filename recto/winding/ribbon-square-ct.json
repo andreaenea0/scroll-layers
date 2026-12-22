@@ -1,0 +1,319 @@
+{
+  "summary": {
+    "calls": 1008,
+    "sites": 4175457,
+    "valid": 4175457,
+    "flat": {
+      "shape": [
+        1143,
+        3797
+      ],
+      "origin": [
+        -620,
+        -1876
+      ],
+      "min_cell_jacobian": 0.9347342364904483,
+      "stretch_abs_q50_95_99_max": [
+        0.004187172954120744,
+        0.01479873129689323,
+        0.023072552458566785,
+        0.1329482516112801
+      ],
+      "samples": 8192,
+      "solved": 8192,
+      "max_roundtrip": 1.3942280929768458e-7
+    },
+    "blocks": 487,
+    "block_digest": "061261cb601c3d3d104b5c0b92278c7b76a7ab9710e9b43b9183bdb233b944c2",
+    "seconds": 1181.3289772930148,
+    "graph": "f9242f5d180197369c161bc1f1f08f73117535d5abeabbadfad184a961c3ea66"
+  },
+  "results": {
+    "center": {
+      "all": {
+        "signs": 16,
+        "top1": 3,
+        "pairs": 106,
+        "wins": 81,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 16,
+            "correct": 3,
+            "pairs": 106,
+            "wins": 81
+          }
+        ],
+        "mean": 0.7641509433962265,
+        "permutation_p": 0.007399260073992601
+      },
+      "confirmed": {
+        "signs": 11,
+        "top1": 3,
+        "pairs": 50,
+        "wins": 36,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 11,
+            "correct": 3,
+            "pairs": 50,
+            "wins": 36
+          }
+        ],
+        "mean": 0.72
+      },
+      "lines": {
+        "2": {
+          "signs": 8,
+          "top1": 1,
+          "pairs": 22,
+          "wins": 15,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 1,
+              "pairs": 22,
+              "wins": 15
+            }
+          ],
+          "mean": 0.6818181818181818
+        },
+        "3": {
+          "signs": 8,
+          "top1": 2,
+          "pairs": 26,
+          "wins": 24,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 2,
+              "pairs": 26,
+              "wins": 24
+            }
+          ],
+          "mean": 0.9230769230769231
+        }
+      }
+    },
+    "minus12": {
+      "all": {
+        "signs": 16,
+        "top1": 1,
+        "pairs": 106,
+        "wins": 46,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 16,
+            "correct": 1,
+            "pairs": 106,
+            "wins": 46
+          }
+        ],
+        "mean": 0.4339622641509434,
+        "permutation_p": 0.7301269873012699
+      },
+      "confirmed": {
+        "signs": 11,
+        "top1": 1,
+        "pairs": 50,
+        "wins": 24,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 11,
+            "correct": 1,
+            "pairs": 50,
+            "wins": 24
+          }
+        ],
+        "mean": 0.48
+      },
+      "lines": {
+        "2": {
+          "signs": 8,
+          "top1": 0,
+          "pairs": 22,
+          "wins": 3,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 0,
+              "pairs": 22,
+              "wins": 3
+            }
+          ],
+          "mean": 0.13636363636363635
+        },
+        "3": {
+          "signs": 8,
+          "top1": 1,
+          "pairs": 26,
+          "wins": 15,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 1,
+              "pairs": 26,
+              "wins": 15
+            }
+          ],
+          "mean": 0.5769230769230769
+        }
+      }
+    },
+    "plus12": {
+      "all": {
+        "signs": 16,
+        "top1": 0,
+        "pairs": 106,
+        "wins": 71,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 16,
+            "correct": 0,
+            "pairs": 106,
+            "wins": 71
+          }
+        ],
+        "mean": 0.6698113207547169,
+        "permutation_p": 0.07219278072192781
+      },
+      "confirmed": {
+        "signs": 11,
+        "top1": 0,
+        "pairs": 50,
+        "wins": 32,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 11,
+            "correct": 0,
+            "pairs": 50,
+            "wins": 32
+          }
+        ],
+        "mean": 0.64
+      },
+      "lines": {
+        "2": {
+          "signs": 8,
+          "top1": 0,
+          "pairs": 22,
+          "wins": 12,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 0,
+              "pairs": 22,
+              "wins": 12
+            }
+          ],
+          "mean": 0.5454545454545454
+        },
+        "3": {
+          "signs": 8,
+          "top1": 0,
+          "pairs": 26,
+          "wins": 20,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 0,
+              "pairs": 26,
+              "wins": 20
+            }
+          ],
+          "mean": 0.7692307692307693
+        }
+      }
+    },
+    "constant": {
+      "all": {
+        "signs": 16,
+        "top1": 0,
+        "pairs": 106,
+        "wins": 53,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 16,
+            "correct": 0,
+            "pairs": 106,
+            "wins": 53
+          }
+        ],
+        "mean": 0.5,
+        "permutation_p": 1
+      },
+      "confirmed": {
+        "signs": 11,
+        "top1": 0,
+        "pairs": 50,
+        "wins": 25,
+        "canvases": [
+          {
+            "canvas": 1,
+            "signs": 11,
+            "correct": 0,
+            "pairs": 50,
+            "wins": 25
+          }
+        ],
+        "mean": 0.5
+      },
+      "lines": {
+        "2": {
+          "signs": 8,
+          "top1": 0,
+          "pairs": 22,
+          "wins": 11,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 0,
+              "pairs": 22,
+              "wins": 11
+            }
+          ],
+          "mean": 0.5
+        },
+        "3": {
+          "signs": 8,
+          "top1": 0,
+          "pairs": 26,
+          "wins": 13,
+          "canvases": [
+            {
+              "canvas": 1,
+              "signs": 8,
+              "correct": 0,
+              "pairs": 26,
+              "wins": 13
+            }
+          ],
+          "mean": 0.5
+        }
+      }
+    }
+  },
+  "paired": {
+    "unique_winners": [
+      8,
+      3,
+      5
+    ],
+    "ties": 0
+  },
+  "square": 352,
+  "pixels_per_view": 262144
+}

@@ -53,6 +53,19 @@ Does more accurate tracing help a reader? This follow-up precedes the full-suppo
 
 For the other chart use all **15** sure signs on lines 6 and 7. Use their centers only for evaluation. All 15 squares must be complete or the test fails. Require more than 70% pairs correct, one-sided permutation p below 0.05, strictly more pairs than either displacement and the constant square and at least four correct first choices among 24 letters. Report the six confirmed positions separately. This tests identification at known centers on the same scan. There is no search for new text here.
 
+### Run the two reading tests
+
+After both geometry tests, follow the [full CT setup](ribbon-order.md#how-to-complete-the-scan) with separate caches and outputs. The order search uses the exact same locations as the original test. The `scan-ordinal` option changes only the accepted graph digest. The lower chart has its own CT footprint.
+
+```sh
+python3 -m recto.winding.ribbon_complete work work/ordinal.npy upper-ordinal-cache --fetch --weights cache/argus-v3.pth --output full-ordinal.npz
+python3 -m recto.winding.ribbon_square wsm-data work full-ordinal.npz judge/icdar_train.py judge --chart ordinal
+python3 -m recto.winding.ribbon_order scan-ordinal full-ordinal.npz judge/icdar_train.py judge ord-fields.npz
+python3 -m recto.winding.ribbon_order score wsm-data/boxes.json ord-fields.npz
+python3 -m recto.winding.ribbon_complete low low/ordinal.npy lower-ordinal-cache --fetch --weights cache/argus-v3.pth --output lower.npz
+python3 -m recto.winding.ribbon_square wsm-data low lower.npz judge/icdar_train.py judge --chart lower
+```
+
 ## Inputs and terms
 
 Source volumes from [the Vesuvius Challenge](https://scrollprize.org/data), PHerc. 846B, under [CC BY-NC 4.0](https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com/LICENSE.txt). The reference comes from [David de Meij's published page](sign-846b.md). All derived measurements here use those terms. The source code is MIT. Cache files, meshes and sign identities remain local.

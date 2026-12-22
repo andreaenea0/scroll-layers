@@ -18,7 +18,10 @@ def evaluate(rows, logp):
     return dict(
         all=test(rows, logp),
         confirmed=group([i for i, r in enumerate(rows) if "Koenders" in r["read_by"]]),
-        lines={str(k): group([i for i, r in enumerate(rows) if int(r["line"]) == k]) for k in (2, 3)},
+        lines={
+            str(k): group([i for i, r in enumerate(rows) if int(r["line"]) == k])
+            for k in sorted({int(r["line"]) for r in rows})
+        },
     )
 
 
