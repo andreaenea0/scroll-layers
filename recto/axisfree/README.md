@@ -54,7 +54,7 @@ python -m recto.axisfree.merge merged sample_out --umbilicus sample/umbilicus.js
 
 It takes any number of output folders. If the umbilicus was drawn on level 2 of the scan, add `--umbilicus-scale 4`, the side of its voxels in voxels of level zero.
 
-**We have not yet shown that these constraints improve a fit.** That test is under way.
+**They improve the organizers' fit of PHerc. 332.** Added to the organizers' own recipe on 3,100 slices of the scroll, they raise the share of hand-traced points placed within a quarter of a winding from 44.8% to 53.3% (mean of two seeds; the organizers' promotion rule passes, and each of the 51 traced lines is fitted better). The absolute winding number stays wrong on most points of held-out fibres (86 to 95%, every fibre weighted the same), and the figure is for the whole change: a control for the smaller weight of the automatic fibres is still to run. [Table, limits and the constraint files](pherc332/PHERC332.md).
 
 The trust of a step is a logistic fit on two development regions, PHerc. 500P2 and the crown of PHerc. 139. With everything locked we read mega1 and mega2 once and compared 825,190 steps with the public winding numbers. Two plain rules stand beside it. One takes every next crest for the next winding, the other only if its sheet faces the same way. We added the second after that reading:
 
