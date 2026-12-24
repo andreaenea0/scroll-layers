@@ -4,6 +4,16 @@
 
 [Try it locally](#try-a-local-volume) · [Test one regular box](ink-box.md) · [Download all 63 results](ink-window-results.json) · [Original protocol](https://github.com/andreaenea0/scroll-layers/blob/5ca1c485731f4007345adc9c66ba7235e98d4f5b/recto/winding/ink-window.md)
 
+## What it looks like on PHerc. 9B
+
+![A section of the scan with 21 candidate surfaces, the public ink annotation, and the reader's map on three of the surfaces](ink-window-9b.png)
+
+The white lines are the 21 candidate surfaces, 6 voxels apart, through five CT boxes. The boxes were laid along the annotated piece. Ink label values were reserved for scoring; the geometry of the annotated piece defines the corridor. The surface in the middle of the corridor reaches none of the annotated ink. The surface with the strongest ink contrast, at offset 12, reaches 96%.
+
+The reader marks a second spot on the chosen surface. The annotation has no marked ink in this region. Eligible reached sites without ink count against the adjusted AP. We do not claim a reading.
+
+Adapted from *Vesuvius Challenge - CT Scans of Herculaneum Papyri* (Angelotti, Parsons, Johnson, Dal Prà, Rudolph, Tafforeau, Mirone, Henderson, Schilling, McDonald, Josey, Nader, Parker, Seales), volume 20250521125136 of PHerc. 9B at 8.640 µm, and from the ink panel that [HTC682](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/SOURCES.md) extracted, registered and resampled (`PHerc0009B.npz`, SHA-256 `b626087d659de8f162cf47c809442368a4dc1c87e389426027a14b334a84faf0`). Changes: we cut a section, drew our surfaces on it and show what Reader V3 gives on three of them. The picture is under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Its sources do not endorse it.
+
 ## Result on three corridors
 
 The boxes follow the annotated piece. Their arrangement carries information about where the page goes. **This is a guided search.** The individual sites, marks, reference normals, and ink labels were withheld from the search. We used the same 5, 19 and 12 overlapping 256³ CT tiles as before. PHerc. 9B used CT alone, and 500P2 and 841 also used the registered M7 predictions. We fitted one connected grid at each of 21 starting levels, read it with Reader V3, and ranked the grids. The chosen **single surface** was then compared with all eligible reference sites.
@@ -60,7 +70,7 @@ The boxes are a strong spatial hint. This is like brushing a wide corridor where
 
 Use the original [panel correspondence](ink-phase.md#locked-transfer-and-comparison), the same 522,481 eligible vertices and 135,310 positives, radius four, equal panel weights. The primary output is **one grid**. A missing output earns zero. Require mean adjusted AP above both previous automatic baselines, Ink Span (0.05441) and independent Reader Support (0.07505), and higher adjusted AP than Ink Span on two or more scrolls. Also require at least 25% mean positive coverage. Report continuous area, distance beyond eight, the per-scroll results, losses and the rank of the highest-coverage proposal. Keep all methods and thresholds fixed after seeing results. To claim value from the new ink ranking, require its mean adjusted AP to exceed both layout-only controls. The older automatic controls used Reader V4 and no M7. Their comparison to this pipeline combines multiple changes.
 
-[Data and licenses](../../DATA_SOURCES.md) · [HTC682 contributor credits](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/SOURCES.md). Public data and reported measurements under CC BY-NC 4.0. No imagery, private labels or new readings will be distributed.
+[Data and licenses](../../DATA_SOURCES.md) · [HTC682 contributor credits](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/SOURCES.md). Public data and reported measurements under CC BY-NC 4.0. Only the credited CC BY-NC derivative picture is distributed; no raw CT, private labels or new readings are distributed.
 
 ## Try a local volume
 

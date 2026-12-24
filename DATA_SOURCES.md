@@ -175,6 +175,8 @@ For [the Duet evaluation](recto/winding/ink-duet.md) we use [OneSheet v0.4.0](ht
 
 The [axis-free comparison](recto/winding/ink-panels-results.md) uses native CT for PHerc. 9B, 500P2 and 841 and [HTC682's three panels](https://github.com/HTC682/ink-in-3d/blob/e6c80d47f83d19d056ad8aad7da31a146c3afa03/SOURCES.md). Credit HTC682 for extracting, registering, masking, resampling, evaluating and releasing the comparisons on data from the Vesuvius Challenge. [Full credits and changes](recto/winding/ink-panels.md#credits-and-scope). The measurements and all [three comparison PNGs](recto/winding/ink-panels-results.md#view-all-three-panels) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Scroll Layers adds the axis-free predictions, recomputes the scores and displays the masked reference and prediction grids on the same scale.
 
+The [Ink Window picture](recto/winding/ink-window.md#what-it-looks-like-on-pherc-9b) is adapted from CT volume 20250521125136 of PHerc. 9B and from HTC682's `PHerc0009B.npz` at e6c80d4, with ink labels of the Vesuvius Challenge annotation team. It uses CC BY-NC 4.0. [Full credits and changes](recto/winding/ink-window.md#what-it-looks-like-on-pherc-9b).
+
 ## Scroll 1 local continuation
 
 [Relay](recto/winding/relay.md) has an optional adapter to [RadmehrVafadar/scroll-trace](https://github.com/RadmehrVafadar/scroll-trace/tree/38d6f8e437cdcd8978516e0b15588d3759ad276e). Both the checkout and the data are obtained separately. [EduceLab-Scrolls citation, instance labels and permissions](recto/winding/relay.md#data). The local tests compare geometry only.
