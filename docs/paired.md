@@ -14,7 +14,7 @@ Our Inpaint runs did not pass `normal_grid_path`. VC3D then drops the normal-gri
 | Inpaint without grids + combined rule | 3.175 | | 4,163 | 1,856 |
 | Profile matching | 1.790 | 1.146 | | |
 
-With grids Inpaint improves 116 gaps and worsens 25. The combined rule beats it on only 78 gaps, profile matching on 119. On PHerc0500P2 a few fills with grids run far from the sheet, up to 35.9 voxels. We have not found the cause. Every other number on this page starts from Inpaint **without** grids. ChaseHendrick had reported the same silent case for growth in villa [#2080](https://github.com/ScrollPrize/villa/issues/2080).
+With grids Inpaint improves 116 gaps and worsens 25. The combined rule beats it on only 78 gaps, profile matching on 119. On PHerc0500P2 a few fills with grids run far from the sheet, up to 35.9 voxels. We have not found the cause. Every other number on this page starts from Inpaint **without** grids, and the program below still runs it that way. [Every case with grids, the 16 repeats without, the settings and the addresses of the grids](../evidence/revised/paired-grids.json). ChaseHendrick had reported the same silent case for growth in villa [#2080](https://github.com/ScrollPrize/villa/issues/2080).
 
 **The starting fill matters.** The planned correction reduced Inpaint's mean absolute normal error from 5.479 to 3.175 voxels. It improved the mean in 119 gaps, worsened one and left 21 unchanged. A geometry-only baseline reached 2.433 voxels, helped by a strong result on PHerc0500P2. We therefore also ran the same corrections starting from that smoother baseline, in a separate exploratory comparison below.
 
@@ -28,15 +28,15 @@ The combined rule takes the donor correction if accepted and otherwise uses stri
 
 | Method | Mean error | Median | Over 4 | Over 8 | New over 4 | New over 8 | Better / worse / same gaps |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| VC3D Inpaint | 5.479 | 3.707 | 7,707 | 3,740 | 0 | 0 | 0 / 0 / 141 |
+| VC3D Inpaint, no normal grids | 5.479 | 3.707 | 7,707 | 3,740 | 0 | 0 | 0 / 0 / 141 |
 | Biharmonic | 2.433 | 1.221 | 2,973 | 1,058 | 1,209 | 753 | 128 / 13 / 0 |
 | Inpaint + CT | 3.854 | 1.901 | 5,003 | 2,340 | 140 | 27 | 100 / 1 / 40 |
 | Inpaint + second trace | 3.883 | 2.069 | 5,501 | 2,432 | 14 | 5 | 67 / 0 / 74 |
 | Inpaint + combined rule | **3.175** | 1.303 | 4,163 | 1,856 | 135 | 30 | 119 / 1 / 21 |
 
-Columns headed “new” count positions passing the threshold with native Inpaint but failing it with the indicated method. The smoother baseline has a lower pooled mean than the combined rule, yet introduces 753 new errors over eight voxels against 30. The two objectives favor different choices. All values include abstentions. Error is the absolute component along the published surface normal, in native voxels, at the same chart position. It ignores tangential shifts and can miss a sheet switch. All means pool positions, giving larger holes more weight.
+Columns headed “new” count positions passing the threshold with native Inpaint without grids but failing it with the indicated method. The smoother baseline has a lower pooled mean than the combined rule, yet introduces 753 new errors over eight voxels against 30. The two objectives favor different choices. All values include abstentions. Error is the absolute component along the published surface normal, in native voxels, at the same chart position. It ignores tangential shifts and can miss a sheet switch. All means pool positions, giving larger holes more weight.
 
-| Group | Gaps | Positions | Inpaint | Biharmonic | CT | Second trace | Combined |
+| Group | Gaps | Positions | Inpaint, no grids | Biharmonic | CT | Second trace | Combined |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | PHerc0500P2 | 109 | 12,233 | 6.123 | 2.018 | 4.599 | 4.277 | 3.786 |
 | PHerc0814 | 32 | 4,064 | 3.540 | 3.681 | 1.613 | 2.695 | 1.335 |

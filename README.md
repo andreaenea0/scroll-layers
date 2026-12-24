@@ -474,7 +474,7 @@ On **14 additional PHerc.9B gaps** with a second trace available, the mean absol
 
 [Matched native CT and XY sections](evidence/PHerc0009B-transfer.png) · [Transfer method, comparison sources and limitations](docs/transfer.md) · [Repairs without a second trace](docs/holes.md)
 
-A [native VC3D comparison on PHerc0500P2 and PHerc0814](docs/paired.md) covers another 141 artificial gaps. The combined correction lowered mean error from 5.479 to 3.175 voxels and improved 119 gaps, with one regression, starting from [Inpaint without normal grids](docs/paired.md#correction-22-december-2026). With the published grids Inpaint alone reaches 3.793, and the combined correction beats it on only 78 of 141 gaps. A smooth baseline reached 2.433 voxels but introduced 753 new errors over eight voxels against 30 for the correction. An exploratory rerun starting from the smooth baseline reached 1.406. [See the same gaps in CT, with both controls](evidence/paired-first.png).
+A [native VC3D comparison on PHerc0500P2 and PHerc0814](docs/paired.md) covers another 141 artificial gaps. The combined correction lowered mean error from 5.479 to 3.175 voxels and improved 119 gaps, with one regression, starting from [Inpaint without normal grids](docs/paired.md#correction-22-december-2026). With the published grids Inpaint alone reaches 3.793, and the combined correction beats it on only 78 of 141 gaps. A smooth baseline reached 2.433 voxels. Counted against Inpaint without grids, it introduced 753 new errors over eight voxels, the correction 30. An exploratory rerun starting from the smooth baseline reached 1.406. [See the same gaps in CT, with both controls](evidence/paired-first.png).
 
 </details>
 

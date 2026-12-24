@@ -1,6 +1,6 @@
 # Following the same CT signal across a missing region
 
-**The fine-grid test passed on 356 new gaps. The pitch-20 test failed its coverage requirement.** On a separate set of 141 earlier VC3D Inpaint cases the new method cut the mean error along the surface normal by 67.3%. Real gaps still require inspection.
+**The fine-grid test passed on 356 new gaps. The pitch-20 test failed its coverage requirement.** On a separate set of 141 earlier gaps the new method leaves 52.8% less mean error along the surface normal than VC3D Inpaint with the published normal grids. (An earlier version said 67.3%: those Inpaint runs [had no normal grids](paired.md#correction-22-december-2026).) Real gaps still require inspection.
 
 [Try on an actual mesh](mend.md) · [Frozen tests](https://github.com/andreaenea0/scroll-layers/blob/70f00515ed019b9e35510f86c6c020f061a2e7ec/docs/profile-plan.md) · [Solver](../scroll_layers/profile_match.py) · [Attribution](../DATA_SOURCES.md)
 
@@ -68,7 +68,7 @@ We returned to the [same 141 discs](paired.md) and their published per-case scor
 
 The quantity here is **mean absolute displacement along the reference normal**, pooled by vertex. It differs from XYZ RMSE. The combined method uses our earlier corrections with an optional second trace.
 
-| Source | Cases | Vertices | VC3D Inpaint | Combined | Biharmonic | Profile | Better / worse vs Inpaint |
+| Source | Cases | Vertices | VC3D Inpaint, no normal grids | Combined, from that | Biharmonic | Profile | Better / worse vs that Inpaint |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | all | 141 | 16297 | 5.4792 | 3.1749 | 2.4327 | 1.7903 | 129 / 12 |
 | PHerc0500P2 | 109 | 12233 | 6.1233 | 3.7860 | 2.0181 | 2.1138 | 98 / 11 |
