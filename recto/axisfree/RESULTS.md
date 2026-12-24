@@ -274,6 +274,15 @@ After this reading we changed one thing in the code. A slide now also has to sta
 
 On PHerc. 139 the two are equally often right, and the model says about twice as much. It was trained on this scroll, and we gave it the finer 2.4 µm scan it was made for; on the 9.4 µm scan that we use it does the same. PHerc. 500P2 is new to the model and is one of the two scrolls our trust was fitted on. We gave the model our 9.4 µm scan there; finer public scans exist, and it may do better on them. Without the trust, taking every step, ours fall to .81 on mega1 and .94 on mega2.
 
+Their model of December, [winding_surface_model](https://huggingface.co/scrollprize/winding_surface_model) v3, reads the 9.4 µm scan. Same rays, same rule, plan fixed before one reading of each region:
+
+| Region | v3, right | August model on this scan, right | Ours, trust 0.95, right | Ours minus v3, 95% interval | Right points per ray, v3 and ours |
+|---|---:|---:|---:|---:|---:|
+| mega1 | .906 of 646 | .964 of 636 | .955 of 287 | +.049 (+.012 to +.088) | 2.34 and 1.10 |
+| mega2 | .988 of 777 | .996 of 721 | .998 of 504 | +.010 (+.002 to +.020) | 3.07 and 2.01 |
+
+Where v3 and our steps both answer they are level: 246 of 254 right for each on mega1, 464 of 465 on mega2. Our higher share comes from the points that we leave out, and v3 gives many more right points. We do not know whether v3 was trained on these regions.
+
 The spiral fit places the rays of the model along an existing fit. Our steps need none. The organizers now keep this model among their earlier ones; the fitter still reads its output.
 
 ## What to know before trusting the tables
