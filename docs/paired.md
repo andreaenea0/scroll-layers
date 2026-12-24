@@ -2,6 +2,20 @@
 
 How often can a second trace or the original CT improve a real VC3D Inpaint result? We removed 16,297 known positions in 141 discs on PHerc0500P2 and PHerc0814. We ran the official 18 December VC3D Linux build on each punctured window with the corresponding M7 volume. The [transfer](transfer.md) and [CT refit](refit.md) solvers then tried to correct the fill. Each method preserves all known positions.
 
+## Correction, 22 December 2026
+
+Our Inpaint runs did not pass `normal_grid_path`. VC3D then drops the normal-grid term without a message, so the volume has no effect on the fill. We ran all 141 gaps again with the published normal grids and changed nothing else. A rerun without grids matched the recorded scores on the 16 gaps checked.
+
+| Same 141 gaps | Pooled error | Median gap | Positions over 4 | Over 8 |
+|---|---:|---:|---:|---:|
+| Inpaint, no grids (as recorded below) | 5.479 | 4.346 | 7,707 | 3,740 |
+| **Inpaint, published grids** | **3.793** | 1.789 | 3,529 | 1,525 |
+| Biharmonic interpolation | 2.433 | 1.546 | | |
+| Inpaint without grids + combined rule | 3.175 | | 4,163 | 1,856 |
+| Profile matching | 1.790 | 1.146 | | |
+
+With grids Inpaint improves 116 gaps and worsens 25. The combined rule beats it on only 78 gaps, profile matching on 119. On PHerc0500P2 a few fills with grids run far from the sheet, up to 35.9 voxels. We have not found the cause. Every other number on this page starts from Inpaint **without** grids. ChaseHendrick had reported the same silent case for growth in villa [#2080](https://github.com/ScrollPrize/villa/issues/2080).
+
 **The starting fill matters.** The planned correction reduced Inpaint's mean absolute normal error from 5.479 to 3.175 voxels. It improved the mean in 119 gaps, worsened one and left 21 unchanged. A geometry-only baseline reached 2.433 voxels, helped by a strong result on PHerc0500P2. We therefore also ran the same corrections starting from that smoother baseline, in a separate exploratory comparison below.
 
 ![First indexed gap in each scan, with surfaces and the corresponding CT intersections](../evidence/paired-first.png)

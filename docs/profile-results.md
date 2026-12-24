@@ -64,7 +64,7 @@ The three examples show the largest XYZ gain, the change nearest the median and 
 
 ## Earlier VC3D Inpaint cases
 
-We returned to the [same 141 discs](paired.md) and their published per-case scores. We reconstructed the punctured inputs and checked the normal-error mean for the biharmonic reference on **every case** against the recorded table. All 141 matched exactly. We used the original recorded VC3D outputs for comparison. No second trace or donor enters profile matching. The M7 data come from the same registered volume used for Inpaint. There is no claim of independence from the training set of that model.
+We returned to the [same 141 discs](paired.md) and their published per-case scores. We reconstructed the punctured inputs and checked the normal-error mean for the biharmonic reference on **every case** against the recorded table. All 141 matched exactly. We used the original recorded VC3D outputs for comparison. No second trace or donor enters profile matching. Those Inpaint runs had no normal grids. [With the published grids](paired.md#correction-22-december-2026) the pooled Inpaint error is 3.793 over all cases, 4.678 on PHerc0500P2 and 1.130 on PHerc0814, and profile matching is better on 119 and worse on 22. The M7 data come from the same registered volume used for Inpaint. There is no claim of independence from the training set of that model.
 
 The quantity here is **mean absolute displacement along the reference normal**, pooled by vertex. It differs from XYZ RMSE. The combined method uses our earlier corrections with an optional second trace.
 

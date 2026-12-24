@@ -261,7 +261,7 @@ python -m recto.flow.mend example review-814 --fetch ../cache
 
 Open `review-814/candidate.tifxyz` in acquisition `20250804134230` and load `review-814/check.vcobj` for the three inspection points. [Use a different surface](docs/mend.md#use-your-own-chart) · [See the 348 real holes](docs/mend.md#real-missing-regions)
 
-**What improves?** On [141 earlier VC3D Inpaint tests](docs/profile-results.md#earlier-vc3d-inpaint-cases), matching neighboring profiles reduced pooled normal error from 5.48 to 1.79 voxels. It improved 129 gaps and lost 12. On a new fine-grid test with raw CT, it reduced XYZ error against biharmonic interpolation in **349 of 356 gaps**. A separate irregular-mask test failed its coverage requirement. [All scores, examples and failures](docs/profile-results.md) · [Frozen tests](docs/profile-plan.md)
+**What improves?** On [141 earlier VC3D Inpaint tests](docs/profile-results.md#earlier-vc3d-inpaint-cases), matching neighboring profiles left a pooled normal error of 1.79 voxels, against 3.79 for VC3D Inpaint with the published normal grids. It was better on 119 gaps and worse on 22. An earlier version of this page gave 5.48 for Inpaint: [those runs had no normal grids](docs/paired.md#correction-22-december-2026). On a new fine-grid test with raw CT, it reduced XYZ error against biharmonic interpolation in **349 of 356 gaps**. A separate irregular-mask test failed its coverage requirement. [All scores, examples and failures](docs/profile-results.md) · [Frozen tests](docs/profile-plan.md)
 
 ## Trace one missing winding at finer spacing
 
@@ -474,7 +474,7 @@ On **14 additional PHerc.9B gaps** with a second trace available, the mean absol
 
 [Matched native CT and XY sections](evidence/PHerc0009B-transfer.png) · [Transfer method, comparison sources and limitations](docs/transfer.md) · [Repairs without a second trace](docs/holes.md)
 
-A [native VC3D comparison on PHerc0500P2 and PHerc0814](docs/paired.md) covers another 141 artificial gaps. The combined correction lowered mean error from 5.479 to 3.175 voxels and improved 119 gaps, with one regression. A smooth baseline reached 2.433 voxels but introduced 753 new errors over eight voxels against 30 for the correction. An exploratory rerun starting from the smooth baseline reached 1.406. [See the same gaps in CT, with both controls](evidence/paired-first.png).
+A [native VC3D comparison on PHerc0500P2 and PHerc0814](docs/paired.md) covers another 141 artificial gaps. The combined correction lowered mean error from 5.479 to 3.175 voxels and improved 119 gaps, with one regression, starting from [Inpaint without normal grids](docs/paired.md#correction-22-december-2026). With the published grids Inpaint alone reaches 3.793, and the combined correction beats it on only 78 of 141 gaps. A smooth baseline reached 2.433 voxels but introduced 753 new errors over eight voxels against 30 for the correction. An exploratory rerun starting from the smooth baseline reached 1.406. [See the same gaps in CT, with both controls](evidence/paired-first.png).
 
 </details>
 
